@@ -12,8 +12,8 @@ import org.unitedlands.utils.United;
 @UnitedSubCommand(
         parent = CmdSettlementSet.class,
         name = "visitorspawn",
-        description = "Sets the settlement spawn",
-        usage = "/settlement set spawn",
+        description = "Sets the settlement visitor spawn",
+        usage = "/settlement set visitorspawn",
         playerOnly = true
 )
 public class CmdSettlementSetVisitorSpawn extends SettlementCommandHandler {

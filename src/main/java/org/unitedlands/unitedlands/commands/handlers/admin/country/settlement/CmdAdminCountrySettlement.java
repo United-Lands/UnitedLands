@@ -9,7 +9,7 @@ import org.unitedlands.unitedlands.commands.handlers.admin.country.CmdAdminCount
         parent = CmdAdminCountry.class,
         name = "settlement",
         description = "Admin country settlement commands",
-        usage = "/ula country settlement <add|remove> <settlement_name>>"
+        usage = "/ula country settlement <add|remove> <country> <settlement_name>"
 )
 public class CmdAdminCountrySettlement implements UnitedCommandExecutor {
 

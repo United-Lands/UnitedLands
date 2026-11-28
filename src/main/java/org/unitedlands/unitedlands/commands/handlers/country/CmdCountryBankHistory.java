@@ -12,8 +12,8 @@ import org.unitedlands.utils.United;
 @UnitedSubCommand(
         parent = CmdCountry.class,
         name = "bankhistory",
-        description = "Shows the citizen's bank history",
-        usage = "/citizen bankhistory [page]",
+        description = "Shows the country's bank history",
+        usage = "/country bankhistory [page]",
         playerOnly = true
 )
 public class CmdCountryBankHistory extends CountryCommandHandler {

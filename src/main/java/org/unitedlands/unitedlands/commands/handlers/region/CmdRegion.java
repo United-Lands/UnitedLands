@@ -7,8 +7,8 @@ import org.unitedlands.registrars.command.UnitedCommandExecutor;
 @UnitedCommand(
         name = "region",
         aliases = { "r" },
-        description = "Shows information about the current region",
-        usage = "/region <region_name>",
+        description = "Region commands",
+        usage = "/region <command>",
         playerOnly = true
 )
 

@@ -49,7 +49,7 @@ import com.palmergames.bukkit.towny.object.metadata.IntegerDataField;
 import com.palmergames.bukkit.towny.object.metadata.LocationDataField;
 import com.palmergames.bukkit.towny.object.metadata.LongDataField;
 
-@UnitedSubCommand(parent = CmdAdminTowny.class, name = "import", description = "Admin towny import", usage = "/ula towny import [town|nation]", requirePlugins = "Towny")
+@UnitedSubCommand(parent = CmdAdminTowny.class, name = "import", description = "Admin towny import", usage = "/ula towny import [town]", requirePlugins = "Towny")
 public class CmdAdminTownyImport implements UnitedCommandExecutor {
 
     @Override

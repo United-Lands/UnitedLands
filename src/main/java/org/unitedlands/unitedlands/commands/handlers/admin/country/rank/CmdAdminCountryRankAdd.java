@@ -16,7 +16,7 @@ import org.unitedlands.utils.United;
         parent = CmdAdminCountryRank.class,
         name = "add",
         description = "Adds a country rank to a player",
-        usage = "/ula country rank add <player> <rank>",
+        usage = "/ula country rank add <country> <player> <rank>",
         catchAll = true
 )
 public class CmdAdminCountryRankAdd extends AdminCommandHandler {

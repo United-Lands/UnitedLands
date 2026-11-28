@@ -11,7 +11,7 @@ import org.unitedlands.utils.United;
     parent = CmdAdminSettlementChunk.class, 
     name = "toggle", 
     description = "Sets settlement chunk toggles", 
-    usage = "/settlementchunk toggle <toggle> <on|off>", 
+    usage = "/ula settlementchunk toggle <toggle> <on|off|unset>", 
     playerOnly = true, 
     catchAll = true
 )

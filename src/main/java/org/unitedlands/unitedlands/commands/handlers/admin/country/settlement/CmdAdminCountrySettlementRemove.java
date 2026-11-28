@@ -15,7 +15,7 @@ import org.unitedlands.utils.United;
         parent = CmdAdminCountrySettlement.class,
         name = "remove",
         description = "Removes a settlement from a country",
-        usage = "/ula country settlement remove <settlement_name>",
+        usage = "/ula country settlement remove <country> <settlement_name>",
         catchAll = true
 )
 public class CmdAdminCountrySettlementRemove extends AdminCommandHandler {

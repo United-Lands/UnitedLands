@@ -16,7 +16,7 @@ import org.unitedlands.utils.United;
         parent = CmdAdminCountryRank.class,
         name = "remove",
         description = "Removes a country rank from a player",
-        usage = "/ula country rank remove <player> <rank>",
+        usage = "/ula country rank remove <country> <player> <rank>",
         catchAll = true
 )
 public class CmdAdminCountryRankRemove extends AdminCommandHandler {

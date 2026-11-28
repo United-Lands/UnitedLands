@@ -17,7 +17,7 @@ import org.unitedlands.utils.United;
     parent          = CmdSettlement.class,
     name            = "mergeinto",
     description     = "Merges a settlement into the target settlement",
-    usage           = "/settlement mergeinto <target_settlememt>",
+    usage           = "/settlement mergeinto <target_settlement>",
     playerOnly      = true
 )
 public class CmdSettlementMergeInto extends SettlementCommandHandler {

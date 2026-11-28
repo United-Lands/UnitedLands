@@ -9,7 +9,7 @@ import org.unitedlands.unitedlands.commands.handlers.admin.country.CmdAdminCount
         parent = CmdAdminCountry.class,
         name = "rank",
         description = "Admin country rank commands",
-        usage = "/ula country rank <add|remove> <player> <rank>"
+        usage = "/ula country rank <add|remove> <country> <player> <rank>"
 )
 public class CmdAdminCountryRank implements UnitedCommandExecutor {
 

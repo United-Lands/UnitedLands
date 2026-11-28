@@ -35,17 +35,13 @@ public class CmdAdminImport implements UnitedCommandExecutor {
     @Override
     public void handleCommand(CommandSender sender, String[] args) {
 
-        var worldName = "world_earth";
-
-        String file = "earth.png";
-
-        if (args.length >= 1) {
-            worldName = args[0];
+        if (args.length != 2) {
+            sendUsage(sender);
+            return;
         }
 
-        if (args.length >= 2) {
-            file = args[1];
-        }
+        var worldName = args[0];
+        var file = args[1];
 
         File importFolder = new File(UnitedLands.instance().getDataFolder(), "import");
         File imageFile = new File(importFolder, file + ".svg");

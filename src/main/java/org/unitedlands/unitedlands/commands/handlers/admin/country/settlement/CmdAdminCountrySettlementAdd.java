@@ -12,8 +12,8 @@ import org.unitedlands.utils.United;
 @UnitedSubCommand(
         parent = CmdAdminCountrySettlement.class,
         name = "add",
-        description = "Adds a settlement to a player",
-        usage = "/ula country settlement add <settlement_name>",
+        description = "Adds a settlement to a country",
+        usage = "/ula country settlement add <country> <settlement_name>",
         catchAll = true
 )
 public class CmdAdminCountrySettlementAdd extends AdminCommandHandler {

@@ -12,7 +12,7 @@ import org.unitedlands.utils.United;
         parent = CmdAdminRegion.class,
         name = "set",
         description = "Sets a region to a country",
-        usage = "/ula region set <region> <countr>"
+        usage = "/ula region set <region> <country>"
 )
 
 public class CmdAdminRegionSet extends AdminCommandHandler {

@@ -12,7 +12,7 @@ import org.unitedlands.utils.United;
         parent = CmdAdminSettlement.class,
         name = "toggle",
         description = "Sets settlement toggles",
-        usage = "/ula settlement toggle <settlement> <toggle> <on|off>",
+        usage = "/ula settlement toggle <settlement> <toggle> <on|off|unset>",
         catchAll = true,
         playerOnly = true
 )
@@ -53,7 +53,7 @@ public class CmdAdminSettlementToggle extends AdminCommandHandler {
         Boolean enable = null;
         if (args[2].equalsIgnoreCase("on")) {
             enable = true;
-        } else if (args[1].equalsIgnoreCase("off")) {
+        } else if (args[2].equalsIgnoreCase("off")) {
             enable = false;
         }
 

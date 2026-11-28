@@ -12,7 +12,7 @@ import org.unitedlands.utils.United;
         parent = CmdAdminSettlement.class,
         name = "merge",
         description = "Merges the target settlement into the prevailing settlement",
-        usage = "/settlement merge <prevailing_settlement> <dissolving_settlement>",
+        usage = "/ula settlement merge <prevailing_settlement> <dissolving_settlement>",
         catchAll = true
 )
 public class CmdAdminSettlementMerge implements UnitedCommandExecutor {

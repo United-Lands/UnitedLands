@@ -13,8 +13,8 @@ import org.unitedlands.utils.United;
 @UnitedSubCommand(
         parent = CmdAdminSettlementSet.class,
         name = "visitorspawn",
-        description = "Changes a settlement's spawn",
-        usage = "/ula settlement set spawn <settlement_name>",
+        description = "Changes a settlement's visitor spawn",
+        usage = "/ula settlement set visitorspawn <settlement_name>",
         playerOnly = true
 )
 public class CmdAdminSettlementSetVisitorSpawn extends AdminCommandHandler {

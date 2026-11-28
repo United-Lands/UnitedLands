@@ -12,7 +12,7 @@ import org.unitedlands.utils.United;
         parent = CmdAdminCountrySet.class,
         name = "name",
         description = "Sets a country name",
-        usage = "/ula country set name <new_name>",
+        usage = "/ula country set name <country> <new_name>",
         catchAll = true
 )
 public class CmdAdminCountrySetName extends AdminCommandHandler {
