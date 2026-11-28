@@ -48,6 +48,9 @@ public class Country extends GeopolObject {
     @DatabaseField(columnName = "equipped_title")
     private String equippedTitle;
 
+    @DatabaseField(canBeNull = true, columnName = "board")
+    private String board;
+
     @DatabaseField(canBeNull = false, columnName = "tax")
     private float tax = 0.0f;
 
@@ -66,6 +69,14 @@ public class Country extends GeopolObject {
     @Override
     public boolean isCoastal() {
         return getRegions().stream().anyMatch(r -> r.isCoastal());
+    }
+
+    public String getBoard() {
+        return board;
+    }
+
+    public void setBoard(String board) {
+        this.board = board;
     }
 
     public Integer getStrokeColor() {

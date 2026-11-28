@@ -410,6 +410,7 @@ public class Pl3xMapRenderer implements MapRenderer {
         infoBox = infoBox.replace("%capital%", country.hasCapital() ? country.getCapital().getCleanName() : "");
         infoBox = infoBox.replace("%founded%",
                 new SimpleDateFormat("dd MMM yyyy").format(country.getFoundingTimestamp()));
+        infoBox = infoBox.replace("%founder%", country.hasFounder() ? country.getFounderName() : "-");
         infoBox = infoBox.replace("%balance%", UnitedLandsEconomyManager.instance()
                 .format(UnitedLandsEconomyManager.instance().getBalance(country.getUuid())));
         infoBox = infoBox.replace("%settlements%", String.valueOf(country.getSettlementCount()));
@@ -417,6 +418,7 @@ public class Pl3xMapRenderer implements MapRenderer {
         infoBox = infoBox.replace("%citizens%", String.valueOf(country.getCitizenCount()));
         infoBox = infoBox.replace("%upkeep%", UnitedLandsEconomyManager.instance().format(country.getUpkeep()));
         infoBox = infoBox.replace("%size%", String.format("%,.0f", country.getArea()));
+        infoBox = infoBox.replace("%board%", country.getBoard() != null ? "<span class=\"board\">&quot;" + country.getBoard() + "&quot;</span>" : "");
         return infoBox;
     }
 
@@ -617,11 +619,12 @@ public class Pl3xMapRenderer implements MapRenderer {
         infoBox = infoBox.replace("%citizens%", String.valueOf(settlement.getCitizenCount()));
         infoBox = infoBox.replace("%founded%",
                 new SimpleDateFormat("dd MMM yyyy").format(settlement.getFoundingTimestamp()));
+        infoBox = infoBox.replace("%founder%", settlement.hasFounder() ? settlement.getFounderName() : "-");
         infoBox = infoBox.replace("%balance%", UnitedLandsEconomyManager.instance()
                 .format(UnitedLandsEconomyManager.instance().getBalance(settlement.getUuid())));
         infoBox = infoBox.replace("%upkeep%", UnitedLandsEconomyManager.instance().format(settlement.getUpkeep()));
         infoBox = infoBox.replace("%size%", String.format("%,d", settlement.getChunks().size()));
-        infoBox = infoBox.replace("%board%", settlement.getTownBoard() != null ? settlement.getTownBoard() : "");
+        infoBox = infoBox.replace("%board%", settlement.getTownBoard() != null ? "<span class=\"board\">&quot;" + settlement.getTownBoard() + "&quot;</span>" : "");
 
         return infoBox;
     }

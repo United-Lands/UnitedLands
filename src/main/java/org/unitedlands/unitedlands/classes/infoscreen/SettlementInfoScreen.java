@@ -31,7 +31,7 @@ public class SettlementInfoScreen extends InfoScreen {
 
         addComponent(player, "board",
                 "info-screens.settlement.board",
-                settlement.getTownBoard() != null ? settlement.getTownBoard() : "/settlement setboard [msg]");
+                settlement.getTownBoard() != null ? settlement.getTownBoard() : "/settlement set board [msg]");
 
         addComponent(player, "region",
                 "info-screens.settlement.region",

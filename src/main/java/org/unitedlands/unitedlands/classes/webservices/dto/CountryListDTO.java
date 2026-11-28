@@ -34,7 +34,7 @@ public class CountryListDTO {
         this.uuid = c.getUuid().toString();
         this.slug = c.getName();
         this.name = c.getCleanName();
-        this.board = "";
+        this.board = c.getBoard() != null ? c.getBoard() : "";
         this.color = c.getFillColor();
 
         var l = c.getLeader();

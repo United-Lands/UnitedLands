@@ -467,7 +467,7 @@ settlement-chunks:
       interact-entities: []
     behaviors: []
   fortress:
-    map-icon: "F"
+    map-icon: "X"
     map-icon-color: "§f"
     max-per-settlement: 1
     required-permission: ""
@@ -495,9 +495,8 @@ settlement-chunks:
         tags: []
       interact-entities: []
     behaviors: []
-
   farm:
-    map-icon: "H"
+    map-icon: "F"
     map-icon-color: "§a"
     max-per-settlement: -1
     required-permission: ""
@@ -702,14 +701,23 @@ map-info-boxes:
           <td>
             <span class="icon">
               <span class="material-symbols-outlined">
+                flag
+              </span>
+              <span class="icon-label">Founder</span> 
+            </span> 
+            %founder%
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <span class="icon">
+              <span class="material-symbols-outlined">
                 map
               </span>
               <span class="icon-label">Size</span> 
             </span> 
             %size%
           </td>
-        </tr>
-        <tr>
           <td>
             <span class="icon">
               <span class="material-symbols-outlined">
@@ -718,9 +726,6 @@ map-info-boxes:
               <span class="icon-label">Population</span> 
             </span> 
             %citizens%
-          </td>
-          <td>
-            &nbsp;
           </td>
         </tr>
         <tr>
@@ -744,6 +749,7 @@ map-info-boxes:
           </td>
         </tr>
       </table>
+      %board%
       <a class="link-button" href="https://wiki.unitedlands.net/wiki/%settlement%" target="_blank">
         View on the Wiki 
         <span class="material-symbols-outlined" style="color: white; font-size: 18px">
@@ -840,6 +846,7 @@ map-info-boxes:
           </td>
         </tr>
       </table>
+      %board%
       <a class="link-button" href="https://wiki.unitedlands.net/wiki/%country%" target="_blank">
         View on the Wiki 
         <span class="material-symbols-outlined" style="color: white; font-size: 18px">

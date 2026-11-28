@@ -21,6 +21,9 @@ public class CountryInfoScreen extends InfoScreen {
         var header = buildHeader(country.getDisplayName());
         addComponent("header", header);
 
+        addComponent("board", "info-screens.country.board",
+                country.getBoard() != null ? country.getBoard() : "/country set board [msg]");
+
         addComponent("founded", "info-screens.country.founded",
                 new SimpleDateFormat("dd-MM-yyyy HH:mm").format(country.getFoundingTimestamp()),
                 country.getFounderName() != null ? country.getFounderName() : "-");

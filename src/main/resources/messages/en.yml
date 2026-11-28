@@ -204,6 +204,7 @@ info-screens:
     settlement-ranks: <label><bold>Settlement ranks:</bold> {1}</label>
   country:
     area: <dark_gray><label><bold>Regions:</bold> [<success>{1}</success>]</label> | <label><bold>Area:</bold> <body>{2}</body> blocks²</label></dark_gray>
+    board: <label><bold>Board:</bold> {1}</label>
     balance: <dark_gray><label><bold>Balance:</bold> <body>{1}</body></label> | <label><bold>Upkeep:</bold> <body>{2}</body></label></dark_gray>
     capital: <label><bold>Capital:</bold> <body>{1}</body></label>
     citizens: '<dark_gray>[<label>Citizens: <body>{1}</body></label>]</dark_gray>'
@@ -373,6 +374,9 @@ player:
     setspawn:
       not-in-region: <error>The country spawn must be inside of a region you own.</error>
       success: <success>Successfully set your country spawn to this location.</success>
+    setboard:
+      cleared: <success>Your country's board has been cleared.</success>
+      success: <success>Your country's board has been updated. Use "/country set board EMPTY" to clear it.</success>
     settag:
       cleared: <success>Your country tag has been removed.</success>
       success: <success>Your country tag is now {1}. Use "/c set tag none" to remove it.</success>
@@ -527,7 +531,7 @@ player:
       untrusted: <success>You have lost trust in {1}.</success>
     setboard:
       cleared: <success>Your settlement's board has been cleared.</success>
-      success: <success>Your settlement''s board has been updated. Use "/settlement setboard EMPTY" to clear it.</success>
+      success: <success>Your settlement's board has been updated. Use "/settlement set board EMPTY" to clear it.</success>
     setcolor:
       success: <success>Successfully changed your settlement color to {1}.</success>
     setname:

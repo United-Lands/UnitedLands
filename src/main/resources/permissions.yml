@@ -75,6 +75,7 @@ country:
     - country.setcolor
     - country.setspawn
     - country.settag
+    - country.setboard
     - country.settaxes
     - country.claim
     - country.unclaim

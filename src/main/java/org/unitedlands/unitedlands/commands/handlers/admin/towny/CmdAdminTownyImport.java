@@ -8,6 +8,7 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
+import org.bukkit.Bukkit;
 import org.bukkit.World;
 import org.bukkit.command.CommandSender;
 import org.unitedlands.annotations.UnitedSubCommand;
@@ -204,29 +205,6 @@ public class CmdAdminTownyImport implements UnitedCommandExecutor {
 
             }
 
-            // United.logger().info(
-            //         "---------------------------------------------------------------------- Finished setting settlement countries, validating capitals...");
-
-            // List<Country> countriesToRemove = new ArrayList<>();
-            // for (var country : UnitedLandsDataManager.instance().getCountries()) {
-            //     if (!country.hasCapital()) {
-            //         United.logger().warning("Country " + country.getName()
-            //                 + " does not have a capital after import, likely because the former capital is not in a region. The country will be removed. The setllments will inherit the country color.");
-
-            //         for (var settlement : country.getSettlements()) {
-            //             settlement.setFillColor(country.getFillColor());
-            //             settlement.setStrokeColor(country.getStrokeColor());
-            //             settlement.save();
-            //         }
-
-            //         countriesToRemove.add(country);
-            //     }
-
-            // }
-
-            // for (var country: countriesToRemove) 
-            //     UnitedLandsDataManager.instance().removeCountry(country);
-
             United.logger().info(
                     "---------------------------------------------------------------------- Finished setting settlement countries, starting rendering...");
 
@@ -255,6 +233,16 @@ public class CmdAdminTownyImport implements UnitedCommandExecutor {
         settlement.setUuid(town.getUUID());
         settlement.setName(town.getName());
         settlement.setFoundingTimestamp(town.getRegistered());
+
+        var founder = town.getFounder();
+        if (founder != null) {
+            var foundingPlayer = Bukkit.getOfflinePlayer(founder);
+            settlement.setFounder(foundingPlayer);
+        }
+
+        if (!town.getBoard().equalsIgnoreCase("/town set board [msg]"))
+            settlement.setTownBoard(town.getBoard());
+
         if (town.hasTag())
             settlement.setTag(TagUtils.format(town.getTag()));
 
@@ -416,7 +404,8 @@ public class CmdAdminTownyImport implements UnitedCommandExecutor {
             nationWorld = nation.getSpawnOrNull().getWorld();
         }
 
-        // Check if the country's capital town exists and if the settlement is in a region.
+        // Check if the country's capital town exists and if the settlement is in a
+        // region.
         var capital = UnitedLandsDataManager.instance().getSettlement(nation.getCapital().getUUID());
         if (capital == null || !capital.hasRegion()) {
             United.logger().warning("Country " + nation.getName() + " does not have a valid capital, skipping.");
@@ -427,6 +416,10 @@ public class CmdAdminTownyImport implements UnitedCommandExecutor {
         country.setUuid(nation.getUUID());
         country.setName(nation.getName());
         country.setFoundingTimestamp(nation.getRegistered());
+
+        if (!nation.getBoard().equalsIgnoreCase("/nation set board [msg]"))
+            country.setBoard(nation.getBoard());
+
         if (nation.hasTag())
             country.setTag(TagUtils.format(nation.getTag()));
         country.setWorld(nationWorld);
