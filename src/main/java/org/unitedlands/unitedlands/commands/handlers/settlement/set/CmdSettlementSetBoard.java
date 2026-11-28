@@ -6,6 +6,8 @@ import org.bukkit.command.CommandSender;
 import org.unitedlands.annotations.UnitedSubCommand;
 import org.unitedlands.unitedlands.classes.commandhandlers.SettlementCommandHandler;
 
+import org.unitedlands.unitedlands.utils.ColorUtils;
+import org.unitedlands.unitedlands.classes.configs.UnitedLandsConfig;
 import org.unitedlands.utils.United;
 
 @UnitedSubCommand(
@@ -35,7 +37,17 @@ public class CmdSettlementSetBoard extends SettlementCommandHandler {
             context.settlement().setTownBoard(null);
             message = "player.settlement.setboard.cleared";
         } else {
-            context.settlement().setTownBoard(String.join(" ", args));
+            var board = String.join(" ", args);
+            if (ColorUtils.containsFormattingCharacters(board)) {
+                United.messenger().send(context.player(), "general-errors.illegal-characters", ColorUtils.escapeMiniMessage(board));
+                return;
+            }
+            var maxLength = UnitedLandsConfig.get().general().maxBoardLength();
+            if (board.length() > maxLength) {
+                United.messenger().send(context.player(), "general-errors.text-too-long", String.valueOf(maxLength));
+                return;
+            }
+            context.settlement().setTownBoard(board);
             message = "player.settlement.setboard.success";
         }
 

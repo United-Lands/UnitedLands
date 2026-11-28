@@ -1,5 +1,6 @@
 package org.unitedlands.unitedlands.commands.handlers.country;
 
+import org.unitedlands.unitedlands.utils.NameUtils;
 import java.math.BigDecimal;
 import java.util.List;
 import org.bukkit.Bukkit;
@@ -7,10 +8,11 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.unitedlands.annotations.UnitedSubCommand;
 import org.unitedlands.registrars.command.UnitedCommandExecutor;
+import org.unitedlands.unitedlands.classes.Citizen;
 import org.unitedlands.unitedlands.classes.Confirmation;
+import org.unitedlands.unitedlands.classes.Settlement;
 import org.unitedlands.unitedlands.classes.configs.UnitedLandsConfig;
 import org.unitedlands.unitedlands.managers.UnitedLandsEconomyManager;
-import org.unitedlands.unitedlands.utils.ColorUtils;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.utils.United;
 
@@ -38,31 +40,25 @@ public class CmdCountryCreate implements UnitedCommandExecutor {
             return;
         }
 
-        if (ColorUtils.containsColourCharacters(args[0])) {
-            United.messenger().send(player, "general-errors.illegal-characters", args[0]);
+        if (!NameUtils.checkCountryName(player, args[0], null, 1))
             return;
-        }
 
         var settlement = citizen.getSettlement();
         var region = settlement.getRegion();
 
-        if (region == null) {
-            United.messenger().send(player, "player.country.create.no-region", settlement.getCleanName());
+        if (!checkCreate(player, citizen, settlement))
             return;
-        }
-
-        if (region.getCountry() != null) {
-            United.messenger().send(player, "player.country.create.region-occupied", region.getCountry().getCleanName());
-            return;
-        }
-
-        if (!UnitedLandsEconomyManager.instance().has(citizen.getUuid(), new BigDecimal(UnitedLandsConfig.get().economy().costs().country().createCosts()))) {
-            United.messenger().send(player, "general-errors.no-funds-player", 
-            UnitedLandsEconomyManager.instance().format(UnitedLandsConfig.get().economy().costs().country().createCosts()));
-            return;
-        }
 
         var confirmation = new Confirmation("country");
+        confirmation.setValidator(() -> {
+            if (!checkCreate(player, citizen, settlement) || !NameUtils.checkCountryName(player, args[0], null, 1))
+                return false;
+            if (!region.equals(settlement.getRegion())) {
+                United.messenger().send(player, "confirmation.conditions-changed");
+                return false;
+            }
+            return true;
+        });
         confirmation.setRunnable(() -> {
 
             var country = UnitedLandsDataManager.instance().createCountry(args[0], region, settlement, citizen);
@@ -79,6 +75,44 @@ public class CmdCountryCreate implements UnitedCommandExecutor {
                 .setSender(player)
                 .setReceiver(player)
                 .send();
+    }
+
+    private boolean checkCreate(Player player, Citizen citizen, Settlement settlement) {
+
+        if (!settlement.equals(citizen.getSettlement())
+                || UnitedLandsDataManager.instance().getSettlement(settlement.getUuid()) != settlement) {
+            United.messenger().send(player, "general-errors.not-in-settlement");
+            return false;
+        }
+
+        if (!citizen.isMayor()) {
+            United.messenger().send(player, "player.country.create.not-mayor");
+            return false;
+        }
+
+        if (settlement.hasCountry()) {
+            United.messenger().send(player, "player.country.create.already-in-country", settlement.getCleanName());
+            return false;
+        }
+
+        var region = settlement.getRegion();
+        if (region == null) {
+            United.messenger().send(player, "player.country.create.no-region", settlement.getCleanName());
+            return false;
+        }
+
+        if (region.getCountry() != null) {
+            United.messenger().send(player, "player.country.create.region-occupied", region.getCountry().getCleanName());
+            return false;
+        }
+
+        var costs = UnitedLandsConfig.get().economy().costs().country().createCosts();
+        if (!UnitedLandsEconomyManager.instance().has(citizen.getUuid(), new BigDecimal(costs))) {
+            United.messenger().send(player, "general-errors.no-funds-player", UnitedLandsEconomyManager.instance().format(costs));
+            return false;
+        }
+
+        return true;
     }
 
     @Override

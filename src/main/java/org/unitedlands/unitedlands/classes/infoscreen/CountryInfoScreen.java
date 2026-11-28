@@ -1,5 +1,6 @@
 package org.unitedlands.unitedlands.classes.infoscreen;
 
+import org.unitedlands.unitedlands.utils.ColorUtils;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.List;
@@ -22,7 +23,7 @@ public class CountryInfoScreen extends InfoScreen {
         addComponent("header", header);
 
         addComponent("board", "info-screens.country.board",
-                country.getBoard() != null ? country.getBoard() : "/country set board [msg]");
+                country.getBoard() != null ? ColorUtils.escapeMiniMessage(country.getBoard()) : "/country set board [msg]");
 
         addComponent("founded", "info-screens.country.founded",
                 new SimpleDateFormat("dd-MM-yyyy HH:mm").format(country.getFoundingTimestamp()),

@@ -6,6 +6,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.unitedlands.annotations.UnitedSubCommand;
 import org.unitedlands.unitedlands.classes.Confirmation;
+import org.unitedlands.unitedlands.classes.Country;
 import org.unitedlands.unitedlands.classes.commandhandlers.SettlementCommandHandler;
 
 import org.unitedlands.utils.United;
@@ -31,24 +32,23 @@ public class CmdSettlementJoinCountry extends SettlementCommandHandler {
         if (context == null)
             return;
 
-        if (context.settlement().hasCountry()) {
-            United.messenger().send(context.player(), "player.settlement.joincountry.already-in-country");
+        var country = checkJoin(context);
+        if (country == null)
             return;
-        }
-        if (!context.settlement().hasRegion()) {
-            United.messenger().send(context.player(), "player.settlement.joincountry.no-region");
-            return;
-        }
-
-        var region = context.settlement().getRegion();
-        if (!region.hasCountry()) {
-            United.messenger().send(context.player(), "player.settlement.joincountry.no-country");
-            return;
-        }
-
-        var country = region.getCountry();
 
         Confirmation join = new Confirmation("country-join");
+        join.setValidator(() -> {
+            if (!revalidate(context, "settlement.joincountry"))
+                return false;
+            var currentCountry = checkJoin(context);
+            if (currentCountry == null)
+                return false;
+            if (!country.equals(currentCountry)) {
+                United.messenger().send(context.player(), "confirmation.conditions-changed");
+                return false;
+            }
+            return true;
+        });
         join.setRunnable(() -> {
 
             context.settlement().setCountry(country);
@@ -64,6 +64,33 @@ public class CmdSettlementJoinCountry extends SettlementCommandHandler {
                 .setReceiver(context.player())
                 .send();
 
+    }
+
+    private Country checkJoin(SettlementCommandHandlerContext context) {
+
+        if (context.settlement().hasCountry()) {
+            United.messenger().send(context.player(), "player.settlement.joincountry.already-in-country");
+            return null;
+        }
+
+        if (!context.settlement().hasRegion()) {
+            United.messenger().send(context.player(), "player.settlement.joincountry.no-region");
+            return null;
+        }
+
+        var region = context.settlement().getRegion();
+        if (!region.hasCountry()) {
+            United.messenger().send(context.player(), "player.settlement.joincountry.no-country");
+            return null;
+        }
+
+        var country = region.getCountry();
+        if (country.isBankrupt()) {
+            United.messenger().send(context.player(), "player.settlement.joincountry.country-bankrupt", country.getCleanName());
+            return null;
+        }
+
+        return country;
     }
 
 }

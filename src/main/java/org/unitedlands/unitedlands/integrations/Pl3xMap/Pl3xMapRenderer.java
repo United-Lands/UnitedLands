@@ -1,5 +1,6 @@
 package org.unitedlands.unitedlands.integrations.Pl3xMap;
 
+import org.unitedlands.unitedlands.utils.ColorUtils;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.text.SimpleDateFormat;
@@ -418,7 +419,7 @@ public class Pl3xMapRenderer implements MapRenderer {
         infoBox = infoBox.replace("%citizens%", String.valueOf(country.getCitizenCount()));
         infoBox = infoBox.replace("%upkeep%", UnitedLandsEconomyManager.instance().format(country.getUpkeep()));
         infoBox = infoBox.replace("%size%", String.format("%,.0f", country.getArea()));
-        infoBox = infoBox.replace("%board%", country.getBoard() != null ? "<span class=\"board\">&quot;" + country.getBoard() + "&quot;</span>" : "");
+        infoBox = infoBox.replace("%board%", country.getBoard() != null ? "<span class=\"board\">&quot;" + ColorUtils.escapeHtml(country.getBoard()) + "&quot;</span>" : "");
         return infoBox;
     }
 
@@ -624,7 +625,7 @@ public class Pl3xMapRenderer implements MapRenderer {
                 .format(UnitedLandsEconomyManager.instance().getBalance(settlement.getUuid())));
         infoBox = infoBox.replace("%upkeep%", UnitedLandsEconomyManager.instance().format(settlement.getUpkeep()));
         infoBox = infoBox.replace("%size%", String.format("%,d", settlement.getChunks().size()));
-        infoBox = infoBox.replace("%board%", settlement.getTownBoard() != null ? "<span class=\"board\">&quot;" + settlement.getTownBoard() + "&quot;</span>" : "");
+        infoBox = infoBox.replace("%board%", settlement.getTownBoard() != null ? "<span class=\"board\">&quot;" + ColorUtils.escapeHtml(settlement.getTownBoard()) + "&quot;</span>" : "");
 
         return infoBox;
     }

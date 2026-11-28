@@ -30,8 +30,13 @@ public class CmdCountrySetTaxes extends CountryCommandHandler {
 
         double value = 0.0f;
         try {
-            value = Float.parseFloat(args[0]);
+            value = Double.parseDouble(args[0]);
         } catch (NumberFormatException ex) {
+            United.messenger().send(context.player(), "general-errors.wrong-number-format", args[0]);
+            return;
+        }
+
+        if (!Double.isFinite(value)) {
             United.messenger().send(context.player(), "general-errors.wrong-number-format", args[0]);
             return;
         }
@@ -45,7 +50,7 @@ public class CmdCountrySetTaxes extends CountryCommandHandler {
             United.messenger().send(context.player(), "player.country.settax.below-min", 
                 String.format("%.2f%%", UnitedLandsConfig.get().economy().taxes().get("country").minPercent() * 100));
             value = UnitedLandsConfig.get().economy().taxes().get("country").minPercent();
-        } else if (value > UnitedLandsConfig.get().economy().taxes().get("settlement").maxPercent()) {
+        } else if (value > UnitedLandsConfig.get().economy().taxes().get("country").maxPercent()) {
             United.messenger().send(context.player(), "player.country.settax.above-max", 
                 String.format("%.2f%%", UnitedLandsConfig.get().economy().taxes().get("country").maxPercent() * 100));
             value = UnitedLandsConfig.get().economy().taxes().get("country").maxPercent();

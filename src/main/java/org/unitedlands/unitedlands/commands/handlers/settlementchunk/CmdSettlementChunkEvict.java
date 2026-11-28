@@ -35,6 +35,12 @@ public class CmdSettlementChunkEvict extends SettlementChunkCommandHandler {
             return;
         }
 
+        var owner = context.settlementChunk().getOwner();
+        if (owner.equals(context.settlementChunk().getSettlement().getMayor()) && !owner.equals(context.citizen())) {
+            United.messenger().send(context.player(), "player.settlementchunk.evict.is-mayor");
+            return;
+        }
+
         context.settlementChunk().removeOwner();
         context.settlementChunk().setTrustList(new HashSet<>());
         context.settlementChunk().save();

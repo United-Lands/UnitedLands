@@ -7,6 +7,8 @@ import org.unitedlands.unitedlands.classes.Confirmation;
 import org.unitedlands.unitedlands.classes.commandhandlers.SettlementCommandHandler;
 import org.unitedlands.unitedlands.classes.events.settlement.SettlementPlayerLeaveEvent;
 import org.unitedlands.unitedlands.managers.ChatChannelManager;
+import org.unitedlands.unitedlands.managers.PlayerCacheManager;
+import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.utils.United;
 
 @UnitedSubCommand(
@@ -30,17 +32,11 @@ public class CmdSettlementLeave extends SettlementCommandHandler {
         if (context == null)
             return;
 
-        if (context.citizen().hasSettlementRank("mayor")) {
-            United.messenger().send(context.player(), "player.settlement.leave.is-mayor");
+        if (!checkLeave(context))
             return;
-        }
-
-        if (context.citizen().hasCountryRank("leader")) {
-            United.messenger().send(context.player(), "player.settlement.leave.is-leader");
-            return;
-        }
 
         Confirmation leave = new Confirmation("settlement-leave");
+        leave.setValidator(() -> revalidate(context, null) && checkLeave(context));
         leave.setRunnable(() -> {
 
             context.settlement().removeCitizen(context.citizen());
@@ -48,8 +44,12 @@ public class CmdSettlementLeave extends SettlementCommandHandler {
             context.settlement().save();
             
             context.citizen().removeSettlementRanks();
+            context.citizen().removeCountryRanks();
             context.citizen().removeSettlement();
             context.citizen().save();
+
+            UnitedLandsDataManager.instance().removeRegionAdministrations(context.citizen());
+            PlayerCacheManager.instance().refreshMembershipsForSettlement(context.settlement());
 
             (new SettlementPlayerLeaveEvent(context.settlement(), context.player())).callEvent();
 
@@ -65,6 +65,21 @@ public class CmdSettlementLeave extends SettlementCommandHandler {
                 .setSender(context.player())
                 .setReceiver(context.player())
                 .send();
+    }
+
+    private boolean checkLeave(SettlementCommandHandlerContext context) {
+
+        if (context.citizen().hasSettlementRank("mayor")) {
+            United.messenger().send(context.player(), "player.settlement.leave.is-mayor");
+            return false;
+        }
+
+        if (context.citizen().hasCountryRank("leader")) {
+            United.messenger().send(context.player(), "player.settlement.leave.is-leader");
+            return false;
+        }
+
+        return true;
     }
 
 }

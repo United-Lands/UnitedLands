@@ -11,7 +11,6 @@ import org.unitedlands.unitedlands.classes.Citizen;
 import org.unitedlands.unitedlands.classes.Confirmation;
 import org.unitedlands.unitedlands.classes.commandhandlers.CountryCommandHandler;
 
-import org.unitedlands.unitedlands.managers.ConfirmationManager;
 import org.unitedlands.unitedlands.managers.PermissionManager;
 import org.unitedlands.utils.United;
 
@@ -89,29 +88,46 @@ public class CmdCountryRankAdd extends CountryCommandHandler {
                 return;
 
             var confirmation = new Confirmation("new-leader");
+            confirmation.setValidator(() -> {
+                if (!revalidate(context, "country.manage.ranks.leader"))
+                    return false;
+                if (!context.country().equals(targetCitizen.getCountry())) {
+                    United.messenger().send(context.player(), "player.country.addrank.target-player-not-in-country", targetCitizen.getName(), context.country().getName());
+                    return false;
+                }
+                if (targetCitizen.hasCountryRank("leader")) {
+                    United.messenger().send(context.player(), "player.country.addrank.rank-already-owned", targetCitizen.getName(), "leader");
+                    return false;
+                }
+                return true;
+            });
             confirmation.setRunnable(() -> {
 
                 var currentLeader = context.country().getLeader();
-                currentLeader.removeCountryRank("leader");
-                currentLeader.save();
+                if (currentLeader != null) {
+                    currentLeader.removeCountryRank("leader");
+                    currentLeader.save();
+                }
 
                 targetCitizen.addCountryRank("leader");
                 targetCitizen.save();
 
-                if (currentLeader.getPlayer().isOnline()) {
-                    United.messenger().send(currentLeader.getPlayer(),
-                            "player.country.removerank.rank-lost","leader");
+                var currentLeaderPlayer = currentLeader != null ? currentLeader.getPlayer() : null;
+                if (currentLeaderPlayer != null && currentLeaderPlayer.isOnline()) {
+                    United.messenger().send(currentLeaderPlayer, "player.country.removerank.rank-lost", "leader");
                 }
                 if (targetPlayer.isOnline()) {
                     United.messenger().send(targetPlayer, "player.country.addrank.rank-received", "leader");
                 }
+
+                United.messenger().send(context.player(), "player.country.addrank.success", "leader", targetCitizen.getName());
             })
                     .setTitle(United.messenger().get("player.country.addrank.confirm-new-leader", targetCitizen.getName()))
                     .setSender(context.player())
                     .setReceiver(context.player())
                     .send();
 
-            ConfirmationManager.instance().queueConfirmation(confirmation);
+            return;
 
         } else {
 

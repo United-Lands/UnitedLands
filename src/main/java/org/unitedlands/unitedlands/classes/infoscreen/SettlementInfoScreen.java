@@ -1,5 +1,6 @@
 package org.unitedlands.unitedlands.classes.infoscreen;
 
+import org.unitedlands.unitedlands.utils.ColorUtils;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.List;
@@ -31,7 +32,7 @@ public class SettlementInfoScreen extends InfoScreen {
 
         addComponent(player, "board",
                 "info-screens.settlement.board",
-                settlement.getTownBoard() != null ? settlement.getTownBoard() : "/settlement set board [msg]");
+                settlement.getTownBoard() != null ? ColorUtils.escapeMiniMessage(settlement.getTownBoard()) : "/settlement set board [msg]");
 
         addComponent(player, "region",
                 "info-screens.settlement.region",

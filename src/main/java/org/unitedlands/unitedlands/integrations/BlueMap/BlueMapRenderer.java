@@ -1,5 +1,6 @@
 package org.unitedlands.unitedlands.integrations.BlueMap;
 
+import org.unitedlands.unitedlands.utils.ColorUtils;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.text.SimpleDateFormat;
@@ -686,7 +687,7 @@ public class BlueMapRenderer implements MapRenderer {
                 .format(UnitedLandsEconomyManager.instance().getBalance(settlement.getUuid())));
         infoBox = infoBox.replace("%upkeep%", UnitedLandsEconomyManager.instance().format(settlement.getUpkeep()));
         infoBox = infoBox.replace("%size%", String.format("%,d", settlement.getChunks().size()));
-        infoBox = infoBox.replace("%board%", settlement.getTownBoard() != null ? settlement.getTownBoard() : "");
+        infoBox = infoBox.replace("%board%", settlement.getTownBoard() != null ? ColorUtils.escapeHtml(settlement.getTownBoard()) : "");
 
         return infoBox;
     }

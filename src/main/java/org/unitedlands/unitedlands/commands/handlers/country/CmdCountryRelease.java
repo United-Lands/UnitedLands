@@ -57,31 +57,17 @@ public class CmdCountryRelease extends CountryCommandHandler {
             return;
         }
 
-        if (!country.equals(settlement.getCountry())) {
-            United.messenger().send(context.player(), "player.country.release.not-in-country",
-                    settlement.getCleanName(), country.getCleanName());
+        if (!checkRelease(context, settlement))
             return;
-        }
-
-        if (settlement.isCapital()) {
-            United.messenger().send(context.player(), "player.country.release.is-capital");
-            return;
-        }
-
-        if (settlement.getCitizens().stream().anyMatch(c -> c.hasCountryRank("leader"))) {
-            United.messenger().send(context.player(), "player.country.release.is-leader");
-            return;
-        }
 
         Confirmation release = new Confirmation("country-release");
+        release.setValidator(() -> revalidate(context, "country.releasesettlement") && checkRelease(context, settlement));
         release.setRunnable(() -> {
-
-            if (!country.equals(settlement.getCountry()))
-                return;
 
             for (var citizen : settlement.getCitizens()) {
                 citizen.removeCountryRanks();
                 citizen.save();
+                UnitedLandsDataManager.instance().removeRegionAdministrations(citizen);
 
                 var player = citizen.getPlayer();
                 if (player != null && player.isOnline()) {
@@ -106,6 +92,29 @@ public class CmdCountryRelease extends CountryCommandHandler {
                 .setSender(context.player())
                 .setReceiver(context.player())
                 .send();
+    }
+
+    private boolean checkRelease(CountryCommandHandlerContext context, Settlement settlement) {
+
+        var country = context.country();
+
+        if (!country.equals(settlement.getCountry())) {
+            United.messenger().send(context.player(), "player.country.release.not-in-country",
+                    settlement.getCleanName(), country.getCleanName());
+            return false;
+        }
+
+        if (settlement.isCapital()) {
+            United.messenger().send(context.player(), "player.country.release.is-capital");
+            return false;
+        }
+
+        if (settlement.getCitizens().stream().anyMatch(c -> c.hasCountryRank("leader"))) {
+            United.messenger().send(context.player(), "player.country.release.is-leader");
+            return false;
+        }
+
+        return true;
     }
 
 }

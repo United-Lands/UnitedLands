@@ -11,7 +11,6 @@ import org.unitedlands.unitedlands.classes.Citizen;
 import org.unitedlands.unitedlands.classes.Confirmation;
 import org.unitedlands.unitedlands.classes.commandhandlers.SettlementCommandHandler;
 
-import org.unitedlands.unitedlands.managers.ConfirmationManager;
 import org.unitedlands.unitedlands.managers.PermissionManager;
 import org.unitedlands.utils.United;
 
@@ -90,22 +89,39 @@ public class CmdSettlementRankAdd extends SettlementCommandHandler {
                 return;
 
             var confirmation = new Confirmation("new-mayor");
+            confirmation.setValidator(() -> {
+                if (!revalidate(context, "settlement.manage.ranks.mayor"))
+                    return false;
+                if (!context.settlement().equals(targetCitizen.getSettlement())) {
+                    United.messenger().send(context.player(), "player.settlement.not-in-settlement", targetCitizen.getName());
+                    return false;
+                }
+                if (targetCitizen.hasSettlementRank("mayor")) {
+                    United.messenger().send(context.player(), "player.settlement.addrank.rank-already-owned", targetCitizen.getName(), "mayor");
+                    return false;
+                }
+                return true;
+            });
             confirmation.setRunnable(() -> {
 
                 var currentMayor = context.settlement().getMayor();
-                currentMayor.removeSettlementRank("mayor");
-                currentMayor.save();
+                if (currentMayor != null) {
+                    currentMayor.removeSettlementRank("mayor");
+                    currentMayor.save();
+                }
 
                 targetCitizen.addSettlementRank("mayor");
                 targetCitizen.save();
 
-                if (currentMayor.getPlayer().isOnline()) {
-                    United.messenger().send(currentMayor.getPlayer(),
-                            "player.settlement.removerank.lost", "mayor");
+                var currentMayorPlayer = currentMayor != null ? currentMayor.getPlayer() : null;
+                if (currentMayorPlayer != null && currentMayorPlayer.isOnline()) {
+                    United.messenger().send(currentMayorPlayer, "player.settlement.removerank.lost", "mayor");
                 }
                 if (targetPlayer.isOnline()) {
                     United.messenger().send(targetPlayer, "player.settlement.addrank.rank-received", "mayor");
                 }
+
+                United.messenger().send(context.player(), "player.settlement.addrank.success", "mayor", targetCitizen.getName());
 
             })
                     .setTitle(United.messenger().get("player.settlement.addrank.confirm-new-mayor", targetCitizen.getName()))
@@ -113,7 +129,7 @@ public class CmdSettlementRankAdd extends SettlementCommandHandler {
                     .setReceiver(context.player())
                     .send();
 
-            ConfirmationManager.instance().queueConfirmation(confirmation);
+            return;
 
         } else {
 

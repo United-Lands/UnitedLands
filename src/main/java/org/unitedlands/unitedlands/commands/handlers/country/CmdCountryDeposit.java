@@ -75,7 +75,7 @@ public class CmdCountryDeposit extends CountryCommandHandler {
         United.messenger().send(player, "player.country.deposit.success", UnitedLandsEconomyManager.instance().format(amount));
 
         if (country.isBankrupt()) {
-            var threshold = BigDecimal.valueOf(UnitedLandsConfig.get().economy().costs().settlement().bankruptcyStopThreshold());
+            var threshold = BigDecimal.valueOf(UnitedLandsConfig.get().economy().costs().country().bankruptcyStopThreshold());
             if (UnitedLandsEconomyManager.instance().getBalance(country.getUuid()).compareTo(threshold) >= 0) {
                 country.setBankrupt(false);
                 country.setBankruptcyTimestamp(null);

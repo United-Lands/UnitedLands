@@ -30,8 +30,13 @@ public class CmdSettlementSetTaxes extends SettlementCommandHandler {
 
         double value = 0.0f;
         try {
-            value = Float.parseFloat(args[0]);
+            value = Double.parseDouble(args[0]);
         } catch (NumberFormatException ex) {
+            United.messenger().send(context.player(), "general-errors.wrong-number-format", args[0]);
+            return;
+        }
+
+        if (!Double.isFinite(value)) {
             United.messenger().send(context.player(), "general-errors.wrong-number-format", args[0]);
             return;
         }

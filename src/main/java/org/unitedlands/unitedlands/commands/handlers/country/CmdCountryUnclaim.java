@@ -5,6 +5,8 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.unitedlands.annotations.UnitedSubCommand;
 import org.unitedlands.unitedlands.classes.Confirmation;
+import org.unitedlands.unitedlands.classes.Region;
+import org.unitedlands.unitedlands.classes.Settlement;
 import org.unitedlands.unitedlands.classes.commandhandlers.CountryCommandHandler;
 
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
@@ -33,18 +35,11 @@ public class CmdCountryUnclaim extends CountryCommandHandler {
             return;
         } else {
 
-            if (context.country().getRegionCount() == 1) {
-                United.messenger().send(context.player(), "player.country.unclaim.last-region");
-                return;
-            }
-
             // Not claied and not being claimed
             if (region.getCountry() == null && region.getClaimantCountry() == null) {
                 United.messenger().send(context.player(), "player.country.unclaim.region-not-claimed");
                 return;
             }
-
-            // TODO: CAPITAL CHECK
 
             if (region.getCountry() != null) {
                 if (!context.country().equals(region.getCountry())) {
@@ -53,6 +48,9 @@ public class CmdCountryUnclaim extends CountryCommandHandler {
                     return;
                 } else {
                     // Claimed by country
+
+                    if (!checkOwnedRegionUnclaim(context, region))
+                        return;
 
                     Player player = (Player) sender;
 
@@ -67,12 +65,22 @@ public class CmdCountryUnclaim extends CountryCommandHandler {
                     }
 
                     Confirmation confirmation = new Confirmation("region-unclaim");
+                    confirmation.setValidator(() -> {
+                        if (!revalidate(context, "country.unclaim") || !checkOwnedRegionUnclaim(context, region))
+                            return false;
+                        if (!countrySettlements.equals(region.getSettlements(context.country()))) {
+                            United.messenger().send(context.player(), "confirmation.conditions-changed");
+                            return false;
+                        }
+                        return true;
+                    });
                     confirmation.setRunnable(() -> {
 
                         for (var countrySettlement : countrySettlements) {
                             for (var citizen : countrySettlement.getCitizens()) {
                                 citizen.removeCountryRanks();
                                 citizen.save();
+                                UnitedLandsDataManager.instance().removeRegionAdministrations(citizen);
                             }
                             countrySettlement.removeCountry();
                             countrySettlement.saveAndRender();
@@ -100,6 +108,7 @@ public class CmdCountryUnclaim extends CountryCommandHandler {
                         return;
                     } else {
                         // Being claimed by country
+                        region.cancelClaimTask();
                         region.removeClaimantCountry();
                         region.setClaimStartTime(null);
                         region.setClaimEndTime(null);
@@ -110,6 +119,26 @@ public class CmdCountryUnclaim extends CountryCommandHandler {
                 }
             }
         }
+    }
+
+    private boolean checkOwnedRegionUnclaim(CountryCommandHandlerContext context, Region region) {
+
+        if (!context.country().equals(region.getCountry())) {
+            United.messenger().send(context.player(), "player.country.unclaim.region-not-owned");
+            return false;
+        }
+
+        if (context.country().getRegionCount() == 1) {
+            United.messenger().send(context.player(), "player.country.unclaim.last-region");
+            return false;
+        }
+
+        if (region.getSettlements(context.country()).stream().anyMatch(Settlement::isCapital)) {
+            United.messenger().send(context.player(), "player.country.unclaim.is-capital");
+            return false;
+        }
+
+        return true;
     }
 
     @Override

@@ -52,6 +52,7 @@ public class CmdAdminSettlementCitizenRemove extends AdminCommandHandler {
         citizen.removeSettlementRanks();
         citizen.removeSettlement();
         citizen.save();
+        UnitedLandsDataManager.instance().removeRegionAdministrations(citizen);
 
         (new SettlementPlayerLeaveEvent(settlement, citizen.getPlayer().getPlayer())).callEvent();
 

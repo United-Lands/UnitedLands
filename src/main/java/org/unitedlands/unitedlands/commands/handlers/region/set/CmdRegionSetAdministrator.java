@@ -8,6 +8,8 @@ import org.unitedlands.unitedlands.classes.Citizen;
 import org.unitedlands.unitedlands.classes.commandhandlers.RegionCommandHandler;
 
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
+import org.unitedlands.unitedlands.managers.PlayerCacheManager;
+import org.unitedlands.unitedlands.utils.ColorUtils;
 import org.unitedlands.utils.United;
 
 @UnitedSubCommand(
@@ -33,20 +35,31 @@ public class CmdRegionSetAdministrator extends RegionCommandHandler {
     @Override
     public void handleCommand(CommandSender sender, String[] args) {
 
+        if (args.length != 1) {
+            sendUsage(sender);
+            return;
+        }
+
         var context = validate(sender, "region.setadministrator");
         if (context == null)
             return;
 
         var targetCitizen = UnitedLandsDataManager.instance().getCitizen(args[0]);
         if (targetCitizen == null) {
-            United.messenger().send(context.player(), "general-errors.citizen-not-found", args[0]);
+            United.messenger().send(context.player(), "general-errors.citizen-not-found", ColorUtils.escapeMiniMessage(args[0]));
+            return;
+        }
+
+        if (!context.region().getCountry().equals(targetCitizen.getCountry())) {
+            United.messenger().send(context.player(), "player.region.setadministrator.not-in-country", targetCitizen.getName());
             return;
         }
 
         context.region().setAdministrator(targetCitizen);
         context.region().saveAndRender();
+        PlayerCacheManager.instance().refreshMembershipsForRegion(context.region());
 
-        United.messenger().send(context.player(), "player.region.setadministrator.success", args[0], context.region().getName());
+        United.messenger().send(context.player(), "player.region.setadministrator.success", targetCitizen.getName(), context.region().getName());
 
     }
 
