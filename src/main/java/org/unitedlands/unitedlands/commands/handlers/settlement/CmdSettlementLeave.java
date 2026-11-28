@@ -30,17 +30,11 @@ public class CmdSettlementLeave extends SettlementCommandHandler {
         if (context == null)
             return;
 
-        if (context.citizen().hasSettlementRank("mayor")) {
-            United.messenger().send(context.player(), "player.settlement.leave.is-mayor");
+        if (!checkLeave(context))
             return;
-        }
-
-        if (context.citizen().hasCountryRank("leader")) {
-            United.messenger().send(context.player(), "player.settlement.leave.is-leader");
-            return;
-        }
 
         Confirmation leave = new Confirmation("settlement-leave");
+        leave.setValidator(() -> revalidate(context, null) && checkLeave(context));
         leave.setRunnable(() -> {
 
             context.settlement().removeCitizen(context.citizen());
@@ -65,6 +59,21 @@ public class CmdSettlementLeave extends SettlementCommandHandler {
                 .setSender(context.player())
                 .setReceiver(context.player())
                 .send();
+    }
+
+    private boolean checkLeave(SettlementCommandHandlerContext context) {
+
+        if (context.citizen().hasSettlementRank("mayor")) {
+            United.messenger().send(context.player(), "player.settlement.leave.is-mayor");
+            return false;
+        }
+
+        if (context.citizen().hasCountryRank("leader")) {
+            United.messenger().send(context.player(), "player.settlement.leave.is-leader");
+            return false;
+        }
+
+        return true;
     }
 
 }

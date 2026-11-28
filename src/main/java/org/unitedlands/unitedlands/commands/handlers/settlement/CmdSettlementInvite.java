@@ -7,6 +7,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.unitedlands.annotations.UnitedSubCommand;
+import org.unitedlands.unitedlands.classes.Citizen;
 import org.unitedlands.unitedlands.classes.Confirmation;
 import org.unitedlands.unitedlands.classes.commandhandlers.SettlementCommandHandler;
 
@@ -51,12 +52,16 @@ public class CmdSettlementInvite extends SettlementCommandHandler {
         if (targetCitizen == null)
             return;
 
-        if (targetCitizen.hasSettlement()) {
-            United.messenger().send(context.player(), "player.settlement.invite.already-in-settlement");
+        if (!checkInvite(context, targetCitizen))
             return;
-        }
 
         Confirmation invite = new Confirmation("settlement-invite");
+        invite.setValidator(() -> {
+            if (revalidate(context, "settlement.invite") && checkInvite(context, targetCitizen))
+                return true;
+            United.messenger().send(targetPlayer, "confirmation.conditions-changed");
+            return false;
+        });
         invite.setRunnable(() -> {
 
             context.settlement().addCitizen(targetCitizen);
@@ -72,6 +77,14 @@ public class CmdSettlementInvite extends SettlementCommandHandler {
                 .setSender(context.player())
                 .setReceiver(targetPlayer)
                 .send();
+    }
+
+    private boolean checkInvite(SettlementCommandHandlerContext context, Citizen targetCitizen) {
+        if (targetCitizen.hasSettlement()) {
+            United.messenger().send(context.player(), "player.settlement.invite.already-in-settlement");
+            return false;
+        }
+        return true;
     }
 
 }

@@ -1,11 +1,13 @@
 package org.unitedlands.unitedlands.commands.handlers.country;
 
 import java.util.List;
+import java.util.Objects;
 
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.unitedlands.annotations.UnitedSubCommand;
 import org.unitedlands.unitedlands.classes.Confirmation;
+import org.unitedlands.unitedlands.classes.Region;
 import org.unitedlands.unitedlands.classes.commandhandlers.CountryCommandHandler;
 import org.unitedlands.unitedlands.classes.events.region.RegionClaimStartEvent;
 import org.unitedlands.unitedlands.classes.events.region.RegionDoubleClaimEvent;
@@ -38,40 +40,13 @@ public class CmdCountryClaim extends CountryCommandHandler {
         if (region == null) {
             United.messenger().send(context.player(), "player.country.claim.no-region");
             return;
-        } else {
-            if (region.getCountry() != null) {
-                United.messenger().send(context.player(), "player.country.claim.already-claimed", region.getCountry().getCleanName());
-                return;
-            }
         }
 
-        // Region adjacency
-
-        boolean connected = false;
-        for (var countryRegion : context.country().getRegions()) {
-            if (PolygonUtils.sharesVertex(countryRegion.getPolygon(), region.getPolygon()))
-                connected = true;
-        }
-        if (!connected && !(region.isCoastal() && context.country().isCoastal())) {
-            United.messenger().send(context.player(), "player.country.claim.disconnected");
+        if (!checkClaim(context, region))
             return;
-        }
 
         var claimCost = CostUtils.getRegionClaimCosts(context.country(), region);
-
-        var countryBalance = UnitedLandsEconomyManager.instance().getBalance(context.country().getUuid());
-        if (countryBalance.doubleValue() < claimCost) {
-            United.messenger().send(context.player(), "general-errors.no-funds-country", 
-                UnitedLandsEconomyManager.instance().format(claimCost));
-            return;
-        }
-
-        var maxClaimAttribute = context.country().getModifiedAttribute("MAX_PARELLEL_CLAIMS");
-        var currentClaims = UnitedLandsDataManager.instance().getRegionClaimsOngoing(context.country());
-        if (currentClaims.size() >= maxClaimAttribute.getCurrentValue()) {
-            United.messenger().send(context.player(), "player.country.claim.too-many-claiming", String.valueOf(maxClaimAttribute.getCurrentValue()));
-            return;
-        }
+        var claimantAtStart = region.getClaimantCountry();
 
         var regionClaimTime = (long) context.country().getModifiedAttribute("REGION_CLAIM_TIME").getCurrentValue();
 
@@ -112,6 +87,15 @@ public class CmdCountryClaim extends CountryCommandHandler {
 
         var finalDoubleClaim = doubleClaim;
         Confirmation confirmation = new Confirmation("region-claim");
+        confirmation.setValidator(() -> {
+            if (!revalidate(context, "country.claim") || !checkClaim(context, region))
+                return false;
+            if (!Objects.equals(claimantAtStart, region.getClaimantCountry())) {
+                United.messenger().send(context.player(), "confirmation.conditions-changed");
+                return false;
+            }
+            return true;
+        });
         confirmation.setRunnable(() -> {
 
             // Allow other plugins (like UnitedWars) cancel the event and execute other code
@@ -136,6 +120,44 @@ public class CmdCountryClaim extends CountryCommandHandler {
                 .setReceiver(context.player())
                 .send();
 
+    }
+
+    private boolean checkClaim(CountryCommandHandlerContext context, Region region) {
+
+        if (region.getCountry() != null) {
+            United.messenger().send(context.player(), "player.country.claim.already-claimed", region.getCountry().getCleanName());
+            return false;
+        }
+
+        // Region adjacency
+
+        boolean connected = false;
+        for (var countryRegion : context.country().getRegions()) {
+            if (PolygonUtils.sharesVertex(countryRegion.getPolygon(), region.getPolygon()))
+                connected = true;
+        }
+        if (!connected && !(region.isCoastal() && context.country().isCoastal())) {
+            United.messenger().send(context.player(), "player.country.claim.disconnected");
+            return false;
+        }
+
+        var claimCost = CostUtils.getRegionClaimCosts(context.country(), region);
+
+        var countryBalance = UnitedLandsEconomyManager.instance().getBalance(context.country().getUuid());
+        if (countryBalance.doubleValue() < claimCost) {
+            United.messenger().send(context.player(), "general-errors.no-funds-country",
+                UnitedLandsEconomyManager.instance().format(claimCost));
+            return false;
+        }
+
+        var maxClaimAttribute = context.country().getModifiedAttribute("MAX_PARELLEL_CLAIMS");
+        var currentClaims = UnitedLandsDataManager.instance().getRegionClaimsOngoing(context.country());
+        if (currentClaims.size() >= maxClaimAttribute.getCurrentValue()) {
+            United.messenger().send(context.player(), "player.country.claim.too-many-claiming", String.valueOf(maxClaimAttribute.getCurrentValue()));
+            return false;
+        }
+
+        return true;
     }
 
     @Override

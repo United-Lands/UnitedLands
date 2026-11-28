@@ -55,6 +55,26 @@ public class SettlementCommandHandler implements UnitedCommandExecutor {
         return new SettlementCommandHandlerContext(player, citizen, settlement);
     }
 
+    protected boolean revalidate(SettlementCommandHandlerContext context, String permission) {
+
+        var settlement = context.settlement();
+        if (UnitedLandsDataManager.instance().getSettlement(settlement.getUuid()) != settlement
+                || !settlement.equals(context.citizen().getSettlement())) {
+            United.messenger().send(context.player(), "confirmation.conditions-changed");
+            return false;
+        }
+
+        if (settlement.isBankrupt()) {
+            United.messenger().send(context.player(), "general-errors.settlement-bankrupt");
+            return false;
+        }
+
+        if (permission != null && !hasPermission(permission, context.citizen()))
+            return false;
+
+        return true;
+    }
+
     protected Citizen getCitizen(Player player) {
         var citizen = UnitedLandsDataManager.instance().getCitizen(player);
         if (citizen == null) {

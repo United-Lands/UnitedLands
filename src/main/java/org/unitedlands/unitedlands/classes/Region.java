@@ -493,6 +493,16 @@ public class Region extends GeopolObject implements PermissionHolder {
 
         claimTask = Bukkit.getScheduler().runTaskLater(UnitedLands.instance(), () -> {
 
+            var claimant = getClaimantCountry();
+            if (claimant == null || UnitedLandsDataManager.instance().getCountry(claimant.getUuid()) != claimant) {
+                claimTask = null;
+                removeClaimantCountry();
+                setClaimStartTime(null);
+                setClaimEndTime(null);
+                this.saveAndRender();
+                return;
+            }
+
             setCountry(getClaimantCountry());
             setAdministrator(getClaimantCountry().getLeader());
             getClaimantCountry().addRegion(this);

@@ -55,6 +55,26 @@ public class CountryCommandHandler implements UnitedCommandExecutor {
         return new CountryCommandHandlerContext(player, citizen, country);
     }
 
+    protected boolean revalidate(CountryCommandHandlerContext context, String permission) {
+
+        var country = context.country();
+        if (UnitedLandsDataManager.instance().getCountry(country.getUuid()) != country
+                || !country.equals(context.citizen().getCountry())) {
+            United.messenger().send(context.player(), "confirmation.conditions-changed");
+            return false;
+        }
+
+        if (country.isBankrupt()) {
+            United.messenger().send(context.player(), "general-errors.country-bankrupt");
+            return false;
+        }
+
+        if (permission != null && !hasPermission(permission, context.citizen()))
+            return false;
+
+        return true;
+    }
+
     protected Citizen getCitizen(Player player) {
         var citizen = UnitedLandsDataManager.instance().getCitizen(player);
         if (citizen == null) {

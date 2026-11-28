@@ -2,10 +2,14 @@ package org.unitedlands.unitedlands.commands.handlers.settlement;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Objects;
+
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.unitedlands.annotations.UnitedSubCommand;
+import org.unitedlands.unitedlands.classes.Citizen;
 import org.unitedlands.unitedlands.classes.Confirmation;
+import org.unitedlands.unitedlands.classes.Coordinates;
 import org.unitedlands.unitedlands.classes.commandhandlers.SettlementCommandHandler;
 import org.unitedlands.unitedlands.classes.configs.UnitedLandsConfig;
 import org.unitedlands.unitedlands.managers.UnitedLandsEconomyManager;
@@ -46,39 +50,37 @@ public class CmdSettlementCreate extends SettlementCommandHandler {
             return;
         }
 
-        if (citizen.hasSettlement()) {
-            United.messenger().send(player, "player.settlement.create.already-in-settlement", citizen.getSettlement().getCleanName());
-            return;
-        }
+        var spawn = player.getLocation();
+        var chunkCoords = CoordinateUtils.locationToChunkCoordinates(spawn);
 
-        var chunkCoords = CoordinateUtils.locationToChunkCoordinates(player.getLocation());
-        var existingChunk = UnitedLandsDataManager.instance().getSettlementChunk(chunkCoords);
-        if (existingChunk != null) {
-            United.messenger().send(player, "player.settlement.create.already-claimed");
+        if (!checkCreate(player, citizen, chunkCoords))
             return;
-        }
-
-        if (!UnitedLandsEconomyManager.instance().has(citizen.getUuid(),
-                new BigDecimal(UnitedLandsConfig.get().economy().costs().settlement().createCosts()))) {
-            United.messenger().send(player, "general-errors.no-funds-player", 
-                UnitedLandsEconomyManager.instance().format(UnitedLandsConfig.get().economy().costs().settlement().createCosts()));
-            return;
-        }
 
         var confirmTitle = United.messenger().get("player.settlement.create.confirm",
                         args[0].replace("_", " "),
                         UnitedLandsEconomyManager.instance().format(UnitedLandsConfig.get().economy().costs().settlement().createCosts()));
 
-        var region = UnitedLandsDataManager.instance().getRegion(CoordinateUtils.locationToChunkCenterCoordinates(player.getLocation()));
-        if (region != null && region.hasCountry()) {
-            var countryWarning = United.messenger().get("player.settlement.create.country-warning", region.getCountry().getCleanName());
+        var region = UnitedLandsDataManager.instance().getRegion(CoordinateUtils.locationToChunkCenterCoordinates(spawn));
+        var warnedCountry = region != null ? region.getCountry() : null;
+        if (warnedCountry != null) {
+            var countryWarning = United.messenger().get("player.settlement.create.country-warning", warnedCountry.getCleanName());
             confirmTitle += "<br><br>" + countryWarning;
         }
 
         var confirmation = new Confirmation("settlement");
+        confirmation.setValidator(() -> {
+            if (!checkCreate(player, citizen, chunkCoords))
+                return false;
+            var currentCountry = region != null ? region.getCountry() : null;
+            if (!Objects.equals(warnedCountry, currentCountry)) {
+                United.messenger().send(player, "confirmation.conditions-changed");
+                return false;
+            }
+            return true;
+        });
         confirmation.setRunnable(() -> {
 
-            var settlement = UnitedLandsDataManager.instance().createSettlement(args[0], chunkCoords, player.getLocation(), region, citizen);
+            var settlement = UnitedLandsDataManager.instance().createSettlement(args[0], chunkCoords, spawn, region, citizen);
 
             United.messenger().send(player, "player.settlement.create.player-message", settlement.getCleanName());
             United.messenger().broadcast("player.settlement.create.broadcast-message", 
@@ -92,6 +94,27 @@ public class CmdSettlementCreate extends SettlementCommandHandler {
                 .setSender(player)
                 .setReceiver(player)
                 .send();
+    }
+
+    private boolean checkCreate(Player player, Citizen citizen, Coordinates chunkCoords) {
+
+        if (citizen.hasSettlement()) {
+            United.messenger().send(player, "player.settlement.create.already-in-settlement", citizen.getSettlement().getCleanName());
+            return false;
+        }
+
+        if (UnitedLandsDataManager.instance().getSettlementChunk(chunkCoords) != null) {
+            United.messenger().send(player, "player.settlement.create.already-claimed");
+            return false;
+        }
+
+        var costs = UnitedLandsConfig.get().economy().costs().settlement().createCosts();
+        if (!UnitedLandsEconomyManager.instance().has(citizen.getUuid(), new BigDecimal(costs))) {
+            United.messenger().send(player, "general-errors.no-funds-player", UnitedLandsEconomyManager.instance().format(costs));
+            return false;
+        }
+
+        return true;
     }
 
 }

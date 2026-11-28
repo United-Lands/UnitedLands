@@ -58,6 +58,10 @@ general:
 
   max-tag-length: 8
 
+  # How long a confirmation dialog or request stays valid (in seconds). After that, accepting it has no effect.
+  # Set to 0 to disable expiry.
+  confirmation-timeout: 60
+
   # Manage flight permissions
   flight:
     # Enable or disable flight management

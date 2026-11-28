@@ -31,13 +31,12 @@ public class CmdSettlementDelete extends SettlementCommandHandler {
         var context = validate(sender, "settlement.delete");
         if (context == null)
             return;
-        
-        if (context.settlement().hasCountry() && context.settlement().getCountry().getCapital().equals(context.settlement())) {
-            United.messenger().send(context.player(), "player.settlement.delete.is-capital");
+
+        if (!checkDelete(context))
             return;
-        }
 
         Confirmation delete = new Confirmation("settlement-delete");
+        delete.setValidator(() -> revalidate(context, "settlement.delete") && checkDelete(context));
         delete.setRunnable(() -> {
             UnitedLandsDataManager.instance().removeSettlement(context.settlement());
             United.messenger().send(Bukkit.getServer(), "player.settlement.delete.broadcast-message", context.settlement().getCleanName());
@@ -46,6 +45,14 @@ public class CmdSettlementDelete extends SettlementCommandHandler {
                 .setSender(context.player())
                 .setReceiver(context.player())
                 .send();
+    }
+
+    private boolean checkDelete(SettlementCommandHandlerContext context) {
+        if (context.settlement().isCapital()) {
+            United.messenger().send(context.player(), "player.settlement.delete.is-capital");
+            return false;
+        }
+        return true;
     }
 
 }

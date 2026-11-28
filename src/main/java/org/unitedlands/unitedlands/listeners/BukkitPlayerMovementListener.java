@@ -30,6 +30,7 @@ import org.unitedlands.unitedlands.classes.events.player.PlayerExitSettlementEve
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.unitedlands.managers.UnitedLandsEconomyManager;
 import org.unitedlands.unitedlands.managers.ChatChannelManager;
+import org.unitedlands.unitedlands.managers.ConfirmationManager;
 import org.unitedlands.unitedlands.managers.FlightManager;
 import org.unitedlands.unitedlands.managers.PlayerCacheManager;
 import org.unitedlands.unitedlands.utils.CoordinateUtils;
@@ -56,6 +57,7 @@ public class BukkitPlayerMovementListener implements Listener {
         ChatChannelManager.instance().unregisterPlayer(player);
         updatePlaytime(player);
         PlayerCacheManager.instance().removePlayerCache(player);
+        ConfirmationManager.instance().clearConfirmations(player.getUniqueId());
     }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)

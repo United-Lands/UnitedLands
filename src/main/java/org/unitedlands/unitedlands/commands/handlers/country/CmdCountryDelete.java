@@ -32,6 +32,7 @@ public class CmdCountryDelete extends CountryCommandHandler {
             return;
 
         Confirmation leave = new Confirmation("country-delete");
+        leave.setValidator(() -> revalidate(context, "country.delete"));
         leave.setRunnable(() -> {
 
             UnitedLandsDataManager.instance().removeCountry(context.country());

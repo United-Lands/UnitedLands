@@ -158,6 +158,10 @@ chat:
   unknown-channel: <error>Unknown channel.</error>
   wrong-password: <error>Wrong password.</error>
 confirmation:
+  conditions-changed: <error>The situation has changed since this request was made. Please run the command again.</error>
+  expired: <error>This request has expired.</error>
+  receiver-busy: <error>{1} already has a pending request of this kind. Please wait until it has been answered or has expired.</error>
+  request-expired: <error>Your request to {1} has expired.</error>
   request-rejected: <error>Your request was rejected.</error>
   request-sent: <success>Your request has been sent.</success>
 
@@ -319,7 +323,9 @@ player:
       confirm: <label>You will create the country of <success>{1}</success> with capital <blue>{2}</blue>. This will cost you {3}. Continue?</label>
       broadcast-message: '<success>{1} has created the country of <success>{2}</success> (Region: <red>{3}</red>)'
       player-message: <success>Congratulations, you have crated the country of <success>{1}</success>! Find out how to manage it on our /wiki and don't hesitate to ask other players in the chat.</success>
+      already-in-country: <error>{1} is already part of a country.</error>
       no-region: <error>{1} is not located in a region.</error>
+      not-mayor: <error>Only the mayor of a settlement can create a country.</error>
       region-occupied: <error>This region is already owned by {1}</error>
     delete:
       broadcast-message: <success>{1} has ceased to exist.</success>
@@ -397,6 +403,7 @@ player:
       confirm: <error>You will lose control of this region. Continue?</error>
       confirm-warn-leader: '<red>WARNING: You will lose leadership of the country!</red>'
       confirm-warn-settlements: '<red>WARNING: You will lose control of settlements!</red>'
+      is-capital: <error>You cannot unclaim the region of your capital.</error>
       last-region: <error>You cannot unclaim your last remaining region.</error>
       no-region: <error>There is no region to unclaim at this location.</error>
       other-country-claiming: <error>This region is being claimed by {1}.</error>

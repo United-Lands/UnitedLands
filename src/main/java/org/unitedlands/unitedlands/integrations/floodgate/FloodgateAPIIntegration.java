@@ -33,15 +33,7 @@ public class FloodgateAPIIntegration {
                         .title("Confirmation")
                         .content(content)
                         .button("Confirm")
-                        .validResultHandler(response -> handleClick(player, confirmation))
-                        .closedOrInvalidResultHandler(response -> handleCancel(player, confirmation)));
-    }
-
-    private void handleClick(Player player, Confirmation confirmation) {
-        ConfirmationManager.instance().executeConfirmation(confirmation);
-    }
-
-    private void handleCancel(Player player, Confirmation confirmation) {
-        ConfirmationManager.instance().rejectConfirmation(confirmation);
+                        .validResultHandler(response -> ConfirmationManager.instance().executeConfirmation(confirmation))
+                        .closedOrInvalidResultHandler(response -> ConfirmationManager.instance().rejectConfirmation(confirmation)));
     }
 }

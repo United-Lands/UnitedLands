@@ -730,6 +730,14 @@ public class UnitedLandsDataManager {
 
         (new CountryPreRemoveEvent(country)).callEvent();
 
+        for (var claimedRegion : getRegionClaimsOngoing(country)) {
+            claimedRegion.cancelClaimTask();
+            claimedRegion.removeClaimantCountry();
+            claimedRegion.setClaimStartTime(null);
+            claimedRegion.setClaimEndTime(null);
+            claimedRegion.saveAndRender();
+        }
+
         for (var settlement : country.getSettlements()) {
             for (var settlementCitizen : settlement.getCitizens()) {
                 settlementCitizen.removeCountryRanks();
