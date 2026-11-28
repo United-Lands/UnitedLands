@@ -1,6 +1,7 @@
 package org.unitedlands.unitedlands.classes.infoscreen;
 
 import java.text.SimpleDateFormat;
+import org.unitedlands.unitedlands.classes.Citizen;
 import org.unitedlands.unitedlands.classes.LocationMembership;
 import org.unitedlands.unitedlands.classes.SettlementChunk;
 
@@ -22,7 +23,13 @@ public class SettlementChunkInfoScreen extends InfoScreen {
                 chunk.getOwner() != null ? chunk.getOwner().getName() : "-",
                 new SimpleDateFormat("dd-MM-yyyy HH:mm").format(chunk.getClaimTimestamp()));
 
-        var forsale = chunk.isForSale() ? "<green>yes</green>" : "<red>no</red>";
+        var trusted = String.join(", ", chunk.getTrustList().stream().map(Citizen::getName).toList());
+
+        addComponent("trusted",
+                "info-screens.settlement-chunk.trusted",
+                trusted.isEmpty() ? "-" : trusted);
+
+        var forsale =chunk.isForSale() ? "<green>yes</green>" : "<red>no</red>";
         var price = chunk.isForSale() ? "<white>" + UnitedLandsEconomyManager.instance().format(chunk.getSalePrice()) + "</white>" : "-";
 
         addComponent("sale",

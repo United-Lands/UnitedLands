@@ -6,6 +6,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.Function;
@@ -63,6 +64,7 @@ public class SerializationUtils {
             try {
                 return Arrays.stream(serialized.split("#"))
                         .map(c -> supplier.apply(UUID.fromString(c)))
+                        .filter(Objects::nonNull)
                         .collect(Collectors.toSet());
             } catch (Exception ex) {
                 United.logger().error("Deserialization error in deserializeUuidListToSet: " + ex.getMessage());

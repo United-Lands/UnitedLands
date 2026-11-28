@@ -1,12 +1,13 @@
 package org.unitedlands.unitedlands.commands.handlers.settlement.trust;
 
 import java.util.List;
-import org.bukkit.Bukkit;
+
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.unitedlands.annotations.UnitedSubCommand;
 import org.unitedlands.unitedlands.classes.Citizen;
 import org.unitedlands.unitedlands.classes.commandhandlers.SettlementCommandHandler;
+import org.unitedlands.unitedlands.managers.PlayerCacheManager;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.utils.United;
 
@@ -41,16 +42,12 @@ public class CmdSettlementTrustRemove extends SettlementCommandHandler {
         if (context == null)
             return;
 
-        var targetPlayer = Bukkit.getPlayerExact(args[0]);
-        if (targetPlayer == null) {
-            United.messenger().send(context.player(), "general-errors.player-not-found", args[0]);
-            return;
-        }
-        var targetCitizen = getCitizen(targetPlayer);
-        if (targetCitizen == null)
-            return;
+        var targetCitizen = context.settlement().getTrustList().stream()
+                .filter(c -> args[0].equalsIgnoreCase(c.getName()))
+                .findFirst()
+                .orElse(null);
 
-        if (!context.settlement().getTrustList().contains(targetCitizen)) {
+        if (targetCitizen == null) {
             United.messenger().send(context.player(), "player.settlement.removetrust.not-trusted", args[0]);
             return;
         }
@@ -58,11 +55,14 @@ public class CmdSettlementTrustRemove extends SettlementCommandHandler {
         context.settlement().removeTrusted(targetCitizen);
         context.settlement().save();
 
-        if (targetPlayer.isOnline()) {
+        PlayerCacheManager.instance().refreshMembershipsForSettlement(context.settlement());
+
+        var targetPlayer = targetCitizen.getPlayer();
+        if (targetPlayer != null && targetPlayer.isOnline()) {
             United.messenger().send(targetPlayer, "player.settlement.removetrust.untrusted", context.settlement().getCleanName());
         }
 
-        United.messenger().send(context.player(), "player.settlement.removetrust.success", targetPlayer.getName());
+        United.messenger().send(context.player(), "player.settlement.removetrust.success", targetCitizen.getName());
     }
 
 }

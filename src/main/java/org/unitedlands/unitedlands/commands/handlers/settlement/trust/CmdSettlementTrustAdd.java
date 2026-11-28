@@ -8,7 +8,7 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.unitedlands.annotations.UnitedSubCommand;
 import org.unitedlands.unitedlands.classes.commandhandlers.SettlementCommandHandler;
-
+import org.unitedlands.unitedlands.managers.PlayerCacheManager;
 import org.unitedlands.utils.United;
 
 @UnitedSubCommand(
@@ -57,6 +57,8 @@ public class CmdSettlementTrustAdd extends SettlementCommandHandler {
 
         context.settlement().addTrusted(targetCitizen);
         context.settlement().save();
+
+        PlayerCacheManager.instance().refreshMembershipsForSettlement(context.settlement());
 
         if (targetPlayer.isOnline()) {
             United.messenger().send(targetPlayer, "player.settlement.addtrust.trusted", context.settlement().getCleanName());

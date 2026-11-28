@@ -72,8 +72,10 @@ public class CmdAdminTownyImport implements UnitedCommandExecutor {
                 return;
 
             List<PendingOwner> deferredOwners = Collections.synchronizedList(new ArrayList<>());
-            importTown(sender, town, deferredOwners)
+            List<PendingTrust> deferredTrusts = Collections.synchronizedList(new ArrayList<>());
+            importTown(sender, town, deferredOwners, deferredTrusts)
                     .thenRun(() -> resolveDeferredOwners(deferredOwners))
+                    .thenRun(() -> resolveDeferredTrusts(deferredTrusts))
                     .thenRun(() -> United.messenger().send(sender, "admin.towny.import.finished"));
 
         } else {
@@ -82,17 +84,19 @@ public class CmdAdminTownyImport implements UnitedCommandExecutor {
 
             var towns = IntegrationManager.instance().getTownyProvider().getTowns();
             List<PendingOwner> deferredOwners = Collections.synchronizedList(new ArrayList<>());
+            List<PendingTrust> deferredTrusts = Collections.synchronizedList(new ArrayList<>());
             List<CompletableFuture<Void>> settlementFutures = new ArrayList<>();
             for (Town town : towns) {
                 var spawnLocation = town.getSpawnOrNull();
                 if (spawnLocation == null)
                     continue;
-                settlementFutures.add(importTown(sender, town, deferredOwners));
+                settlementFutures.add(importTown(sender, town, deferredOwners, deferredTrusts));
             }
 
             CompletableFuture.allOf(settlementFutures.toArray(new CompletableFuture[0])).join();
 
             resolveDeferredOwners(deferredOwners);
+            resolveDeferredTrusts(deferredTrusts);
 
             United.logger().info(
                     "---------------------------------------------------------------------- Finished town import, proceeding to nations...");
@@ -237,7 +241,8 @@ public class CmdAdminTownyImport implements UnitedCommandExecutor {
 
     }
 
-    private CompletableFuture<Void> importTown(CommandSender sender, Town town, List<PendingOwner> deferredOwners) {
+    private CompletableFuture<Void> importTown(CommandSender sender, Town town, List<PendingOwner> deferredOwners,
+            List<PendingTrust> deferredTrusts) {
 
         var plots = town.getTownBlocks();
 
@@ -270,6 +275,14 @@ public class CmdAdminTownyImport implements UnitedCommandExecutor {
             }
 
             List<PendingOwner> townOwners = new ArrayList<>();
+            List<PendingTrust> townTrusts = new ArrayList<>();
+            for (var resident : town.getTrustedResidents())
+                townTrusts.add(new PendingTrust(settlement, null, resident));
+
+            if (!town.getTrustedTowns().isEmpty())
+                United.logger().warning("Town " + town.getName() + " trusts " + town.getTrustedTowns().size()
+                        + " other town(s). Town trust has no UnitedLands equivalent and was not imported.");
+
             for (var plot : plots) {
                 var chunk = convertTownBlockToSettlementChunk(town, plot);
 
@@ -279,6 +292,9 @@ public class CmdAdminTownyImport implements UnitedCommandExecutor {
 
                 if (plot.hasResident())
                     townOwners.add(new PendingOwner(chunk, plot.getResidentOrNull(), plot));
+
+                for (var resident : plot.getTrustedResidents())
+                    townTrusts.add(new PendingTrust(settlement, chunk, resident));
             }
 
             var townPerms = town.getPermissions();
@@ -354,6 +370,11 @@ public class CmdAdminTownyImport implements UnitedCommandExecutor {
                 for (var pendingOwner : townOwners) {
                     if (!assignOwner(pendingOwner, false))
                         deferredOwners.add(pendingOwner);
+                }
+
+                for (var pendingTrust : townTrusts) {
+                    if (!assignTrust(pendingTrust, false))
+                        deferredTrusts.add(pendingTrust);
                 }
 
                 UnitedLandsDataManager.instance().registerSettlement(settlement);
@@ -491,11 +512,10 @@ public class CmdAdminTownyImport implements UnitedCommandExecutor {
     private record PendingOwner(SettlementChunk chunk, Resident resident, TownBlock block) {
     }
 
-    private boolean assignOwner(PendingOwner pendingOwner, boolean createTownlessCitizen) {
-        var resident = pendingOwner.resident();
-        if (resident == null)
-            return true;
+    private record PendingTrust(Settlement settlement, SettlementChunk chunk, Resident resident) {
+    }
 
+    private Citizen resolveCitizen(Resident resident, boolean createTownlessCitizen) {
         var citizen = UnitedLandsDataManager.instance().getCitizen(resident.getUUID());
         if (citizen == null && createTownlessCitizen && !resident.hasTown()) {
             citizen = new Citizen();
@@ -505,6 +525,53 @@ public class CmdAdminTownyImport implements UnitedCommandExecutor {
             citizen.setLastLogon(resident.getLastOnline());
             UnitedLandsDataManager.instance().createCitizenDbData(citizen);
         }
+        return citizen;
+    }
+
+    private boolean assignTrust(PendingTrust pendingTrust, boolean createTownlessCitizen) {
+        var resident = pendingTrust.resident();
+        if (resident == null)
+            return true;
+
+        var citizen = resolveCitizen(resident, createTownlessCitizen);
+        if (citizen == null)
+            return false;
+
+        var databaseManager = UnitedLandsDataManager.instance().getDatabaseManager();
+        if (pendingTrust.chunk() != null) {
+            pendingTrust.chunk().addTrusted(citizen);
+            databaseManager.getSettlementChunkService().updateAsync(pendingTrust.chunk());
+        } else {
+            pendingTrust.settlement().addTrusted(citizen);
+            databaseManager.getSettlementService().updateAsync(pendingTrust.settlement());
+        }
+        return true;
+    }
+
+    private void resolveDeferredTrusts(List<PendingTrust> deferredTrusts) {
+        synchronized (deferredTrusts) {
+            for (var pendingTrust : deferredTrusts) {
+                if (assignTrust(pendingTrust, true))
+                    continue;
+                var residentTown = pendingTrust.resident().getTownOrNull();
+                var target = pendingTrust.chunk() != null
+                        ? "plot " + pendingTrust.chunk().getCoordinates().toCleanString() + " in "
+                        : "settlement ";
+                United.logger().warning("Could not import trust of " + pendingTrust.resident().getName() + " for "
+                        + target + pendingTrust.settlement().getName()
+                        + ": their town " + (residentTown != null ? residentTown.getName() : "?")
+                        + " has not been imported. The trust was not imported.");
+            }
+            deferredTrusts.clear();
+        }
+    }
+
+    private boolean assignOwner(PendingOwner pendingOwner, boolean createTownlessCitizen) {
+        var resident = pendingOwner.resident();
+        if (resident == null)
+            return true;
+
+        var citizen = resolveCitizen(resident, createTownlessCitizen);
         if (citizen == null)
             return false;
 

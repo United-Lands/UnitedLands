@@ -1,7 +1,9 @@
 package org.unitedlands.unitedlands.commands.handlers.settlementchunk;
 
 import java.math.BigDecimal;
+import java.util.HashSet;
 import java.util.List;
+
 import org.bukkit.command.CommandSender;
 import org.unitedlands.annotations.UnitedSubCommand;
 import org.unitedlands.unitedlands.classes.BankRecordTransactionType;
@@ -74,6 +76,7 @@ public class CmdSettlementChunkBuy extends SettlementChunkCommandHandler {
 
         context.settlementChunk().setSalePrice(null);
         context.settlementChunk().setOwner(context.citizen());
+        context.settlementChunk().setTrustList(new HashSet<>());
 
         (new SettlementChunkPurchaseEvent(context.settlementChunk().getSettlement(), context.settlementChunk(), context.citizen())).callEvent();
 

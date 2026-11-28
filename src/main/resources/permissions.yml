@@ -20,6 +20,8 @@ settlement:
     - settlement.kick
     - settlement.plot.sell
     - settlement.plot.evict
+    - settlement.plot.trust
+    - settlement.plot.permissions
     - settlement.plot.settype
     - settlement.plot.settype.freehold
     - settlement.plot.settype.inn
@@ -44,6 +46,8 @@ settlement:
     - settlement.invite
     - settlement.plot.sell
     - settlement.plot.evict
+    - settlement.plot.trust
+    - settlement.plot.permissions
     - settlement.withdraw
     - settlement.bankhistory
   treasurer:

@@ -251,15 +251,15 @@ public class PermissionManager {
             return LocationMembership.OWNER;
         }
 
-        if (settlementChunk.getTrustList().contains(citizen)) {
-            return LocationMembership.TRUSTED;
-        }
-
         var settlement = settlementChunk.getSettlement();
 
         // Settlement mayor
         if (settlement.getMayor() != null && settlement.getMayor().equals(citizen)) {
             return LocationMembership.OWNER;
+        }
+
+        if (settlementChunk.getTrustList().contains(citizen)) {
+            return LocationMembership.TRUSTED;
         }
 
         // Settlement Trusted

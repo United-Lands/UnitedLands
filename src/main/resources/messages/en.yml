@@ -248,6 +248,7 @@ info-screens:
     perm-2: <dark_gray><label><bold>         </bold></label><label>Switch</label> {1} | <label>Use</label> {2}   | <label>Interact</label> {3}<dark_gray>
     sale: <dark_gray><label><bold>For sale:</bold> {1}</label> | <label><bold>Price:</bold> {2}</label></dark_gray>
     toggles: <label><bold>Toggles:</bold> <dark_gray>{1} | {2} | {3} | {4} | {5} | {6} </dark_gray>
+    trusted: <label><bold>Trusted:</bold> <body>{1}</body></label>
     type: <dark_gray><label><bold>Plot type:</bold> {1}</label></dark_gray>
 new-day:
   citizen-bankrupt: <error>{1} was not able to pay their taxes.</error>
@@ -562,6 +563,15 @@ player:
     withdraw:
       success: <success>You took {1} from the settlement bank.</success>
   settlementchunk:
+    trust:
+      already-trusted: <error>{1} is already trusted in this plot.</error>
+      cannot-trust-yourself: <error>You can't add yourself.</error>
+      not-trusted: <error>{1} is not on this plot's trust list.</error>
+      add-success: <success>Added {1} to this plot's trust list.</success>
+      remove-success: <success>Removed {1} from this plot's trust list.</success>
+      trusted: <success>You have been trusted in plot {1} of {2}.</success>
+      untrusted: <success>You have lost trust in plot {1} of {2}.</success>
+      list: '<success>Trusted players in plot {1}: <body>{2}</body></success>'
     abandon:
       not-owner: <error>You are not the owner of this plot.</error>
       success: <success>You abandoned this plot.</success>
