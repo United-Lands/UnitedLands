@@ -262,6 +262,8 @@ new-day:
   settlement-upkeep-notice: <success>Your town has paid {1} of upkeep.</success>
   settlement-bankrupt-notice: <red><b>Your settlement went bankrupt.</b> Raise the settlement's balance above {1} to avoid its removal in {2}.</red>
   settlement-bankrupt-broadcast: <red><b>The settlement {1} just went bankrupt.</b></red>
+  settlement-removed-broadcast: <red><b>The settlement {1} has fallen to ruin after failing to pay its debts.</b></red>
+  capital-removed-broadcast: <red><b>The capital {1} has fallen to ruin after failing to pay its debts.</b> {2} is now the capital of {3}.</red>
   start: <success><bold>A new day is starting.</bold> Collecting taxes from settlements and countries...</success>
 player:
   lists:

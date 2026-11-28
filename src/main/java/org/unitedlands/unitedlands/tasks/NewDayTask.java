@@ -158,7 +158,7 @@ public class NewDayTask implements Runnable {
             var elapsedTime = System.currentTimeMillis() - getBankruptcyTimestamp(settlement);
 
             if (elapsedTime > gracePeriod) {
-                // TODO: actual removal
+                removeBankruptSettlement(settlement);
             }
 
         } else {
@@ -342,7 +342,7 @@ public class NewDayTask implements Runnable {
             var elapsedTime = System.currentTimeMillis() - getBankruptcyTimestamp(country);
 
             if (elapsedTime > gracePeriod) {
-                // TODO: actual removal
+                removeBankruptCountry(country);
             }
 
         } else {
@@ -383,6 +383,64 @@ public class NewDayTask implements Runnable {
                                         * 1000));
             }
         }
+    }
+
+    private void removeBankruptSettlement(Settlement settlement) {
+        Country country = null;
+        Settlement newCapital = null;
+
+        if (settlement.isCapital()) {
+            country = settlement.getCountry();
+            newCapital = findClosestSettlement(settlement, country);
+
+            if (newCapital == null) {
+                United.logger().info("Bankrupt settlement " + settlement.getName() + " is the only settlement of "
+                        + country.getName() + ", removing the country first.", "UnitedLands");
+                UnitedLandsDataManager.instance().removeCountry(country);
+                country = null;
+            }
+        }
+
+        UnitedLandsDataManager.instance().removeSettlement(settlement);
+
+        United.logger().info("Removed settlement " + settlement.getName()
+                + " after exceeding the bankruptcy grace period.", "UnitedLands");
+
+        if (country != null && newCapital != null) {
+            country.setCapital(newCapital);
+            country.saveAndRender();
+
+            var mayor = newCapital.getMayor();
+            if (mayor != null && !mayor.hasCountryRank("leader")) {
+                mayor.addCountryRank("leader");
+                mayor.save();
+            }
+
+            United.logger().info(newCapital.getName() + " is now the capital of " + country.getName() + ".",
+                    "UnitedLands");
+            United.messenger().broadcast("new-day.capital-removed-broadcast", settlement.getCleanName(),
+                    newCapital.getCleanName(), country.getCleanName());
+        } else {
+            United.messenger().broadcast("new-day.settlement-removed-broadcast", settlement.getCleanName());
+        }
+    }
+
+    private Settlement findClosestSettlement(Settlement origin, Country country) {
+        var originCoordinates = origin.getHomeChunkCoordinates();
+        return country.getSettlements().stream()
+                .filter(s -> !s.equals(origin))
+                .min(Comparator
+                        .comparing((Settlement s) -> !originCoordinates.getWorldName()
+                                .equals(s.getHomeChunkCoordinates().getWorldName()))
+                        .thenComparingDouble(s -> originCoordinates.distance(s.getHomeChunkCoordinates())))
+                .orElse(null);
+    }
+
+    private void removeBankruptCountry(Country country) {
+        UnitedLandsDataManager.instance().removeCountry(country);
+
+        United.logger().info("Removed country " + country.getName()
+                + " after exceeding the bankruptcy grace period.", "UnitedLands");
     }
 
     private long getIncomeWindowStart() {
