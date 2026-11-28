@@ -4,12 +4,14 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.unitedlands.annotations.UnitedListener;
 import org.unitedlands.unitedlands.classes.events.DataLoadedEvent;
+import org.unitedlands.unitedlands.classes.events.country.CountryBalanceChangedEvent;
 import org.unitedlands.unitedlands.classes.events.country.CountryCreatedEvent;
 import org.unitedlands.unitedlands.classes.events.country.CountryRemovedEvent;
 import org.unitedlands.unitedlands.classes.events.country.CountryUpdatedEvent;
 import org.unitedlands.unitedlands.classes.events.region.RegionCreatedEvent;
 import org.unitedlands.unitedlands.classes.events.region.RegionRemovedEvent;
 import org.unitedlands.unitedlands.classes.events.region.RegionUpdatedEvent;
+import org.unitedlands.unitedlands.classes.events.settlement.SettlementBalanceChangedEvent;
 import org.unitedlands.unitedlands.classes.events.settlement.SettlementCreatedEvent;
 import org.unitedlands.unitedlands.classes.events.settlement.SettlementRemovedEvent;
 import org.unitedlands.unitedlands.classes.events.settlement.SettlementUpdatedEvent;
@@ -50,6 +52,11 @@ public class MapUpdateListener implements Listener {
     public void onSettlementUpdated(SettlementUpdatedEvent event) {
         if (event.isVisualChange())
             renderer().addToRenderQueue(event.getSettlement());
+    }
+
+    @EventHandler
+    public void onSettlementBalanceChanged(SettlementBalanceChangedEvent event) {
+        renderer().addToRenderQueue(event.getSettlement());
     }
 
     @EventHandler
@@ -94,6 +101,11 @@ public class MapUpdateListener implements Listener {
     public void onCountryUpdated(CountryUpdatedEvent event) {
         if (event.isVisualChange())
             renderer().addCountryWithDependentsToRenderQueue(event.getCountry());
+    }
+
+    @EventHandler
+    public void onCountryBalanceChanged(CountryBalanceChangedEvent event) {
+        renderer().addToRenderQueue(event.getCountry());
     }
 
     @EventHandler

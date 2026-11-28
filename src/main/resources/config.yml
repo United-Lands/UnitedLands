@@ -695,7 +695,7 @@ map-info-boxes:
         <a href="https://wiki.unitedlands.net/wiki/%settlement%">%settlement%</a>
       </h1>
       <span class="country">%status% <strong>%country%</strong></span>
-      <img class="leader-image" src="https://minotar.net/armor/bust/%mayor%/64.png">
+      <img class="leader-image" src="https://api.creepernation.net/head/%mayorid%">
       <span class="leader-link"><a class="nation" href="https://wiki.unitedlands.net/wiki/%mayor%">%mayor%</a></span>
       <br />
       <span class="icon-label">Mayor</span>
@@ -781,7 +781,7 @@ map-info-boxes:
           <img src="images/clear.png" />
         </object>
       </h1>
-      <img class="leader-image" src="https://minotar.net/armor/bust/%leader%/64.png">
+      <img class="leader-image" src="https://api.creepernation.net/head/%leaderid%">
       <span class="leader-link"><a class="nation" href="https://wiki.unitedlands.net/wiki/%leader%">%leader%</a></span>
       <br />
       <span class="icon-label">Leader</span>

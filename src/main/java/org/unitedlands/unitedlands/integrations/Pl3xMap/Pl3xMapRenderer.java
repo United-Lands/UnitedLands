@@ -408,6 +408,7 @@ public class Pl3xMapRenderer implements MapRenderer {
         }
         infoBox = infoBox.replace("%country%", country.getCleanName());
         infoBox = infoBox.replace("%leader%", country.getLeader() != null ? country.getLeader().getName() : "NPC");
+        infoBox = infoBox.replace("%leaderid%", country.getLeader() != null ? country.getLeader().getUuid().toString() : "");
         infoBox = infoBox.replace("%capital%", country.hasCapital() ? country.getCapital().getCleanName() : "");
         infoBox = infoBox.replace("%founded%",
                 new SimpleDateFormat("dd MMM yyyy").format(country.getFoundingTimestamp()));
@@ -615,6 +616,7 @@ public class Pl3xMapRenderer implements MapRenderer {
 
         infoBox = infoBox.replace("%settlement%", settlement.getCleanName());
         infoBox = infoBox.replace("%mayor%", settlement.getMayor() != null ? settlement.getMayor().getName() : "NPC");
+        infoBox = infoBox.replace("%mayorid%", settlement.getMayor() != null ? settlement.getMayor().getUuid().toString() : "");
         infoBox = infoBox.replace("%status%", settlement.hasCountry() ? (settlement.isCapital() ? "Capital of" : "Member of") : "");
         infoBox = infoBox.replace("%country%", settlement.hasCountry() ? settlement.getCountry().getCleanName() : "Independent");
         infoBox = infoBox.replace("%citizens%", String.valueOf(settlement.getCitizenCount()));

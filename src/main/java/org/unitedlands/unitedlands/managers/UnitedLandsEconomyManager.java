@@ -12,6 +12,8 @@ import org.unitedlands.unitedlands.classes.BankRecord;
 import org.unitedlands.unitedlands.classes.BankRecordTransactionType;
 import org.unitedlands.unitedlands.classes.Citizen;
 import org.unitedlands.unitedlands.classes.Settlement;
+import org.unitedlands.unitedlands.classes.events.country.CountryBalanceChangedEvent;
+import org.unitedlands.unitedlands.classes.events.settlement.SettlementBalanceChangedEvent;
 import org.unitedlands.unitedlands.integrations.economy.IEconomyProvider;
 import org.unitedlands.unitedlands.integrations.economy.VaultEconomyProvider;
 import org.unitedlands.utils.United;
@@ -111,6 +113,7 @@ public class UnitedLandsEconomyManager {
             return true;
         if (economyProvider.deposit(uuid, amount)) {
             saveBankRecord(uuid, amount, type, reason);
+            fireBalanceUpdate(uuid);
             return true;
         }
         return false;
@@ -129,9 +132,29 @@ public class UnitedLandsEconomyManager {
             return true;
         if (economyProvider.withdraw(uuid, amount)) {
             saveBankRecord(uuid, amount.multiply(BigDecimal.valueOf(-1)), type, reason);
+            fireBalanceUpdate(uuid);
             return true;
         }
         return false;
+    }
+
+    private void fireBalanceUpdate(UUID uuid) {
+        if (!Bukkit.isPrimaryThread()) {
+            Bukkit.getScheduler().runTask(UnitedLands.instance(), () -> fireBalanceUpdate(uuid));
+            return;
+        }
+
+        var dataManager = UnitedLandsDataManager.instance();
+
+        var settlement = dataManager.getSettlement(uuid);
+        if (settlement != null) {
+            new SettlementBalanceChangedEvent(settlement).callEvent();
+            return;
+        }
+
+        var country = dataManager.getCountry(uuid);
+        if (country != null)
+            new CountryBalanceChangedEvent(country).callEvent();
     }
 
     // Helper methods for tax modes
