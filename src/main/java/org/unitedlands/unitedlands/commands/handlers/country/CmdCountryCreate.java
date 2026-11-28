@@ -1,5 +1,6 @@
 package org.unitedlands.unitedlands.commands.handlers.country;
 
+import org.unitedlands.unitedlands.utils.NameUtils;
 import java.math.BigDecimal;
 import java.util.List;
 import org.bukkit.Bukkit;
@@ -12,7 +13,6 @@ import org.unitedlands.unitedlands.classes.Confirmation;
 import org.unitedlands.unitedlands.classes.Settlement;
 import org.unitedlands.unitedlands.classes.configs.UnitedLandsConfig;
 import org.unitedlands.unitedlands.managers.UnitedLandsEconomyManager;
-import org.unitedlands.unitedlands.utils.ColorUtils;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.utils.United;
 
@@ -40,10 +40,8 @@ public class CmdCountryCreate implements UnitedCommandExecutor {
             return;
         }
 
-        if (ColorUtils.containsColourCharacters(args[0])) {
-            United.messenger().send(player, "general-errors.illegal-characters", args[0]);
+        if (!NameUtils.checkCountryName(player, args[0], null, 1))
             return;
-        }
 
         var settlement = citizen.getSettlement();
         var region = settlement.getRegion();
@@ -53,7 +51,7 @@ public class CmdCountryCreate implements UnitedCommandExecutor {
 
         var confirmation = new Confirmation("country");
         confirmation.setValidator(() -> {
-            if (!checkCreate(player, citizen, settlement))
+            if (!checkCreate(player, citizen, settlement) || !NameUtils.checkCountryName(player, args[0], null, 1))
                 return false;
             if (!region.equals(settlement.getRegion())) {
                 United.messenger().send(player, "confirmation.conditions-changed");

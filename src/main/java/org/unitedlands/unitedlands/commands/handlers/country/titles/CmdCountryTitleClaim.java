@@ -1,11 +1,9 @@
 package org.unitedlands.unitedlands.commands.handlers.country.titles;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import org.bukkit.command.CommandSender;
 import org.unitedlands.annotations.UnitedSubCommand;
-import org.unitedlands.unitedlands.classes.Region;
 import org.unitedlands.unitedlands.classes.commandhandlers.CountryCommandHandler;
 import org.unitedlands.unitedlands.classes.configs.UnitedLandsTitlesConfig;
 import org.unitedlands.unitedlands.managers.TitleManager;
@@ -51,18 +49,23 @@ public class CmdCountryTitleClaim extends CountryCommandHandler {
             return;
         }
 
-        var countryRegionNames = context.country().getRegions().stream().map(Region::getDefaultName).toList();
+        var validation = TitleManager.instance().validateUniqueTitle(context.country(), args[0]);
 
-        List<String> missingRegions = new ArrayList<>();
-        for (var primaryRegion : titleConfig.primaryRegions()) {
-            if (!countryRegionNames.contains(primaryRegion))
-                missingRegions.add(primaryRegion);
-        }
-
-        if (missingRegions.size() > 0) {
-            United.messenger().send(sender, "player.country.titles.missing-regions", String.join(", ", missingRegions));
+        if (!validation.missingPrimaryRegions().isEmpty()) {
+            United.messenger().send(sender, "player.country.titles.missing-regions", String.join(", ", validation.missingPrimaryRegions()));
             return;
         }
+
+        if (validation.ownedSecondaryRegions().size() < validation.requiredSecondaryRegionCount()) {
+            United.messenger().send(sender, "player.country.titles.missing-secondary-regions",
+                    String.valueOf(validation.ownedSecondaryRegions().size()),
+                    String.valueOf(validation.requiredSecondaryRegionCount()),
+                    String.join(", ", validation.missingecondaryRegions()));
+            return;
+        }
+
+        if (!validation.claimable())
+            return;
 
         context.country().addClaimedTitle(args[0]);
         context.country().save();

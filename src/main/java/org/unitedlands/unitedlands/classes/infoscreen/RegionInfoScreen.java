@@ -1,5 +1,6 @@
 package org.unitedlands.unitedlands.classes.infoscreen;
 
+import org.unitedlands.unitedlands.utils.ColorUtils;
 import java.text.SimpleDateFormat;
 import org.bukkit.entity.Player;
 import org.unitedlands.unitedlands.classes.LocationMembership;
@@ -50,7 +51,7 @@ public class RegionInfoScreen extends InfoScreen {
         var regionAdminStr = "";
         if (region.getAdministrator() != null) {
             if (region.getAdministratorTitle() != null) {
-                regionAdminStr += region.getAdministratorTitle() + " ";
+                regionAdminStr += ColorUtils.escapeMiniMessage(region.getAdministratorTitle()) + " ";
             }
             regionAdminStr += region.getAdministrator().getName();
         } else {

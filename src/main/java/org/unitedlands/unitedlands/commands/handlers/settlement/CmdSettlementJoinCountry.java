@@ -84,7 +84,13 @@ public class CmdSettlementJoinCountry extends SettlementCommandHandler {
             return null;
         }
 
-        return region.getCountry();
+        var country = region.getCountry();
+        if (country.isBankrupt()) {
+            United.messenger().send(context.player(), "player.settlement.joincountry.country-bankrupt", country.getCleanName());
+            return null;
+        }
+
+        return country;
     }
 
 }

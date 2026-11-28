@@ -67,6 +67,7 @@ public class CmdCountryRelease extends CountryCommandHandler {
             for (var citizen : settlement.getCitizens()) {
                 citizen.removeCountryRanks();
                 citizen.save();
+                UnitedLandsDataManager.instance().removeRegionAdministrations(citizen);
 
                 var player = citizen.getPlayer();
                 if (player != null && player.isOnline()) {

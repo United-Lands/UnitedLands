@@ -56,6 +56,35 @@ public class ColorUtils {
 
     private static final Pattern LEGACY_COLOR_PATTERN = Pattern.compile("(?i)[§&][0-9a-fk-orx]");
 
+    private static final Pattern FORMATTING_CHARACTERS_PATTERN = Pattern.compile("[<>§]|(?i)&[0-9a-fk-orx#]");
+
+    public static boolean containsFormattingCharacters(final String str) {
+        return str != null && FORMATTING_CHARACTERS_PATTERN.matcher(str).find();
+    }
+
+    public static String escapeMiniMessage(String input) {
+        if (input == null || input.isEmpty())
+            return input;
+        return United.miniMessage().get().escapeTags(input);
+    }
+
+    public static String escapeHtml(String input) {
+        if (input == null || input.isEmpty())
+            return input;
+        var sb = new StringBuilder(input.length());
+        for (char c : input.toCharArray()) {
+            switch (c) {
+                case '&' -> sb.append("&amp;");
+                case '<' -> sb.append("&lt;");
+                case '>' -> sb.append("&gt;");
+                case '"' -> sb.append("&quot;");
+                case '\'' -> sb.append("&#39;");
+                default -> sb.append(c);
+            }
+        }
+        return sb.toString();
+    }
+
     public static String stripAllColors(String input) {
         if (input == null || input.isEmpty()) {
             return input;

@@ -57,6 +57,9 @@ general:
   prevent-hunger-in-settlement: true
 
   max-tag-length: 8
+  max-name-length: 255
+  max-board-length: 200
+  max-title-length: 24
 
   # How long a confirmation dialog or request stays valid (in seconds). After that, accepting it has no effect.
   # Set to 0 to disable expiry.

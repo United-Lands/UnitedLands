@@ -195,6 +195,8 @@ general-errors:
   settlement-not-found: <error>Settlement {1} not found.</error>
   tag-empty: <error>The tag must contain at least one visible character.</error>
   tag-too-long: <error>The tag can't be longer than {1} characters (formatting codes don't count).</error>
+  text-too-long: <error>Your input can't be longer than {1} characters.</error>
+  name-taken: <error>The name {1} is already taken.</error>
   wrong-color-format: <error>Wrong color format, must be hex (#000000).</error>
   wrong-number-format: '<error>Invalid number format: {1}</error>'
   wrong-world: <error>You cannot use the command in this world.</error>
@@ -394,6 +396,7 @@ player:
       unknown-title: "<error>Unknown title: {1}</error>"
       already-claimed: <error>This title is alreay claimed by {1}</error>
       missing-regions: "<error>Your country misses necessary regions to claim this title: {1}</error>"
+      missing-secondary-regions: "<error>Your country owns {1} of the {2} secondary regions required to claim this title. Missing: {3}</error>"
       success-broadcast: <success>{1} has claimed the unique title {2}.</success>
       equipped: <success>Successfully equipped country title {1}.</success>
       unequipped: <success>Successfully unequipped the current country title.</success>
@@ -500,11 +503,13 @@ player:
       already-in-country: <error>The settlement is already part of a country.</error>
       broadcast-message: <success>The settlement of <blue>{1}</blue> has joined the country of <success>{2}</success>.</success>
       confirm: <success>Your settlement will become part of <success>{1}</success> and won't be able to leave without being released - or revolting. Do you wish to continue?</success>
+      country-bankrupt: <error>The country of {1} is bankrupt and cannot accept new settlements.</error>
       no-country: <error>There is no country in this region.</error>
       no-region: <error>This settlement does not belong to any region.</error>
     kick:
       cannot-kick-yourself: <error>You can't kick yourself from the settlement.</error>
       is-leader: <error>You can't kick the country leader.</error>
+      is-mayor: <error>You can't kick the mayor.</error>
       kicked: <error>You have been kicked from <blue>{1}</blue>.</error>
       not-in-settlement: <error>The player is not a citizen of this settlement.</error>
       success: <success>Player {1} has been kicked from the settlement.</success>
@@ -596,6 +601,7 @@ player:
       not-resident: <error>Only residents of this settlement can buy this plot.</error>
       success: <success>You successfully bought the plot for {1}.</success>
     evict:
+      is-mayor: <error>You can't evict the mayor from their plot.</error>
       not-owner: <error>This plot is not owned by anyone.</error>
       success: <success>You evicted the current owner of this plot.</success>
     forsale:

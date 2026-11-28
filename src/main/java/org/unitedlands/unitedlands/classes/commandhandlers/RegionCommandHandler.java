@@ -52,11 +52,9 @@ public class RegionCommandHandler implements UnitedCommandExecutor{
         }
 
         if (permission != null) {
-            if (!hasPermission(permission, citizen)) {
-                // Special region check: Region administrators have access to all region commands
-                if (!citizen.equals(region.getAdministrator())) {
-                    return null;
-                }
+            // Special region check: Region administrators have access to all region commands
+            if (!citizen.equals(region.getAdministrator()) && !hasPermission(permission, citizen)) {
+                return null;
             }
         }
 

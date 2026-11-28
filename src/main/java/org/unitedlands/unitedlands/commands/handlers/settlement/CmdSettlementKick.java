@@ -11,6 +11,8 @@ import org.unitedlands.unitedlands.classes.Citizen;
 import org.unitedlands.unitedlands.classes.commandhandlers.SettlementCommandHandler;
 import org.unitedlands.unitedlands.classes.events.settlement.SettlementPlayerLeaveEvent;
 import org.unitedlands.unitedlands.managers.ChatChannelManager;
+import org.unitedlands.unitedlands.managers.PlayerCacheManager;
+import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.utils.United;
 
 @UnitedSubCommand(parent = CmdSettlement.class, name = "kick", description = "Kicks a player from the settlement", usage = "/settlement kick <player>", playerOnly = true)
@@ -63,6 +65,11 @@ public class CmdSettlementKick extends SettlementCommandHandler {
             return;
         }
 
+        if (targetCitizen.hasSettlementRank("mayor")) {
+            United.messenger().send(context.player(), "player.settlement.kick.is-mayor");
+            return;
+        }
+
         if (targetCitizen.hasCountryRank("leader")) {
             United.messenger().send(context.player(), "player.settlement.kick.is-leader");
             return;
@@ -70,9 +77,15 @@ public class CmdSettlementKick extends SettlementCommandHandler {
 
         context.settlement().removeCitizen(targetCitizen);
         context.settlement().releaseChunksOwnedBy(targetCitizen);
+        context.settlement().save();
+
         targetCitizen.removeSettlementRanks();
+        targetCitizen.removeCountryRanks();
         targetCitizen.removeSettlement();
         targetCitizen.save();
+
+        UnitedLandsDataManager.instance().removeRegionAdministrations(targetCitizen);
+        PlayerCacheManager.instance().refreshMembershipsForSettlement(context.settlement());
 
         (new SettlementPlayerLeaveEvent(context.settlement(), targetPlayer)).callEvent();
 

@@ -61,6 +61,8 @@ public class CmdSettlementRankRemove extends SettlementCommandHandler {
 
         // Concrete permission checks are further down
         var context = validate(sender, null);
+        if (context == null)
+            return;
 
         var targetPlayer = Bukkit.getPlayer(args[0]);
         if (targetPlayer == null) {

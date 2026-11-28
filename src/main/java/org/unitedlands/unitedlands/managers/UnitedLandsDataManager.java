@@ -417,8 +417,10 @@ public class UnitedLandsDataManager {
         for (var citizen : new HashSet<>(merging.getCitizens())) {
             citizen.setSettlement(prevailing);
             citizen.removeSettlementRanks();
-            if (!sameCountry)
+            if (!sameCountry) {
                 citizen.removeCountryRanks();
+                removeRegionAdministrations(citizen);
+            }
             citizen.save();
             prevailing.addCitizen(citizen);
         }
@@ -432,6 +434,16 @@ public class UnitedLandsDataManager {
         removeSettlement(merging);
 
         prevailing.saveAndRender();
+    }
+
+    public void removeRegionAdministrations(Citizen citizen) {
+        for (var region : getRegions()) {
+            if (citizen.equals(region.getAdministrator())) {
+                region.removeAdministrator();
+                region.saveAndRender();
+                PlayerCacheManager.instance().refreshMembershipsForRegion(region);
+            }
+        }
     }
 
     public void removeSettlement(Settlement settlement) {
@@ -451,6 +463,7 @@ public class UnitedLandsDataManager {
             settlementCitizen.removeSettlementRanks();
             settlementCitizen.removeCountryRanks();
             settlementCitizen.save();
+            removeRegionAdministrations(settlementCitizen);
 
             if (ChatChannelManager.instance().isInChannel(settlementCitizen.getPlayer(), "SETTLEMENT"))
                 ChatChannelManager.instance().switchChannel(settlementCitizen.getPlayer(), "GLOBAL", null);

@@ -7,6 +7,8 @@ import org.unitedlands.unitedlands.classes.Confirmation;
 import org.unitedlands.unitedlands.classes.commandhandlers.SettlementCommandHandler;
 import org.unitedlands.unitedlands.classes.events.settlement.SettlementPlayerLeaveEvent;
 import org.unitedlands.unitedlands.managers.ChatChannelManager;
+import org.unitedlands.unitedlands.managers.PlayerCacheManager;
+import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.utils.United;
 
 @UnitedSubCommand(
@@ -42,8 +44,12 @@ public class CmdSettlementLeave extends SettlementCommandHandler {
             context.settlement().save();
             
             context.citizen().removeSettlementRanks();
+            context.citizen().removeCountryRanks();
             context.citizen().removeSettlement();
             context.citizen().save();
+
+            UnitedLandsDataManager.instance().removeRegionAdministrations(context.citizen());
+            PlayerCacheManager.instance().refreshMembershipsForSettlement(context.settlement());
 
             (new SettlementPlayerLeaveEvent(context.settlement(), context.player())).callEvent();
 

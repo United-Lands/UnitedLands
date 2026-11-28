@@ -77,6 +77,9 @@ public interface UnitedLandsConfig extends UnitedConfigHandler {
         @UnitedSetting(key = "allow-settlement-claims-outside-home-region", def = "true")   boolean allowSettlementClaimsOutsideHomeRegion,
         @UnitedSetting(key = "prevent-hunger-in-settlement", def = "true")                  boolean preventHungerInSettlement,
         @UnitedSetting(key = "max-tag-length", def = "8")                                   int     maxTagLength,
+        @UnitedSetting(key = "max-name-length", def = "255")                                int     maxNameLength,
+        @UnitedSetting(key = "max-board-length", def = "200")                               int     maxBoardLength,
+        @UnitedSetting(key = "max-title-length", def = "24")                                int     maxTitleLength,
         @UnitedSetting(key = "confirmation-timeout", def = "60")                            int     confirmationTimeout,
         @UnitedSection(key = "flight")                                 FlightSettings flight
     ) {}

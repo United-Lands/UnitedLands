@@ -1,6 +1,7 @@
 package org.unitedlands.unitedlands.managers;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -48,7 +49,8 @@ public class PermissionManager {
 
     private List<Tag<Material>> protectedSwitchTags = new ArrayList<>();
 
-    private Map<String, Set<String>> rankPermissions = new HashMap<>();
+    private Map<String, Set<String>> settlementRankPermissions = new HashMap<>();
+    private Map<String, Set<String>> countryRankPermissions = new HashMap<>();
 
     private Map<String, PlotType> plotTypes = new HashMap<>();
 
@@ -68,30 +70,30 @@ public class PermissionManager {
 
     public void loadSettings() {
 
-        rankPermissions = new HashMap<>();
-        settlementRanks = new ArrayList<>();
-        countryRanks = new ArrayList<>();
+        var newSettlementRankPermissions = new HashMap<String, Set<String>>();
+        var newCountryRankPermissions = new HashMap<String, Set<String>>();
+        var newSettlementRanks = new ArrayList<String>();
+        var newCountryRanks = new ArrayList<String>();
         var config = UnitedLands.instance().getPermissionConfig().get();
 
         var settlementRankSection = config.getConfigurationSection("settlement");
         for (var key : settlementRankSection.getKeys(false)) {
-            settlementRanks.add(key);
-            var perms = settlementRankSection.getStringList(key);
-            for (String perm : perms) {
-                var rankList = rankPermissions.computeIfAbsent(perm, k -> new HashSet<>());
-                rankList.add(key);
-            }
+            newSettlementRanks.add(key);
+            for (String perm : settlementRankSection.getStringList(key))
+                newSettlementRankPermissions.computeIfAbsent(perm, k -> new HashSet<>()).add(key);
         }
 
         var countryRankSection = config.getConfigurationSection("country");
         for (var key : countryRankSection.getKeys(false)) {
-            countryRanks.add(key);
-            var perms = countryRankSection.getStringList(key);
-            for (String perm : perms) {
-                var rankList = rankPermissions.computeIfAbsent(perm, k -> new HashSet<>());
-                rankList.add(key);
-            }
+            newCountryRanks.add(key);
+            for (String perm : countryRankSection.getStringList(key))
+                newCountryRankPermissions.computeIfAbsent(perm, k -> new HashSet<>()).add(key);
         }
+
+        settlementRankPermissions = newSettlementRankPermissions;
+        countryRankPermissions = newCountryRankPermissions;
+        settlementRanks = newSettlementRanks;
+        countryRanks = newCountryRanks;
 
         protectedSwitchTags = new ArrayList<>();
         for (var strTag : UnitedLandsConfig.get().protection().switchTags()) {
@@ -129,12 +131,18 @@ public class PermissionManager {
     }
 
     public boolean hasRankPermission(String permission, Citizen citizen) {
-        var requiredRanks = new HashSet<>(rankPermissions.computeIfAbsent(permission, k -> new HashSet<>()));
-        var citizenRanks = new HashSet<>();
-        citizenRanks.addAll(citizen.getSettlementRanks());
-        citizenRanks.addAll(citizen.getCountryRanks());
-        citizenRanks.retainAll(requiredRanks);
-        return citizenRanks.size() > 0;
+        return holdsAnyRank(citizen.getSettlementRanks(), settlementRankPermissions.get(permission))
+                || holdsAnyRank(citizen.getCountryRanks(), countryRankPermissions.get(permission));
+    }
+
+    private boolean holdsAnyRank(Collection<String> citizenRanks, Set<String> requiredRanks) {
+        if (citizenRanks == null || requiredRanks == null)
+            return false;
+        for (var rank : citizenRanks) {
+            if (requiredRanks.contains(rank))
+                return true;
+        }
+        return false;
     }
 
     public List<String> getSettlementRanks() {

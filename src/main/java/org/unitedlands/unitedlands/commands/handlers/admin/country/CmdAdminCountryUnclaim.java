@@ -46,6 +46,7 @@ public class CmdAdminCountryUnclaim extends AdminCommandHandler {
             for (var citizen : settlement.getCitizens()) {
                 citizen.removeCountryRanks();
                 citizen.save();
+                UnitedLandsDataManager.instance().removeRegionAdministrations(citizen);
             }
             settlement.removeCountry();
             settlement.saveAndRender();

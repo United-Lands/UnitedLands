@@ -1,5 +1,6 @@
 package org.unitedlands.unitedlands.commands.handlers.settlement;
 
+import org.unitedlands.unitedlands.utils.NameUtils;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Objects;
@@ -14,7 +15,6 @@ import org.unitedlands.unitedlands.classes.commandhandlers.SettlementCommandHand
 import org.unitedlands.unitedlands.classes.configs.UnitedLandsConfig;
 import org.unitedlands.unitedlands.managers.UnitedLandsEconomyManager;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
-import org.unitedlands.unitedlands.utils.ColorUtils;
 import org.unitedlands.unitedlands.utils.CoordinateUtils;
 import org.unitedlands.utils.United;
 
@@ -45,12 +45,15 @@ public class CmdSettlementCreate extends SettlementCommandHandler {
         if (citizen == null)
             return;
 
-        if (ColorUtils.containsColourCharacters(args[0])) {
-            United.messenger().send(player, "general-errors.illegal-characters", args[0]);
+        var spawn = player.getLocation();
+
+        if (!UnitedLandsConfig.get().general().worlds().contains(spawn.getWorld().getName())) {
+            United.messenger().send(player, "general-errors.wrong-world");
             return;
         }
 
-        var spawn = player.getLocation();
+        if (!NameUtils.checkSettlementName(player, args[0], null))
+            return;
         var chunkCoords = CoordinateUtils.locationToChunkCoordinates(spawn);
 
         if (!checkCreate(player, citizen, chunkCoords))
@@ -69,7 +72,7 @@ public class CmdSettlementCreate extends SettlementCommandHandler {
 
         var confirmation = new Confirmation("settlement");
         confirmation.setValidator(() -> {
-            if (!checkCreate(player, citizen, chunkCoords))
+            if (!checkCreate(player, citizen, chunkCoords) || !NameUtils.checkSettlementName(player, args[0], null))
                 return false;
             var currentCountry = region != null ? region.getCountry() : null;
             if (!Objects.equals(warnedCountry, currentCountry)) {
