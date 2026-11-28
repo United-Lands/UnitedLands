@@ -53,6 +53,10 @@ public class CmdSettlementChunkForSale extends SettlementChunkCommandHandler {
                 United.messenger().send(context.player(), "general-errors.wrong-number-format", args[0]);
                 return;
             }
+            if (price < 0) {
+                United.messenger().send(context.player(), "general-errors.amount-negative");
+                return;
+            }
             context.settlementChunk().setSalePrice(price);
             context.settlementChunk().save();
 

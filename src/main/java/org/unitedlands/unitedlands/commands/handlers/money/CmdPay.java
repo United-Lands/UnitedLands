@@ -32,6 +32,11 @@ public class CmdPay implements UnitedCommandExecutor {
     @Override
     public void handleCommand(CommandSender sender, String[] args) {
 
+        if (args.length != 2) {
+            sendUsage(sender);
+            return;
+        }
+
         var player = (Player) sender;
 
         var targetPlayer = Bukkit.getOfflinePlayer(args[0]);
@@ -45,6 +50,11 @@ public class CmdPay implements UnitedCommandExecutor {
             amount = new BigDecimal(args[1]);
         } catch (Exception ex) {
             United.messenger().send(player, "general-errors.wrong-number-format", args[1]);
+            return;
+        }
+
+        if (amount.signum() <= 0) {
+            United.messenger().send(player, "general-errors.amount-not-positive");
             return;
         }
 

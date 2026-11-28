@@ -59,6 +59,11 @@ public class CmdCountryDeposit extends CountryCommandHandler {
             return;
         }
 
+        if (amount.signum() <= 0) {
+            United.messenger().send(player, "general-errors.amount-not-positive");
+            return;
+        }
+
         if (!UnitedLandsEconomyManager.instance().has(player.getUniqueId(), amount)) {
             United.messenger().send(player, "general-errors.no-funds-player", UnitedLandsEconomyManager.instance().format(amount));
             return;

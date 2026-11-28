@@ -49,7 +49,12 @@ public class CmdSettlementDeposit extends SettlementCommandHandler {
         try {
             amount = new BigDecimal(args[0]);
         } catch (Exception ex) {
-            United.messenger().send(player, "general-errors.wrong-number-format", args[1]);
+            United.messenger().send(player, "general-errors.wrong-number-format", args[0]);
+            return;
+        }
+
+        if (amount.signum() <= 0) {
+            United.messenger().send(player, "general-errors.amount-not-positive");
             return;
         }
 
