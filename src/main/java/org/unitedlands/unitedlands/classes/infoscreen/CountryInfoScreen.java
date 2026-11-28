@@ -58,6 +58,17 @@ public class CountryInfoScreen extends InfoScreen {
             addComponent("claims", United.messenger().get("info-screens.country.claims", String.join(", ", claimsList)));
         }
 
+        var lastULCINC = UnitedLandsDataManager.instance().getLastUlcincRecord(country);
+        if (lastULCINC != null) {
+            addComponent("ulcinc", "info-screens.country.ulcinc",
+                 String.format("%.1f", lastULCINC.getSmoothedTotalIndex()),
+                 String.format("%.1f", lastULCINC.getActivityIndex()),
+                 String.format("%.1f", lastULCINC.getEconomyIndex()),
+                 String.format("%.1f", lastULCINC.getMilitaryIndex()),
+                 String.format("%.1f", lastULCINC.getGeographicIndex())
+            );
+        }
+
         // var metadata = country.getMetadata();
 
         // if (metadata != null && !metadata.isEmpty()) {

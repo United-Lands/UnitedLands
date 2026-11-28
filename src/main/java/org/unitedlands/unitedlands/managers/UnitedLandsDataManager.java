@@ -931,6 +931,15 @@ public class UnitedLandsDataManager {
         }
     }
 
+    public ULCINCRecord getLastUlcincRecord(Country country) {
+        try {
+            return databaseManager.getUlcincService().getLastRecord(country).get().orElse(null);
+        } catch (Exception ex) {
+            United.logger().error("Could not retrieve latest ULCINC record", "UnitedLands");
+            return null;
+        }
+    }
+
     // #endregion
 
     // #region Helpers

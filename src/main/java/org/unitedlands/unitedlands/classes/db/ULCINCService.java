@@ -10,6 +10,7 @@ import java.util.concurrent.CompletableFuture;
 
 import org.unitedlands.classes.database.BaseDbService;
 import org.unitedlands.libs.ormlite.dao.Dao;
+import org.unitedlands.unitedlands.classes.Country;
 import org.unitedlands.unitedlands.classes.ULCINCRecord;
 
 public class ULCINCService extends BaseDbService<ULCINCRecord> {
@@ -36,6 +37,15 @@ public class ULCINCService extends BaseDbService<ULCINCRecord> {
         return readAsync("Query of latest ULCINC timestamp", () -> {
             var latest = dao.queryBuilder().orderBy("timestamp", false).limit(1L).queryForFirst();
             return Optional.ofNullable(latest).map(ULCINCRecord::getTimestamp);
+        }, Optional.empty());
+    }
+
+    public CompletableFuture<Optional<ULCINCRecord>> getLastRecord(Country country) {
+        return readAsync("Query of latest ULCINC timestamp", () -> {
+            var qb = dao.queryBuilder();
+            qb.where().eq("countryId", country.getUuid());
+            qb.orderBy("timestamp", false);
+            return Optional.ofNullable(qb.queryForFirst());
         }, Optional.empty());
     }
 

@@ -56,9 +56,14 @@ general:
   # Whether players should gain hunger in their own settlement
   prevent-hunger-in-settlement: true
 
+  # Max string lengths for various fields
+  # Settlement and country tags (excluding formatting codes)
   max-tag-length: 8
+  # Settlement and country names
   max-name-length: 255
+  # Settlement and country boards
   max-board-length: 200
+  # Display titles (e.g. region administrators)
   max-title-length: 24
 
   # How long a confirmation dialog or request stays valid (in seconds). After that, accepting it has no effect.
