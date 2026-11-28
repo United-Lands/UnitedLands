@@ -1,13 +1,13 @@
 package org.unitedlands.unitedlands.commands.handlers.settlement.banish;
 
 import java.util.List;
-import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.unitedlands.annotations.UnitedSubCommand;
 import org.unitedlands.unitedlands.classes.Citizen;
 import org.unitedlands.unitedlands.classes.commandhandlers.SettlementCommandHandler;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
+import org.unitedlands.unitedlands.utils.ColorUtils;
 import org.unitedlands.utils.United;
 
 @UnitedSubCommand(
@@ -41,14 +41,12 @@ public class CmdSettlementBanishRemove extends SettlementCommandHandler {
         if (context == null)
             return;
 
-        var targetPlayer = Bukkit.getPlayerExact(args[0]);
-        if (targetPlayer == null) {
-            United.messenger().send(context.player(), "general-errors.player-not-found", args[0]);
+        var targetCitizen = UnitedLandsDataManager.instance().getCitizen(args[0]);
+        if (targetCitizen == null) {
+            United.messenger().send(context.player(), "general-errors.citizen-not-found", ColorUtils.escapeMiniMessage(args[0]));
             return;
         }
-        var targetCitizen = getCitizen(targetPlayer);
-        if (targetCitizen == null)
-            return;
+        var targetPlayer = targetCitizen.getPlayer();
 
         if (!context.settlement().getBanishList().contains(targetCitizen)) {
             United.messenger().send(context.player(), "player.settlement.removebanish.not-banished", args[0]);
@@ -58,11 +56,11 @@ public class CmdSettlementBanishRemove extends SettlementCommandHandler {
         context.settlement().removeBanished(targetCitizen);
         context.settlement().save();
 
-        if (targetPlayer.isOnline()) {
+        if (targetPlayer != null && targetPlayer.isOnline()) {
             United.messenger().send(targetPlayer, "player.settlement.removebanish.unbanished", context.settlement().getCleanName());
         }
 
-        United.messenger().send(context.player(), "player.settlement.removebanish.success", targetPlayer.getName());
+        United.messenger().send(context.player(), "player.settlement.removebanish.success", targetCitizen.getName());
     }
 
 }

@@ -7,6 +7,7 @@ import org.unitedlands.annotations.UnitedSubCommand;
 import org.unitedlands.unitedlands.classes.commandhandlers.SettlementCommandHandler;
 
 import org.unitedlands.unitedlands.managers.UnitedLandsEconomyManager;
+import org.unitedlands.unitedlands.utils.ColorUtils;
 import org.unitedlands.utils.United;
 
 @UnitedSubCommand(
@@ -32,7 +33,11 @@ public class CmdSettlementBankHistory extends SettlementCommandHandler {
             try {
                 startIndex = (Integer.parseInt(args[0]) - 1);
             } catch (Exception ex) {
-                United.messenger().send(context.player(), "general-errors.wrong-number-format", args[0]);
+                United.messenger().send(context.player(), "general-errors.wrong-number-format", ColorUtils.escapeMiniMessage(args[0]));
+                return;
+            }
+            if (startIndex < 0) {
+                United.messenger().send(context.player(), "general-errors.invalid-page");
                 return;
             }
         }

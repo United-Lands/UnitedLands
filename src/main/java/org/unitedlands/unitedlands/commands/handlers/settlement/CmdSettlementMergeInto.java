@@ -10,7 +10,6 @@ import org.unitedlands.unitedlands.classes.Confirmation;
 import org.unitedlands.unitedlands.classes.Settlement;
 import org.unitedlands.unitedlands.classes.commandhandlers.SettlementCommandHandler;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
-import org.unitedlands.unitedlands.utils.PolygonUtils;
 import org.unitedlands.utils.United;
 
 
@@ -33,7 +32,7 @@ public class CmdSettlementMergeInto extends SettlementCommandHandler {
     @Override
     public void handleCommand(CommandSender sender, String[] args) {
 
-        if (args.length == 0) {
+        if (args.length != 1) {
             sendUsage(sender);
             return;
         }
@@ -48,7 +47,7 @@ public class CmdSettlementMergeInto extends SettlementCommandHandler {
             return;
         }
 
-        if (!checkMergeInto(context, targetSettlement))
+        if (!checkMerge(context.player(), targetSettlement, context.settlement()))
             return;
 
         if (getOnlineTargetMayor(context, targetSettlement) == null)
@@ -57,7 +56,7 @@ public class CmdSettlementMergeInto extends SettlementCommandHandler {
         var confirmStr = United.messenger().get("player.merge.confirm", targetSettlement.getCleanName());
 
         var mergeConfirm = new Confirmation("merge");
-        mergeConfirm.setValidator(() -> revalidate(context, "settlement.merge") && checkMergeInto(context, targetSettlement));
+        mergeConfirm.setValidator(() -> revalidate(context, "settlement.merge") && checkMerge(context.player(), targetSettlement, context.settlement()));
         mergeConfirm.setRunnable(() -> {
 
             var targetMayorPlayer = getOnlineTargetMayor(context, targetSettlement);
@@ -68,7 +67,7 @@ public class CmdSettlementMergeInto extends SettlementCommandHandler {
             var targetMergeConfirm = new Confirmation("merge-request");
             targetMergeConfirm.setValidator(() -> {
                 if (revalidate(context, "settlement.merge")
-                        && checkMergeInto(context, targetSettlement)
+                        && checkMerge(context.player(), targetSettlement, context.settlement())
                         && targetSettlement.getMayor() != null
                         && targetSettlement.getMayor().getUuid().equals(targetMayorPlayer.getUniqueId()))
                     return true;
@@ -105,63 +104,6 @@ public class CmdSettlementMergeInto extends SettlementCommandHandler {
             return null;
         }
         return targetMayorPlayer;
-    }
-
-    private boolean checkMergeInto(SettlementCommandHandlerContext context, Settlement targetSettlement) {
-
-        var player = context.player();
-        var settlement = context.settlement();
-
-        if (UnitedLandsDataManager.instance().getSettlement(targetSettlement.getUuid()) != targetSettlement) {
-            United.messenger().send(player, "general-errors.settlement-not-found", targetSettlement.getName());
-            return false;
-        }
-
-        if (targetSettlement.equals(settlement)) {
-            United.messenger().send(player, "player.merge.cannot-merge-self");
-            return false;
-        }
-
-        if (settlement.isCapital()) {
-            United.messenger().send(player, "player.settlement.merge.is-capital", settlement.getCleanName());
-            return false;
-        }
-
-        if (targetSettlement.getMayor() == null) {
-            United.messenger().send(player, "player.merge.target-is-npc");
-            return false;
-        }
-
-        if (settlement.hasRegion()) {
-            if (targetSettlement.hasRegion()) {
-                // Check same region and region adjecency
-                if (!targetSettlement.getRegion().equals(settlement.getRegion())) {
-                    if (!PolygonUtils.sharesVertex(targetSettlement.getRegion().getPolygon(), settlement.getRegion().getPolygon())) {
-                        United.messenger().send(player, "player.merge.target-not-adjacent");
-                        return false;
-                    }
-                }
-            } else {
-                // A region settlement can't merge witha regionless settlement
-                United.messenger().send(player, "player.merge.target-not-in-region");
-                return false;
-            }
-        } else {
-            if (targetSettlement.hasRegion()) {
-                United.messenger().send(player, "player.merge.target-in-region");
-                return false;
-            }
-        }
-
-        if (settlement.hasCountry() && targetSettlement.hasCountry()) {
-            // Country settlements can only merge with settlements in their own country
-            if (!targetSettlement.getCountry().equals(settlement.getCountry())) {
-                United.messenger().send(player, "player.merge.cannot-merge-foreign-settlement", targetSettlement.getName());
-                return false;
-            }
-        }
-
-        return true;
     }
 
 }

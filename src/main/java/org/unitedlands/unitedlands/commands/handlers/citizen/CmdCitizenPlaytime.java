@@ -8,6 +8,7 @@ import org.unitedlands.annotations.UnitedSubCommand;
 import org.unitedlands.registrars.command.UnitedCommandExecutor;
 import org.unitedlands.unitedlands.classes.Citizen;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
+import org.unitedlands.unitedlands.utils.ColorUtils;
 import org.unitedlands.utils.United;
 
 @UnitedSubCommand(
@@ -37,11 +38,15 @@ public class CmdCitizenPlaytime implements UnitedCommandExecutor {
         } else if (args.length >= 1) {
             citizen = UnitedLandsDataManager.instance().getCitizen(args[0]);
             if (citizen == null) {
+                United.messenger().send(sender, "general-errors.citizen-not-found", ColorUtils.escapeMiniMessage(args[0]));
                 return;
             }
         }
 
-        var sessionPlaytime =  System.currentTimeMillis() - citizen.getLastLogon();
+        var citizenPlayer = citizen.getPlayer();
+        var sessionPlaytime = citizenPlayer != null && citizenPlayer.isOnline()
+                ? System.currentTimeMillis() - citizen.getLastLogon()
+                : 0;
 
         // var playtimeRecords = UnitedLandsDataManager.instance().getRecentPlaytimeRecords(citizen.getUuid(), 60);
         // // Add a virtual playtime record for the current session

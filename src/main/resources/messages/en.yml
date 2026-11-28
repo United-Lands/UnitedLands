@@ -195,6 +195,7 @@ general-errors:
   settlement-not-found: <error>Settlement {1} not found.</error>
   tag-empty: <error>The tag must contain at least one visible character.</error>
   tag-too-long: <error>The tag can't be longer than {1} characters (formatting codes don't count).</error>
+  invalid-page: <error>The page number must be 1 or higher.</error>
   text-too-long: <error>Your input can't be longer than {1} characters.</error>
   name-taken: <error>The name {1} is already taken.</error>
   wrong-color-format: <error>Wrong color format, must be hex (#000000).</error>
@@ -423,12 +424,13 @@ player:
   merge:
     cannot-merge-foreign-settlement: <error><blue>{1}</blue> belongs to a different country. You can only merge into settlements of your own country.</error>
     cannot-merge-self: <error>You cannot merge a settlement into itself.</error>
+    country-mismatch: <error>Settlements can only merge if they belong to the same country or are both independent.</error>
     confirm: <label>Do you want to merge your settlement into <blue>{1}</blue>? All chunks, citizens and the bank balance of your settlement will be transferred and your settlement will be dissolved. <bold>This cannot be undone!</bold> The mayor of <blue>{1}</blue> still has to accept.</label>
     request: <label><blue>{1}</blue> wants to merge into your settlement. Its chunks, citizens and bank balance will be added to your settlement. Accept?</label>
     target-in-region: <error>Settlements outside of a region can only merge with other settlements outside of a region.</error>
     target-is-npc: <error>This settlement has no mayor and cannot accept a merge.</error>
     target-mayor-offline: <error>The mayor of the target settlement must be online to accept the merge.</error>
-    target-not-adjacent: <error>You can only merge into settlements in your own or a neighbouring region.</error>
+    target-not-adjacent: <error>Settlements can only merge with settlements in the same or a neighbouring region.</error>
     target-not-in-region: <error>Settlements inside a region can only merge with other settlements inside a region.</error>
   money:
     paid-taxes: "<body>You paid {1} taxes to your settlement.</body>"
@@ -465,12 +467,14 @@ player:
       trusted: <success>You have been trusted in {1}.</success>
     addbanish:
       cannot-banish-yourself: <error>You can't add yourself.</error>
+      is-citizen: <error>{1} is a citizen of your settlement. Kick them before banishing them.</error>
       success: <success>Banished {1} to from the town.</success>
       banished: <success>You have been banished from {1}.</success>
     autoclaim:
-      not-in-chunk: <error>The auto-claim command can only be used in an existing settlement chunk.</error>
+      not-in-chunk: <error>Auto-claim can only be switched on while standing in one of your settlement's chunks.</error>
+      stopped: <error>Auto-claim was switched off because you can no longer claim for this settlement here.</error>
       switched-on: <success>Auto-claim toggled <success><b>on</b></success>. Move into unclaimed chunks to claim them for your settlement.</success>
-      switched-off: <success>Auto-claim toggled <red><b>off</b></red>. 
+      switched-off: <success>Auto-claim toggled <red><b>off</b></red>.</success>
     banishlist: '<success>Banished players in {1}: <body>{2}</body></success>'
     banish-notice: "<error>You are banished from this town. If you die, your inventory will be dropped to the ground.</error>"
     banish-punishment: "<red>Because you died in a settlement that has banished you, you will not be given a grave. Your inventory has been dropped to the ground.</red>"

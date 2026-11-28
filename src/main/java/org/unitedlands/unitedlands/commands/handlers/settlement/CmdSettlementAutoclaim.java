@@ -30,36 +30,36 @@ public class CmdSettlementAutoclaim extends SettlementCommandHandler {
     @Override
     public void handleCommand(CommandSender sender, String[] args) {
 
-        if (args.length == 0) {
+        if (args.length != 1 || !(args[0].equalsIgnoreCase("on") || args[0].equalsIgnoreCase("off"))) {
             sendUsage(sender);
-            return ;
+            return;
+        }
+
+        var player = (Player) sender;
+        var cache = PlayerCacheManager.instance().getPlayerCache(player);
+
+        if (args[0].equalsIgnoreCase("off")) {
+            cache.setAutoclaimActive(false);
+            cache.setAutoclaimSettlement(null);
+            United.messenger().send(player, "player.settlement.autoclaim.switched-off");
+            return;
         }
 
         var context = validate(sender, "settlement.claim");
         if (context == null)
             return;
 
-        var player = (Player) sender;
-
         var chunkCoords = CoordinateUtils.locationToChunkCoordinates(player.getLocation());
 
         var existingChunk = UnitedLandsDataManager.instance().getSettlementChunk(chunkCoords);
-        if (existingChunk == null) {
+        if (existingChunk == null || !context.settlement().equals(existingChunk.getSettlement())) {
             United.messenger().send(player, "player.settlement.autoclaim.not-in-chunk");
             return;
         }
 
-        var cache = PlayerCacheManager.instance().getPlayerCache(player);
-
-        if (args[0].equalsIgnoreCase("on")) {
-            cache.setAutoclaimActive(true);
-            cache.setAutoclaimSettlement(context.settlement());
-            United.messenger().send(player, "player.settlement.autoclaim.switched-on");
-        } else {
-            cache.setAutoclaimActive(false);
-            cache.setAutoclaimSettlement(null);
-            United.messenger().send(player, "player.settlement.autoclaim.switched-off");
-        }
+        cache.setAutoclaimActive(true);
+        cache.setAutoclaimSettlement(context.settlement());
+        United.messenger().send(player, "player.settlement.autoclaim.switched-on");
 
     }
 

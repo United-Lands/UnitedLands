@@ -8,6 +8,7 @@ import org.unitedlands.annotations.UnitedSubCommand;
 import org.unitedlands.unitedlands.UnitedLands;
 import org.unitedlands.unitedlands.classes.commandhandlers.CountryCommandHandler;
 import org.unitedlands.unitedlands.managers.IntegrationManager;
+import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.unitedlands.utils.IconUtils;
 import org.unitedlands.unitedlands.utils.IconUtils.IconException;
 import org.unitedlands.utils.United;
@@ -61,6 +62,8 @@ public class CmdCountrySetIcon extends CountryCommandHandler {
                 IconUtils.downloadAndSave(uri, fileName);
 
                 Bukkit.getScheduler().runTask(UnitedLands.instance(), () -> {
+                    if (UnitedLandsDataManager.instance().getCountry(context.country().getUuid()) != context.country())
+                        return;
                     IntegrationManager.instance().getMapRenderer().registerIcon(context.country().getUuid().toString(), fileName);
 
                     context.country().setIconPosition(context.country().getSpawn());

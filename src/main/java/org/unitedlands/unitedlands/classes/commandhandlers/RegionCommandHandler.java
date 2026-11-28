@@ -42,8 +42,10 @@ public class RegionCommandHandler implements UnitedCommandExecutor{
             return null;
 
         var playerCache = PlayerCacheManager.instance().getPlayerCache(player);
-        if (playerCache.getCachedRegion() == null)
+        if (playerCache.getCachedRegion() == null) {
+            United.messenger().send(player, "player.region.info.not-in-region");
             return null;
+        }
 
         var region = playerCache.getCachedRegion();
         if (!region.hasCountry() || !region.getCountry().equals(citizen.getCountry())) {

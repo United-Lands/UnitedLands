@@ -37,6 +37,7 @@ settlement:
     - settlement.removetrust
     - settlement.addbanish
     - settlement.removebanish
+    - settlement.merge
   co-mayor:
     - settlement.claim
     - settlement.manage.perms
@@ -48,6 +49,7 @@ settlement:
     - settlement.plot.evict
     - settlement.plot.trust
     - settlement.plot.permissions
+    - settlement.plot.toggle
     - settlement.withdraw
     - settlement.bankhistory
   treasurer:
@@ -76,6 +78,7 @@ country:
     - country.setspawn
     - country.settag
     - country.setboard
+    - country.seticon
     - country.settaxes
     - country.claim
     - country.unclaim

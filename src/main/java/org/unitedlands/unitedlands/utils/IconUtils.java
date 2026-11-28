@@ -43,7 +43,7 @@ public class IconUtils {
         } catch (Exception e) {
             throw new IconException(United.messenger().get("player.country.seticon.invalid-url"));
         }
-        checkUri(uri);
+        checkUriSyntax(uri);
         return uri;
     }
 
@@ -94,23 +94,54 @@ public class IconUtils {
     }
 
     private static void checkUri(URI uri) throws IconException {
+        checkUriSyntax(uri);
+        try {
+            for (InetAddress addr : InetAddress.getAllByName(uri.getHost())) {
+                if (isForbiddenAddress(addr)) {
+                    throw new IconException(United.messenger().get("player.country.seticon.local-not-allowed"));
+                }
+            }
+        } catch (IOException e) {
+            throw new IconException(United.messenger().get("player.country.seticon.unresolvable-host", uri.getHost()));
+        }
+    }
+
+    private static boolean isForbiddenAddress(InetAddress addr) {
+        if (addr.isAnyLocalAddress() || addr.isLoopbackAddress()
+                || addr.isSiteLocalAddress() || addr.isLinkLocalAddress()
+                || addr.isMulticastAddress())
+            return true;
+        byte[] bytes = addr.getAddress();
+        if (bytes.length == 4) {
+            int first = bytes[0] & 0xFF;
+            int second = bytes[1] & 0xFF;
+            return first == 0 || (first == 100 && second >= 64 && second <= 127) || first >= 240;
+        }
+        if (bytes.length == 16) {
+            if ((bytes[0] & 0xFE) == 0xFC)
+                return true;
+            boolean mapped = true;
+            for (int i = 0; i < 10; i++)
+                if (bytes[i] != 0)
+                    mapped = false;
+            if (mapped && (bytes[10] & 0xFF) == 0xFF && (bytes[11] & 0xFF) == 0xFF) {
+                try {
+                    return isForbiddenAddress(InetAddress.getByAddress(Arrays.copyOfRange(bytes, 12, 16)));
+                } catch (IOException e) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    private static void checkUriSyntax(URI uri) throws IconException {
         String scheme = uri.getScheme();
         if (scheme == null || !(scheme.equalsIgnoreCase("http") || scheme.equalsIgnoreCase("https"))) {
             throw new IconException(United.messenger().get("player.country.seticon.only-http"));
         }
         if (uri.getHost() == null) {
             throw new IconException(United.messenger().get("player.country.seticon.no-host"));
-        }
-        try {
-            for (InetAddress addr : InetAddress.getAllByName(uri.getHost())) {
-                if (addr.isAnyLocalAddress() || addr.isLoopbackAddress()
-                        || addr.isSiteLocalAddress() || addr.isLinkLocalAddress()
-                        || addr.isMulticastAddress()) {
-                    throw new IconException(United.messenger().get("player.country.seticon.local-not-allowed"));
-                }
-            }
-        } catch (IOException e) {
-            throw new IconException(United.messenger().get("player.country.seticon.unresolvable-host", uri.getHost()));
         }
     }
 

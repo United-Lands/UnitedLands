@@ -3,7 +3,6 @@ package org.unitedlands.unitedlands.commands.handlers.settlement;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.unitedlands.annotations.UnitedSubCommand;
@@ -13,6 +12,7 @@ import org.unitedlands.unitedlands.classes.events.settlement.SettlementPlayerLea
 import org.unitedlands.unitedlands.managers.ChatChannelManager;
 import org.unitedlands.unitedlands.managers.PlayerCacheManager;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
+import org.unitedlands.unitedlands.utils.ColorUtils;
 import org.unitedlands.utils.United;
 
 @UnitedSubCommand(parent = CmdSettlement.class, name = "kick", description = "Kicks a player from the settlement", usage = "/settlement kick <player>", playerOnly = true)
@@ -45,20 +45,17 @@ public class CmdSettlementKick extends SettlementCommandHandler {
         if (context == null)
             return;
 
-        var targetPlayer = Bukkit.getPlayerExact(args[0]);
-        if (targetPlayer == null) {
-            United.messenger().send(context.player(), "general-errors.player-not-found", args[0]);
+        var targetCitizen = UnitedLandsDataManager.instance().getCitizen(args[0]);
+        if (targetCitizen == null) {
+            United.messenger().send(context.player(), "general-errors.citizen-not-found", ColorUtils.escapeMiniMessage(args[0]));
             return;
         }
+        var targetPlayer = targetCitizen.getPlayer();
 
-        if (context.player().equals(targetPlayer)) {
+        if (context.citizen().equals(targetCitizen)) {
             United.messenger().send(context.player(), "player.settlement.kick.cannot-kick-yourself");
             return;
         }
-
-        var targetCitizen = getCitizen(targetPlayer);
-        if (targetCitizen == null)
-            return;
 
         if (!context.settlement().getCitizens().contains(targetCitizen)) {
             United.messenger().send(context.player(), "player.settlement.kick.not-in-settlement");
@@ -87,17 +84,18 @@ public class CmdSettlementKick extends SettlementCommandHandler {
         UnitedLandsDataManager.instance().removeRegionAdministrations(targetCitizen);
         PlayerCacheManager.instance().refreshMembershipsForSettlement(context.settlement());
 
-        (new SettlementPlayerLeaveEvent(context.settlement(), targetPlayer)).callEvent();
+        if (targetPlayer != null && targetPlayer.isOnline())
+            (new SettlementPlayerLeaveEvent(context.settlement(), targetPlayer)).callEvent();
 
         if (ChatChannelManager.instance().isInChannel(targetCitizen.getPlayer(), "SETTLEMENT")) {
             ChatChannelManager.instance().switchChannel(targetCitizen.getPlayer(), "GLOBAL", null);
         }
 
-        if (targetPlayer.isOnline()) {
+        if (targetPlayer != null && targetPlayer.isOnline()) {
             United.messenger().send(targetPlayer, "player.settlement.kick.kicked", context.settlement().getCleanName());
         }
 
-        United.messenger().send(context.player(), "player.settlement.kick.success", targetPlayer.getName());
+        United.messenger().send(context.player(), "player.settlement.kick.success", targetCitizen.getName());
     }
 
 }

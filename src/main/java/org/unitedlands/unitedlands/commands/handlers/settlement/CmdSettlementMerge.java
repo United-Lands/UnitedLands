@@ -6,7 +6,6 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.unitedlands.annotations.UnitedSubCommand;
 import org.unitedlands.unitedlands.classes.Confirmation;
-import org.unitedlands.unitedlands.classes.Settlement;
 import org.unitedlands.unitedlands.classes.commandhandlers.SettlementCommandHandler;
 
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
@@ -48,7 +47,7 @@ public class CmdSettlementMerge extends SettlementCommandHandler {
             return;
         }
 
-        if (!checkMerge(context, targetSettlement))
+        if (!checkMerge(context.player(), context.settlement(), targetSettlement))
             return;
 
         var targetMayorPlayer = targetSettlement.getMayor().getPlayer();
@@ -60,8 +59,7 @@ public class CmdSettlementMerge extends SettlementCommandHandler {
         Confirmation confirmation = new Confirmation("merge-settlement");
         confirmation.setValidator(() -> {
             if (revalidate(context, "settlement.merge")
-                    && UnitedLandsDataManager.instance().getSettlement(targetSettlement.getUuid()) == targetSettlement
-                    && checkMerge(context, targetSettlement)
+                    && checkMerge(context.player(), context.settlement(), targetSettlement)
                     && targetSettlement.getMayor().getUuid().equals(targetMayorPlayer.getUniqueId()))
                 return true;
             United.messenger().send(targetMayorPlayer, "confirmation.conditions-changed");
@@ -79,34 +77,5 @@ public class CmdSettlementMerge extends SettlementCommandHandler {
                 .setReceiver(targetMayorPlayer)
                 .send();
 
-    }
-
-    private boolean checkMerge(SettlementCommandHandlerContext context, Settlement targetSettlement) {
-
-        var player = context.player();
-
-        if (targetSettlement.isCapital()) {
-            United.messenger().send(player, "player.settlement.merge.is-capital", targetSettlement.getCleanName());
-            return false;
-        }
-
-        if (targetSettlement.getMayor() == null) {
-            United.messenger().send(player, "player.settlement.merge.target-is-npc", targetSettlement.getCleanName());
-            return false;
-        }
-
-        if (context.settlement().hasCountry()) {
-            if (!context.settlement().getCountry().equals(targetSettlement.getCountry())) {
-                United.messenger().send(player, "player.settlement.merge.target-not-in-country", targetSettlement.getCleanName());
-                return false;
-            }
-        } else {
-            if (targetSettlement.hasCountry()) {
-                United.messenger().send(player, "player.settlement.merge.target-has-country", targetSettlement.getCleanName());
-                return false;
-            }
-        }
-
-        return true;
     }
 }

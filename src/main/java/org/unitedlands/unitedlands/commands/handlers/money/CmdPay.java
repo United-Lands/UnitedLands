@@ -9,7 +9,9 @@ import org.bukkit.entity.Player;
 import org.unitedlands.annotations.UnitedCommand;
 import org.unitedlands.registrars.command.UnitedCommandExecutor;
 import org.unitedlands.unitedlands.classes.BankRecordTransactionType;
+import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.unitedlands.managers.UnitedLandsEconomyManager;
+import org.unitedlands.unitedlands.utils.ColorUtils;
 import org.unitedlands.utils.United;
 
 @UnitedCommand (
@@ -39,9 +41,9 @@ public class CmdPay implements UnitedCommandExecutor {
 
         var player = (Player) sender;
 
-        var targetPlayer = Bukkit.getOfflinePlayer(args[0]);
-        if (targetPlayer.getLastLogin() == 0) {
-            United.messenger().send(player, "general-errors.player-not-found", args[0]);
+        var targetCitizen = UnitedLandsDataManager.instance().getCitizen(args[0]);
+        if (targetCitizen == null) {
+            United.messenger().send(player, "general-errors.player-not-found", ColorUtils.escapeMiniMessage(args[0]));
             return;
         }
 
@@ -63,12 +65,13 @@ public class CmdPay implements UnitedCommandExecutor {
             return;
         }
 
-        UnitedLandsEconomyManager.instance().withdraw(player.getUniqueId(), amount, BankRecordTransactionType.TRANSFER, "Payment to " + targetPlayer.getName());
-        UnitedLandsEconomyManager.instance().deposit(targetPlayer.getUniqueId(), amount, BankRecordTransactionType.TRANSFER, "Payment from " + player.getName());
+        UnitedLandsEconomyManager.instance().withdraw(player.getUniqueId(), amount, BankRecordTransactionType.TRANSFER, "Payment to " + targetCitizen.getName());
+        UnitedLandsEconomyManager.instance().deposit(targetCitizen.getUuid(), amount, BankRecordTransactionType.TRANSFER, "Payment from " + player.getName());
 
-        United.messenger().send(player, "player.money.pay.success", UnitedLandsEconomyManager.instance().format(amount), targetPlayer.getName());
-        if (targetPlayer.isOnline()) {
-            United.messenger().send(player, "player.money.pay.received", UnitedLandsEconomyManager.instance().format(amount), player.getName());
+        United.messenger().send(player, "player.money.pay.success", UnitedLandsEconomyManager.instance().format(amount), targetCitizen.getName());
+        var targetPlayer = targetCitizen.getPlayer();
+        if (targetPlayer != null && targetPlayer.isOnline()) {
+            United.messenger().send(targetPlayer, "player.money.pay.received", UnitedLandsEconomyManager.instance().format(amount), player.getName());
         }
 
     }

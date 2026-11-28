@@ -1,6 +1,8 @@
 package org.unitedlands.unitedlands.classes.commandhandlers;
 
 import java.util.List;
+import java.util.Objects;
+
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.unitedlands.registrars.command.UnitedCommandExecutor;
@@ -9,6 +11,7 @@ import org.unitedlands.unitedlands.classes.Settlement;
 import org.unitedlands.unitedlands.classes.configs.UnitedLandsConfig;
 import org.unitedlands.unitedlands.managers.PermissionManager;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
+import org.unitedlands.unitedlands.utils.PolygonUtils;
 import org.unitedlands.utils.United;
 
 public class SettlementCommandHandler implements UnitedCommandExecutor {
@@ -28,6 +31,10 @@ public class SettlementCommandHandler implements UnitedCommandExecutor {
     }
 
     protected SettlementCommandHandlerContext validate(CommandSender sender, String permission) {
+        return validate(sender, permission, false);
+    }
+
+    protected SettlementCommandHandlerContext validate(CommandSender sender, String permission, boolean allowBankrupt) {
 
         var player = (Player) sender;
         
@@ -43,7 +50,7 @@ public class SettlementCommandHandler implements UnitedCommandExecutor {
         if (settlement == null)
             return null;
 
-        if (settlement.isBankrupt()) {
+        if (!allowBankrupt && settlement.isBankrupt()) {
             United.messenger().send(player, "general-errors.settlement-bankrupt");
             return null;
         }
@@ -56,6 +63,10 @@ public class SettlementCommandHandler implements UnitedCommandExecutor {
     }
 
     protected boolean revalidate(SettlementCommandHandlerContext context, String permission) {
+        return revalidate(context, permission, false);
+    }
+
+    protected boolean revalidate(SettlementCommandHandlerContext context, String permission, boolean allowBankrupt) {
 
         var settlement = context.settlement();
         if (UnitedLandsDataManager.instance().getSettlement(settlement.getUuid()) != settlement
@@ -64,7 +75,7 @@ public class SettlementCommandHandler implements UnitedCommandExecutor {
             return false;
         }
 
-        if (settlement.isBankrupt()) {
+        if (!allowBankrupt && settlement.isBankrupt()) {
             United.messenger().send(context.player(), "general-errors.settlement-bankrupt");
             return false;
         }
@@ -90,6 +101,62 @@ public class SettlementCommandHandler implements UnitedCommandExecutor {
             return null;
         }
         return citizen.getSettlement();
+    }
+
+    protected boolean checkMerge(Player player, Settlement prevailing, Settlement merging) {
+
+        var dataManager = UnitedLandsDataManager.instance();
+        if (dataManager.getSettlement(prevailing.getUuid()) != prevailing) {
+            United.messenger().send(player, "general-errors.settlement-not-found", prevailing.getName());
+            return false;
+        }
+        if (dataManager.getSettlement(merging.getUuid()) != merging) {
+            United.messenger().send(player, "general-errors.settlement-not-found", merging.getName());
+            return false;
+        }
+
+        if (prevailing.equals(merging)) {
+            United.messenger().send(player, "player.merge.cannot-merge-self");
+            return false;
+        }
+
+        if (merging.isCapital()) {
+            United.messenger().send(player, "player.settlement.merge.is-capital", merging.getCleanName());
+            return false;
+        }
+
+        if (prevailing.getMayor() == null || merging.getMayor() == null) {
+            United.messenger().send(player, "player.merge.target-is-npc");
+            return false;
+        }
+
+        if (merging.hasRegion()) {
+            if (prevailing.hasRegion()) {
+                // Check same region and region adjecency
+                if (!prevailing.getRegion().equals(merging.getRegion())) {
+                    if (!PolygonUtils.sharesVertex(prevailing.getRegion().getPolygon(), merging.getRegion().getPolygon())) {
+                        United.messenger().send(player, "player.merge.target-not-adjacent");
+                        return false;
+                    }
+                }
+            } else {
+                // A region settlement can't merge witha regionless settlement
+                United.messenger().send(player, "player.merge.target-not-in-region");
+                return false;
+            }
+        } else {
+            if (prevailing.hasRegion()) {
+                United.messenger().send(player, "player.merge.target-in-region");
+                return false;
+            }
+        }
+
+        if (!Objects.equals(prevailing.getCountryUuid(), merging.getCountryUuid())) {
+            United.messenger().send(player, "player.merge.country-mismatch");
+            return false;
+        }
+
+        return true;
     }
 
     protected boolean hasPermission(String permission, Citizen citizen) {

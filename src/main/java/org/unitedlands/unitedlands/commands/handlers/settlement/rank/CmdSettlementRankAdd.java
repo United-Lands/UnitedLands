@@ -3,7 +3,6 @@ package org.unitedlands.unitedlands.commands.handlers.settlement.rank;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.unitedlands.annotations.UnitedSubCommand;
@@ -12,6 +11,8 @@ import org.unitedlands.unitedlands.classes.Confirmation;
 import org.unitedlands.unitedlands.classes.commandhandlers.SettlementCommandHandler;
 
 import org.unitedlands.unitedlands.managers.PermissionManager;
+import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
+import org.unitedlands.unitedlands.utils.ColorUtils;
 import org.unitedlands.utils.United;
 
 @UnitedSubCommand(
@@ -58,15 +59,12 @@ public class CmdSettlementRankAdd extends SettlementCommandHandler {
         if (context == null)
             return;
 
-        var targetPlayer = Bukkit.getPlayer(args[0]);
-        if (targetPlayer == null) {
-            United.messenger().send(context.player(), "general-errors.player-not-found", args[0]);
+        var targetCitizen = UnitedLandsDataManager.instance().getCitizen(args[0]);
+        if (targetCitizen == null) {
+            United.messenger().send(context.player(), "general-errors.citizen-not-found", ColorUtils.escapeMiniMessage(args[0]));
             return;
         }
-
-        var targetCitizen = getCitizen(targetPlayer);
-        if (targetCitizen == null)
-            return;
+        var targetPlayer = targetCitizen.getPlayer();
 
         if (!context.settlement().equals(targetCitizen.getSettlement())) {
             United.messenger().send(context.player(), "player.settlement.not-in-settlement", args[0]);
@@ -117,7 +115,7 @@ public class CmdSettlementRankAdd extends SettlementCommandHandler {
                 if (currentMayorPlayer != null && currentMayorPlayer.isOnline()) {
                     United.messenger().send(currentMayorPlayer, "player.settlement.removerank.lost", "mayor");
                 }
-                if (targetPlayer.isOnline()) {
+                if (targetPlayer != null && targetPlayer.isOnline()) {
                     United.messenger().send(targetPlayer, "player.settlement.addrank.rank-received", "mayor");
                 }
 
@@ -139,7 +137,7 @@ public class CmdSettlementRankAdd extends SettlementCommandHandler {
             targetCitizen.addSettlementRank(args[1]);
             targetCitizen.save();
 
-            if (targetPlayer.isOnline()) {
+            if (targetPlayer != null && targetPlayer.isOnline()) {
                 United.messenger().send(targetPlayer, "player.settlement.addrank.rank-received", args[1]);
             }
 

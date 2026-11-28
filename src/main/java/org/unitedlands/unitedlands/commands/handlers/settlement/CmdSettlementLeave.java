@@ -28,7 +28,7 @@ public class CmdSettlementLeave extends SettlementCommandHandler {
     @Override
     public void handleCommand(CommandSender sender, String[] args) {
 
-        var context = validate(sender, null);
+        var context = validate(sender, null, true);
         if (context == null)
             return;
 
@@ -36,7 +36,7 @@ public class CmdSettlementLeave extends SettlementCommandHandler {
             return;
 
         Confirmation leave = new Confirmation("settlement-leave");
-        leave.setValidator(() -> revalidate(context, null) && checkLeave(context));
+        leave.setValidator(() -> revalidate(context, null, true) && checkLeave(context));
         leave.setRunnable(() -> {
 
             context.settlement().removeCitizen(context.citizen());

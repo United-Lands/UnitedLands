@@ -9,6 +9,8 @@ import org.bukkit.entity.Player;
 import org.unitedlands.annotations.UnitedSubCommand;
 import org.unitedlands.unitedlands.classes.commandhandlers.SettlementCommandHandler;
 import org.unitedlands.unitedlands.managers.PlayerCacheManager;
+import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
+import org.unitedlands.unitedlands.utils.ColorUtils;
 import org.unitedlands.utils.United;
 
 @UnitedSubCommand(
@@ -40,31 +42,28 @@ public class CmdSettlementTrustAdd extends SettlementCommandHandler {
         if (context == null)
             return;
 
-        var targetPlayer = Bukkit.getPlayerExact(args[0]);
-        if (targetPlayer == null) {
-            United.messenger().send(context.player(), "general-errors.player-not-found", args[0]);
+        var targetCitizen = UnitedLandsDataManager.instance().getCitizen(args[0]);
+        if (targetCitizen == null) {
+            United.messenger().send(context.player(), "general-errors.citizen-not-found", ColorUtils.escapeMiniMessage(args[0]));
             return;
         }
+        var targetPlayer = targetCitizen.getPlayer();
 
-        if (context.player().equals(targetPlayer)) {
+        if (context.citizen().equals(targetCitizen)) {
             United.messenger().send(context.player(), "player.settlement.addtrust.cannot-trust-yourself");
             return;
         }
-
-        var targetCitizen = getCitizen(targetPlayer);
-        if (targetCitizen == null)
-            return;
 
         context.settlement().addTrusted(targetCitizen);
         context.settlement().save();
 
         PlayerCacheManager.instance().refreshMembershipsForSettlement(context.settlement());
 
-        if (targetPlayer.isOnline()) {
+        if (targetPlayer != null && targetPlayer.isOnline()) {
             United.messenger().send(targetPlayer, "player.settlement.addtrust.trusted", context.settlement().getCleanName());
         }
 
-        United.messenger().send(context.player(), "player.settlement.addtrust.success", targetPlayer.getName());
+        United.messenger().send(context.player(), "player.settlement.addtrust.success", targetCitizen.getName());
     }
 
 }

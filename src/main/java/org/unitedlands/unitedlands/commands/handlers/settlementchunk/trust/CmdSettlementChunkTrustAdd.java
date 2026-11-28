@@ -9,6 +9,8 @@ import org.bukkit.entity.Player;
 import org.unitedlands.annotations.UnitedSubCommand;
 import org.unitedlands.unitedlands.classes.commandhandlers.SettlementChunkCommandHandler;
 import org.unitedlands.unitedlands.managers.PlayerCacheManager;
+import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
+import org.unitedlands.unitedlands.utils.ColorUtils;
 import org.unitedlands.utils.United;
 
 @UnitedSubCommand(
@@ -44,23 +46,20 @@ public class CmdSettlementChunkTrustAdd extends SettlementChunkCommandHandler {
         if (!(isOwner(chunk, context.citizen()) || hasPermission("settlement.plot.trust", context.citizen(), chunk)))
             return;
 
-        var targetPlayer = Bukkit.getPlayerExact(args[0]);
-        if (targetPlayer == null) {
-            United.messenger().send(context.player(), "general-errors.player-not-found", args[0]);
+        var targetCitizen = UnitedLandsDataManager.instance().getCitizen(args[0]);
+        if (targetCitizen == null) {
+            United.messenger().send(context.player(), "general-errors.citizen-not-found", ColorUtils.escapeMiniMessage(args[0]));
             return;
         }
+        var targetPlayer = targetCitizen.getPlayer();
 
-        if (context.player().equals(targetPlayer)) {
+        if (context.citizen().equals(targetCitizen)) {
             United.messenger().send(context.player(), "player.settlementchunk.trust.cannot-trust-yourself");
             return;
         }
 
-        var targetCitizen = getCitizen(targetPlayer);
-        if (targetCitizen == null)
-            return;
-
         if (chunk.getTrustList().contains(targetCitizen)) {
-            United.messenger().send(context.player(), "player.settlementchunk.trust.already-trusted", targetPlayer.getName());
+            United.messenger().send(context.player(), "player.settlementchunk.trust.already-trusted", targetCitizen.getName());
             return;
         }
 
@@ -69,10 +68,11 @@ public class CmdSettlementChunkTrustAdd extends SettlementChunkCommandHandler {
 
         PlayerCacheManager.instance().refreshMembershipsForSettlementChunk(chunk);
 
-        United.messenger().send(targetPlayer, "player.settlementchunk.trust.trusted",
-                chunk.getCoordinates().toCleanString(), chunk.getSettlement().getCleanName());
+        if (targetPlayer != null && targetPlayer.isOnline())
+            United.messenger().send(targetPlayer, "player.settlementchunk.trust.trusted",
+                    chunk.getCoordinates().toCleanString(), chunk.getSettlement().getCleanName());
 
-        United.messenger().send(context.player(), "player.settlementchunk.trust.add-success", targetPlayer.getName());
+        United.messenger().send(context.player(), "player.settlementchunk.trust.add-success", targetCitizen.getName());
     }
 
 }

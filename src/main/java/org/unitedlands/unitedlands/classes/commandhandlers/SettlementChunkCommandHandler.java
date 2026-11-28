@@ -77,6 +77,10 @@ public class SettlementChunkCommandHandler implements UnitedCommandExecutor {
             United.messenger().send((Player) citizen.getPlayer(), "general-errors.no-claim-permission");
             return false;
         }
+        if (settlementChunk.getSettlement().isBankrupt()) {
+            United.messenger().send((Player) citizen.getPlayer(), "general-errors.settlement-bankrupt");
+            return false;
+        }
         if (!PermissionManager.instance().hasRankPermission(permission, citizen)) {
             United.messenger().send((Player) citizen.getPlayer(), "general-errors.no-settlement-permission", permission);
             return false;

@@ -32,6 +32,7 @@ import org.unitedlands.unitedlands.managers.UnitedLandsEconomyManager;
 import org.unitedlands.unitedlands.managers.ChatChannelManager;
 import org.unitedlands.unitedlands.managers.ConfirmationManager;
 import org.unitedlands.unitedlands.managers.FlightManager;
+import org.unitedlands.unitedlands.managers.PermissionManager;
 import org.unitedlands.unitedlands.managers.PlayerCacheManager;
 import org.unitedlands.unitedlands.utils.CoordinateUtils;
 import org.unitedlands.utils.United;
@@ -145,7 +146,21 @@ public class BukkitPlayerMovementListener implements Listener {
             // Check if the player is autoclaiming
 
             if (playerCache.isAutoclaimActive()) {
-                playerCache.getAutoclaimSettlement().tryClaimChunk(player, to);
+                var autoclaimSettlement = playerCache.getAutoclaimSettlement();
+                var citizen = UnitedLandsDataManager.instance().getCitizen(player);
+                if (autoclaimSettlement == null
+                        || UnitedLandsDataManager.instance().getSettlement(autoclaimSettlement.getUuid()) != autoclaimSettlement
+                        || citizen == null
+                        || !autoclaimSettlement.equals(citizen.getSettlement())
+                        || autoclaimSettlement.isBankrupt()
+                        || !PermissionManager.instance().hasRankPermission("settlement.claim", citizen)
+                        || !UnitedLandsConfig.get().general().worlds().contains(to.getWorld().getName())) {
+                    playerCache.setAutoclaimActive(false);
+                    playerCache.setAutoclaimSettlement(null);
+                    United.messenger().send(player, "player.settlement.autoclaim.stopped");
+                } else {
+                    autoclaimSettlement.tryClaimChunk(player, to);
+                }
             }
             
             // Settlement handling

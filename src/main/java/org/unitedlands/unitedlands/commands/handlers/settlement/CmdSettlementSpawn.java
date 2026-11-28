@@ -84,9 +84,15 @@ public class CmdSettlementSpawn extends SettlementCommandHandler {
                     // United.messenger().sendRaw(sender, (maxExecutions - counter + 1) + "...");
                     // }
 
+                    if (!player.isOnline()) {
+                        this.cancel();
+                        return;
+                    }
+
                     if (!player.getLocation().getBlock().getLocation().equals(startBlock)) {
                         United.messenger().send(sender, "player.settlement.spawn.tp-cancel");
                         this.cancel();
+                        return;
                     }
 
                     if (counter > maxExecutions) {

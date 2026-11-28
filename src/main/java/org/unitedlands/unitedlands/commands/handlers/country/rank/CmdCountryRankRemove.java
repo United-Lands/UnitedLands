@@ -3,7 +3,6 @@ package org.unitedlands.unitedlands.commands.handlers.country.rank;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.unitedlands.annotations.UnitedSubCommand;
@@ -12,6 +11,7 @@ import org.unitedlands.unitedlands.classes.commandhandlers.CountryCommandHandler
 
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.unitedlands.managers.PermissionManager;
+import org.unitedlands.unitedlands.utils.ColorUtils;
 import org.unitedlands.utils.United;
 
 @UnitedSubCommand(
@@ -38,10 +38,7 @@ public class CmdCountryRankRemove extends CountryCommandHandler {
             case 1:
                 return country.getCitizens().stream().map(Citizen::getName).collect(Collectors.toList());
             case 2:
-                var targetPlayer = Bukkit.getPlayer(args[0]);
-                if (targetPlayer == null)
-                    return null;
-                var targetCitizen = UnitedLandsDataManager.instance().getCitizen(targetPlayer);
+                var targetCitizen = UnitedLandsDataManager.instance().getCitizen(args[0]);
                 if (targetCitizen == null)
                     return null;
                 return targetCitizen.getCountryRanks().stream().collect(Collectors.toList());
@@ -63,15 +60,12 @@ public class CmdCountryRankRemove extends CountryCommandHandler {
         if (context == null)
             return;
 
-        var targetPlayer = Bukkit.getPlayer(args[0]);
-        if (targetPlayer == null) {
-            United.messenger().send(context.player(), "general-errors.player-not-found", args[0]);
+        var targetCitizen = UnitedLandsDataManager.instance().getCitizen(args[0]);
+        if (targetCitizen == null) {
+            United.messenger().send(context.player(), "general-errors.citizen-not-found", ColorUtils.escapeMiniMessage(args[0]));
             return;
         }
-
-        var targetCitizen = getCitizen(targetPlayer);
-        if (targetCitizen == null)
-            return;
+        var targetPlayer = targetCitizen.getPlayer();
 
         if (!context.country().equals(targetCitizen.getCountry())) {
             United.messenger().send(context.player(), "player.country.addrank.target-player-not-in-country", targetCitizen.getName(), context.country().getName());
@@ -104,7 +98,7 @@ public class CmdCountryRankRemove extends CountryCommandHandler {
             targetCitizen.removeCountryRank(args[1]);
             targetCitizen.save();
             
-            if (targetPlayer.isOnline()) {
+            if (targetPlayer != null && targetPlayer.isOnline()) {
                 United.messenger().send(targetPlayer, "player.country.removerank.rank-lost", args[1]);
             }
 
