@@ -6,6 +6,8 @@ import java.util.Map;
 import java.util.Set;
 
 import org.bukkit.Bukkit;
+import org.bukkit.GameMode;
+import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.entity.EntityDamageEvent;
@@ -13,8 +15,8 @@ import org.bukkit.event.entity.EntityDamageEvent.DamageCause;
 import org.bukkit.scheduler.BukkitTask;
 import org.unitedlands.annotations.UnitedListener;
 import org.unitedlands.unitedlands.UnitedLands;
-import org.unitedlands.unitedlands.classes.PlayerCache;
 import org.unitedlands.unitedlands.classes.configs.UnitedLandsConfig;
+import org.unitedlands.unitedlands.utils.CoordinateUtils;
 import org.unitedlands.utils.United;
 
 @UnitedListener
@@ -30,6 +32,28 @@ public class FlightManager {
 
     public FlightManager() {
         instance = this;
+        startFlightCheckTask();
+    }
+
+    private void startFlightCheckTask() {
+        long interval = Math.max(1, UnitedLandsConfig.get().general().flight().checkInterval()) * 20L;
+        Bukkit.getScheduler().runTaskTimer(UnitedLands.instance(), this::checkFlyingPlayers, interval, interval);
+    }
+
+    private void checkFlyingPlayers() {
+        if (!UnitedLandsConfig.get().general().flight().enabled())
+            return;
+        for (var player : Bukkit.getOnlinePlayers()) {
+            if (!player.getAllowFlight())
+                continue;
+            if (!isAllowedToFly(player, player.getLocation()))
+                removeFlight(player);
+        }
+    }
+
+    private boolean isFlightManaged(Player player) {
+        var gameMode = player.getGameMode();
+        return gameMode == GameMode.SURVIVAL || gameMode == GameMode.ADVENTURE;
     }
 
     public void activateFlight(Player player) {
@@ -39,14 +63,14 @@ public class FlightManager {
         }
     }
 
-    public boolean isAllowedToFly(Player player, PlayerCache cache) {
+    public boolean isAllowedToFly(Player player, Location location) {
 
         if (PermissionManager.instance().hasGlobalOverrides(player)) {
             return true;
         }
 
         // See is player is in UL-managed world
-        if (!UnitedLandsConfig.get().general().worlds().contains(player.getLocation().getWorld().getName())) {
+        if (!UnitedLandsConfig.get().general().worlds().contains(location.getWorld().getName())) {
             // Return check for dimension override
             return PermissionManager.instance().hasAnyPermission(player,
                     UnitedLandsConfig.get().general().flight().dimensionOverridePermissions());
@@ -59,7 +83,10 @@ public class FlightManager {
         }
 
         // Check if player is in town or wilderness
-        if (cache.getCachedSettlement() != null) {
+        var settlementChunk = UnitedLandsDataManager.instance()
+                .getSettlementChunk(CoordinateUtils.locationToChunkCoordinates(location));
+        if (settlementChunk != null) {
+            var settlement = settlementChunk.getSettlement();
 
             // Player might be a moderator with overrides
             if (PermissionManager.instance().hasAnyPermission(player,
@@ -67,10 +94,10 @@ public class FlightManager {
                 return true;
 
             // Check if player is citizen or has trust
-            if (cache.getCachedSettlement().hasCitizen(player)) {
+            if (settlement.hasCitizen(player)) {
                 return true;
             }
-            if (cache.getCachedSettlement().hasTrusted(player)) {
+            if (settlement.hasTrusted(player)) {
                 return true;
             }
         }
@@ -80,7 +107,10 @@ public class FlightManager {
                 UnitedLandsConfig.get().general().flight().wildernessOverridePermissions());
     }
 
-    public void removeFlight(Player player, PlayerCache cache) {
+    public void removeFlight(Player player) {
+
+        if (!isFlightManaged(player))
+            return;
 
         // Player already not allowed to fly
         if (!player.getAllowFlight() && !player.isFlying())
@@ -93,7 +123,7 @@ public class FlightManager {
         if (player.isFlying()) {
             // Remove flight 5 seconds after leaving allowed flight zone
             var removalTask = Bukkit.getScheduler().runTaskLater(UnitedLands.instance(), () -> {
-                deactivateFlight(player, cache);
+                deactivateFlight(player);
             }, 5 * 20L);
             removalTasks.put(player, removalTask);
             United.messenger().send(player, "player.flight.removing");
@@ -102,12 +132,15 @@ public class FlightManager {
         }
     }
 
-    public void deactivateFlight(Player player, PlayerCache cache) {
+    public void deactivateFlight(Player player) {
 
         removalTasks.remove(player);
 
+        if (!player.isOnline() || !isFlightManaged(player))
+            return;
+
         // Player may have returned to an allowed flight zone
-        if (isAllowedToFly(player, cache))
+        if (isAllowedToFly(player, player.getLocation()))
             return;
 
         if (player.getAllowFlight()) {

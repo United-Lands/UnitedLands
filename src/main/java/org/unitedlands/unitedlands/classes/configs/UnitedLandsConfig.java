@@ -93,6 +93,7 @@ public interface UnitedLandsConfig extends UnitedConfigHandler {
 
     record FlightSettings(
             @UnitedSetting(key = "enabled", def = "false")          boolean         enabled,
+            @UnitedSetting(key = "check-interval", def = "2")       int             checkInterval,
             @UnitedSetting(key = "permissions")                     List<String>    permissions,
             @UnitedSetting(key = "any-settlement-override-permission")  List<String>  anySettlementOverridePermissions,
             @UnitedSetting(key = "wilderness-override-permission")  List<String>    wildernessOverridePermissions,

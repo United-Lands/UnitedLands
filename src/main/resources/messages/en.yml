@@ -420,6 +420,7 @@ player:
       success: <success>You took {1} from the country bank.</success>
   flight:
     activated: <success>Flight mode activated</success>
+    disabled: <error>Flight is currently disabled on this server.</error>
     no-permission: <error>Sorry, you're not allowed to fly here.</error>
     removing: <error>You are outside of an allowed flight zone. Flight will be removed in 5s unless you return to an allowed zone.</error>
     removed: <body>Flight removed.</body>

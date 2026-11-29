@@ -74,6 +74,8 @@ general:
   flight:
     # Enable or disable flight management
     enabled: true
+    # Interval in seconds at which players with flight are re-checked (e.g. after being kicked, losing trust or a chunk being unclaimed)
+    check-interval: 2
     # Required permissions to use flight command (any of the following)
     permissions: 
     - townyflight.command.tfly

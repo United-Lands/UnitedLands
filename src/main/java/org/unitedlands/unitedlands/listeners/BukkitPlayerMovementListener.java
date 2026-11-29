@@ -326,8 +326,8 @@ public class BukkitPlayerMovementListener implements Listener {
             // Check and update flight permission
 
             if (UnitedLandsConfig.get().general().flight().enabled()) {
-                if (!FlightManager.instance().isAllowedToFly(player, playerCache)) {
-                    FlightManager.instance().removeFlight(player, playerCache);
+                if (!FlightManager.instance().isAllowedToFly(player, to)) {
+                    FlightManager.instance().removeFlight(player);
                 } else {
                     FlightManager.instance().activateFlight(player);
                 }
