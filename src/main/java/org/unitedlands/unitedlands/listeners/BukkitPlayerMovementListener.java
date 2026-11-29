@@ -1,10 +1,14 @@
 package org.unitedlands.unitedlands.listeners;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
 import org.bukkit.Location;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.Minecart;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -13,6 +17,7 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
+import org.bukkit.event.vehicle.VehicleMoveEvent;
 import org.unitedlands.annotations.UnitedListener;
 import org.unitedlands.unitedlands.classes.BankRecordTransactionType;
 import org.unitedlands.unitedlands.classes.Citizen;
@@ -85,8 +90,43 @@ public class BukkitPlayerMovementListener implements Listener {
     public void onPlayerMove(PlayerMoveEvent event) {
         if (!event.hasChangedBlock())
             return;
+        United.logger().debug("PlayerMoveEvent");
         if (!updatePlayerLocation(event.getPlayer(), event.getFrom(), event.getTo()))
             event.setCancelled(true);
+    }
+
+    @EventHandler(priority = EventPriority.HIGH)
+    public void onVehicleMove(VehicleMoveEvent event) {
+        if (!(event.getVehicle() instanceof Minecart))
+            return;
+        var from = event.getFrom();
+        var to = event.getTo();
+        if ((from.getBlockX() >> 4) == (to.getBlockX() >> 4) && (from.getBlockZ() >> 4) == (to.getBlockZ() >> 4))
+            return;
+        United.logger().debug("VehicleMoveEvent");
+
+        var vehicle = event.getVehicle();
+        if (vehicle.getPassengers().isEmpty())
+            return;
+
+        for (var player : collectPlayerPassengers(vehicle, new ArrayList<>())) {
+            if (!updatePlayerLocation(player, from, to)) {
+                player.leaveVehicle();
+                var returnLocation = from.clone();
+                returnLocation.setYaw(player.getLocation().getYaw());
+                returnLocation.setPitch(player.getLocation().getPitch());
+                player.teleport(returnLocation);
+            }
+        }
+    }
+
+    private List<Player> collectPlayerPassengers(Entity entity, List<Player> players) {
+        for (var passenger : entity.getPassengers()) {
+            if (passenger instanceof Player player)
+                players.add(player);
+            collectPlayerPassengers(passenger, players);
+        }
+        return players;
     }
 
     private void updatePlaytime(Player player) {
@@ -200,7 +240,6 @@ public class BukkitPlayerMovementListener implements Listener {
                     // The player entered from the wilderness.
                     enteredSettlement = true;
                 }
-                playerCache.updateSettlementChunkCache(toChunkCoords, settlementChunk);
             } else {
                 // Entered the wilderness
                 if (playerCache.getCachedSettlementChunk() != null) {
@@ -208,7 +247,6 @@ public class BukkitPlayerMovementListener implements Listener {
                     leftSettlement = true;
                     lastSettlement = playerCache.getCachedSettlement();
                 }
-                playerCache.clearSettlementChunkCache();
             }
 
             if (enteredSettlement) {
@@ -242,7 +280,6 @@ public class BukkitPlayerMovementListener implements Listener {
                         leftRegion = true;
                         lastRegion = playerCache.getCachedRegion();
                     }
-                    playerCache.updateRegionCache(region);
                 }
             } else {
                 // Entered a regionless zone
@@ -251,7 +288,6 @@ public class BukkitPlayerMovementListener implements Listener {
                     leftRegion = true;
                     lastRegion = playerCache.getCachedRegion();
                 }
-                playerCache.clearRegionCache();
             }
 
             if (enteredRegion) {
@@ -270,6 +306,25 @@ public class BukkitPlayerMovementListener implements Listener {
                     return false;
             }
 
+            // General event
+
+            var chunkChangeEvent = new PlayerChangeChunkEvent(player, from, to, fromChunkCoords, toChunkCoords);
+            chunkChangeEvent.callEvent();
+            if (chunkChangeEvent.isCancelled())
+                return false;
+
+            // Update cache
+
+            if (settlementChunk != null)
+                playerCache.updateSettlementChunkCache(toChunkCoords, settlementChunk);
+            else
+                playerCache.clearSettlementChunkCache();
+
+            if (region != null)
+                playerCache.updateRegionCache(region);
+            else
+                playerCache.clearRegionCache();
+
             // Check and update flight permission
 
             if (UnitedLandsConfig.get().general().flight().enabled()) {
@@ -279,13 +334,6 @@ public class BukkitPlayerMovementListener implements Listener {
                     FlightManager.instance().activateFlight(player);
                 }
             }
-
-            // General event
-
-            var chunkChangeEvent = new PlayerChangeChunkEvent(player, from, to, fromChunkCoords, toChunkCoords);
-            chunkChangeEvent.callEvent();
-            if (chunkChangeEvent.isCancelled())
-                return false;
 
             playerCache.calculateMemberships();
             return true;
