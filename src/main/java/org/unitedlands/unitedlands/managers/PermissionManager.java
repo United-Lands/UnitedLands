@@ -190,7 +190,8 @@ public class PermissionManager {
                 hasSettlementChunkPermission = passesPlotTypeRestrictions(settlementChunk, membership, type, material,
                         entityType);
 
-            PermissablePlayerActionEvent event = new PermissablePlayerActionEvent(player, eventLocation, type);
+            PermissablePlayerActionEvent event = new PermissablePlayerActionEvent(player, eventLocation, type,
+                    material, entityType);
             event.setCancelled(!hasSettlementChunkPermission);
             event.callEvent();
 
@@ -275,6 +276,11 @@ public class PermissionManager {
             return LocationMembership.TRUSTED;
         }
 
+        return calculateSettlementRelation(settlement, citizen);
+    }
+
+    public int calculateSettlementRelation(Settlement settlement, Citizen citizen) {
+
         // Settlement Resident
         if (settlement.getCitizens().contains(citizen)) {
             return LocationMembership.SETTLEMENT_RESIDENT;
@@ -292,8 +298,6 @@ public class PermissionManager {
                 return LocationMembership.COUNTRY_RESIDENT;
             }
         }
-
-        // TODO: Outlaw
 
         return LocationMembership.FOREIGNER;
     }

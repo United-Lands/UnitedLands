@@ -467,25 +467,15 @@ public class Pl3xMapRenderer implements MapRenderer {
     private Runnable buildRegion(RegionSnapshot region) {
 
         var key = "region-" + region.uuid().toString();
-        // var centerMarkerKey = "center-" + region.getUuid();
-        // if (regionInfoMarkerLayer.hasMarker(centerMarkerKey))
-        //     regionInfoMarkerLayer.removeMarker(centerMarkerKey);
         var claimMarkerKey = "claim-" + region.uuid();
 
         var centerWordLocation = CoordinateUtils.chunkToWorldCoordinates(region.homeChunk());
         var centerMarkerPosition = new Point(centerWordLocation.getX() + 8, centerWordLocation.getZ() + 8);
 
-        // var centerMarker = Marker.icon(centerMarkerKey, centerMarkerPosition, "region-center");
-        // regionInfoMarkerLayer.addMarker(centerMarker);
-
         Icon claimMarker = null;
         if (region.claiming()) {
             claimMarker = Marker.icon(claimMarkerKey, centerMarkerPosition, "claiming");
         }
-
-        // var popup = new Popup("<div><p><strong>" + region.getCleanName() +
-        // "</strong></p><p><strong>Owner: </strong>"
-        // + (region.hasFounder() ? region.getFounderName() : "-") + "</p></div>");
 
         var markerOptions = Options.builder().fill(true).fillType(Fill.Type.NONZERO).fillColor(region.fillColor())
                 .stroke(true)
@@ -697,7 +687,7 @@ public class Pl3xMapRenderer implements MapRenderer {
     }
 
     private SimpleLayer getRegionInfoLayer(String world) {
-        return getOrCreateSimpleLayer(world, "regioninfos", "Region Infos", 10, 100);
+        return getOrCreateSimpleLayer(world, "regioninfos", "Region Infos", 10, 490);
     }
 
     private void removeIfPresent(SimpleLayer layer, String markerKey) {
