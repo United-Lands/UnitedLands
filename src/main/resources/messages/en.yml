@@ -327,7 +327,7 @@ player:
     create:
       confirm: <label>You will create the country of <success>{1}</success> with capital <blue>{2}</blue>. This will cost you {3}. Continue?</label>
       broadcast-message: '<success>{1} has created the country of <success>{2}</success> (Region: <red>{3}</red>)'
-      player-message: <success>Congratulations, you have crated the country of <success>{1}</success>! Find out how to manage it on our /wiki and don't hesitate to ask other players in the chat.</success>
+      player-message: <success>Congratulations, you have created the country of <success>{1}</success>! Find out how to manage it on our /wiki and don't hesitate to ask other players in the chat.</success>
       already-in-country: <error>{1} is already part of a country.</error>
       no-region: <error>{1} is not located in a region.</error>
       not-mayor: <error>Only the mayor of a settlement can create a country.</error>
@@ -490,9 +490,9 @@ player:
       already-claimed: <error>This space is already claimed.</error>
       already-in-settlement: <error>You are already a member of {1}. Leave your current settlement first.</error>
       broadcast-message: '<success>{1} has just created the settlement of <blue>{2}</blue> (Region: <red>{3}</red> | Country: <success>{4}</success>)</success>'
-      confirm: <success>You will create the new settlement <blue>{1}</blue> in this location. This will cost {2}.Continue?</success>
+      confirm: <success>You will create the new settlement <blue>{1}</blue> in this location. This will cost {2}. Continue?</success>
       country-warning: <error>If you make a settlement here, you will automatically join the country of <success>{1}</success>.</error>
-      player-message: <success>Congratulations, you have crated the settlement of <bold>{1}</bold>! Find out how to manage your town on our /wiki and don't hesitate to ask other players in the chat.</success>
+      player-message: <success>Congratulations, you have created the settlement of <bold>{1}</bold>! Find out how to manage your town on our /wiki and don't hesitate to ask other players in the chat.</success>
     delete:
       broadcast-message: <success>The settlement of <blue>{1}</blue> has been abandoned.</success>
       confirm: <success>Are you sure you wish to delete <blue>{1}</blue>? <bold>This cannot be undone!</bold></success>

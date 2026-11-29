@@ -54,6 +54,7 @@ public class BukkitPlayerMovementListener implements Listener {
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onPlayerQuit(PlayerQuitEvent event) {
         Player player = event.getPlayer();
+        stopAutoclaim(player, false);
         updatePlayerLocation(player, player.getLocation(), new Location(player.getLocation().getWorld(), 0, 0, 0));
         ChatChannelManager.instance().unregisterPlayer(player);
         updatePlaytime(player);
@@ -64,9 +65,20 @@ public class BukkitPlayerMovementListener implements Listener {
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onPlayerTeleport(PlayerTeleportEvent event) {
         Player player = event.getPlayer();
+        stopAutoclaim(player, true);
         if (!updatePlayerLocation(player, event.getFrom(), event.getTo())) {
             event.setCancelled(true);
         }
+    }
+
+    private void stopAutoclaim(Player player, boolean notify) {
+        var playerCache = PlayerCacheManager.instance().getPlayerCache(player);
+        if (!playerCache.isAutoclaimActive())
+            return;
+        playerCache.setAutoclaimActive(false);
+        playerCache.setAutoclaimSettlement(null);
+        if (notify)
+            United.messenger().send(player, "player.settlement.autoclaim.switched-off");
     }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)

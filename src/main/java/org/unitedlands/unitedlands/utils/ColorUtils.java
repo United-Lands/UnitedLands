@@ -49,7 +49,6 @@ public class ColorUtils {
     }
 
     public static boolean containsColourCharacters(final String str) {
-        United.logger().debug("Testing " + str);
         Matcher matcher = colorPattern.matcher(str);
         return matcher.find();
     }

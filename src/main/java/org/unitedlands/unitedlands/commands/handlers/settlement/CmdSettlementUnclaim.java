@@ -63,7 +63,7 @@ public class CmdSettlementUnclaim extends SettlementCommandHandler {
         context.settlement().saveAndRender();
 
         United.messenger().send(context.player(), "player.settlement.unclaim.success",
-                context.settlement().getCleanName(), chunkCoords.toString());
+                context.settlement().getCleanName(), chunkCoords.toCleanShortString());
     }
 
 }
