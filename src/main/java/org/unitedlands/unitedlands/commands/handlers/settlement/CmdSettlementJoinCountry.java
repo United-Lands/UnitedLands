@@ -7,6 +7,7 @@ import org.bukkit.command.CommandSender;
 import org.unitedlands.annotations.UnitedSubCommand;
 import org.unitedlands.unitedlands.classes.Confirmation;
 import org.unitedlands.unitedlands.classes.Country;
+import org.unitedlands.unitedlands.classes.events.settlement.SettlementPreJoinCountryEvent;
 import org.unitedlands.unitedlands.classes.commandhandlers.SettlementCommandHandler;
 
 import org.unitedlands.utils.United;
@@ -87,6 +88,14 @@ public class CmdSettlementJoinCountry extends SettlementCommandHandler {
         var country = region.getCountry();
         if (country.isBankrupt()) {
             United.messenger().send(context.player(), "player.settlement.joincountry.country-bankrupt", country.getCleanName());
+            return null;
+        }
+
+        var preJoinEvent = new SettlementPreJoinCountryEvent(context.settlement(), country);
+        preJoinEvent.callEvent();
+        if (preJoinEvent.isCancelled()) {
+            if (preJoinEvent.getCancelMessage() != null)
+                United.messenger().send(context.player(), "general-errors.action-blocked", preJoinEvent.getCancelMessage());
             return null;
         }
 

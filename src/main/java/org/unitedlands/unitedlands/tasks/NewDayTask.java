@@ -21,6 +21,8 @@ import org.unitedlands.unitedlands.classes.Settlement;
 import org.unitedlands.unitedlands.classes.ULCINCRecord;
 import org.unitedlands.unitedlands.classes.configs.UnitedLandsConfig;
 import org.unitedlands.unitedlands.classes.events.NewDayEvent;
+import org.unitedlands.unitedlands.classes.events.country.CountryPreBankruptcyRemovalEvent;
+import org.unitedlands.unitedlands.classes.events.settlement.SettlementPreBankruptcyRemovalEvent;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.unitedlands.managers.UnitedLandsEconomyManager;
 import org.unitedlands.unitedlands.schedulers.NewDayScheduler;
@@ -158,6 +160,12 @@ public class NewDayTask implements Runnable {
             var elapsedTime = System.currentTimeMillis() - getBankruptcyTimestamp(settlement);
 
             if (elapsedTime > gracePeriod) {
+                var preRemovalEvent = new SettlementPreBankruptcyRemovalEvent(settlement);
+                preRemovalEvent.callEvent();
+                if (preRemovalEvent.isCancelled()) {
+                    United.logger().info("Removal of bankrupt settlement " + settlement.getName() + " was postponed.", "UnitedLands");
+                    return;
+                }
                 removeBankruptSettlement(settlement);
             }
 
@@ -342,6 +350,12 @@ public class NewDayTask implements Runnable {
             var elapsedTime = System.currentTimeMillis() - getBankruptcyTimestamp(country);
 
             if (elapsedTime > gracePeriod) {
+                var preRemovalEvent = new CountryPreBankruptcyRemovalEvent(country);
+                preRemovalEvent.callEvent();
+                if (preRemovalEvent.isCancelled()) {
+                    United.logger().info("Removal of bankrupt country " + country.getName() + " was postponed.", "UnitedLands");
+                    return;
+                }
                 removeBankruptCountry(country);
             }
 

@@ -8,6 +8,7 @@ import org.unitedlands.unitedlands.classes.events.base.SettlementEvent;
 public class SettlementPreClaimEvent extends SettlementEvent {
 
     private final Coordinates chunkCoordinates;
+    private String cancelMessage;
 
     public SettlementPreClaimEvent(Settlement settlement, Coordinates chunkCoordinates) {
         super(settlement);
@@ -16,6 +17,14 @@ public class SettlementPreClaimEvent extends SettlementEvent {
 
     public Coordinates getChunkCoordinates() {
         return chunkCoordinates;
+    }
+
+    public String getCancelMessage() {
+        return cancelMessage;
+    }
+
+    public void setCancelMessage(String cancelMessage) {
+        this.cancelMessage = cancelMessage;
     }
 
 

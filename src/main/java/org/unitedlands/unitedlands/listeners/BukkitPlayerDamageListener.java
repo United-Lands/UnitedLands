@@ -97,7 +97,7 @@ public class BukkitPlayerDamageListener implements Listener {
 
         // Call event. Other plugins might override the cancellation (e.g. UnitedWars in
         // war zones).
-        PermissablePlayerDamageEvent damageEvent = new PermissablePlayerDamageEvent(attacker, event.getEntity().getLocation(), type);
+        PermissablePlayerDamageEvent damageEvent = new PermissablePlayerDamageEvent(attacker, event.getEntity(), event.getEntity().getLocation(), type);
         damageEvent.setCancelled(true);
         damageEvent.callEvent();
 

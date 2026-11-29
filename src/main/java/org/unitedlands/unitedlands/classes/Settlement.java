@@ -654,8 +654,11 @@ public class Settlement extends GeopolObject implements PermissionHolder {
 
         var preEvent = new SettlementPreClaimEvent(this, chunkCoords);
         preEvent.callEvent();
-        if (preEvent.isCancelled())
+        if (preEvent.isCancelled()) {
+            if (preEvent.getCancelMessage() != null)
+                United.messenger().send(player, "general-errors.action-blocked", preEvent.getCancelMessage());
             return;
+        }
 
         var chunk = new SettlementChunk();
 

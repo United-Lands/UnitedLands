@@ -9,6 +9,7 @@ import org.unitedlands.registrars.command.UnitedCommandExecutor;
 import org.unitedlands.unitedlands.classes.Citizen;
 import org.unitedlands.unitedlands.classes.Settlement;
 import org.unitedlands.unitedlands.classes.configs.UnitedLandsConfig;
+import org.unitedlands.unitedlands.classes.events.settlement.SettlementPreMergeEvent;
 import org.unitedlands.unitedlands.managers.PermissionManager;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.unitedlands.utils.PolygonUtils;
@@ -153,6 +154,14 @@ public class SettlementCommandHandler implements UnitedCommandExecutor {
 
         if (!Objects.equals(prevailing.getCountryUuid(), merging.getCountryUuid())) {
             United.messenger().send(player, "player.merge.country-mismatch");
+            return false;
+        }
+
+        var preMergeEvent = new SettlementPreMergeEvent(prevailing, merging);
+        preMergeEvent.callEvent();
+        if (preMergeEvent.isCancelled()) {
+            if (preMergeEvent.getCancelMessage() != null)
+                United.messenger().send(player, "general-errors.action-blocked", preMergeEvent.getCancelMessage());
             return false;
         }
 

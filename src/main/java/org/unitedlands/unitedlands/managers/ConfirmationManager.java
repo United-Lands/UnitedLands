@@ -9,6 +9,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.scheduler.BukkitTask;
 import org.unitedlands.unitedlands.UnitedLands;
 import org.unitedlands.unitedlands.classes.Confirmation;
+import org.unitedlands.unitedlands.classes.events.ConfirmationPreExecuteEvent;
 import org.unitedlands.unitedlands.classes.configs.UnitedLandsConfig;
 import org.unitedlands.utils.United;
 
@@ -93,6 +94,13 @@ public class ConfirmationManager {
         if (runnable == null)
             return;
 
+        var preExecuteEvent = new ConfirmationPreExecuteEvent(confirmation);
+        preExecuteEvent.callEvent();
+        if (preExecuteEvent.isCancelled()) {
+            notifyBlocked(confirmation, preExecuteEvent.getCancelMessage());
+            return;
+        }
+
         try {
             var validator = confirmation.getValidator();
             if (validator != null && !validator.getAsBoolean())
@@ -102,6 +110,17 @@ public class ConfirmationManager {
             United.logger().error("Error while executing confirmation '" + confirmation.getKey() + "': " + ex.getMessage(), "UnitedLands");
             ex.printStackTrace();
         }
+    }
+
+    private void notifyBlocked(Confirmation confirmation, String message) {
+        if (message == null)
+            return;
+        var receiver = confirmation.getReceiver();
+        if (receiver != null)
+            United.messenger().send(receiver, "general-errors.action-blocked", message);
+        var sender = confirmation.getSender();
+        if (sender != null && !confirmation.isSelfConfirmation())
+            United.messenger().send(sender, "general-errors.action-blocked", message);
     }
 
     public void rejectConfirmation(Confirmation confirmation) {
