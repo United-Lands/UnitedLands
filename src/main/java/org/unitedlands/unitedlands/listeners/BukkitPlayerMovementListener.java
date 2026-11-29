@@ -90,7 +90,6 @@ public class BukkitPlayerMovementListener implements Listener {
     public void onPlayerMove(PlayerMoveEvent event) {
         if (!event.hasChangedBlock())
             return;
-        United.logger().debug("PlayerMoveEvent");
         if (!updatePlayerLocation(event.getPlayer(), event.getFrom(), event.getTo()))
             event.setCancelled(true);
     }
@@ -103,7 +102,6 @@ public class BukkitPlayerMovementListener implements Listener {
         var to = event.getTo();
         if ((from.getBlockX() >> 4) == (to.getBlockX() >> 4) && (from.getBlockZ() >> 4) == (to.getBlockZ() >> 4))
             return;
-        United.logger().debug("VehicleMoveEvent");
 
         var vehicle = event.getVehicle();
         if (vehicle.getPassengers().isEmpty())
