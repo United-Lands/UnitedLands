@@ -39,7 +39,7 @@ public class UnitedLandsPlayerListener implements Listener {
 
     @EventHandler(priority = EventPriority.NORMAL, ignoreCancelled = true)
     public void onChangeChunk(PlayerChangeChunkEvent event) {
-        if (DisplayManager.instance().isPlayerViewingMap(event.getPlayer()))
+        if (event.getToLocation() != null && DisplayManager.instance().isPlayerViewingMap(event.getPlayer()))
             DisplayManager.instance().showMap(event.getPlayer(), event.getToLocation());
     }
 }

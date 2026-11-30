@@ -17,24 +17,19 @@ public class PlayerChangeChunkEvent extends PlayerEvent {
     private Coordinates toCoordinates;
 
     public PlayerChangeChunkEvent(Player player, Location fromLocation, Location toLocation) {
-        super(player);
-        this.fromLocation = fromLocation;
-        this.fromChunk = fromLocation.getChunk();
-        this.fromCoordinates = CoordinateUtils.locationToChunkCoordinates(fromLocation);
-        this.toLocation = toLocation;
-        this.toChunk = toLocation.getChunk();
-        this.toCoordinates = CoordinateUtils.locationToChunkCoordinates(toLocation);
-
+        this(player, fromLocation, toLocation,
+                fromLocation != null ? CoordinateUtils.locationToChunkCoordinates(fromLocation) : null,
+                toLocation != null ? CoordinateUtils.locationToChunkCoordinates(toLocation) : null);
     }
 
     public PlayerChangeChunkEvent(Player player, Location fromLocation, Location toLocation, Coordinates fromCoordinateds,
             Coordinates toCoordinates) {
         super(player);
         this.fromLocation = fromLocation;
-        this.fromChunk = fromLocation.getChunk();
+        this.fromChunk = fromLocation != null ? fromLocation.getChunk() : null;
         this.fromCoordinates = fromCoordinateds;
         this.toLocation = toLocation;
-        this.toChunk = toLocation.getChunk();
+        this.toChunk = toLocation != null ? toLocation.getChunk() : null;
         this.toCoordinates = toCoordinates;
     }
 

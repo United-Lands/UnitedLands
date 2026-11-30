@@ -46,12 +46,14 @@ import org.unitedlands.utils.United;
 public class BukkitPlayerMovementListener implements Listener {
 
     private Map<UUID, Long> logons = new HashMap<>();
+    private Map<UUID, Location> processedTeleports = new HashMap<>();
+    private Map<UUID, Location> processedMoves = new HashMap<>();
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onPlayerJoin(PlayerJoinEvent event) {
         Player player = event.getPlayer();
         updateCitizenRecord(player);
-        updatePlayerLocation(player, new Location(player.getLocation().getWorld(), 0, 0, 0), player.getLocation());
+        updatePlayerLocation(player, null, player.getLocation());
         ChatChannelManager.instance().registerPlayer(player);
         logons.put(player.getUniqueId(), System.currentTimeMillis());
     }
@@ -60,7 +62,7 @@ public class BukkitPlayerMovementListener implements Listener {
     public void onPlayerQuit(PlayerQuitEvent event) {
         Player player = event.getPlayer();
         stopAutoclaim(player, false);
-        updatePlayerLocation(player, player.getLocation(), new Location(player.getLocation().getWorld(), 0, 0, 0));
+        updatePlayerLocation(player, player.getLocation(), null);
         ChatChannelManager.instance().unregisterPlayer(player);
         updatePlaytime(player);
         PlayerCacheManager.instance().removePlayerCache(player);
@@ -71,9 +73,40 @@ public class BukkitPlayerMovementListener implements Listener {
     public void onPlayerTeleport(PlayerTeleportEvent event) {
         Player player = event.getPlayer();
         stopAutoclaim(player, true);
-        if (!updatePlayerLocation(player, event.getFrom(), event.getTo())) {
+        processMove(processedTeleports, event);
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onPlayerTeleportResult(PlayerTeleportEvent event) {
+        resolveMove(processedTeleports, event);
+    }
+
+    private void processMove(Map<UUID, Location> processedMoves, PlayerMoveEvent event) {
+        if (!updatePlayerLocation(event.getPlayer(), event.getFrom(), event.getTo())) {
             event.setCancelled(true);
+            return;
         }
+        if (!isSameChunk(event.getFrom(), event.getTo()))
+            processedMoves.put(event.getPlayer().getUniqueId(), event.getTo().clone());
+    }
+
+    private void resolveMove(Map<UUID, Location> processedMoves, PlayerMoveEvent event) {
+        if (processedMoves.isEmpty())
+            return;
+        var processedTarget = processedMoves.remove(event.getPlayer().getUniqueId());
+        if (processedTarget == null)
+            return;
+
+        if (event.isCancelled()) {
+            updatePlayerLocation(event.getPlayer(), processedTarget, event.getFrom());
+        } else if (!isSameChunk(processedTarget, event.getTo())) {
+            updatePlayerLocation(event.getPlayer(), processedTarget, event.getTo());
+        }
+    }
+
+    private boolean isSameChunk(Location first, Location second) {
+        return CoordinateUtils.locationToChunkCoordinates(first)
+                .equals(CoordinateUtils.locationToChunkCoordinates(second));
     }
 
     private void stopAutoclaim(Player player, boolean notify) {
@@ -90,8 +123,12 @@ public class BukkitPlayerMovementListener implements Listener {
     public void onPlayerMove(PlayerMoveEvent event) {
         if (!event.hasChangedBlock())
             return;
-        if (!updatePlayerLocation(event.getPlayer(), event.getFrom(), event.getTo()))
-            event.setCancelled(true);
+        processMove(processedMoves, event);
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onPlayerMoveResult(PlayerMoveEvent event) {
+        resolveMove(processedMoves, event);
     }
 
     @EventHandler(priority = EventPriority.HIGH)
@@ -186,16 +223,16 @@ public class BukkitPlayerMovementListener implements Listener {
 
     private boolean updatePlayerLocation(Player player, Location from, Location to) {
 
-        var fromChunkCoords = CoordinateUtils.locationToChunkCoordinates(from);
-        var toChunkCoords = CoordinateUtils.locationToChunkCoordinates(to);
+        var fromChunkCoords = from != null ? CoordinateUtils.locationToChunkCoordinates(from) : null;
+        var toChunkCoords = to != null ? CoordinateUtils.locationToChunkCoordinates(to) : null;
 
-        if (!fromChunkCoords.equals(toChunkCoords)) {
+        if (fromChunkCoords == null || !fromChunkCoords.equals(toChunkCoords)) {
 
             var playerCache = PlayerCacheManager.instance().getPlayerCache(player);
 
             // Check if the player is autoclaiming
 
-            if (playerCache.isAutoclaimActive()) {
+            if (to != null && playerCache.isAutoclaimActive()) {
                 var autoclaimSettlement = playerCache.getAutoclaimSettlement();
                 var citizen = UnitedLandsDataManager.instance().getCitizen(player);
                 if (autoclaimSettlement == null
@@ -218,7 +255,7 @@ public class BukkitPlayerMovementListener implements Listener {
             boolean enteredSettlement = false;
             boolean leftSettlement = false;
             Settlement lastSettlement = null;
-            SettlementChunk settlementChunk = UnitedLandsDataManager.instance().getSettlementChunk(toChunkCoords);
+            SettlementChunk settlementChunk = to != null ? UnitedLandsDataManager.instance().getSettlementChunk(toChunkCoords) : null;
 
             if (settlementChunk != null) {
 
@@ -266,8 +303,8 @@ public class BukkitPlayerMovementListener implements Listener {
             boolean leftRegion = false;
             Region lastRegion = null;
 
-            var region = UnitedLandsDataManager.instance()
-                    .getRegion(CoordinateUtils.locationToChunkCenterCoordinates(to));
+            var region = to != null ? UnitedLandsDataManager.instance()
+                    .getRegion(CoordinateUtils.locationToChunkCenterCoordinates(to)) : null;
             if (region != null) {
                 // Entered a valid region
                 if (!region.equals(playerCache.getCachedRegion())) {
@@ -325,9 +362,9 @@ public class BukkitPlayerMovementListener implements Listener {
 
             // Check and update flight permission
 
-            if (UnitedLandsConfig.get().general().flight().enabled()) {
+            if (to != null && UnitedLandsConfig.get().general().flight().enabled()) {
                 if (!FlightManager.instance().isAllowedToFly(player, to)) {
-                    FlightManager.instance().removeFlight(player);
+                    FlightManager.instance().removeFlight(player, to);
                 } else {
                     FlightManager.instance().activateFlight(player);
                 }

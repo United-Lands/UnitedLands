@@ -1,25 +1,19 @@
 package org.unitedlands.unitedlands.managers;
 
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Map;
-import java.util.Set;
+import java.util.UUID;
 
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.entity.EntityDamageEvent;
-import org.bukkit.event.entity.EntityDamageEvent.DamageCause;
 import org.bukkit.scheduler.BukkitTask;
-import org.unitedlands.annotations.UnitedListener;
 import org.unitedlands.unitedlands.UnitedLands;
 import org.unitedlands.unitedlands.classes.configs.UnitedLandsConfig;
 import org.unitedlands.unitedlands.utils.CoordinateUtils;
 import org.unitedlands.utils.United;
 
-@UnitedListener
 public class FlightManager {
     private static FlightManager instance;
 
@@ -27,8 +21,10 @@ public class FlightManager {
         return instance;
     }
 
-    private Set<Player> protectedPlayers = new HashSet<>();
-    private Map<Player, BukkitTask> removalTasks = new HashMap<>();
+    private static final int MAX_FALL_PROTECTION_TICKS = 60 * 20;
+
+    private Map<UUID, BukkitTask> fallProtectionTasks = new HashMap<>();
+    private Map<UUID, BukkitTask> removalTasks = new HashMap<>();
 
     public FlightManager() {
         instance = this;
@@ -47,7 +43,7 @@ public class FlightManager {
             if (!player.getAllowFlight())
                 continue;
             if (!isAllowedToFly(player, player.getLocation()))
-                removeFlight(player);
+                removeFlight(player, player.getLocation());
         }
     }
 
@@ -100,6 +96,8 @@ public class FlightManager {
             if (settlement.hasTrusted(player)) {
                 return true;
             }
+
+            return false;
         }
 
         // Return hceck for wilderness override
@@ -107,7 +105,7 @@ public class FlightManager {
                 UnitedLandsConfig.get().general().flight().wildernessOverridePermissions());
     }
 
-    public void removeFlight(Player player) {
+    public void removeFlight(Player player, Location location) {
 
         if (!isFlightManaged(player))
             return;
@@ -116,16 +114,27 @@ public class FlightManager {
         if (!player.getAllowFlight() && !player.isFlying())
             return;
 
+        var uuid = player.getUniqueId();
+
+        if (player.isFlying() && isInSettlement(location)) {
+            cancelTask(removalTasks, uuid);
+            disableFlight(player);
+            return;
+        }
+
         // Don't schedule twice
-        if (removalTasks.containsKey(player))
+        if (removalTasks.containsKey(uuid))
             return;
 
         if (player.isFlying()) {
             // Remove flight 5 seconds after leaving allowed flight zone
             var removalTask = Bukkit.getScheduler().runTaskLater(UnitedLands.instance(), () -> {
-                deactivateFlight(player);
+                removalTasks.remove(uuid);
+                var onlinePlayer = Bukkit.getPlayer(uuid);
+                if (onlinePlayer != null)
+                    deactivateFlight(onlinePlayer);
             }, 5 * 20L);
-            removalTasks.put(player, removalTask);
+            removalTasks.put(uuid, removalTask);
             United.messenger().send(player, "player.flight.removing");
         } else {
             player.setAllowFlight(false);
@@ -134,7 +143,7 @@ public class FlightManager {
 
     public void deactivateFlight(Player player) {
 
-        removalTasks.remove(player);
+        cancelTask(removalTasks, player.getUniqueId());
 
         if (!player.isOnline() || !isFlightManaged(player))
             return;
@@ -143,34 +152,59 @@ public class FlightManager {
         if (isAllowedToFly(player, player.getLocation()))
             return;
 
-        if (player.getAllowFlight()) {
-            United.logger().info("Deactivating flight permissions for player " + player);
-            player.setAllowFlight(false);
-            if (player.isFlying()) {
-                protectPlayerFromFallDamage(player);
-            }
-            United.messenger().send(player, "player.flight.removed");
-        }
+        if (player.getAllowFlight())
+            disableFlight(player);
 
+    }
+
+    private void disableFlight(Player player) {
+        United.logger().info("Deactivating flight permissions for player " + player);
+        boolean wasFlying = player.isFlying();
+        player.setAllowFlight(false);
+        if (wasFlying)
+            protectPlayerFromFallDamage(player);
+        United.messenger().send(player, "player.flight.removed");
+    }
+
+    private boolean isInSettlement(Location location) {
+        return UnitedLandsDataManager.instance()
+                .getSettlementChunk(CoordinateUtils.locationToChunkCoordinates(location)) != null;
     }
 
     private void protectPlayerFromFallDamage(Player player) {
-        protectedPlayers.add(player);
-        Bukkit.getScheduler().runTaskLater(UnitedLands.instance(), () -> removeFallProtection(player), 100);
+        var uuid = player.getUniqueId();
+        cancelTask(fallProtectionTasks, uuid);
+        int startTick = Bukkit.getCurrentTick();
+        var task = Bukkit.getScheduler().runTaskTimer(UnitedLands.instance(), () -> {
+            var onlinePlayer = Bukkit.getPlayer(uuid);
+            if (onlinePlayer == null || hasLanded(onlinePlayer)
+                    || Bukkit.getCurrentTick() - startTick > MAX_FALL_PROTECTION_TICKS)
+                cancelTask(fallProtectionTasks, uuid);
+        }, 10L, 10L);
+        fallProtectionTasks.put(uuid, task);
     }
 
-    private void removeFallProtection(Player player) {
-        protectedPlayers.remove(player);
+    private boolean hasLanded(Player player) {
+        return (player.isOnGround() || player.isInWater()) && player.getFallDistance() == 0;
     }
 
-    @EventHandler
-    private void onFallDamage(EntityDamageEvent event) {
-        if (event.getCause() != DamageCause.FALL)
-            return;
-        if (event.getEntity() instanceof Player player) {
-            if (protectedPlayers.contains(player))
-                event.setCancelled(true);
-        }
+    public boolean consumeFallProtection(Player player) {
+        var uuid = player.getUniqueId();
+        if (!fallProtectionTasks.containsKey(uuid))
+            return false;
+        cancelTask(fallProtectionTasks, uuid);
+        return true;
+    }
+
+    private void cancelTask(Map<UUID, BukkitTask> tasks, UUID uuid) {
+        var task = tasks.remove(uuid);
+        if (task != null)
+            task.cancel();
+    }
+
+    public void clearPlayer(UUID uuid) {
+        cancelTask(removalTasks, uuid);
+        cancelTask(fallProtectionTasks, uuid);
     }
 
     // Optional auto-triggering, but might be unreliable and interfere with PVP, so deactivate for now
