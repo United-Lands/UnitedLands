@@ -1,7 +1,10 @@
 package org.unitedlands.unitedlands;
 
+import org.bukkit.plugin.ServicePriority;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.unitedlands.classes.ConfigFile;
+import org.unitedlands.services.UnitedLanguageService;
+import org.unitedlands.unitedlands.integrations.language.UnitedLandsLanguageService;
 import org.unitedlands.unitedlands.managers.ChatChannelManager;
 import org.unitedlands.unitedlands.managers.ConfirmationManager;
 import org.unitedlands.unitedlands.managers.DisplayManager;
@@ -45,6 +48,8 @@ public class UnitedLands extends JavaPlugin {
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
+
+        getServer().getServicesManager().register(UnitedLanguageService.class, new UnitedLandsLanguageService(), this, ServicePriority.Highest);
 
         webServices = new UnitedLandsWebServices();
 

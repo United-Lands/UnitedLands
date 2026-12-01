@@ -3,7 +3,6 @@ package org.unitedlands.unitedlands.commands.handlers.country;
 import org.unitedlands.unitedlands.utils.NameUtils;
 import java.math.BigDecimal;
 import java.util.List;
-import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.unitedlands.annotations.UnitedSubCommand;
@@ -64,7 +63,7 @@ public class CmdCountryCreate implements UnitedCommandExecutor {
             var country = UnitedLandsDataManager.instance().createCountry(args[0], region, settlement, citizen);
             
             United.messenger().send(player, "player.country.create.player-message", country.getCleanName());
-            United.messenger().send(Bukkit.getServer(), "player.country.create.broadcast-message", player.getName(), country.getCleanName(),
+            United.messenger().broadcast("player.country.create.broadcast-message", player.getName(), country.getCleanName(),
                     region.getCleanName());
         })
                 .setTitle(

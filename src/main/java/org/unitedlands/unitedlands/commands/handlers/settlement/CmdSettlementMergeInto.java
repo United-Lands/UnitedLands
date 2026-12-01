@@ -2,7 +2,6 @@ package org.unitedlands.unitedlands.commands.handlers.settlement;
 
 import java.util.List;
 
-import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.unitedlands.annotations.UnitedSubCommand;
@@ -78,7 +77,7 @@ public class CmdSettlementMergeInto extends SettlementCommandHandler {
 
                 UnitedLandsDataManager.instance().mergeSettlements(targetSettlement, context.settlement());
 
-                United.messenger().send(Bukkit.getServer(), "player.settlement.merge.broadcast",
+                United.messenger().broadcast("player.settlement.merge.broadcast",
                     targetSettlement.getCleanName(),
                     context.settlement().getCleanName());
 

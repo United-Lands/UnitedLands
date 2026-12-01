@@ -70,6 +70,13 @@ general:
   # Set to 0 to disable expiry.
   confirmation-timeout: 60
 
+  # Languages players can choose with /citizen language. Must match message file names (e.g. en.yml, de.yml).
+  languages:
+    - en
+    - de
+    - fr
+    - es
+
   # Manage flight permissions
   flight:
     # Enable or disable flight management

@@ -1,7 +1,6 @@
 package org.unitedlands.unitedlands.commands.handlers.country;
 
 import java.util.List;
-import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.unitedlands.annotations.UnitedSubCommand;
 import org.unitedlands.unitedlands.classes.Confirmation;
@@ -37,7 +36,7 @@ public class CmdCountryDelete extends CountryCommandHandler {
 
             UnitedLandsDataManager.instance().removeCountry(context.country());
 
-            United.messenger().send(Bukkit.getServer(), "player.country.delete.broadcast-message", context.country().getCleanName());
+            United.messenger().broadcast("player.country.delete.broadcast-message", context.country().getCleanName());
 
         })
                 .setTitle(United.messenger().get("player.country.delete.confirm", context.country().getCleanName()))

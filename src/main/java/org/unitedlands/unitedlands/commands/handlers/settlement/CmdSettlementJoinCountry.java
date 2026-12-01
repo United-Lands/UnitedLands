@@ -2,7 +2,6 @@ package org.unitedlands.unitedlands.commands.handlers.settlement;
 
 import java.util.List;
 
-import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.unitedlands.annotations.UnitedSubCommand;
 import org.unitedlands.unitedlands.classes.Confirmation;
@@ -57,7 +56,7 @@ public class CmdSettlementJoinCountry extends SettlementCommandHandler {
 
             country.addSettlement(context.settlement());
 
-            United.messenger().send(Bukkit.getServer(), "player.settlement.joincountry.broadcast-message", context.settlement().getCleanName(),
+            United.messenger().broadcast("player.settlement.joincountry.broadcast-message", context.settlement().getCleanName(),
                     country.getCleanName());
         })
                 .setTitle(United.messenger().get("player.settlement.joincountry.confirm", country.getCleanName()))

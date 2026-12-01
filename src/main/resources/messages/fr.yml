@@ -1,0 +1,639 @@
+admin:
+  country:
+    addmodifier:
+      success: <success>Modificateur d'attribut ajouté à {1}.</success>
+    addrank:
+      success: <success>Rang {1} ajouté avec succès à {2} dans le pays {3}.</success>
+    addsettlement:
+      not-country-region: <error>{1} ne se trouve dans aucune région de ce pays.</error>
+      settlement-has-country: <error>{1} fait déjà partie d'un pays.</error>
+      success: <success>{1} a été ajouté avec succès à {2}.</success>
+    citizen-not-in-country: <error>{1} ne fait pas partie de {2}.</error>
+    claim:
+      already-claimed: <error>La région {1} est déjà revendiquée par {2}.</error>
+      no-region: <error>Région {1} introuvable.</error>
+      success: <success>Revendication de {1} pour {2} lancée avec succès.</success>
+    create:
+      no-region: <error>{1} ne se trouve dans aucune région.</error>
+      already-in-country: <error>{1} fait déjà partie d'un pays.</error>
+      region-occupied: <error>{1} ne se trouve pas dans une région sans propriétaire.</error>
+      success: <success>{1} a été créé avec succès, avec pour capitale {2} dans la région {3}.</success>
+    delete:
+      success: <success>Pays {1} supprimé avec succès.</success>
+    deposit:
+      success: <success>{1} déposé dans la banque du pays {2}.</success>
+    removemodifier:
+      success: <success>Tous les modificateurs de l'attribut {1} avec la clé {2} ont été retirés de {3}.</success>
+    removerank:
+      success: <success>Rang {1} retiré avec succès à {2} dans le pays {3}.</success>
+    removesettlement:
+      not-in-country: <error>{1} ne fait pas partie du pays.</error>
+      success: <success>{1} a été retiré avec succès de {2}.</success>
+    setcapital:
+      settlement-not-in-country: <error>{1} ne fait pas partie de {2}.</error>
+      success: <success>La capitale de {1} est désormais {2}.</success>
+    setcolor:
+      success: <success>La couleur de {1} a été changée avec succès en {2}.</success>
+    seticon:
+      removed: <success>L'icône de {1} a été retirée avec succès.</success>
+      success: <success>L'icône de {1} a été définie avec succès. Elle a été placée au point d'apparition du pays.</success>
+    seticonlocation:
+      no-icon: <error>{1} n'a pas d'icône définie.</error>
+      success: <success>L'icône de {1} a été déplacée avec succès à cet endroit.</success>
+    setname:
+      success: <success>Le nom de {1} a été changé avec succès en {2}.</success>
+    setspawn:
+      not-in-region: <error>Le point d'apparition de {1} doit se trouver dans l'une de ses régions.</error>
+      success: <success>Le point d'apparition de {1} a été déplacé avec succès à cet endroit.</success>
+    settag:
+      cleared: <success>Le tag de {1} a été retiré avec succès.</success>
+      success: <success>Le tag de {1} a été changé avec succès en {2}.</success>
+    unclaim:
+      not-claimed: <error>La région n'est pas revendiquée.</error>
+      success: <success>La région {1} a été retirée avec succès à {2}.</success>
+    unknown-rank: "<error>Rang inconnu: {1}</error>"
+    withdraw:
+      success: <success>{1} retiré de la banque du pays {2}.</success>
+  region:
+    set:
+      success: <success>Propriétaire de la région {1} défini sur {2}.</success>
+  settlement:
+    addbanish:
+      success: <success>{1} a été banni de {2}.</success>
+    addcitizen:
+      already-in-settlement: <error>{1} fait déjà partie de {2}.</error>
+      success: <success>{1} a été ajouté avec succès à la colonie {2}.</success>
+    addmodifier:
+      success: <success>Modificateur d'attribut ajouté à {1}.</success>
+    addrank:
+      success: <success>Rang {1} ajouté avec succès à {2} dans la colonie {3}.</success>
+    citizen-not-in-settlement: <error>{1} n'est pas membre de {2}.</error>
+    addtrust:
+      success: <success>{1} est désormais de confiance dans {2}.</success>
+    claim:
+      already-claimed: <error>Ce chunk est déjà revendiqué.</error>
+      success: <success>Chunk {1} revendiqué pour {2}.</success>
+    create:
+      already-claimed: <error>Ce chunk est déjà revendiqué.</error>
+      success: <success>Colonie {1} créée avec succès.</success>
+    delete:
+      is-capital: <error>Impossible de supprimer une capitale.</error>
+      success: <success>Colonie {1} supprimée avec succès.</success>
+    deposit:
+      success: <success>{1} déposé dans la banque de la colonie {2}.</success>
+    merge:
+      is-capital: <error>{1} est la capitale de {2} et ne peut pas être fusionnée avec une autre colonie.</error>
+      success: <success>{1} a été fusionnée avec succès dans {2}.</success>
+    permission:
+      success: <success>Permission {2} de la colonie {1} pour {3} définie sur {4}.</success>
+      unknown-membership: "<error>Groupe inconnu: {1}.</error>"
+      unknown-permission: "<error>Permission inconnue: {1}.</error>"
+    removebanish:
+      not-banished: <error>{1} n'est pas sur la liste des bannis.</error>
+      success: <success>{1} a été retiré de la liste des bannis de {2}.</success>
+    removetrust:
+      not-trusted: <error>{1} n'est pas sur la liste de confiance.</error>
+      success: <success>{1} n'est plus de confiance dans {2}.</success>
+    removecitizen:
+      success: <success>{1} a été retiré avec succès de la colonie {2}.</success>
+    removemodifier:
+      success: <success>Tous les modificateurs de l'attribut {1} avec la clé {2} ont été retirés de {3}.</success>
+    removerank:
+      success: <success>Rang {1} retiré avec succès à {2} dans la colonie {3}.</success>
+    setname:
+      success: <success>Le nom de {1} a été changé avec succès en {2}.</success>
+    setspawn:
+      not-in-claims: <error>L'emplacement ne se trouve pas dans le territoire de la colonie.</error>
+      success: <success>Le point d'apparition de {1} a été modifié avec succès.</success>
+    settag:
+      cleared: <success>Le tag de {1} a été retiré avec succès.</success>
+      success: <success>Le tag de {1} a été changé avec succès en {2}.</success>
+    toggle:
+      success: <success>{2} défini sur {3} pour la colonie {1}.</success>
+      unknown-toggle: "<error>Option inconnue: {1}.</error>"
+    unclaim:
+      has-spawn: <error>Impossible d'abandonner le chunk qui contient le point d'apparition de la colonie. Déplacez d'abord le point d'apparition.</error>
+      has-visitor-spawn: <error>Impossible d'abandonner le chunk qui contient le point d'apparition des visiteurs. Déplacez d'abord le point d'apparition.</error>
+      is-home-chunk: <error>Impossible d'abandonner le chunk principal de la colonie.</error>
+      not-claimed: <error>Ce chunk n'est pas revendiqué.</error>
+      success: <success>Chunk {1} de {2} abandonné.</success>
+    unknown-rank: "<error>Rang inconnu: {1}</error>"
+    withdraw:
+      success: <success>{1} retiré de la banque de la colonie {2}.</success>
+  towny:
+    import:
+      error: "<red>Erreur lors de l'importation des données Towny: {1}. Veuillez consulter la console.</red>"
+      finished: <success>Importation terminée.</success>
+      success-settlement: <success>Colonie {1} importée avec succès ({2} parcelles).</success>
+      success-country: <success>Pays {1} importé avec succès.</success>
+
+chat:
+  create:
+    channel-exists: <error>Ce canal existe déjà.</error>
+    invalid-name: <error>Nom de canal invalide. Utilisez jusqu'à {1} lettres, chiffres, tirets bas ou tirets.</error>
+    limit-reached: <error>Vous possédez déjà le nombre maximum de canaux ({1}).</error>
+    success: <body>Canal de discussion <b>{1}</b> créé. N'oubliez pas que les canaux personnalisés sont eux aussi soumis aux règles et à la modération.</body>
+    success-private: <body>Canal de discussion <b>{1}</b> créé avec un mot de passe. N'oubliez pas que les canaux personnalisés sont eux aussi soumis aux règles et à la modération.</body>
+  already-in-channel: <body>Vous parlez déjà dans <{1}>{2}</{1}>.</body>
+  blocked: <success>{1} a été bloqué sur ce canal.</success>
+  color-set: <success>Couleur du canal définie sur {1}.</success>
+  got-blocked: <error>Vous êtes bloqué et ne pouvez pas rejoindre le canal {1}.</error>
+  got-kicked: <error>Vous avez été expulsé du canal {1}.</error>
+  got-unblocked: <success>Vous pouvez à nouveau rejoindre le canal {1}.</success>
+  join: <success>{1} a rejoint le canal {2}.</success>
+  kicked: <success>Le joueur {1} a été expulsé du canal.</success>
+  left: <success>{1} a quitté le canal {2}.</success>
+  no-audience: <dark_gray>Personne ne vous entend.</dark_gray>
+  not-blocked: <error>Ce joueur n'est pas bloqué.</error>
+  not-creator: <error>Seul le créateur du canal peut utiliser cette commande.</error>
+  not-in-channel: <error>Vous n'êtes dans aucun canal.</error>
+  no-password: <error>Ce canal n'a pas de mot de passe.</error>
+  password-removed: <success>Mot de passe du canal retiré. Le canal est désormais public.</success>
+  password-set: <success>Mot de passe du canal mis à jour.</success>
+  player-not-in-channel: <error>Le joueur n'est pas dans le canal.</error>
+  removed: <success>Canal {1} supprimé.</success>
+  tag-set: <success>Tag défini sur {1}.</success>
+  switch: <body>Vous parlez maintenant dans <{1}>{2}</{1}></body>
+  unblocked: <success>{1} a été débloqué sur ce canal.</success>
+  unknown-channel: <error>Canal inconnu.</error>
+  wrong-password: <error>Mot de passe incorrect.</error>
+confirmation:
+  conditions-changed: <error>La situation a changé depuis cette demande. Veuillez relancer la commande.</error>
+  expired: <error>Cette demande a expiré.</error>
+  receiver-busy: <error>{1} a déjà une demande de ce type en attente. Veuillez patienter jusqu'à ce qu'elle reçoive une réponse ou expire.</error>
+  request-expired: <error>Votre demande à {1} a expiré.</error>
+  request-rejected: <error>Votre demande a été refusée.</error>
+  request-sent: <success>Votre demande a été envoyée.</success>
+
+general-errors:
+  action-blocked: <error>{1}</error>
+  amount-negative: <error>Le montant ne peut pas être négatif.</error>
+  amount-not-positive: <error>Le montant doit être supérieur à 0.</error>
+  citizen-not-found: <error>Citoyen {1} introuvable.</error>
+  country-bankrupt: <red>Vous ne pouvez pas utiliser cette commande tant que le pays est en faillite.</red>
+  country-not-found: <error>Pays {1} introuvable.</error>
+  damage-disabled: <error>Vous ne pouvez infliger aucun dégât ici.</error>
+  illegal-characters: <error>Votre saisie {1} contient des caractères interdits.</error>
+  map-not-available: <error>La carte n'est pas disponible sur ce serveur.</error>
+  no-citizen-data: <error>Données de citoyen manquantes pour le joueur {1}.</error>
+  no-claim-permission: <error>Vous n'avez pas de permissions sur ce territoire.</error>
+  no-country-permission: <error>Vous n'avez pas le rang de pays nécessaire pour faire cela ({1}).</error>
+  no-funds-country: <error>Le pays n'a pas {1} dans sa banque.</error>
+  no-funds-player: <error>Vous n'avez pas {1} sur votre compte.</error>
+  no-funds-settlement: <error>La colonie n'a pas {1} dans sa banque.</error>
+  no-permission: <error>Vous n'avez pas la permission d'effectuer cette action.</error>
+  no-region-permission: <error>Vous n'avez pas de permissions dans cette région.</error>
+  no-settlement-permission: <error>Vous n'avez pas le rang de colonie nécessaire pour faire cela ({1}).</error>
+  not-allowed: <error>Désolé, vous n'avez pas le droit de faire cela ici, cette zone est protégée.</error>
+  not-in-bank-plot: <error>Vous devez vous trouver sur une parcelle de banque pour faire cela.</error>
+  not-in-claim: <error>Vous ne vous trouvez pas dans une zone revendiquée.</error>
+  not-in-country: <error>Vous ne faites partie d'aucun pays.</error>
+  not-in-settlement: <error>Vous n'êtes membre d'aucune colonie.</error>
+  player-not-found: <error>Joueur {1} introuvable.</error>
+  player-not-in-country: <error>Vous n'êtes pas membre de {1}.</error>
+  region-not-found: <error>Région {1} introuvable.</error>
+  settlement-bankrupt: <error>Vous ne pouvez pas utiliser cette commande tant que la colonie est en faillite.</error>
+  settlement-not-found: <error>Colonie {1} introuvable.</error>
+  tag-empty: <error>Le tag doit contenir au moins un caractère visible.</error>
+  tag-too-long: <error>Le tag ne peut pas dépasser {1} caractères (les codes de mise en forme ne comptent pas).</error>
+  invalid-page: <error>Le numéro de page doit être supérieur ou égal à 1.</error>
+  text-too-long: <error>Votre saisie ne peut pas dépasser {1} caractères.</error>
+  name-taken: <error>Le nom {1} est déjà pris.</error>
+  wrong-color-format: <error>Format de couleur incorrect, il doit être hexadécimal (#000000).</error>
+  wrong-number-format: "<error>Format de nombre invalide: {1}</error>"
+  wrong-world: <error>Vous ne pouvez pas utiliser cette commande dans ce monde.</error>
+general-broadcasts:
+  country-removed: <success>Le pays {1} a cessé d'exister !</success>
+info-screens:
+  citizen:
+    balance: <label><bold>Solde:</bold> {1}</label>
+    country: <dark_gray><label><bold>Colonie:</bold> {1}</label> | <label><bold>Pays:</bold> {2} </label></dark_gray>
+    country-ranks: <label><bold>Rangs de pays:</bold> {1}</label>
+    metadata: <label>{1}</label>
+    registered: <dark_gray><label><bold>Inscrit:</bold> {1}</label> | <label><bold>Dernière connexion:</bold> {2} </label></dark_gray>
+    settlement-ranks: <label><bold>Rangs de colonie:</bold> {1}</label>
+  country:
+    area: <dark_gray><label><bold>Régions:</bold> [<success>{1}</success>]</label> | <label><bold>Superficie:</bold> <body>{2}</body> blocs²</label></dark_gray>
+    board: <label><bold>Tableau:</bold> {1}</label>
+    balance: <dark_gray><label><bold>Solde:</bold> <body>{1}</body></label> | <label><bold>Entretien:</bold> <body>{2}</body></label></dark_gray>
+    capital: <label><bold>Capitale:</bold> <body>{1}</body></label>
+    citizens: "<dark_gray>[<label>Citoyens: <body>{1}</body></label>]</dark_gray>"
+    claims: "<label>Revendication (temps restant): <body>{1}</body></label>"
+    founded: <dark_gray><label><bold>Fondé:</bold> <body>{1}</body></label> | <label><bold>Par:</bold> <body>{2}</body> </label></dark_gray>
+    leader: <label><bold>Dirigeant:</bold> <body>{1}</body></label>
+    ulcinc: "<label><bold>Score de puissance ULCINC: {1}</bold></label> <dark_gray>(<body>Activité: {2}</body> | <body>Économie: {3}</body> | <body>Militaire: {4}</body> | <body>Géographie: {5}</body>)</dark_gray>"
+  header:
+    filler: _
+    filler-color: primary
+    filler-end: .oOo.
+    filler-start: .oOo.
+    max-chars: 55
+    title-color: body
+    title-end: ' ].'
+    title-start: '.[ '
+  region:
+    administrator: <label><b>Administrateur:</b> <body>{1}</body></label>
+    area: <label><b>Superficie:</b> <body>{1} blocs²</body></label>
+    costs: <label><b>Entretien:</b> <body>{1}</body></label>
+    costs-projected: "<label><b>Coût de revendication: <body>{1}</body> <dark_gray>|</dark_gray> Entretien une fois revendiquée:</b> <body>{2}</body></label>"
+    owner: <dark_gray><label><b>Pays:</b> <body>{1}</body></label> | <label><b>Revendiquée:</b> <body>{2}</body> </label></dark_gray>
+    claiming: <red>En cours de revendication par {1} ({2} restant)</red>
+    perm-1: <dark_gray><label><b>Perms:</b></label>  <body>Casser</body> {1} | <body>Placer</body> {2} | <body>Ouvrir</body> {3}<dark_gray>
+    perm-2: <dark_gray><label><b>         </b></label><body>Activer</body> {1} | <body>Utiliser</body> {2}   | <body>Interagir</body> {3}<dark_gray>
+    toggles: <label><b>Options:</b> <dark_gray>{1} | {2} | {3} | {4} | {5} </dark_gray></label>
+  settlement:
+    balance: <label><bold>Solde:</bold> {1}</label>
+    board: <label><bold>Tableau:</bold> {1}</label>
+    citizens: <label><bold>Citoyens:</bold> [<success>{1}</success>]</label>
+    founded: <dark_gray><label><bold>Fondée:</bold> {1}</label> | <label><bold>Par:</bold> {2} </label></dark_gray>
+    mayor: <label><bold>Maire:</bold> {1}
+    metadata: <label>{1}</label>
+    perm-1: <dark_gray><label><bold>Perms:</bold></label>  <label>Casser</label> {1} | <label>Placer</label> {2} | <label>Ouvrir</label> {3}<dark_gray>
+    perm-2: <dark_gray><label><bold>         </bold></label><label>Activer</label> {1} | <label>Utiliser</label> {2}   | <label>Interagir</label> {3}<dark_gray>
+    region: <dark_gray><label><bold>Région:</bold> {1}</label> | <label><bold>Pays:</bold> {2}</label></dark_gray>
+    sizeupkeep: <dark_gray><label><bold>Taille:</bold> [<success>{1}</success>]</label> | <label><bold>Entretien:</bold> [<success>{2}</success>]</label></dark_gray>
+    taxes: <label><bold>Impôt des citoyens:</bold> {1} par jour</label>
+    toggles: <label><bold>Options:</bold> <dark_gray>{1} | {2} | {3} | {4} | {5} | {6} </dark_gray>
+  settlement-chunk:
+    owner: <dark_gray><label><bold>Propriétaire:</bold> {1}</label> | <label><bold>Revendiquée:</bold> {2}</label></dark_gray>
+    perm-1: <dark_gray><label><bold>Perms:</bold></label>  <label>Casser</label> {1} | <label>Placer</label> {2} | <label>Ouvrir</label> {3}<dark_gray>
+    perm-2: <dark_gray><label><bold>         </bold></label><label>Activer</label> {1} | <label>Utiliser</label> {2}   | <label>Interagir</label> {3}<dark_gray>
+    sale: <dark_gray><label><bold>À vendre:</bold> {1}</label> | <label><bold>Prix:</bold> {2}</label></dark_gray>
+    toggles: <label><bold>Options:</bold> <dark_gray>{1} | {2} | {3} | {4} | {5} | {6} </dark_gray>
+    trusted: <label><bold>De confiance:</bold> <body>{1}</body></label>
+    type: <dark_gray><label><bold>Type de parcelle:</bold> {1}</label></dark_gray>
+new-day:
+  citizen-bankrupt: <error>{1} n'a pas pu payer ses impôts.</error>
+  citizen-tax-notice: <success>Vous avez payé {1} d'impôts à votre colonie.</success>
+  country-tax-notice: <success>Votre pays a perçu {1} d'impôts auprès de ses colonies.</success>
+  country-upkeep-notice: <success>Votre pays a payé {1} d'entretien.</success>
+  country-bankrupt-notice: <red><b>Votre pays a fait faillite.</b> Faites remonter le solde du pays au-dessus de {1} pour éviter sa dissolution dans {2}.</red>
+  country-bankrupt-broadcast: <red><b>Le pays {1} vient de faire faillite.</b></red>
+  settlement-tax-notice: <success>Votre ville a perçu {1} d'impôts auprès de ses habitants.</success>
+  settlement-upkeep-notice: <success>Votre ville a payé {1} d'entretien.</success>
+  settlement-bankrupt-notice: <red><b>Votre colonie a fait faillite.</b> Faites remonter le solde de la colonie au-dessus de {1} pour éviter sa dissolution dans {2}.</red>
+  settlement-bankrupt-broadcast: <red><b>La colonie {1} vient de faire faillite.</b></red>
+  settlement-removed-broadcast: <red><b>La colonie {1} est tombée en ruine faute d'avoir payé ses dettes.</b></red>
+  capital-removed-broadcast: <red><b>La capitale {1} est tombée en ruine faute d'avoir payé ses dettes.</b> {2} est désormais la capitale de {3}.</red>
+  start: <success><bold>Un nouveau jour commence.</bold> Perception des impôts des colonies et des pays...</success>
+player:
+  lists:
+    citizens:
+      title: Citoyens
+      body: "{1}"
+    countries:
+      title: Pays
+      body: "{1}"
+    settlements:
+      title: Colonies
+      body: "{1}"
+    sorted-by: "<label>Trié par <body>{1}</body> ({2}) <dark_gray>|</dark_gray> <body>{3}</body> au total</label>"
+    direction-asc: croissant
+    direction-desc: décroissant
+    entry: "<dark_gray>{1}.</dark_gray> <click:run_command:'{2}'><hover:show_text:'<label>Cliquez pour plus de détails</label>'><body>{3}</body></hover></click> <dark_gray>-</dark_gray> <label>{4}</label>"
+    navigation: "{1} <dark_gray>|</dark_gray> <label>Page <body>{2}</body>/<body>{3}</body></label> <dark_gray>|</dark_gray> {4}"
+    previous: "<click:run_command:'{1}'><hover:show_text:'<label>Page précédente</label>'><success>« Précédent</success></hover></click>"
+    previous-disabled: <dark_gray>« Précédent</dark_gray>
+    next: "<click:run_command:'{1}'><hover:show_text:'<label>Page suivante</label>'><success>Suivant »</success></hover></click>"
+    next-disabled: <dark_gray>Suivant »</dark_gray>
+    empty: <error>Il n'y a rien à afficher.</error>
+    invalid-argument: "<error>Argument inconnu \"{1}\". Critères valides: {2}. Ordre: asc, desc. Page: un nombre.</error>"
+    values:
+      balance: "{1}"
+      chunks: "{1} chunks"
+      citizens: "{1} citoyens"
+      founded: "Fondé le {1}"
+      joined: "Rejoint le {1}"
+      regions: "{1} régions"
+      settlement: "{1}"
+      settlements: "{1} colonies"
+      upkeep: "{1} d'entretien"
+  country:
+    addrank:
+      target-player-not-in-country: <error>{1} n'est pas membre de {2}.</error>
+      confirm-new-leader: <label>Êtes-vous sûr de vouloir céder définitivement la direction de votre pays à <blue>{1}</blue> ?</label>
+      rank-already-owned: <error>{1} possède déjà le rang {2}.</error>
+      rank-received: <success>Vous avez reçu le rang de pays {1}.</success>
+      success: <success>Rang {1} ajouté avec succès à {2}.</success>
+    claim:
+      already-being-claimed: <error>Cette région est déjà en cours de revendication par {1}.</error>
+      already-claimed: <error>Cette région est déjà revendiquée par {1}.</error>
+      claimed-broadcast: <success><success>{1}</success> a revendiqué la région <red>{2}</red>.</success>
+      no-region: <error>Il n'y a aucune région à cet endroit.</error>
+      start-broadcast: <success><success>{1}</success> a commencé à revendiquer la région <red>{2}</red>. Il en prendra le contrôle dans {3}.</success>
+      too-many-claiming: <error>Vous ne pouvez pas revendiquer plus de {1} région(s) en même temps.</error>
+      disconnected: "<error>Vous ne pouvez pas revendiquer cette région car elle n'est reliée ni par une frontière ni par une côte.</error>"
+      confirm: <label>Revendiquer <red>{1}</red> pour <blue>{2}</blue> coûtera <gold>{3}</gold> et prendra {4}. Continuer ?</label>
+    create:
+      confirm: <label>Vous allez créer le pays <success>{1}</success> avec pour capitale <blue>{2}</blue>. Cela vous coûtera {3}. Continuer ?</label>
+      broadcast-message: "<success>{1} a créé le pays <success>{2}</success> (Région: <red>{3}</red>)"
+      player-message: <success>Félicitations, vous avez créé le pays <success>{1}</success> ! Découvrez comment le gérer sur notre /wiki et n'hésitez pas à demander de l'aide aux autres joueurs dans le chat.</success>
+      already-in-country: <error>{1} fait déjà partie d'un pays.</error>
+      no-region: <error>{1} ne se trouve dans aucune région.</error>
+      not-mayor: <error>Seul le maire d'une colonie peut créer un pays.</error>
+      region-occupied: <error>Cette région appartient déjà à {1}.</error>
+    delete:
+      broadcast-message: <success>{1} a cessé d'exister.</success>
+      confirm: <error>Êtes-vous sûr de vouloir supprimer le pays <blue>{1}</blue> ? <bold>Cette action est irréversible !</bold></error>
+    deposit:
+      bankruptcy-stopped: <success>Vous avez déposé {1}. Votre pays n'est plus en faillite, toutes les commandes sont à nouveau disponibles.</success>
+      success: <success>Vous avez déposé {1} dans la banque du pays.</success>
+    list:
+      citizens: "<label>Citoyens de {1}: <body>{2}</body></label>"
+      regions: "<label>Régions de {1}: <body>{2}</body></label>"
+      settlements: "<label>Colonies de {1}: <body>{2}</body></label>"
+    not-in-country: <error>Vous n'êtes membre d'aucun pays.</error>
+    release:
+      not-in-country: <error>{1} n'est pas membre de {2}.</error>
+      is-capital: <error>Vous ne pouvez pas libérer la capitale de votre pays.</error>
+      is-leader: <error>Vous ne pouvez pas libérer la colonie du dirigeant du pays.</error>
+      confirm: <error>Êtes-vous sûr de vouloir libérer <blue>{1}</blue> de <blue>{2}</blue> ? <bold>Cette action est irréversible !</bold> La colonie ne pourra revenir dans le pays qu'en le rejoignant volontairement ou en y étant contrainte par une guerre d'assujettissement.</error>
+      released: <error>Votre colonie a été libérée de <blue>{1}</blue>.</error>
+      broadcast-message: <success>{1} a été libérée du pays {2}.</success>
+    removerank:
+      cannot-remove-leader: <error>Vous ne pouvez pas retirer le rang de dirigeant. Vous pouvez seulement le transmettre à un autre citoyen.</error>
+      rank-lost: <success>Vous avez perdu le rang de pays {1}.</success>
+      rank-not-owned: <error>{1} n'a pas le rang {2}.</error>
+      rank-removed: <success>Rang de pays {1} retiré à {2}.</success>
+    setcolor:
+      success: <success>La couleur de votre pays a été changée avec succès en {1}.</success>
+    setname:
+      title-not-unlocked: "<error>Vous ne pouvez pas encore utiliser le titre \"{1}\" dans le nom de votre pays, il vous faut au moins {2} régions. Consultez le /wiki pour la liste des titres et des conditions.</error>"
+      success: <success>Le nom de votre pays a été changé avec succès en {1}.</success>
+    settax:
+      above-max: <error>Vous ne pouvez pas fixer les impôts au-dessus de {1}, la valeur maximale autorisée est utilisée.</error>
+      below-min: <error>Vous ne pouvez pas fixer les impôts en dessous de {1}, la valeur minimale autorisée est utilisée.</error>
+      success: <success>Impôts de {1} fixés à {2}.</success>
+    seticon:
+      invalid-url: <error>URL invalide.</error>
+      download-error: <error>Échec du téléchargement de l'icône.</error>
+      no-location-header: <error>Redirection sans en-tête Location.</error>
+      wrong-status: <error>Le serveur a répondu avec HTTP {1}.</error>
+      file-too-large: <error>Le fichier est trop volumineux.</error>
+      too-many-redirects: <error>Trop de redirections.</error>
+      only-http: <error>Seules les URL http:// et https:// sont autorisées.</error>
+      local-not-allowed: <error>Les URL pointant vers des adresses locales ou privées ne sont pas autorisées.</error>
+      unresolvable-host: <error>Impossible de résoudre l'hôte {1}.</error>
+      invalid-png: <error>Le fichier n'est pas une image PNG.</error>
+      wrong-size: <error>L'image doit mesurer {1}x{2} pixels.</error>
+      no-host: <error>L'URL n'a pas d'hôte.</error>
+      png-read-error: <error>L'image PNG n'a pas pu être lue.</error>
+      invalid-filename: <error>Nom de fichier invalide.</error>
+      write-error: "<error>Erreur d'écriture du fichier: {1}</error>"
+      removed: <success>L'icône de votre pays a été retirée avec succès.</success>
+      success: <success>L'icône de votre pays a été définie avec succès. Utilisez "/c set icon none" pour la retirer de la carte, ou "/c set iconlocation" pour la déplacer à votre position actuelle.</success>
+    seticonlocation:
+      no-icon: <error>Vous n'avez pas d'icône définie. Utilisez d'abord "/c set icon <url>".</error>
+      not-in-region: <error>L'emplacement de l'icône doit se trouver dans une région qui vous appartient.</error>
+      success: <success>L'icône de votre pays a été déplacée avec succès à cet endroit. Utilisez "/c set icon none" pour la retirer de la carte.</success>
+    setspawn:
+      not-in-region: <error>Le point d'apparition du pays doit se trouver dans une région qui vous appartient.</error>
+      success: <success>Le point d'apparition de votre pays a été défini avec succès à cet endroit.</success>
+    setboard:
+      cleared: <success>Le tableau de votre pays a été effacé.</success>
+      success: <success>Le tableau de votre pays a été mis à jour. Utilisez "/country set board EMPTY" pour l'effacer.</success>
+    settag:
+      cleared: <success>Le tag de votre pays a été retiré.</success>
+      success: <success>Le tag de votre pays est désormais {1}. Utilisez "/c set tag none" pour le retirer.</success>
+    titles:
+      unknown-title: "<error>Titre inconnu: {1}</error>"
+      already-claimed: <error>Ce titre est déjà revendiqué par {1}.</error>
+      missing-regions: "<error>Il manque à votre pays des régions nécessaires pour revendiquer ce titre: {1}</error>"
+      missing-secondary-regions: "<error>Votre pays possède {1} des {2} régions secondaires requises pour revendiquer ce titre. Manquantes: {3}</error>"
+      success-broadcast: <success>{1} a revendiqué le titre unique {2}.</success>
+      equipped: <success>Titre de pays {1} équipé avec succès.</success>
+      unequipped: <success>Le titre de pays actuel a été retiré avec succès.</success>
+      not-owned: <error>Votre pays ne possède pas ce titre.</error>
+      no-title-equipped: <error>Votre pays n'a aucun titre équipé.</error>
+    unclaim:
+      confirm: <error>Vous allez perdre le contrôle de cette région. Continuer ?</error>
+      confirm-warn-leader: "<red>ATTENTION: Vous allez perdre la direction du pays !</red>"
+      confirm-warn-settlements: "<red>ATTENTION: Vous allez perdre le contrôle de colonies !</red>"
+      is-capital: <error>Vous ne pouvez pas abandonner la région de votre capitale.</error>
+      last-region: <error>Vous ne pouvez pas abandonner votre dernière région.</error>
+      no-region: <error>Il n'y a aucune région à abandonner à cet endroit.</error>
+      other-country-claiming: <error>Cette région est en cours de revendication par {1}.</error>
+      region-not-claimed: <error>Cette région n'est ni revendiquée ni en cours de revendication par votre pays.</error>
+      region-not-owned: <error>Cette région n'appartient pas à votre pays.</error>
+      success: <success>Vous avez renoncé à vos revendications sur la région {1}.</success>
+    withdraw:
+      success: <success>Vous avez retiré {1} de la banque du pays.</success>
+  language:
+    current: "<body>Votre langue d'affichage est <b>{1}</b>. Disponibles: {2}</body>"
+    invalid: "<error>Langue inconnue \"{1}\". Disponibles: {2}</error>"
+    set: <success>Votre langue d'affichage est désormais <b>{1}</b>.</success>
+    reset: <success>Votre langue d'affichage suit désormais le réglage de votre client Minecraft.</success>
+    client-default: langue du client
+  flight:
+    activated: <success>Mode vol activé</success>
+    disabled: <error>Le vol est actuellement désactivé sur ce serveur.</error>
+    no-permission: <error>Désolé, vous n'avez pas le droit de voler ici.</error>
+    removing: <error>Vous êtes en dehors d'une zone de vol autorisée. Le vol sera retiré dans 5 s si vous ne retournez pas dans une zone autorisée.</error>
+    removed: <body>Vol retiré.</body>
+  merge:
+    cannot-merge-foreign-settlement: <error><blue>{1}</blue> appartient à un autre pays. Vous ne pouvez fusionner qu'avec des colonies de votre propre pays.</error>
+    cannot-merge-self: <error>Vous ne pouvez pas fusionner une colonie avec elle-même.</error>
+    country-mismatch: <error>Des colonies ne peuvent fusionner que si elles appartiennent au même pays ou sont toutes deux indépendantes.</error>
+    confirm: <label>Voulez-vous fusionner votre colonie dans <blue>{1}</blue> ? Tous les chunks, citoyens et le solde bancaire de votre colonie seront transférés et votre colonie sera dissoute. <bold>Cette action est irréversible !</bold> Le maire de <blue>{1}</blue> doit encore accepter.</label>
+    request: <label><blue>{1}</blue> souhaite fusionner dans votre colonie. Ses chunks, citoyens et son solde bancaire seront ajoutés à votre colonie. Accepter ?</label>
+    target-in-region: <error>Les colonies situées hors d'une région ne peuvent fusionner qu'avec d'autres colonies situées hors d'une région.</error>
+    target-is-npc: <error>Cette colonie n'a pas de maire et ne peut pas accepter de fusion.</error>
+    target-mayor-offline: <error>Le maire de la colonie cible doit être en ligne pour accepter la fusion.</error>
+    target-not-adjacent: <error>Les colonies ne peuvent fusionner qu'avec des colonies de la même région ou d'une région voisine.</error>
+    target-not-in-region: <error>Les colonies situées dans une région ne peuvent fusionner qu'avec d'autres colonies situées dans une région.</error>
+  money:
+    paid-taxes: "<body>Vous avez payé {1} d'impôts à votre colonie.</body>"
+    balance: "<body>Solde de <b>{1}</b>: {2}</body>"
+    pay:
+      received: "<success>Vous avez reçu {1} de {2}.</success>"
+      success: "<success>Vous avez payé {1} à {2}.</success>"
+  region:
+    info:
+      not-in-region: <error>Vous n'êtes dans aucune région.</error>
+    permission:
+      success: <success>Permission de région {1} pour {2} définie sur {3}.</success>
+      unknown-membership: "<error>Groupe inconnu: {1}.</error>"
+      unknown-permission: "<error>Permission inconnue: {1}.</error>"
+    setadministrator:
+      not-in-country: <error>{1} ne fait pas partie de votre pays.</error>
+      success: <success>{1} a été nommé administrateur de {2}.</success>
+    setadministratortitle:
+      success: <success>Titre d'administrateur défini sur {1}.</success>
+    setname:
+      success: <success>Le nom de la région a été changé avec succès de {1} en {2}.</success>
+    toggle:
+      success: <success>{1} défini sur {2} pour la région {3}.</success>
+      unknown-toggle: "<error>Option inconnue: {1}</error>"
+  settlement:
+    addrank:
+      confirm-new-mayor: <label>Êtes-vous sûr de vouloir céder définitivement la fonction de maire à <blue>{1}</blue> ?</label>
+      rank-already-owned: <error>{1} possède déjà le rang {2}.</error>
+      rank-received: <success>Vous avez reçu le rang de colonie {1}.</success>
+      success: <success>Rang {1} ajouté avec succès à {2}.</success>
+    addtrust:
+      cannot-trust-yourself: <error>Vous ne pouvez pas vous ajouter vous-même.</error>
+      success: <success>{1} a été ajouté à la liste de confiance.</success>
+      trusted: <success>Vous êtes désormais de confiance dans {1}.</success>
+    addbanish:
+      cannot-banish-yourself: <error>Vous ne pouvez pas vous ajouter vous-même.</error>
+      is-citizen: <error>{1} est citoyen de votre colonie. Expulsez ce joueur avant de le bannir.</error>
+      success: <success>{1} a été banni de la ville.</success>
+      banished: <success>Vous avez été banni de {1}.</success>
+    autoclaim:
+      not-in-chunk: <error>La revendication automatique ne peut être activée que lorsque vous vous trouvez dans l'un des chunks de votre colonie.</error>
+      stopped: <error>La revendication automatique a été désactivée car vous ne pouvez plus revendiquer ici pour cette colonie.</error>
+      switched-on: <success>Revendication automatique <success><b>activée</b></success>. Entrez dans des chunks non revendiqués pour les revendiquer pour votre colonie.</success>
+      switched-off: <success>Revendication automatique <red><b>désactivée</b></red>.</success>
+    banishlist: "<success>Joueurs bannis de {1}: <body>{2}</body></success>"
+    banish-notice: "<error>Vous êtes banni de cette ville. Si vous mourez, votre inventaire tombera au sol.</error>"
+    banish-punishment: "<red>Comme vous êtes mort dans une colonie qui vous a banni, vous ne recevrez pas de tombe. Votre inventaire est tombé au sol.</red>"
+    claim:
+      already-claimed: <error>Ce chunk est déjà revendiqué.</error>
+      has-country: <error>Cette région appartient à {1} et vous n'avez pas la permission d'y revendiquer.</error>
+      outside-of-region: <error>Vous ne pouvez pas revendiquer en dehors de votre région.</error>
+      disconnected-warning: "<error>Ce chunk n'est relié à aucun territoire existant. Assurez-vous d'avoir lu les règles sur les territoires non reliés sur notre /wiki.</error>"
+      success: <success>Chunk {2} revendiqué pour {1} pour {3}.</success>
+    create:
+      already-claimed: <error>Cet espace est déjà revendiqué.</error>
+      already-in-settlement: <error>Vous êtes déjà membre de {1}. Quittez d'abord votre colonie actuelle.</error>
+      broadcast-message: "<success>{1} vient de fonder la colonie <blue>{2}</blue> (Région: <red>{3}</red> | Pays: <success>{4}</success>)</success>"
+      confirm: <success>Vous allez créer la nouvelle colonie <blue>{1}</blue> à cet endroit. Cela coûtera {2}. Continuer ?</success>
+      country-warning: <error>Si vous créez une colonie ici, vous rejoindrez automatiquement le pays <success>{1}</success>.</error>
+      player-message: <success>Félicitations, vous avez fondé la colonie <bold>{1}</bold> ! Découvrez comment gérer votre ville sur notre /wiki et n'hésitez pas à demander de l'aide aux autres joueurs dans le chat.</success>
+    delete:
+      broadcast-message: <success>La colonie <blue>{1}</blue> a été abandonnée.</success>
+      confirm: <success>Êtes-vous sûr de vouloir supprimer <blue>{1}</blue> ? <bold>Cette action est irréversible !</bold></success>
+      is-capital: <error>Vous ne pouvez pas supprimer une capitale. Déplacez d'abord la capitale ou supprimez le pays.</error>
+    deposit:
+      bankruptcy-stopped: <success>Vous avez déposé {1}. Votre colonie n'est plus en faillite, toutes les commandes sont à nouveau disponibles.</success>
+      success: <success>Vous avez déposé {1} dans la banque de la colonie.</success>
+    invite:
+      already-in-settlement: <error>Ce joueur fait déjà partie d'une colonie.</error>
+      invite-message: <success>Vous avez été invité à rejoindre <blue>{1}</blue>.</success>
+      player-joined: <success>{1} a rejoint la ville !</success>
+      player-message: <success>Vous avez rejoint <blue>{1}</blue> ! Utilisez [<error>/s spawn</error>] pour vous y rendre.</success>
+    joincountry:
+      already-in-country: <error>La colonie fait déjà partie d'un pays.</error>
+      broadcast-message: <success>La colonie <blue>{1}</blue> a rejoint le pays <success>{2}</success>.</success>
+      confirm: <success>Votre colonie fera partie de <success>{1}</success> et ne pourra pas le quitter sans être libérée - ou se révolter. Voulez-vous continuer ?</success>
+      country-bankrupt: <error>Le pays {1} est en faillite et ne peut pas accepter de nouvelles colonies.</error>
+      no-country: <error>Il n'y a aucun pays dans cette région.</error>
+      no-region: <error>Cette colonie n'appartient à aucune région.</error>
+    kick:
+      cannot-kick-yourself: <error>Vous ne pouvez pas vous expulser vous-même de la colonie.</error>
+      is-leader: <error>Vous ne pouvez pas expulser le dirigeant du pays.</error>
+      is-mayor: <error>Vous ne pouvez pas expulser le maire.</error>
+      kicked: <error>Vous avez été expulsé de <blue>{1}</blue>.</error>
+      not-in-settlement: <error>Ce joueur n'est pas citoyen de cette colonie.</error>
+      success: <success>Le joueur {1} a été expulsé de la colonie.</success>
+    leave:
+      confirm: <success>Êtes-vous sûr de vouloir quitter <blue>{1}</blue> ?</success>
+      is-leader: <error>Vous êtes le dirigeant du pays, vous ne pouvez pas partir.</error>
+      is-mayor: <error>Vous êtes le maire de cette colonie, vous ne pouvez pas partir.</error>
+      settlement-left: <success>Vous avez quitté <blue>{1}</blue>.</success>
+    merge:
+      broadcast: <success>La colonie <blue>{2}</blue> a fusionné dans <blue>{1}</blue>.</success>
+      confirm: <label><blue>{1}</blue> souhaite intégrer <blue>{2}</blue> à sa colonie. Tous les chunks, citoyens et le solde bancaire de <blue>{2}</blue> seront transférés et <blue>{2}</blue> sera dissoute. <bold>Cette action est irréversible !</bold> Accepter ?</label>
+      is-capital: <error>{1} est une capitale et ne peut pas être fusionnée avec une autre colonie. Déplacez d'abord la capitale.</error>
+      mayor-not-online: <error>Le maire de <blue>{1}</blue> doit être en ligne pour accepter la fusion.</error>
+      target-has-country: <error><blue>{1}</blue> appartient à un pays. Les colonies sans pays ne peuvent fusionner qu'avec d'autres colonies sans pays.</error>
+      target-is-npc: <error><blue>{1}</blue> n'a pas de maire et ne peut pas être fusionnée.</error>
+      target-not-in-country: <error><blue>{1}</blue> ne fait pas partie de votre pays.</error>
+    not-in-settlement: <error>{1} n'est pas membre de la colonie.</error>
+    permission:
+      success: <success>Permission de colonie {1} pour {2} définie sur {3}.</success>
+      unknown-membership: "<error>Groupe inconnu: {1}.</error>"
+      unknown-permission: "<error>Permission inconnue: {1}.</error>"
+    player-left: <error>{1} n'est pas membre de la colonie.</error>
+    removebanish:
+      not-banished: <error>{1} n'est pas sur la liste des bannis.</error>
+      success: <success>{1} a été retiré de la liste des bannis.</success>
+      unbanished: <success>Vous n'êtes plus banni de {1}.</success>
+    removerank:
+      cannot-remove-mayor: <error>Vous ne pouvez pas retirer le rang de maire. Vous pouvez seulement le transmettre à un autre citoyen.</error>
+      lost: <success>Vous avez perdu le rang de colonie {1}.</success>
+      rank-not-owned: <error>Le citoyen {1} n'a pas le rang {2}.</error>
+      success: <success>Rang de colonie {1} retiré à {2}.</success>
+    removetrust:
+      not-trusted: <error>{1} n'est pas sur la liste de confiance.</error>
+      success: <success>{1} a été retiré de la liste de confiance.</success>
+      untrusted: <success>Vous n'êtes plus de confiance dans {1}.</success>
+    setboard:
+      cleared: <success>Le tableau de votre colonie a été effacé.</success>
+      success: <success>Le tableau de votre colonie a été mis à jour. Utilisez "/settlement set board EMPTY" pour l'effacer.</success>
+    setcolor:
+      success: <success>La couleur de votre colonie a été changée avec succès en {1}.</success>
+    setname:
+      success: <success>Le nom de votre colonie a été changé avec succès de {1} en {2}.</success>
+    setspawn:
+      not-in-claims: <error>Le point d'apparition doit se trouver dans le territoire de la colonie.</error>
+      success: <success>Le point d'apparition de votre colonie a été modifié avec succès.</success>
+    settag:
+      cleared: <success>Le tag de votre colonie a été retiré.</success>
+      success: <success>Le tag de votre colonie est désormais {1}. Utilisez "/s set tag none" pour le retirer.</success>
+    settax:
+      above-max: <error>Vous ne pouvez pas fixer les impôts au-dessus de {1}, la valeur maximale autorisée est utilisée.</error>
+      below-min: <error>Vous ne pouvez pas fixer les impôts en dessous de {1}, la valeur minimale autorisée est utilisée.</error>
+      success: <success>Impôts de {1} fixés à {2}.</success>
+    spawn:
+      no-spawn: <error>La cible n'a pas de point d'apparition défini.</error>
+      not-public: <error>Le point d'apparition de la cible n'est pas public.</error>
+      tp-cancel: <label>Téléportation annulée.</label>
+      tp-start: <label>Téléportation dans 3 secondes. Bougez pour annuler.</label>
+    toggle:
+      success: <success>Option de colonie {1} définie sur {2}.</success>
+      unknown-toggle: "<error>Option inconnue: {1}.</error>"
+    trustlist: "<success>Joueurs de confiance dans {1}: <body>{2}</body></success>"
+    unclaim:
+      has-spawn: <error>Impossible d'abandonner le chunk qui contient le point d'apparition de la colonie. Déplacez d'abord le point d'apparition.</error>
+      has-visitor-spawn: <error>Impossible d'abandonner le chunk qui contient le point d'apparition des visiteurs. Déplacez d'abord le point d'apparition.</error>
+      is-home-chunk: <error>Vous ne pouvez pas abandonner le chunk principal de la colonie.</error>
+      not-claimed: <error>Ce chunk n'est pas revendiqué.</error>
+      not-in-settlement: <error>Ce chunk n'appartient pas à votre colonie.</error>
+      success: <success>Chunk en {2} abandonné par {1}.</success>
+    usetaxpercent:
+      success: <success>L'impôt en pourcentage de {1} est désormais {2}.</success>
+    withdraw:
+      success: <success>Vous avez retiré {1} de la banque de la colonie.</success>
+  settlementchunk:
+    trust:
+      already-trusted: <error>{1} est déjà de confiance sur cette parcelle.</error>
+      cannot-trust-yourself: <error>Vous ne pouvez pas vous ajouter vous-même.</error>
+      not-trusted: <error>{1} n'est pas sur la liste de confiance de cette parcelle.</error>
+      add-success: <success>{1} a été ajouté à la liste de confiance de cette parcelle.</success>
+      remove-success: <success>{1} a été retiré de la liste de confiance de cette parcelle.</success>
+      trusted: <success>Vous êtes désormais de confiance sur la parcelle {1} de {2}.</success>
+      untrusted: <success>Vous n'êtes plus de confiance sur la parcelle {1} de {2}.</success>
+      list: "<success>Joueurs de confiance sur la parcelle {1}: <body>{2}</body></success>"
+    abandon:
+      not-owner: <error>Vous n'êtes pas le propriétaire de cette parcelle.</error>
+      success: <success>Vous avez abandonné cette parcelle.</success>
+    buy:
+      banished: <error>Vous êtes banni de cette colonie et ne pouvez pas y acheter de parcelles.</error>
+      not-for-sale: <error>Cette parcelle n'est pas à vendre.</error>
+      not-resident: <error>Seuls les habitants de cette colonie peuvent acheter cette parcelle.</error>
+      success: <success>Vous avez acheté la parcelle avec succès pour {1}.</success>
+    evict:
+      is-mayor: <error>Vous ne pouvez pas expulser le maire de sa parcelle.</error>
+      not-owner: <error>Cette parcelle n'appartient à personne.</error>
+      success: <success>Vous avez expulsé le propriétaire actuel de cette parcelle.</success>
+    forsale:
+      cleared: <success>Cette parcelle n'est plus à vendre.</success>
+      has-owner: <error>Cette parcelle appartient déjà à {1}. Expulsez le propriétaire actuel avant de mettre la parcelle en vente.</error>
+      success: <success>Cette parcelle est désormais en vente pour {1}. Utilisez [<error>/plot forsale clear</error>] pour annuler la vente.</success>
+    permission:
+      success: <success>Permission de parcelle {1} pour {2} définie sur {3}.</success>
+    settype:
+      already-type: <error>Cette parcelle est déjà de type {1}.</error>
+      success: <success>Parcelle définie sur {1}.</success>
+      success-cost: <success>Parcelle définie sur {1} pour {2}.</success>
+      too-many-of-type: <error>La colonie ne peut avoir que {1} parcelles de type {2}.</error>
+      unknown-type: "<error>Type inconnu: {1}.</error>"
+    toggle:
+      success: <success>Option de parcelle {1} définie sur {2}.</success>
+prefix: <bold><red>U</red><label>L</label> <dark_gray>» </dark_gray></bold>
+reload: <success>Plugin rechargé.</success>
+web:
+  login:
+    code-expired: <error>Ce code de connexion a expiré. Veuillez en demander un nouveau.</error>
+    invalid-code: <error>Code de connexion invalide.</error>

@@ -46,7 +46,7 @@ public class NewDayTask implements Runnable {
         dayStart = System.currentTimeMillis();
 
         try {
-            United.messenger().send(Bukkit.getServer(), "new-day.start");
+            United.messenger().broadcast("new-day.start");
 
             // Start the new day by handling citizen data asynchronously
             handleCitizens();

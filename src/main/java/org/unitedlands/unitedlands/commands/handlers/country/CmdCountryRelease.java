@@ -3,7 +3,6 @@ package org.unitedlands.unitedlands.commands.handlers.country;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.unitedlands.annotations.UnitedSubCommand;
@@ -84,7 +83,7 @@ public class CmdCountryRelease extends CountryCommandHandler {
             country.removeSettlement(settlement);
             country.saveAndRender();
 
-            United.messenger().send(Bukkit.getServer(), "player.country.release.broadcast-message",
+            United.messenger().broadcast("player.country.release.broadcast-message",
                     settlement.getCleanName(), country.getCleanName());
         })
                 .setTitle(United.messenger().get("player.country.release.confirm", settlement.getCleanName(),

@@ -2,7 +2,6 @@ package org.unitedlands.unitedlands.commands.handlers.settlement;
 
 import java.util.List;
 
-import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.unitedlands.annotations.UnitedSubCommand;
 import org.unitedlands.unitedlands.classes.Confirmation;
@@ -39,7 +38,7 @@ public class CmdSettlementDelete extends SettlementCommandHandler {
         delete.setValidator(() -> revalidate(context, "settlement.delete") && checkDelete(context));
         delete.setRunnable(() -> {
             UnitedLandsDataManager.instance().removeSettlement(context.settlement());
-            United.messenger().send(Bukkit.getServer(), "player.settlement.delete.broadcast-message", context.settlement().getCleanName());
+            United.messenger().broadcast("player.settlement.delete.broadcast-message", context.settlement().getCleanName());
         })
                 .setTitle(United.messenger().get("player.settlement.delete.confirm", context.settlement().getCleanName()))
                 .setSender(context.player())

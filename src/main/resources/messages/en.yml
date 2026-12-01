@@ -59,7 +59,7 @@ admin:
       success: <success>Set owner of region {1} to {2}.</success>
   settlement:
     addbanish:
-      success: <success>Banished {1} from {2}].</success>
+      success: <success>Banished {1} from {2}.</success>
     addcitizen:
       already-in-settlement: <error>{1} is already part of {2}.</error>
       success: <success>Successfully added {1} to settlement {2}.</success>
@@ -69,7 +69,7 @@ admin:
       success: <success>Successfully added rank {1} to {2} in settlement {3}.</success>
     citizen-not-in-settlement: <error>{1} is not a member of {2}.</error>
     addtrust:
-      success: <success>Gave trust to {1} in {2}].</success>
+      success: <success>Gave trust to {1} in {2}.</success>
     claim:
       already-claimed: <error>The chunk is already claimed.</error>
       success: <success>Chunk {1} claimed for {2}.</success>
@@ -221,7 +221,7 @@ info-screens:
     claims: '<label>Claiming (remaining time): <body>{1}</body></label>'
     founded: <dark_gray><label><bold>Founded:</bold> <body>{1}</body></label> | <label><bold>By:</bold> <body>{2}</body> </label></dark_gray>
     leader: <label><bold>Leader:</bold> <body>{1}</body></label>
-    ulcinc: '<label><bold>ULCINC Power Score: {1}</bold></label> (dark_gray>(<body>Activity: {2}</body> | <body>Economy: {3}</body> | <body>Military: {4}</body> | <body>Geopgraphy: {5}</body>)</dark_gray>'
+    ulcinc: '<label><bold>ULCINC Power Score: {1}</bold></label> <dark_gray>(<body>Activity: {2}</body> | <body>Economy: {3}</body> | <body>Military: {4}</body> | <body>Geopgraphy: {5}</body>)</dark_gray>'
   header:
     filler: _
     filler-color: primary
@@ -354,7 +354,7 @@ player:
       cannot-remove-leader: <error>You cannot remove the leader rank. You can only pass it to another citizen.</error>
       rank-lost: <success>You lost the country rank {1}.</success>
       rank-not-owned: <error>{1} doesn't have the rank {2}</error>
-      rank-removed: <success>Removed country rank {1} from {2}.
+      rank-removed: <success>Removed country rank {1} from {2}.</success>
     setcolor:
       success: <success>Successfully changed your country's color to {1}</success>
     setname:
@@ -418,6 +418,12 @@ player:
       success: <success>You have forfeited your claims to region {1}.</success>
     withdraw:
       success: <success>You took {1} from the country bank.</success>
+  language:
+    current: '<body>Your display language is <b>{1}</b>. Available: {2}</body>'
+    invalid: '<error>Unknown language "{1}". Available: {2}</error>'
+    set: <success>Your display language is now <b>{1}</b>.</success>
+    reset: <success>Your display language now follows your Minecraft client setting.</success>
+    client-default: client default
   flight:
     activated: <success>Flight mode activated</success>
     disabled: <error>Flight is currently disabled on this server.</error>
@@ -457,7 +463,7 @@ player:
       success: <success>Successfully changed the region name from {1} to {2}.</success>
     toggle:
       success: <success>Toggled {1} to {2} for region {3}.</success>
-      unknown-toggle: '<error>Unknown toggle: {1}'
+      unknown-toggle: '<error>Unknown toggle: {1}</error>'
   settlement:
     addrank:
       confirm-new-mayor: <label>Are you sure you want to give the mayorship to <blue>{1}</blue> permanently?</label>
@@ -545,7 +551,7 @@ player:
       unbanished: <success>You are no longer banished from {1}.</success>
     removerank:
       cannot-remove-mayor: <error>You cannot remove the mayor rank. You can only pass it to another citizen.</error>
-      lost: <success>You lost the settlement rank {1}.
+      lost: <success>You lost the settlement rank {1}.</success>
       rank-not-owned: <error>Citizen {1} doesn't have the rank {2}.</error>
       success: <success>Removed settlement rank {1} from {2}.</success>
     removetrust:

@@ -1,7 +1,6 @@
 package org.unitedlands.unitedlands.commands.handlers.admin.settlement;
 
 import java.util.List;
-import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.unitedlands.annotations.UnitedSubCommand;
 import org.unitedlands.unitedlands.classes.commandhandlers.AdminCommandHandler;
@@ -37,7 +36,7 @@ public class CmdAdminSettlementDelete extends AdminCommandHandler {
 
         UnitedLandsDataManager.instance().removeSettlement(settlement);
      
-        United.messenger().send(Bukkit.getServer(), "admin.settlement.delete.success", settlement.getCleanName());
+        United.messenger().broadcast("admin.settlement.delete.success", settlement.getCleanName());
     }
 
     @Override
