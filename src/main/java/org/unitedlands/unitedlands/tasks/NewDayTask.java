@@ -22,6 +22,7 @@ import org.unitedlands.unitedlands.classes.ULCINCRecord;
 import org.unitedlands.unitedlands.classes.configs.UnitedLandsConfig;
 import org.unitedlands.unitedlands.classes.events.NewDayEvent;
 import org.unitedlands.unitedlands.classes.events.country.CountryPreBankruptcyRemovalEvent;
+import org.unitedlands.unitedlands.classes.events.country.CountryULCINCCalculationEvent;
 import org.unitedlands.unitedlands.classes.events.settlement.SettlementPreBankruptcyRemovalEvent;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.unitedlands.managers.UnitedLandsEconomyManager;
@@ -60,7 +61,8 @@ public class NewDayTask implements Runnable {
 
         var citizenIds = UnitedLandsDataManager.instance().getCitizens().stream().map(Citizen::getUuid).toList();
 
-        // Update on a different thread due to potentially large number of playtime and bank records
+        // Update on a different thread due to potentially large number of playtime and
+        // bank records
         Bukkit.getScheduler().runTaskAsynchronously(UnitedLands.instance(), () -> {
 
             Map<UUID, Double> calculatedScores = new HashMap<>(citizenIds.size());
@@ -78,18 +80,22 @@ public class NewDayTask implements Runnable {
 
                 // We need both NPC and player trade income
                 var incomeWindowStart = getIncomeWindowStart();
-                var incomeRecords = new ArrayList<>(UnitedLandsDataManager.instance().getBankRecords(BankRecordTransactionType.TRADE_NPC, incomeWindowStart, dayStart));
-                incomeRecords.addAll(UnitedLandsDataManager.instance().getBankRecords(BankRecordTransactionType.TRADE_PLAYER, incomeWindowStart, dayStart));
+                var incomeRecords = new ArrayList<>(UnitedLandsDataManager.instance()
+                        .getBankRecords(BankRecordTransactionType.TRADE_NPC, incomeWindowStart, dayStart));
+                incomeRecords.addAll(UnitedLandsDataManager.instance()
+                        .getBankRecords(BankRecordTransactionType.TRADE_PLAYER, incomeWindowStart, dayStart));
 
                 for (UUID citizenId : citizenIds) {
 
                     // Update activity score
-                    List<PlaytimeRecord> playerRecords = playtimeRecords.stream().filter(r -> citizenId.equals(r.getPlayerUuid())).toList();
+                    List<PlaytimeRecord> playerRecords = playtimeRecords.stream()
+                            .filter(r -> citizenId.equals(r.getPlayerUuid())).toList();
                     double score = ActivityScoreCalculator.calculateActivityScore(playerRecords);
                     calculatedScores.put(citizenId, score);
 
                     // Update last day's income
-                    double income = incomeRecords.stream().filter(r -> citizenId.equals(r.getSubject())).collect(Collectors.summingDouble(BankRecord::getAmount));
+                    double income = incomeRecords.stream().filter(r -> citizenId.equals(r.getSubject()))
+                            .collect(Collectors.summingDouble(BankRecord::getAmount));
                     calculatedIncome.put(citizenId, income);
                 }
             } catch (Exception ex) {
@@ -108,8 +114,10 @@ public class NewDayTask implements Runnable {
                         }
                     }
 
-                    United.logger().info("Updated activity scores and income, saving " + calculatedScores.size() + " citizens records");
-                    UnitedLandsDataManager.instance().updateCitizenDbData(UnitedLandsDataManager.instance().getCitizens());
+                    United.logger().info("Updated activity scores and income, saving " + calculatedScores.size()
+                            + " citizens records");
+                    UnitedLandsDataManager.instance()
+                            .updateCitizenDbData(UnitedLandsDataManager.instance().getCitizens());
                 } catch (Exception ex) {
                     logError("updating citizen records", ex);
                 }
@@ -163,7 +171,8 @@ public class NewDayTask implements Runnable {
                 var preRemovalEvent = new SettlementPreBankruptcyRemovalEvent(settlement);
                 preRemovalEvent.callEvent();
                 if (preRemovalEvent.isCancelled()) {
-                    United.logger().info("Removal of bankrupt settlement " + settlement.getName() + " was postponed.", "UnitedLands");
+                    United.logger().info("Removal of bankrupt settlement " + settlement.getName() + " was postponed.",
+                            "UnitedLands");
                     return;
                 }
                 removeBankruptSettlement(settlement);
@@ -211,9 +220,9 @@ public class NewDayTask implements Runnable {
 
         // ULCINC totals
 
-
         // Get all citizens that are in a country
-        List<Citizen> allCountryCitizens = UnitedLandsDataManager.instance().getCitizens().stream().filter(c -> c.hasCountry()).toList();
+        List<Citizen> allCountryCitizens = UnitedLandsDataManager.instance().getCitizens().stream()
+                .filter(c -> c.hasCountry()).toList();
 
         // Total trade income of all country citizens
         var totalIncome = allCountryCitizens.stream().collect(Collectors.summingDouble(Citizen::getLastDayIncome));
@@ -221,11 +230,13 @@ public class NewDayTask implements Runnable {
         var totalActivity = allCountryCitizens.stream().collect(Collectors.summingDouble(Citizen::getActivityScore));
 
         // Total number of country settlement on the map
-        var totalSettlements = UnitedLandsDataManager.instance().getSettlements().stream().filter(s -> s.hasCountry()).collect(Collectors.counting());
+        var totalSettlements = UnitedLandsDataManager.instance().getSettlements().stream().filter(s -> s.hasCountry())
+                .collect(Collectors.counting());
         // Total number of regions on the map
         var totalRegions = UnitedLandsDataManager.instance().getRegions().size();
 
-        // Get the total balances of countries and settlements. Store them for later use.
+        // Get the total balances of countries and settlements. Store them for later
+        // use.
         Map<UUID, Double> countryBalances = new HashMap<>();
         for (var country : UnitedLandsDataManager.instance().getCountries()) {
             var balance = 0d;
@@ -261,8 +272,10 @@ public class NewDayTask implements Runnable {
 
                 var countryCitizens = country.getCitizens();
 
-                var countryIncome = countryCitizens.stream().collect(Collectors.summingDouble(Citizen::getLastDayIncome));
-                var countryActivity = countryCitizens.stream().collect(Collectors.summingDouble(Citizen::getActivityScore));
+                var countryIncome = countryCitizens.stream()
+                        .collect(Collectors.summingDouble(Citizen::getLastDayIncome));
+                var countryActivity = countryCitizens.stream()
+                        .collect(Collectors.summingDouble(Citizen::getActivityScore));
                 var countryWealth = countryBalances.get(country.getUuid());
                 var countrySettlements = country.getSettlements().size();
                 var countryRegions = country.getRegions().size();
@@ -295,12 +308,19 @@ public class NewDayTask implements Runnable {
                 var geographyIndex = 0d;
                 if (totalRegions > 0d && totalSettlements > 0d) {
                     geographyIndex = Math.max(0,
-                        ((regionWeight * (double) countryRegions) + (settlementWeight * (double) countrySettlements)) /
-                        ((settlementWeight * (double) totalSettlements) + (regionWeight * (double) totalRegions))
-                    );
+                            ((regionWeight * (double) countryRegions)
+                                    + (settlementWeight * (double) countrySettlements)) /
+                                    ((settlementWeight * (double) totalSettlements)
+                                            + (regionWeight * (double) totalRegions)));
                 }
 
-                var newTotalIndex = ((activityIndex + economyIndex + miltaryIndex + geographyIndex) / 4d) * 100d;
+                // Fire country calculation event so other plugins might fill or alter the
+                // scores
+                var ulcincEvent = new CountryULCINCCalculationEvent(country, activityIndex, economyIndex, miltaryIndex, geographyIndex);
+                ulcincEvent.callEvent();
+
+                var newTotalIndex = ((ulcincEvent.getFinalActivityIndex() + ulcincEvent.getFinalEconomyIndex()
+                        + ulcincEvent.getFinalMilitaryIndex() + ulcincEvent.getFinalGeographicIndex()) / 4d) * 100d;
 
                 // Get previous records for this country
                 var oldUlcincRecords = ulcincRecordsByCountry.getOrDefault(country.getUuid(), List.of()).stream()
@@ -308,12 +328,14 @@ public class NewDayTask implements Runnable {
                         .limit(smoothingDays)
                         .toList();
                 // Sum the totals for smoothing
-                var oldTotalIndexSum = oldUlcincRecords.stream().collect(Collectors.summingDouble(ULCINCRecord::getTotalIndex));
+                var oldTotalIndexSum = oldUlcincRecords.stream()
+                        .collect(Collectors.summingDouble(ULCINCRecord::getTotalIndex));
 
                 // The new score
-                var smoothedTotalIndex = (oldTotalIndexSum + newTotalIndex) / ((double)oldUlcincRecords.size() + 1d);
+                var smoothedTotalIndex = (oldTotalIndexSum + newTotalIndex) / ((double) oldUlcincRecords.size() + 1d);
 
-                var countryRecord = new ULCINCRecord(country, activityIndex, economyIndex, miltaryIndex, geographyIndex, newTotalIndex, smoothedTotalIndex);
+                var countryRecord = new ULCINCRecord(country, activityIndex, economyIndex, miltaryIndex, geographyIndex,
+                        newTotalIndex, smoothedTotalIndex);
                 countryRecord.setTimestamp(dayStart);
                 newUlcincRecords.add(countryRecord);
 
@@ -337,7 +359,11 @@ public class NewDayTask implements Runnable {
 
         United.logger().info("------------ New Day Statistics ---------------");
         United.logger().info("Total country players: " + allCountryCitizens.size());
-        United.logger().info("Total activity of country players: " + totalActivity + " (average: " + String.format("%,.2f", allCountryCitizens.isEmpty() ? 0d : totalActivity / allCountryCitizens.size()) + " per player)");
+        United.logger()
+                .info("Total activity of country players: " + totalActivity + " (average: "
+                        + String.format("%,.2f",
+                                allCountryCitizens.isEmpty() ? 0d : totalActivity / allCountryCitizens.size())
+                        + " per player)");
         United.logger().info("Total income of country players: " + String.format("%,.2f", totalIncome));
         United.logger().info("Total country and settlement wealth: " + String.format("%,.2f", totalWealth));
         United.logger().info("----------------------------------------------");
@@ -353,7 +379,8 @@ public class NewDayTask implements Runnable {
                 var preRemovalEvent = new CountryPreBankruptcyRemovalEvent(country);
                 preRemovalEvent.callEvent();
                 if (preRemovalEvent.isCancelled()) {
-                    United.logger().info("Removal of bankrupt country " + country.getName() + " was postponed.", "UnitedLands");
+                    United.logger().info("Removal of bankrupt country " + country.getName() + " was postponed.",
+                            "UnitedLands");
                     return;
                 }
                 removeBankruptCountry(country);
@@ -478,8 +505,8 @@ public class NewDayTask implements Runnable {
     }
 
     private void logError(String step, Exception ex) {
-        UnitedLands.instance().getLogger().log(Level.SEVERE, "New day: error while " + step + ": " + ex.getMessage(), ex);
+        UnitedLands.instance().getLogger().log(Level.SEVERE, "New day: error while " + step + ": " + ex.getMessage(),
+                ex);
     }
-
 
 }
