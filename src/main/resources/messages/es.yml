@@ -269,8 +269,8 @@ new-day:
   country-upkeep-notice: <success>Tu país ha pagado {1} de mantenimiento.</success>
   country-bankrupt-notice: <red><b>Tu país ha entrado en bancarrota.</b> Sube el saldo del país por encima de {1} para evitar su disolución en {2}.</red>
   country-bankrupt-broadcast: <red><b>El país {1} acaba de entrar en bancarrota.</b></red>
-  settlement-tax-notice: <success>Tu ciudad ha recaudado {1} de impuestos de sus residentes.</success>
-  settlement-upkeep-notice: <success>Tu ciudad ha pagado {1} de mantenimiento.</success>
+  settlement-tax-notice: <success>Tu asentamiento ha recaudado {1} de impuestos de sus residentes.</success>
+  settlement-upkeep-notice: <success>Tu asentamiento ha pagado {1} de mantenimiento.</success>
   settlement-bankrupt-notice: <red><b>Tu asentamiento ha entrado en bancarrota.</b> Sube el saldo del asentamiento por encima de {1} para evitar su disolución en {2}.</red>
   settlement-bankrupt-broadcast: <red><b>El asentamiento {1} acaba de entrar en bancarrota.</b></red>
   settlement-removed-broadcast: <red><b>El asentamiento {1} ha caído en ruinas al no poder pagar sus deudas.</b></red>
@@ -477,7 +477,7 @@ player:
     addbanish:
       cannot-banish-yourself: <error>No puedes añadirte a ti mismo.</error>
       is-citizen: <error>{1} es ciudadano de tu asentamiento. Expúlsalo antes de desterrarlo.</error>
-      success: <success>{1} ha sido desterrado de la ciudad.</success>
+      success: <success>{1} ha sido desterrado del asentamiento.</success>
       banished: <success>Has sido desterrado de {1}.</success>
     autoclaim:
       not-in-chunk: <error>La reclamación automática solo se puede activar mientras estás en uno de los chunks de tu asentamiento.</error>
@@ -485,7 +485,7 @@ player:
       switched-on: <success>Reclamación automática <success><b>activada</b></success>. Entra en chunks sin reclamar para reclamarlos para tu asentamiento.</success>
       switched-off: <success>Reclamación automática <red><b>desactivada</b></red>.</success>
     banishlist: '<success>Jugadores desterrados de {1}: <body>{2}</body></success>'
-    banish-notice: "<error>Estás desterrado de esta ciudad. Si mueres, tu inventario caerá al suelo.</error>"
+    banish-notice: "<error>Estás desterrado de este asentamiento. Si mueres, tu inventario caerá al suelo.</error>"
     banish-punishment: "<red>Como has muerto en un asentamiento que te ha desterrado, no recibirás una tumba. Tu inventario ha caído al suelo.</red>"
     claim:
       already-claimed: <error>Este chunk ya está reclamado.</error>
@@ -499,7 +499,7 @@ player:
       broadcast-message: '<success>{1} acaba de fundar el asentamiento de <blue>{2}</blue> (Región: <red>{3}</red> | País: <success>{4}</success>)</success>'
       confirm: <success>Vas a crear el nuevo asentamiento <blue>{1}</blue> en esta ubicación. Esto costará {2}. ¿Continuar?</success>
       country-warning: <error>Si creas un asentamiento aquí, te unirás automáticamente al país de <success>{1}</success>.</error>
-      player-message: <success>¡Enhorabuena, has fundado el asentamiento de <bold>{1}</bold>! Descubre cómo gestionar tu ciudad en nuestra /wiki y no dudes en preguntar a otros jugadores en el chat.</success>
+      player-message: <success>¡Enhorabuena, has fundado el asentamiento de <bold>{1}</bold>! Descubre cómo gestionar tu asentamiento en nuestra /wiki y no dudes en preguntar a otros jugadores en el chat.</success>
     delete:
       broadcast-message: <success>El asentamiento de <blue>{1}</blue> ha sido abandonado.</success>
       confirm: <success>¿Seguro que quieres eliminar <blue>{1}</blue>? <bold>¡Esto no se puede deshacer!</bold></success>
@@ -510,7 +510,7 @@ player:
     invite:
       already-in-settlement: <error>Ese jugador ya está en un asentamiento.</error>
       invite-message: <success>Has sido invitado a unirte a <blue>{1}</blue>.</success>
-      player-joined: <success>¡{1} se ha unido a la ciudad!</success>
+      player-joined: <success>¡{1} se ha unido al asentamiento!</success>
       player-message: <success>¡Te has unido a <blue>{1}</blue>! Usa [<error>/s spawn</error>] para ir allí.</success>
     joincountry:
       already-in-country: <error>El asentamiento ya forma parte de un país.</error>

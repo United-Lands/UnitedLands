@@ -62,11 +62,11 @@ admin:
       success: <success>{1} a été banni de {2}.</success>
     addcitizen:
       already-in-settlement: <error>{1} fait déjà partie de {2}.</error>
-      success: <success>{1} a été ajouté avec succès à la colonie {2}.</success>
+      success: <success>{1} a été ajouté avec succès à la cité {2}.</success>
     addmodifier:
       success: <success>Modificateur d'attribut ajouté à {1}.</success>
     addrank:
-      success: <success>Rang {1} ajouté avec succès à {2} dans la colonie {3}.</success>
+      success: <success>Rang {1} ajouté avec succès à {2} dans la cité {3}.</success>
     citizen-not-in-settlement: <error>{1} n'est pas membre de {2}.</error>
     addtrust:
       success: <success>{1} est désormais de confiance dans {2}.</success>
@@ -75,17 +75,17 @@ admin:
       success: <success>Chunk {1} revendiqué pour {2}.</success>
     create:
       already-claimed: <error>Ce chunk est déjà revendiqué.</error>
-      success: <success>Colonie {1} créée avec succès.</success>
+      success: <success>Cité {1} créée avec succès.</success>
     delete:
       is-capital: <error>Impossible de supprimer une capitale.</error>
-      success: <success>Colonie {1} supprimée avec succès.</success>
+      success: <success>Cité {1} supprimée avec succès.</success>
     deposit:
-      success: <success>{1} déposé dans la banque de la colonie {2}.</success>
+      success: <success>{1} déposé dans la banque de la cité {2}.</success>
     merge:
-      is-capital: <error>{1} est la capitale de {2} et ne peut pas être fusionnée avec une autre colonie.</error>
+      is-capital: <error>{1} est la capitale de {2} et ne peut pas être fusionnée avec une autre cité.</error>
       success: <success>{1} a été fusionnée avec succès dans {2}.</success>
     permission:
-      success: <success>Permission {2} de la colonie {1} pour {3} définie sur {4}.</success>
+      success: <success>Permission {2} de la cité {1} pour {3} définie sur {4}.</success>
       unknown-membership: "<error>Groupe inconnu: {1}.</error>"
       unknown-permission: "<error>Permission inconnue: {1}.</error>"
     removebanish:
@@ -95,36 +95,36 @@ admin:
       not-trusted: <error>{1} n'est pas sur la liste de confiance.</error>
       success: <success>{1} n'est plus de confiance dans {2}.</success>
     removecitizen:
-      success: <success>{1} a été retiré avec succès de la colonie {2}.</success>
+      success: <success>{1} a été retiré avec succès de la cité {2}.</success>
     removemodifier:
       success: <success>Tous les modificateurs de l'attribut {1} avec la clé {2} ont été retirés de {3}.</success>
     removerank:
-      success: <success>Rang {1} retiré avec succès à {2} dans la colonie {3}.</success>
+      success: <success>Rang {1} retiré avec succès à {2} dans la cité {3}.</success>
     setname:
       success: <success>Le nom de {1} a été changé avec succès en {2}.</success>
     setspawn:
-      not-in-claims: <error>L'emplacement ne se trouve pas dans le territoire de la colonie.</error>
+      not-in-claims: <error>L'emplacement ne se trouve pas dans le territoire de la cité.</error>
       success: <success>Le point d'apparition de {1} a été modifié avec succès.</success>
     settag:
       cleared: <success>Le tag de {1} a été retiré avec succès.</success>
       success: <success>Le tag de {1} a été changé avec succès en {2}.</success>
     toggle:
-      success: <success>{2} défini sur {3} pour la colonie {1}.</success>
+      success: <success>{2} défini sur {3} pour la cité {1}.</success>
       unknown-toggle: "<error>Option inconnue: {1}.</error>"
     unclaim:
-      has-spawn: <error>Impossible d'abandonner le chunk qui contient le point d'apparition de la colonie. Déplacez d'abord le point d'apparition.</error>
+      has-spawn: <error>Impossible d'abandonner le chunk qui contient le point d'apparition de la cité. Déplacez d'abord le point d'apparition.</error>
       has-visitor-spawn: <error>Impossible d'abandonner le chunk qui contient le point d'apparition des visiteurs. Déplacez d'abord le point d'apparition.</error>
-      is-home-chunk: <error>Impossible d'abandonner le chunk principal de la colonie.</error>
+      is-home-chunk: <error>Impossible d'abandonner le chunk principal de la cité.</error>
       not-claimed: <error>Ce chunk n'est pas revendiqué.</error>
       success: <success>Chunk {1} de {2} abandonné.</success>
     unknown-rank: "<error>Rang inconnu: {1}</error>"
     withdraw:
-      success: <success>{1} retiré de la banque de la colonie {2}.</success>
+      success: <success>{1} retiré de la banque de la cité {2}.</success>
   towny:
     import:
       error: "<red>Erreur lors de l'importation des données Towny: {1}. Veuillez consulter la console.</red>"
       finished: <success>Importation terminée.</success>
-      success-settlement: <success>Colonie {1} importée avec succès ({2} parcelles).</success>
+      success-settlement: <success>Cité {1} importée avec succès ({2} parcelles).</success>
       success-country: <success>Pays {1} importé avec succès.</success>
 
 chat:
@@ -180,20 +180,20 @@ general-errors:
   no-country-permission: <error>Vous n'avez pas le rang de pays nécessaire pour faire cela ({1}).</error>
   no-funds-country: <error>Le pays n'a pas {1} dans sa banque.</error>
   no-funds-player: <error>Vous n'avez pas {1} sur votre compte.</error>
-  no-funds-settlement: <error>La colonie n'a pas {1} dans sa banque.</error>
+  no-funds-settlement: <error>La cité n'a pas {1} dans sa banque.</error>
   no-permission: <error>Vous n'avez pas la permission d'effectuer cette action.</error>
   no-region-permission: <error>Vous n'avez pas de permissions dans cette région.</error>
-  no-settlement-permission: <error>Vous n'avez pas le rang de colonie nécessaire pour faire cela ({1}).</error>
+  no-settlement-permission: <error>Vous n'avez pas le rang de cité nécessaire pour faire cela ({1}).</error>
   not-allowed: <error>Désolé, vous n'avez pas le droit de faire cela ici, cette zone est protégée.</error>
   not-in-bank-plot: <error>Vous devez vous trouver sur une parcelle de banque pour faire cela.</error>
   not-in-claim: <error>Vous ne vous trouvez pas dans une zone revendiquée.</error>
   not-in-country: <error>Vous ne faites partie d'aucun pays.</error>
-  not-in-settlement: <error>Vous n'êtes membre d'aucune colonie.</error>
+  not-in-settlement: <error>Vous n'êtes membre d'aucune cité.</error>
   player-not-found: <error>Joueur {1} introuvable.</error>
   player-not-in-country: <error>Vous n'êtes pas membre de {1}.</error>
   region-not-found: <error>Région {1} introuvable.</error>
-  settlement-bankrupt: <error>Vous ne pouvez pas utiliser cette commande tant que la colonie est en faillite.</error>
-  settlement-not-found: <error>Colonie {1} introuvable.</error>
+  settlement-bankrupt: <error>Vous ne pouvez pas utiliser cette commande tant que la cité est en faillite.</error>
+  settlement-not-found: <error>Cité {1} introuvable.</error>
   tag-empty: <error>Le tag doit contenir au moins un caractère visible.</error>
   tag-too-long: <error>Le tag ne peut pas dépasser {1} caractères (les codes de mise en forme ne comptent pas).</error>
   invalid-page: <error>Le numéro de page doit être supérieur ou égal à 1.</error>
@@ -207,11 +207,11 @@ general-broadcasts:
 info-screens:
   citizen:
     balance: <label><bold>Solde:</bold> {1}</label>
-    country: <dark_gray><label><bold>Colonie:</bold> {1}</label> | <label><bold>Pays:</bold> {2} </label></dark_gray>
+    country: <dark_gray><label><bold>Cité:</bold> {1}</label> | <label><bold>Pays:</bold> {2} </label></dark_gray>
     country-ranks: <label><bold>Rangs de pays:</bold> {1}</label>
     metadata: <label>{1}</label>
     registered: <dark_gray><label><bold>Inscrit:</bold> {1}</label> | <label><bold>Dernière connexion:</bold> {2} </label></dark_gray>
-    settlement-ranks: <label><bold>Rangs de colonie:</bold> {1}</label>
+    settlement-ranks: <label><bold>Rangs de cité:</bold> {1}</label>
   country:
     area: <dark_gray><label><bold>Régions:</bold> [<success>{1}</success>]</label> | <label><bold>Superficie:</bold> <body>{2}</body> blocs²</label></dark_gray>
     board: <label><bold>Tableau:</bold> {1}</label>
@@ -264,18 +264,18 @@ info-screens:
     type: <dark_gray><label><bold>Type de parcelle:</bold> {1}</label></dark_gray>
 new-day:
   citizen-bankrupt: <error>{1} n'a pas pu payer ses impôts.</error>
-  citizen-tax-notice: <success>Vous avez payé {1} d'impôts à votre colonie.</success>
-  country-tax-notice: <success>Votre pays a perçu {1} d'impôts auprès de ses colonies.</success>
+  citizen-tax-notice: <success>Vous avez payé {1} d'impôts à votre cité.</success>
+  country-tax-notice: <success>Votre pays a perçu {1} d'impôts auprès de ses cités.</success>
   country-upkeep-notice: <success>Votre pays a payé {1} d'entretien.</success>
   country-bankrupt-notice: <red><b>Votre pays a fait faillite.</b> Faites remonter le solde du pays au-dessus de {1} pour éviter sa dissolution dans {2}.</red>
   country-bankrupt-broadcast: <red><b>Le pays {1} vient de faire faillite.</b></red>
-  settlement-tax-notice: <success>Votre ville a perçu {1} d'impôts auprès de ses habitants.</success>
-  settlement-upkeep-notice: <success>Votre ville a payé {1} d'entretien.</success>
-  settlement-bankrupt-notice: <red><b>Votre colonie a fait faillite.</b> Faites remonter le solde de la colonie au-dessus de {1} pour éviter sa dissolution dans {2}.</red>
-  settlement-bankrupt-broadcast: <red><b>La colonie {1} vient de faire faillite.</b></red>
-  settlement-removed-broadcast: <red><b>La colonie {1} est tombée en ruine faute d'avoir payé ses dettes.</b></red>
+  settlement-tax-notice: <success>Votre cité a perçu {1} d'impôts auprès de ses habitants.</success>
+  settlement-upkeep-notice: <success>Votre cité a payé {1} d'entretien.</success>
+  settlement-bankrupt-notice: <red><b>Votre cité a fait faillite.</b> Faites remonter le solde de la cité au-dessus de {1} pour éviter sa dissolution dans {2}.</red>
+  settlement-bankrupt-broadcast: <red><b>La cité {1} vient de faire faillite.</b></red>
+  settlement-removed-broadcast: <red><b>La cité {1} est tombée en ruine faute d'avoir payé ses dettes.</b></red>
   capital-removed-broadcast: <red><b>La capitale {1} est tombée en ruine faute d'avoir payé ses dettes.</b> {2} est désormais la capitale de {3}.</red>
-  start: <success><bold>Un nouveau jour commence.</bold> Perception des impôts des colonies et des pays...</success>
+  start: <success><bold>Un nouveau jour commence.</bold> Perception des impôts des cités et des pays...</success>
 player:
   lists:
     citizens:
@@ -285,7 +285,7 @@ player:
       title: Pays
       body: "{1}"
     settlements:
-      title: Colonies
+      title: Cités
       body: "{1}"
     sorted-by: "<label>Trié par <body>{1}</body> ({2}) <dark_gray>|</dark_gray> <body>{3}</body> au total</label>"
     direction-asc: croissant
@@ -306,7 +306,7 @@ player:
       joined: "Rejoint le {1}"
       regions: "{1} régions"
       settlement: "{1}"
-      settlements: "{1} colonies"
+      settlements: "{1} cités"
       upkeep: "{1} d'entretien"
   country:
     addrank:
@@ -330,7 +330,7 @@ player:
       player-message: <success>Félicitations, vous avez créé le pays <success>{1}</success> ! Découvrez comment le gérer sur notre /wiki et n'hésitez pas à demander de l'aide aux autres joueurs dans le chat.</success>
       already-in-country: <error>{1} fait déjà partie d'un pays.</error>
       no-region: <error>{1} ne se trouve dans aucune région.</error>
-      not-mayor: <error>Seul le maire d'une colonie peut créer un pays.</error>
+      not-mayor: <error>Seul le maire d'une cité peut créer un pays.</error>
       region-occupied: <error>Cette région appartient déjà à {1}.</error>
     delete:
       broadcast-message: <success>{1} a cessé d'exister.</success>
@@ -341,14 +341,14 @@ player:
     list:
       citizens: "<label>Citoyens de {1}: <body>{2}</body></label>"
       regions: "<label>Régions de {1}: <body>{2}</body></label>"
-      settlements: "<label>Colonies de {1}: <body>{2}</body></label>"
+      settlements: "<label>Cités de {1}: <body>{2}</body></label>"
     not-in-country: <error>Vous n'êtes membre d'aucun pays.</error>
     release:
       not-in-country: <error>{1} n'est pas membre de {2}.</error>
       is-capital: <error>Vous ne pouvez pas libérer la capitale de votre pays.</error>
-      is-leader: <error>Vous ne pouvez pas libérer la colonie du dirigeant du pays.</error>
-      confirm: <error>Êtes-vous sûr de vouloir libérer <blue>{1}</blue> de <blue>{2}</blue> ? <bold>Cette action est irréversible !</bold> La colonie ne pourra revenir dans le pays qu'en le rejoignant volontairement ou en y étant contrainte par une guerre d'assujettissement.</error>
-      released: <error>Votre colonie a été libérée de <blue>{1}</blue>.</error>
+      is-leader: <error>Vous ne pouvez pas libérer la cité du dirigeant du pays.</error>
+      confirm: <error>Êtes-vous sûr de vouloir libérer <blue>{1}</blue> de <blue>{2}</blue> ? <bold>Cette action est irréversible !</bold> La cité ne pourra revenir dans le pays qu'en le rejoignant volontairement ou en y étant contrainte par une guerre d'assujettissement.</error>
+      released: <error>Votre cité a été libérée de <blue>{1}</blue>.</error>
       broadcast-message: <success>{1} a été libérée du pays {2}.</success>
     removerank:
       cannot-remove-leader: <error>Vous ne pouvez pas retirer le rang de dirigeant. Vous pouvez seulement le transmettre à un autre citoyen.</error>
@@ -408,7 +408,7 @@ player:
     unclaim:
       confirm: <error>Vous allez perdre le contrôle de cette région. Continuer ?</error>
       confirm-warn-leader: "<red>ATTENTION: Vous allez perdre la direction du pays !</red>"
-      confirm-warn-settlements: "<red>ATTENTION: Vous allez perdre le contrôle de colonies !</red>"
+      confirm-warn-settlements: "<red>ATTENTION: Vous allez perdre le contrôle de cités !</red>"
       is-capital: <error>Vous ne pouvez pas abandonner la région de votre capitale.</error>
       last-region: <error>Vous ne pouvez pas abandonner votre dernière région.</error>
       no-region: <error>Il n'y a aucune région à abandonner à cet endroit.</error>
@@ -431,18 +431,18 @@ player:
     removing: <error>Vous êtes en dehors d'une zone de vol autorisée. Le vol sera retiré dans 5 s si vous ne retournez pas dans une zone autorisée.</error>
     removed: <body>Vol retiré.</body>
   merge:
-    cannot-merge-foreign-settlement: <error><blue>{1}</blue> appartient à un autre pays. Vous ne pouvez fusionner qu'avec des colonies de votre propre pays.</error>
-    cannot-merge-self: <error>Vous ne pouvez pas fusionner une colonie avec elle-même.</error>
-    country-mismatch: <error>Des colonies ne peuvent fusionner que si elles appartiennent au même pays ou sont toutes deux indépendantes.</error>
-    confirm: <label>Voulez-vous fusionner votre colonie dans <blue>{1}</blue> ? Tous les chunks, citoyens et le solde bancaire de votre colonie seront transférés et votre colonie sera dissoute. <bold>Cette action est irréversible !</bold> Le maire de <blue>{1}</blue> doit encore accepter.</label>
-    request: <label><blue>{1}</blue> souhaite fusionner dans votre colonie. Ses chunks, citoyens et son solde bancaire seront ajoutés à votre colonie. Accepter ?</label>
-    target-in-region: <error>Les colonies situées hors d'une région ne peuvent fusionner qu'avec d'autres colonies situées hors d'une région.</error>
-    target-is-npc: <error>Cette colonie n'a pas de maire et ne peut pas accepter de fusion.</error>
-    target-mayor-offline: <error>Le maire de la colonie cible doit être en ligne pour accepter la fusion.</error>
-    target-not-adjacent: <error>Les colonies ne peuvent fusionner qu'avec des colonies de la même région ou d'une région voisine.</error>
-    target-not-in-region: <error>Les colonies situées dans une région ne peuvent fusionner qu'avec d'autres colonies situées dans une région.</error>
+    cannot-merge-foreign-settlement: <error><blue>{1}</blue> appartient à un autre pays. Vous ne pouvez fusionner qu'avec des cités de votre propre pays.</error>
+    cannot-merge-self: <error>Vous ne pouvez pas fusionner une cité avec elle-même.</error>
+    country-mismatch: <error>Des cités ne peuvent fusionner que si elles appartiennent au même pays ou sont toutes deux indépendantes.</error>
+    confirm: <label>Voulez-vous fusionner votre cité dans <blue>{1}</blue> ? Tous les chunks, citoyens et le solde bancaire de votre cité seront transférés et votre cité sera dissoute. <bold>Cette action est irréversible !</bold> Le maire de <blue>{1}</blue> doit encore accepter.</label>
+    request: <label><blue>{1}</blue> souhaite fusionner dans votre cité. Ses chunks, citoyens et son solde bancaire seront ajoutés à votre cité. Accepter ?</label>
+    target-in-region: <error>Les cités situées hors d'une région ne peuvent fusionner qu'avec d'autres cités situées hors d'une région.</error>
+    target-is-npc: <error>Cette cité n'a pas de maire et ne peut pas accepter de fusion.</error>
+    target-mayor-offline: <error>Le maire de la cité cible doit être en ligne pour accepter la fusion.</error>
+    target-not-adjacent: <error>Les cités ne peuvent fusionner qu'avec des cités de la même région ou d'une région voisine.</error>
+    target-not-in-region: <error>Les cités situées dans une région ne peuvent fusionner qu'avec d'autres cités situées dans une région.</error>
   money:
-    paid-taxes: "<body>Vous avez payé {1} d'impôts à votre colonie.</body>"
+    paid-taxes: "<body>Vous avez payé {1} d'impôts à votre cité.</body>"
     balance: "<body>Solde de <b>{1}</b>: {2}</body>"
     pay:
       received: "<success>Vous avez reçu {1} de {2}.</success>"
@@ -468,7 +468,7 @@ player:
     addrank:
       confirm-new-mayor: <label>Êtes-vous sûr de vouloir céder définitivement la fonction de maire à <blue>{1}</blue> ?</label>
       rank-already-owned: <error>{1} possède déjà le rang {2}.</error>
-      rank-received: <success>Vous avez reçu le rang de colonie {1}.</success>
+      rank-received: <success>Vous avez reçu le rang de cité {1}.</success>
       success: <success>Rang {1} ajouté avec succès à {2}.</success>
     addtrust:
       cannot-trust-yourself: <error>Vous ne pouvez pas vous ajouter vous-même.</error>
@@ -476,17 +476,17 @@ player:
       trusted: <success>Vous êtes désormais de confiance dans {1}.</success>
     addbanish:
       cannot-banish-yourself: <error>Vous ne pouvez pas vous ajouter vous-même.</error>
-      is-citizen: <error>{1} est citoyen de votre colonie. Expulsez ce joueur avant de le bannir.</error>
-      success: <success>{1} a été banni de la ville.</success>
+      is-citizen: <error>{1} est citoyen de votre cité. Expulsez ce joueur avant de le bannir.</error>
+      success: <success>{1} a été banni de la cité.</success>
       banished: <success>Vous avez été banni de {1}.</success>
     autoclaim:
-      not-in-chunk: <error>La revendication automatique ne peut être activée que lorsque vous vous trouvez dans l'un des chunks de votre colonie.</error>
-      stopped: <error>La revendication automatique a été désactivée car vous ne pouvez plus revendiquer ici pour cette colonie.</error>
-      switched-on: <success>Revendication automatique <success><b>activée</b></success>. Entrez dans des chunks non revendiqués pour les revendiquer pour votre colonie.</success>
+      not-in-chunk: <error>La revendication automatique ne peut être activée que lorsque vous vous trouvez dans l'un des chunks de votre cité.</error>
+      stopped: <error>La revendication automatique a été désactivée car vous ne pouvez plus revendiquer ici pour cette cité.</error>
+      switched-on: <success>Revendication automatique <success><b>activée</b></success>. Entrez dans des chunks non revendiqués pour les revendiquer pour votre cité.</success>
       switched-off: <success>Revendication automatique <red><b>désactivée</b></red>.</success>
     banishlist: "<success>Joueurs bannis de {1}: <body>{2}</body></success>"
-    banish-notice: "<error>Vous êtes banni de cette ville. Si vous mourez, votre inventaire tombera au sol.</error>"
-    banish-punishment: "<red>Comme vous êtes mort dans une colonie qui vous a banni, vous ne recevrez pas de tombe. Votre inventaire est tombé au sol.</red>"
+    banish-notice: "<error>Vous êtes banni de cette cité. Si vous mourez, votre inventaire tombera au sol.</error>"
+    banish-punishment: "<red>Comme vous êtes mort dans une cité qui vous a banni, vous ne recevrez pas de tombe. Votre inventaire est tombé au sol.</red>"
     claim:
       already-claimed: <error>Ce chunk est déjà revendiqué.</error>
       has-country: <error>Cette région appartient à {1} et vous n'avez pas la permission d'y revendiquer.</error>
@@ -495,82 +495,82 @@ player:
       success: <success>Chunk {2} revendiqué pour {1} pour {3}.</success>
     create:
       already-claimed: <error>Cet espace est déjà revendiqué.</error>
-      already-in-settlement: <error>Vous êtes déjà membre de {1}. Quittez d'abord votre colonie actuelle.</error>
-      broadcast-message: "<success>{1} vient de fonder la colonie <blue>{2}</blue> (Région: <red>{3}</red> | Pays: <success>{4}</success>)</success>"
-      confirm: <success>Vous allez créer la nouvelle colonie <blue>{1}</blue> à cet endroit. Cela coûtera {2}. Continuer ?</success>
-      country-warning: <error>Si vous créez une colonie ici, vous rejoindrez automatiquement le pays <success>{1}</success>.</error>
-      player-message: <success>Félicitations, vous avez fondé la colonie <bold>{1}</bold> ! Découvrez comment gérer votre ville sur notre /wiki et n'hésitez pas à demander de l'aide aux autres joueurs dans le chat.</success>
+      already-in-settlement: <error>Vous êtes déjà membre de {1}. Quittez d'abord votre cité actuelle.</error>
+      broadcast-message: "<success>{1} vient de fonder la cité <blue>{2}</blue> (Région: <red>{3}</red> | Pays: <success>{4}</success>)</success>"
+      confirm: <success>Vous allez créer la nouvelle cité <blue>{1}</blue> à cet endroit. Cela coûtera {2}. Continuer ?</success>
+      country-warning: <error>Si vous créez une cité ici, vous rejoindrez automatiquement le pays <success>{1}</success>.</error>
+      player-message: <success>Félicitations, vous avez fondé la cité <bold>{1}</bold> ! Découvrez comment gérer votre cité sur notre /wiki et n'hésitez pas à demander de l'aide aux autres joueurs dans le chat.</success>
     delete:
-      broadcast-message: <success>La colonie <blue>{1}</blue> a été abandonnée.</success>
+      broadcast-message: <success>La cité <blue>{1}</blue> a été abandonnée.</success>
       confirm: <success>Êtes-vous sûr de vouloir supprimer <blue>{1}</blue> ? <bold>Cette action est irréversible !</bold></success>
       is-capital: <error>Vous ne pouvez pas supprimer une capitale. Déplacez d'abord la capitale ou supprimez le pays.</error>
     deposit:
-      bankruptcy-stopped: <success>Vous avez déposé {1}. Votre colonie n'est plus en faillite, toutes les commandes sont à nouveau disponibles.</success>
-      success: <success>Vous avez déposé {1} dans la banque de la colonie.</success>
+      bankruptcy-stopped: <success>Vous avez déposé {1}. Votre cité n'est plus en faillite, toutes les commandes sont à nouveau disponibles.</success>
+      success: <success>Vous avez déposé {1} dans la banque de la cité.</success>
     invite:
-      already-in-settlement: <error>Ce joueur fait déjà partie d'une colonie.</error>
+      already-in-settlement: <error>Ce joueur fait déjà partie d'une cité.</error>
       invite-message: <success>Vous avez été invité à rejoindre <blue>{1}</blue>.</success>
-      player-joined: <success>{1} a rejoint la ville !</success>
+      player-joined: <success>{1} a rejoint la cité !</success>
       player-message: <success>Vous avez rejoint <blue>{1}</blue> ! Utilisez [<error>/s spawn</error>] pour vous y rendre.</success>
     joincountry:
-      already-in-country: <error>La colonie fait déjà partie d'un pays.</error>
-      broadcast-message: <success>La colonie <blue>{1}</blue> a rejoint le pays <success>{2}</success>.</success>
-      confirm: <success>Votre colonie fera partie de <success>{1}</success> et ne pourra pas le quitter sans être libérée - ou se révolter. Voulez-vous continuer ?</success>
-      country-bankrupt: <error>Le pays {1} est en faillite et ne peut pas accepter de nouvelles colonies.</error>
+      already-in-country: <error>La cité fait déjà partie d'un pays.</error>
+      broadcast-message: <success>La cité <blue>{1}</blue> a rejoint le pays <success>{2}</success>.</success>
+      confirm: <success>Votre cité fera partie de <success>{1}</success> et ne pourra pas le quitter sans être libérée - ou se révolter. Voulez-vous continuer ?</success>
+      country-bankrupt: <error>Le pays {1} est en faillite et ne peut pas accepter de nouvelles cités.</error>
       no-country: <error>Il n'y a aucun pays dans cette région.</error>
-      no-region: <error>Cette colonie n'appartient à aucune région.</error>
+      no-region: <error>Cette cité n'appartient à aucune région.</error>
     kick:
-      cannot-kick-yourself: <error>Vous ne pouvez pas vous expulser vous-même de la colonie.</error>
+      cannot-kick-yourself: <error>Vous ne pouvez pas vous expulser vous-même de la cité.</error>
       is-leader: <error>Vous ne pouvez pas expulser le dirigeant du pays.</error>
       is-mayor: <error>Vous ne pouvez pas expulser le maire.</error>
       kicked: <error>Vous avez été expulsé de <blue>{1}</blue>.</error>
-      not-in-settlement: <error>Ce joueur n'est pas citoyen de cette colonie.</error>
-      success: <success>Le joueur {1} a été expulsé de la colonie.</success>
+      not-in-settlement: <error>Ce joueur n'est pas citoyen de cette cité.</error>
+      success: <success>Le joueur {1} a été expulsé de la cité.</success>
     leave:
       confirm: <success>Êtes-vous sûr de vouloir quitter <blue>{1}</blue> ?</success>
       is-leader: <error>Vous êtes le dirigeant du pays, vous ne pouvez pas partir.</error>
-      is-mayor: <error>Vous êtes le maire de cette colonie, vous ne pouvez pas partir.</error>
+      is-mayor: <error>Vous êtes le maire de cette cité, vous ne pouvez pas partir.</error>
       settlement-left: <success>Vous avez quitté <blue>{1}</blue>.</success>
     merge:
-      broadcast: <success>La colonie <blue>{2}</blue> a fusionné dans <blue>{1}</blue>.</success>
-      confirm: <label><blue>{1}</blue> souhaite intégrer <blue>{2}</blue> à sa colonie. Tous les chunks, citoyens et le solde bancaire de <blue>{2}</blue> seront transférés et <blue>{2}</blue> sera dissoute. <bold>Cette action est irréversible !</bold> Accepter ?</label>
-      is-capital: <error>{1} est une capitale et ne peut pas être fusionnée avec une autre colonie. Déplacez d'abord la capitale.</error>
+      broadcast: <success>La cité <blue>{2}</blue> a fusionné dans <blue>{1}</blue>.</success>
+      confirm: <label><blue>{1}</blue> souhaite intégrer <blue>{2}</blue> à sa cité. Tous les chunks, citoyens et le solde bancaire de <blue>{2}</blue> seront transférés et <blue>{2}</blue> sera dissoute. <bold>Cette action est irréversible !</bold> Accepter ?</label>
+      is-capital: <error>{1} est une capitale et ne peut pas être fusionnée avec une autre cité. Déplacez d'abord la capitale.</error>
       mayor-not-online: <error>Le maire de <blue>{1}</blue> doit être en ligne pour accepter la fusion.</error>
-      target-has-country: <error><blue>{1}</blue> appartient à un pays. Les colonies sans pays ne peuvent fusionner qu'avec d'autres colonies sans pays.</error>
+      target-has-country: <error><blue>{1}</blue> appartient à un pays. Les cités sans pays ne peuvent fusionner qu'avec d'autres cités sans pays.</error>
       target-is-npc: <error><blue>{1}</blue> n'a pas de maire et ne peut pas être fusionnée.</error>
       target-not-in-country: <error><blue>{1}</blue> ne fait pas partie de votre pays.</error>
-    not-in-settlement: <error>{1} n'est pas membre de la colonie.</error>
+    not-in-settlement: <error>{1} n'est pas membre de la cité.</error>
     permission:
-      success: <success>Permission de colonie {1} pour {2} définie sur {3}.</success>
+      success: <success>Permission de cité {1} pour {2} définie sur {3}.</success>
       unknown-membership: "<error>Groupe inconnu: {1}.</error>"
       unknown-permission: "<error>Permission inconnue: {1}.</error>"
-    player-left: <error>{1} n'est pas membre de la colonie.</error>
+    player-left: <error>{1} n'est pas membre de la cité.</error>
     removebanish:
       not-banished: <error>{1} n'est pas sur la liste des bannis.</error>
       success: <success>{1} a été retiré de la liste des bannis.</success>
       unbanished: <success>Vous n'êtes plus banni de {1}.</success>
     removerank:
       cannot-remove-mayor: <error>Vous ne pouvez pas retirer le rang de maire. Vous pouvez seulement le transmettre à un autre citoyen.</error>
-      lost: <success>Vous avez perdu le rang de colonie {1}.</success>
+      lost: <success>Vous avez perdu le rang de cité {1}.</success>
       rank-not-owned: <error>Le citoyen {1} n'a pas le rang {2}.</error>
-      success: <success>Rang de colonie {1} retiré à {2}.</success>
+      success: <success>Rang de cité {1} retiré à {2}.</success>
     removetrust:
       not-trusted: <error>{1} n'est pas sur la liste de confiance.</error>
       success: <success>{1} a été retiré de la liste de confiance.</success>
       untrusted: <success>Vous n'êtes plus de confiance dans {1}.</success>
     setboard:
-      cleared: <success>Le tableau de votre colonie a été effacé.</success>
-      success: <success>Le tableau de votre colonie a été mis à jour. Utilisez "/settlement set board EMPTY" pour l'effacer.</success>
+      cleared: <success>Le tableau de votre cité a été effacé.</success>
+      success: <success>Le tableau de votre cité a été mis à jour. Utilisez "/settlement set board EMPTY" pour l'effacer.</success>
     setcolor:
-      success: <success>La couleur de votre colonie a été changée avec succès en {1}.</success>
+      success: <success>La couleur de votre cité a été changée avec succès en {1}.</success>
     setname:
-      success: <success>Le nom de votre colonie a été changé avec succès de {1} en {2}.</success>
+      success: <success>Le nom de votre cité a été changé avec succès de {1} en {2}.</success>
     setspawn:
-      not-in-claims: <error>Le point d'apparition doit se trouver dans le territoire de la colonie.</error>
-      success: <success>Le point d'apparition de votre colonie a été modifié avec succès.</success>
+      not-in-claims: <error>Le point d'apparition doit se trouver dans le territoire de la cité.</error>
+      success: <success>Le point d'apparition de votre cité a été modifié avec succès.</success>
     settag:
-      cleared: <success>Le tag de votre colonie a été retiré.</success>
-      success: <success>Le tag de votre colonie est désormais {1}. Utilisez "/s set tag none" pour le retirer.</success>
+      cleared: <success>Le tag de votre cité a été retiré.</success>
+      success: <success>Le tag de votre cité est désormais {1}. Utilisez "/s set tag none" pour le retirer.</success>
     settax:
       above-max: <error>Vous ne pouvez pas fixer les impôts au-dessus de {1}, la valeur maximale autorisée est utilisée.</error>
       below-min: <error>Vous ne pouvez pas fixer les impôts en dessous de {1}, la valeur minimale autorisée est utilisée.</error>
@@ -581,20 +581,20 @@ player:
       tp-cancel: <label>Téléportation annulée.</label>
       tp-start: <label>Téléportation dans 3 secondes. Bougez pour annuler.</label>
     toggle:
-      success: <success>Option de colonie {1} définie sur {2}.</success>
+      success: <success>Option de cité {1} définie sur {2}.</success>
       unknown-toggle: "<error>Option inconnue: {1}.</error>"
     trustlist: "<success>Joueurs de confiance dans {1}: <body>{2}</body></success>"
     unclaim:
-      has-spawn: <error>Impossible d'abandonner le chunk qui contient le point d'apparition de la colonie. Déplacez d'abord le point d'apparition.</error>
+      has-spawn: <error>Impossible d'abandonner le chunk qui contient le point d'apparition de la cité. Déplacez d'abord le point d'apparition.</error>
       has-visitor-spawn: <error>Impossible d'abandonner le chunk qui contient le point d'apparition des visiteurs. Déplacez d'abord le point d'apparition.</error>
-      is-home-chunk: <error>Vous ne pouvez pas abandonner le chunk principal de la colonie.</error>
+      is-home-chunk: <error>Vous ne pouvez pas abandonner le chunk principal de la cité.</error>
       not-claimed: <error>Ce chunk n'est pas revendiqué.</error>
-      not-in-settlement: <error>Ce chunk n'appartient pas à votre colonie.</error>
+      not-in-settlement: <error>Ce chunk n'appartient pas à votre cité.</error>
       success: <success>Chunk en {2} abandonné par {1}.</success>
     usetaxpercent:
       success: <success>L'impôt en pourcentage de {1} est désormais {2}.</success>
     withdraw:
-      success: <success>Vous avez retiré {1} de la banque de la colonie.</success>
+      success: <success>Vous avez retiré {1} de la banque de la cité.</success>
   settlementchunk:
     trust:
       already-trusted: <error>{1} est déjà de confiance sur cette parcelle.</error>
@@ -609,9 +609,9 @@ player:
       not-owner: <error>Vous n'êtes pas le propriétaire de cette parcelle.</error>
       success: <success>Vous avez abandonné cette parcelle.</success>
     buy:
-      banished: <error>Vous êtes banni de cette colonie et ne pouvez pas y acheter de parcelles.</error>
+      banished: <error>Vous êtes banni de cette cité et ne pouvez pas y acheter de parcelles.</error>
       not-for-sale: <error>Cette parcelle n'est pas à vendre.</error>
-      not-resident: <error>Seuls les habitants de cette colonie peuvent acheter cette parcelle.</error>
+      not-resident: <error>Seuls les habitants de cette cité peuvent acheter cette parcelle.</error>
       success: <success>Vous avez acheté la parcelle avec succès pour {1}.</success>
     evict:
       is-mayor: <error>Vous ne pouvez pas expulser le maire de sa parcelle.</error>
@@ -627,7 +627,7 @@ player:
       already-type: <error>Cette parcelle est déjà de type {1}.</error>
       success: <success>Parcelle définie sur {1}.</success>
       success-cost: <success>Parcelle définie sur {1} pour {2}.</success>
-      too-many-of-type: <error>La colonie ne peut avoir que {1} parcelles de type {2}.</error>
+      too-many-of-type: <error>La cité ne peut avoir que {1} parcelles de type {2}.</error>
       unknown-type: "<error>Type inconnu: {1}.</error>"
     toggle:
       success: <success>Option de parcelle {1} définie sur {2}.</success>

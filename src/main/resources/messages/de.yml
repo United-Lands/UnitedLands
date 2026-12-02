@@ -269,8 +269,8 @@ new-day:
   country-upkeep-notice: <success>Dein Land hat {1} Unterhalt gezahlt.</success>
   country-bankrupt-notice: <red><b>Dein Land ist bankrott.</b> Bring den Kontostand des Landes über {1}, um seine Auflösung in {2} zu verhindern.</red>
   country-bankrupt-broadcast: <red><b>Das Land {1} ist soeben bankrott gegangen.</b></red>
-  settlement-tax-notice: <success>Deine Stadt hat {1} Steuern von ihren Bewohnern eingenommen.</success>
-  settlement-upkeep-notice: <success>Deine Stadt hat {1} Unterhalt gezahlt.</success>
+  settlement-tax-notice: <success>Deine Siedlung hat {1} Steuern von ihren Bewohnern eingenommen.</success>
+  settlement-upkeep-notice: <success>Deine Siedlung hat {1} Unterhalt gezahlt.</success>
   settlement-bankrupt-notice: <red><b>Deine Siedlung ist bankrott.</b> Bring den Kontostand der Siedlung über {1}, um ihre Auflösung in {2} zu verhindern.</red>
   settlement-bankrupt-broadcast: <red><b>Die Siedlung {1} ist soeben bankrott gegangen.</b></red>
   settlement-removed-broadcast: <red><b>Die Siedlung {1} ist verfallen, weil sie ihre Schulden nicht bezahlen konnte.</b></red>
@@ -477,7 +477,7 @@ player:
     addbanish:
       cannot-banish-yourself: <error>Du kannst dich nicht selbst hinzufügen.</error>
       is-citizen: <error>{1} ist Bürger deiner Siedlung. Wirf den Spieler hinaus, bevor du ihn verbannst.</error>
-      success: <success>{1} wurde aus der Stadt verbannt.</success>
+      success: <success>{1} wurde aus der Siedlung verbannt.</success>
       banished: <success>Du wurdest aus {1} verbannt.</success>
     autoclaim:
       not-in-chunk: <error>Auto-Claim kann nur eingeschaltet werden, während du in einem Chunk deiner Siedlung stehst.</error>
@@ -485,7 +485,7 @@ player:
       switched-on: <success>Auto-Claim <success><b>eingeschaltet</b></success>. Betritt unbeanspruchte Chunks, um sie für deine Siedlung zu beanspruchen.</success>
       switched-off: <success>Auto-Claim <red><b>ausgeschaltet</b></red>.</success>
     banishlist: '<success>Verbannte Spieler in {1}: <body>{2}</body></success>'
-    banish-notice: "<error>Du bist aus dieser Stadt verbannt. Wenn du stirbst, wird dein Inventar auf den Boden fallen gelassen.</error>"
+    banish-notice: "<error>Du bist aus dieser Siedlung verbannt. Wenn du stirbst, wird dein Inventar auf den Boden fallen gelassen.</error>"
     banish-punishment: "<red>Weil du in einer Siedlung gestorben bist, die dich verbannt hat, erhältst du kein Grab. Dein Inventar wurde auf den Boden fallen gelassen.</red>"
     claim:
       already-claimed: <error>Dieser Chunk ist bereits beansprucht.</error>
@@ -499,7 +499,7 @@ player:
       broadcast-message: '<success>{1} hat soeben die Siedlung <blue>{2}</blue> gegründet (Region: <red>{3}</red> | Land: <success>{4}</success>)</success>'
       confirm: <success>Du gründest an diesem Ort die neue Siedlung <blue>{1}</blue>. Das kostet {2}. Fortfahren?</success>
       country-warning: <error>Wenn du hier eine Siedlung gründest, trittst du automatisch dem Land <success>{1}</success> bei.</error>
-      player-message: <success>Glückwunsch, du hast die Siedlung <bold>{1}</bold> gegründet! Im /wiki erfährst du, wie du deine Stadt verwaltest, und zögere nicht, andere Spieler im Chat zu fragen.</success>
+      player-message: <success>Glückwunsch, du hast die Siedlung <bold>{1}</bold> gegründet! Im /wiki erfährst du, wie du deine Siedlung verwaltest, und zögere nicht, andere Spieler im Chat zu fragen.</success>
     delete:
       broadcast-message: <success>Die Siedlung <blue>{1}</blue> wurde aufgegeben.</success>
       confirm: <success>Bist du sicher, dass du <blue>{1}</blue> löschen willst? <bold>Das kann nicht rückgängig gemacht werden!</bold></success>
@@ -510,7 +510,7 @@ player:
     invite:
       already-in-settlement: <error>Dieser Spieler ist bereits in einer Siedlung.</error>
       invite-message: <success>Du wurdest eingeladen, <blue>{1}</blue> beizutreten.</success>
-      player-joined: <success>{1} ist der Stadt beigetreten!</success>
+      player-joined: <success>{1} ist der Siedlung beigetreten!</success>
       player-message: <success>Du bist <blue>{1}</blue> beigetreten! Verwende [<error>/s spawn</error>], um dorthin zu gelangen.</success>
     joincountry:
       already-in-country: <error>Die Siedlung gehört bereits zu einem Land.</error>

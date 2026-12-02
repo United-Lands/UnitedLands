@@ -269,8 +269,8 @@ new-day:
   country-upkeep-notice: <success>Your country has paid {1} of upkeep.</success>
   country-bankrupt-notice: <red><b>Your country went bankrupt.</b> Raise the country's balance above {1} to avoid its removal in {2}.</red>
   country-bankrupt-broadcast: <red><b>The country of {1} just went bankrupt.</b></red>
-  settlement-tax-notice: <success>Your town has collected {1} of taxes from its residents.</success>
-  settlement-upkeep-notice: <success>Your town has paid {1} of upkeep.</success>
+  settlement-tax-notice: <success>Your settlement has collected {1} of taxes from its residents.</success>
+  settlement-upkeep-notice: <success>Your settlement has paid {1} of upkeep.</success>
   settlement-bankrupt-notice: <red><b>Your settlement went bankrupt.</b> Raise the settlement's balance above {1} to avoid its removal in {2}.</red>
   settlement-bankrupt-broadcast: <red><b>The settlement {1} just went bankrupt.</b></red>
   settlement-removed-broadcast: <red><b>The settlement {1} has fallen to ruin after failing to pay its debts.</b></red>
@@ -477,7 +477,7 @@ player:
     addbanish:
       cannot-banish-yourself: <error>You can't add yourself.</error>
       is-citizen: <error>{1} is a citizen of your settlement. Kick them before banishing them.</error>
-      success: <success>Banished {1} to from the town.</success>
+      success: <success>Banished {1} from the settlement.</success>
       banished: <success>You have been banished from {1}.</success>
     autoclaim:
       not-in-chunk: <error>Auto-claim can only be switched on while standing in one of your settlement's chunks.</error>
@@ -485,7 +485,7 @@ player:
       switched-on: <success>Auto-claim toggled <success><b>on</b></success>. Move into unclaimed chunks to claim them for your settlement.</success>
       switched-off: <success>Auto-claim toggled <red><b>off</b></red>.</success>
     banishlist: '<success>Banished players in {1}: <body>{2}</body></success>'
-    banish-notice: "<error>You are banished from this town. If you die, your inventory will be dropped to the ground.</error>"
+    banish-notice: "<error>You are banished from this settlement. If you die, your inventory will be dropped to the ground.</error>"
     banish-punishment: "<red>Because you died in a settlement that has banished you, you will not be given a grave. Your inventory has been dropped to the ground.</red>"
     claim:
       already-claimed: <error>This chunk is already claimed.</error>
@@ -499,7 +499,7 @@ player:
       broadcast-message: '<success>{1} has just created the settlement of <blue>{2}</blue> (Region: <red>{3}</red> | Country: <success>{4}</success>)</success>'
       confirm: <success>You will create the new settlement <blue>{1}</blue> in this location. This will cost {2}. Continue?</success>
       country-warning: <error>If you make a settlement here, you will automatically join the country of <success>{1}</success>.</error>
-      player-message: <success>Congratulations, you have created the settlement of <bold>{1}</bold>! Find out how to manage your town on our /wiki and don't hesitate to ask other players in the chat.</success>
+      player-message: <success>Congratulations, you have created the settlement of <bold>{1}</bold>! Find out how to manage your settlement on our /wiki and don't hesitate to ask other players in the chat.</success>
     delete:
       broadcast-message: <success>The settlement of <blue>{1}</blue> has been abandoned.</success>
       confirm: <success>Are you sure you wish to delete <blue>{1}</blue>? <bold>This cannot be undone!</bold></success>
@@ -510,7 +510,7 @@ player:
     invite:
       already-in-settlement: <error>That player is already in a settlement.</error>
       invite-message: <success>You have been invited to join <blue>{1}</blue>.</success>
-      player-joined: <success>{1} has joined the town!</success>
+      player-joined: <success>{1} has joined the settlement!</success>
       player-message: <success>You have joined <blue>{1}</blue>! Use [<error>/s spawn</error>] to go there.</success>
     joincountry:
       already-in-country: <error>The settlement is already part of a country.</error>
