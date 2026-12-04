@@ -19,9 +19,13 @@ public class CountryULCINCCalculationEvent extends CountryEvent {
             double originalMilitaryIndex, double originalGeographicIndex) {
         super(country);
         this.originalActivityIndex = originalActivityIndex;
+        this.finalActivityIndex = originalActivityIndex;
         this.originalEconomyIndex = originalEconomyIndex;
+        this.finalEconomyIndex = originalEconomyIndex;
         this.originalMilitaryIndex = originalMilitaryIndex;
+        this.finalMilitaryIndex = originalMilitaryIndex;
         this.originalGeographicIndex = originalGeographicIndex;
+        this.finalGeographicIndex = originalGeographicIndex;
     }
 
     public double getOriginalActivityIndex() {

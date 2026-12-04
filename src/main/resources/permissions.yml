@@ -92,6 +92,7 @@ country:
     - politics.pay.tribute
     - politics.pay.propaganda
     - politics.embargo
+    - politics.ambassador
   assistant:
     - foo.bar
   general:

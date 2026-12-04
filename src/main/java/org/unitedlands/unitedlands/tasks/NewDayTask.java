@@ -85,18 +85,23 @@ public class NewDayTask implements Runnable {
                 incomeRecords.addAll(UnitedLandsDataManager.instance()
                         .getBankRecords(BankRecordTransactionType.TRADE_PLAYER, incomeWindowStart, dayStart));
 
+                Map<UUID, List<PlaytimeRecord>> playtimeByPlayer = playtimeRecords.stream()
+                        .filter(r -> r.getPlayerUuid() != null)
+                        .collect(Collectors.groupingBy(PlaytimeRecord::getPlayerUuid));
+                Map<UUID, Double> incomeBySubject = incomeRecords.stream()
+                        .filter(r -> r.getSubject() != null)
+                        .collect(Collectors.groupingBy(BankRecord::getSubject,
+                                Collectors.summingDouble(BankRecord::getAmount)));
+
                 for (UUID citizenId : citizenIds) {
 
                     // Update activity score
-                    List<PlaytimeRecord> playerRecords = playtimeRecords.stream()
-                            .filter(r -> citizenId.equals(r.getPlayerUuid())).toList();
+                    List<PlaytimeRecord> playerRecords = playtimeByPlayer.getOrDefault(citizenId, List.of());
                     double score = ActivityScoreCalculator.calculateActivityScore(playerRecords);
                     calculatedScores.put(citizenId, score);
 
                     // Update last day's income
-                    double income = incomeRecords.stream().filter(r -> citizenId.equals(r.getSubject()))
-                            .collect(Collectors.summingDouble(BankRecord::getAmount));
-                    calculatedIncome.put(citizenId, income);
+                    calculatedIncome.put(citizenId, incomeBySubject.getOrDefault(citizenId, 0d));
                 }
             } catch (Exception ex) {
                 logError("calculating citizen activity scores and income", ex);
@@ -106,18 +111,23 @@ public class NewDayTask implements Runnable {
             Bukkit.getScheduler().runTask(UnitedLands.instance(), () -> {
 
                 try {
+                    List<Citizen> changedCitizens = new ArrayList<>();
                     for (UUID citizenId : calculatedScores.keySet()) {
                         Citizen citizen = UnitedLandsDataManager.instance().getCitizen(citizenId);
                         if (citizen != null) {
-                            citizen.setActivityScore(calculatedScores.get(citizenId));
+                            double score = calculatedScores.get(citizenId);
+                            if (citizen.getActivityScore() != score) {
+                                citizen.setActivityScore(score);
+                                changedCitizens.add(citizen);
+                            }
                             citizen.setLastDayIncome(calculatedIncome.getOrDefault(citizenId, 0d));
                         }
                     }
 
-                    United.logger().info("Updated activity scores and income, saving " + calculatedScores.size()
-                            + " citizens records");
-                    UnitedLandsDataManager.instance()
-                            .updateCitizenDbData(UnitedLandsDataManager.instance().getCitizens());
+                    United.logger().info("Updated activity scores and income, saving " + changedCitizens.size()
+                            + " of " + calculatedScores.size() + " citizen records");
+                    if (!changedCitizens.isEmpty())
+                        UnitedLandsDataManager.instance().updateCitizenDbData(changedCitizens);
                 } catch (Exception ex) {
                     logError("updating citizen records", ex);
                 }
@@ -334,7 +344,8 @@ public class NewDayTask implements Runnable {
                 // The new score
                 var smoothedTotalIndex = (oldTotalIndexSum + newTotalIndex) / ((double) oldUlcincRecords.size() + 1d);
 
-                var countryRecord = new ULCINCRecord(country, activityIndex, economyIndex, miltaryIndex, geographyIndex,
+                var countryRecord = new ULCINCRecord(country, ulcincEvent.getFinalActivityIndex(), ulcincEvent.getFinalEconomyIndex(), 
+                    ulcincEvent.getFinalMilitaryIndex(), ulcincEvent.getFinalGeographicIndex(),
                         newTotalIndex, smoothedTotalIndex);
                 countryRecord.setTimestamp(dayStart);
                 newUlcincRecords.add(countryRecord);
