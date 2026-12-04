@@ -216,6 +216,12 @@ geopol-attribute-defaults:
       max-value: 0
       min-value: 0
       daily-change: 0
+    CLAIM_RANGE:
+      display: "Maximum region claim range (chunks)"
+      current-value: 300
+      max-value: 0
+      min-value: 0
+      daily-change: 0
 
 # MiniMessage color placeholders for messages
 color-placeholders:

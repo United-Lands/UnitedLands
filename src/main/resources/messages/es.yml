@@ -323,6 +323,7 @@ player:
       start-broadcast: <success><success>{1}</success> ha comenzado a reclamar la región de <red>{2}</red>. Tomará el control en {3}.</success>
       too-many-claiming: <error>No puedes reclamar más de {1} región(es) a la vez.</error>
       disconnected: "<error>No puedes reclamar esta región porque no está conectada ni por una frontera ni por una costa.</error>"
+      out-of-range: "<error>No puedes reclamar esta región porque está a más de {1} chunks ({2} bloques) de tu región más cercana.</error>"
       confirm: <label>Reclamar <red>{1}</red> para <blue>{2}</blue> costará <gold>{3}</gold> y tardará {4}. ¿Continuar?</label>
     create:
       confirm: <label>Vas a crear el país de <success>{1}</success> con la capital <blue>{2}</blue>. Esto te costará {3}. ¿Continuar?</label>

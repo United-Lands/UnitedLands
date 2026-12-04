@@ -323,6 +323,7 @@ player:
       start-broadcast: <success><success>{1}</success> has started claiming the region of <red>{2}</red>. They will take control of it in {3}.</success>
       too-many-claiming: <error>You cannot claim more than {1} region(s) at the same time.</error>
       disconnected: "<error>You cannot claim this region because it is not connected by a border or by a coast.</error>"
+      out-of-range: "<error>You cannot claim this region because it is more than {1} chunks ({2} blocks) away from your nearest region.</error>"
       confirm: <label>Claiming <red>{1}</red> for <blue>{2}</blue> will cost <gold>{3}</gold> and will take {4} to complete. Continue?</label>
     create:
       confirm: <label>You will create the country of <success>{1}</success> with capital <blue>{2}</blue>. This will cost you {3}. Continue?</label>

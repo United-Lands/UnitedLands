@@ -129,6 +129,20 @@ public class CmdCountryClaim extends CountryCommandHandler {
             return false;
         }
 
+        // Region distance
+
+        var claimRange = context.country().getModifiedAttribute("CLAIM_RANGE").getCurrentValue();
+        var targetCoordinates = region.getHomeChunkCoordinates();
+        boolean inRange = context.country().getRegions().stream()
+                .map(Region::getHomeChunkCoordinates)
+                .anyMatch(c -> Objects.equals(c.getWorldName(), targetCoordinates.getWorldName())
+                        && c.distance(targetCoordinates) <= claimRange);
+        if (!inRange) {
+            United.messenger().send(context.player(), "player.country.claim.out-of-range",
+                    String.valueOf((int) claimRange), String.valueOf((int) (claimRange * 16)));
+            return false;
+        }
+
         // Region adjacency
 
         boolean connected = false;

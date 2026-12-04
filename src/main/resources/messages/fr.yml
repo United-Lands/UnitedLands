@@ -323,6 +323,7 @@ player:
       start-broadcast: <success><success>{1}</success> a commencé à revendiquer la région <red>{2}</red>. Il en prendra le contrôle dans {3}.</success>
       too-many-claiming: <error>Vous ne pouvez pas revendiquer plus de {1} région(s) en même temps.</error>
       disconnected: "<error>Vous ne pouvez pas revendiquer cette région car elle n'est reliée ni par une frontière ni par une côte.</error>"
+      out-of-range: "<error>Vous ne pouvez pas revendiquer cette région car elle se trouve à plus de {1} chunks ({2} blocs) de votre région la plus proche.</error>"
       confirm: <label>Revendiquer <red>{1}</red> pour <blue>{2}</blue> coûtera <gold>{3}</gold> et prendra {4}. Continuer ?</label>
     create:
       confirm: <label>Vous allez créer le pays <success>{1}</success> avec pour capitale <blue>{2}</blue>. Cela vous coûtera {3}. Continuer ?</label>

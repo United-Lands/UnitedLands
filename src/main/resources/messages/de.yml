@@ -323,6 +323,7 @@ player:
       start-broadcast: <success><success>{1}</success> hat begonnen, die Region <red>{2}</red> zu beanspruchen. Die Übernahme erfolgt in {3}.</success>
       too-many-claiming: <error>Du kannst nicht mehr als {1} Region(en) gleichzeitig beanspruchen.</error>
       disconnected: "<error>Du kannst diese Region nicht beanspruchen, weil sie weder über eine Grenze noch über eine Küste verbunden ist.</error>"
+      out-of-range: "<error>Du kannst diese Region nicht beanspruchen, weil sie mehr als {1} Chunks ({2} Blöcke) von deiner nächsten Region entfernt ist.</error>"
       confirm: <label>Die Beanspruchung von <red>{1}</red> für <blue>{2}</blue> kostet <gold>{3}</gold> und dauert {4}. Fortfahren?</label>
     create:
       confirm: <label>Du gründest das Land <success>{1}</success> mit der Hauptstadt <blue>{2}</blue>. Das kostet dich {3}. Fortfahren?</label>
