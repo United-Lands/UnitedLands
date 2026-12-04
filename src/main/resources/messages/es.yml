@@ -634,7 +634,3 @@ player:
       success: <success>Opción de parcela {1} establecida en {2}.</success>
 prefix: <bold><red>U</red><label>L</label> <dark_gray>» </dark_gray></bold>
 reload: <success>Plugin recargado.</success>
-web:
-  login:
-    code-expired: <error>Este código de inicio de sesión ha caducado. Solicita uno nuevo.</error>
-    invalid-code: <error>Código de inicio de sesión no válido.</error>

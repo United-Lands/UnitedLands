@@ -634,7 +634,3 @@ player:
       success: <success>Option de parcelle {1} définie sur {2}.</success>
 prefix: <bold><red>U</red><label>L</label> <dark_gray>» </dark_gray></bold>
 reload: <success>Plugin rechargé.</success>
-web:
-  login:
-    code-expired: <error>Ce code de connexion a expiré. Veuillez en demander un nouveau.</error>
-    invalid-code: <error>Code de connexion invalide.</error>

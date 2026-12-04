@@ -36,8 +36,6 @@ public class CmdAdminReload implements UnitedCommandExecutor {
 
         TitleManager.instance().loadSettings();
         PermissionManager.instance().loadSettings();
-        
-        UnitedLands.instance().getWebServices().reloadConfig();
 
         United.messenger().send(sender, "reload");
     }

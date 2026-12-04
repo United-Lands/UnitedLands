@@ -18,14 +18,12 @@ import org.unitedlands.unitedlands.classes.configs.UnitedLandsConfig;
 import org.unitedlands.unitedlands.classes.db.BankRecordService;
 import org.unitedlands.unitedlands.classes.db.CitizenService;
 import org.unitedlands.unitedlands.classes.db.CountryService;
-import org.unitedlands.unitedlands.classes.db.LoginChallengeService;
 import org.unitedlands.unitedlands.classes.db.PlaytimeRecordService;
 import org.unitedlands.unitedlands.classes.db.RegionService;
 import org.unitedlands.unitedlands.classes.db.SchemaVersion;
 import org.unitedlands.unitedlands.classes.db.SettlementChunkService;
 import org.unitedlands.unitedlands.classes.db.SettlementService;
 import org.unitedlands.unitedlands.classes.db.ULCINCService;
-import org.unitedlands.unitedlands.classes.webservices.LoginChallenge;
 import org.unitedlands.utils.United;
 import org.unitedlands.classes.database.BaseDbService;
 import org.unitedlands.libs.ormlite.dao.Dao;
@@ -46,7 +44,6 @@ public class DatabaseManager {
     private SettlementService settlementService;
     private SettlementChunkService settlementChunkService;
     private CitizenService citizenService;
-    private LoginChallengeService loginChallengeService;
     private BankRecordService bankRecordService;
     private PlaytimeRecordService playtimeRecordService;
     private ULCINCService ulcincService;
@@ -114,7 +111,6 @@ public class DatabaseManager {
         this.settlementService = new SettlementService(getDao(Settlement.class));
         this.settlementChunkService = new SettlementChunkService(getDao(SettlementChunk.class));
         this.citizenService = new CitizenService(getDao(Citizen.class));
-        this.loginChallengeService = new LoginChallengeService(getDao(LoginChallenge.class));
         this.bankRecordService = new BankRecordService(getDao(BankRecord.class));
         this.playtimeRecordService = new PlaytimeRecordService(getDao(PlaytimeRecord.class));
         this.ulcincService = new ULCINCService(getDao(ULCINCRecord.class));
@@ -224,10 +220,6 @@ public class DatabaseManager {
 
     public CitizenService getCitizenService() {
         return citizenService;
-    }
-
-    public LoginChallengeService getLoginChallengeService() {
-        return loginChallengeService;
     }
 
     public BankRecordService getBankRecordService() {

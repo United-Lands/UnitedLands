@@ -634,7 +634,3 @@ player:
       success: <success>Grundstückseinstellung {1} auf {2} gesetzt.</success>
 prefix: <bold><red>U</red><label>L</label> <dark_gray>» </dark_gray></bold>
 reload: <success>Plugin neu geladen.</success>
-web:
-  login:
-    code-expired: <error>Dieser Anmeldecode ist abgelaufen. Bitte fordere einen neuen an.</error>
-    invalid-code: <error>Ungültiger Anmeldecode.</error>

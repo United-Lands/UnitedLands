@@ -634,7 +634,3 @@ player:
       success: <success>Toggled plot {1} to {2}</success>
 prefix: <bold><red>U</red><label>L</label> <dark_gray>» </dark_gray></bold>
 reload: <success>Plugin reloaded.</success>
-web:
-  login:
-    code-expired: <error>This login code has expired. Please request a new one.</error>
-    invalid-code: <error>Invalid login code.</error>

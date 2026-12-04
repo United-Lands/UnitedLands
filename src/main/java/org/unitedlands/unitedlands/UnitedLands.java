@@ -29,8 +29,6 @@ public class UnitedLands extends JavaPlugin {
 
     private ConfigFile permissionConfig;
 
-    private UnitedLandsWebServices webServices;
-
     private NewDayScheduler newDayScheduler;
 
     @Override
@@ -54,8 +52,6 @@ public class UnitedLands extends JavaPlugin {
 
         getServer().getServicesManager().register(UnitedLanguageService.class, new UnitedLandsLanguageService(), this, ServicePriority.Highest);
 
-        webServices = new UnitedLandsWebServices();
-
         FontUtils.load(this);
 
         getLogger().info("UnitedLands initialized.");
@@ -63,10 +59,6 @@ public class UnitedLands extends JavaPlugin {
 
     @Override
     public void onDisable() {
-        runShutdownStep("web services", () -> {
-            if (webServices != null)
-                webServices.stopWebServices();
-        });
         runShutdownStep("new day scheduler", () -> {
             if (newDayScheduler != null)
                 newDayScheduler.stopScheduler();
@@ -125,10 +117,6 @@ public class UnitedLands extends JavaPlugin {
 
     public ConfigFile getPermissionConfig() {
         return permissionConfig;
-    }
-
-    public UnitedLandsWebServices getWebServices() {
-        return webServices;
     }
 
     public NewDayScheduler getNewDayScheduler() {
