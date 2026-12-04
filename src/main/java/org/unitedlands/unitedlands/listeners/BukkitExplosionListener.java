@@ -1,7 +1,13 @@
 package org.unitedlands.unitedlands.listeners;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import org.bukkit.Chunk;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.block.Block;
 import org.bukkit.damage.DamageType;
 import org.bukkit.entity.Creeper;
 import org.bukkit.entity.Entity;
@@ -19,8 +25,6 @@ import org.bukkit.event.vehicle.VehicleDamageEvent;
 import org.unitedlands.annotations.UnitedListener;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.unitedlands.utils.CoordinateUtils;
-
-import com.destroystokyo.paper.event.block.BlockDestroyEvent;
 
 @UnitedListener 
 public class BukkitExplosionListener implements Listener {
@@ -41,28 +45,21 @@ public class BukkitExplosionListener implements Listener {
 
     @EventHandler
     public void onBlockExplode(BlockExplodeEvent event) {
-        var location = event.getBlock().getLocation();
-        if (!isExplosionAllowed(location)) {
-            event.blockList().clear();
-            return;
-        }
-    }
-
-    @EventHandler
-    public void onBlockDestroy(BlockDestroyEvent event) {
-        var location = event.getBlock().getLocation();
-        if (!isExplosionAllowed(location)) {    
-            event.setCancelled(true);
-        }
+        filterProtectedBlocks(event.blockList());
     }
 
     @EventHandler
     public void onEntityExplode(EntityExplodeEvent event) {
-        var location = event.getLocation();
-        if (!isExplosionAllowed(location)) {
-            event.blockList().clear();
+        filterProtectedBlocks(event.blockList());
+    }
+
+    private void filterProtectedBlocks(List<Block> blocks) {
+        if (blocks.isEmpty())
             return;
-        }
+        Map<Long, Boolean> allowedByChunk = new HashMap<>();
+        blocks.removeIf(block -> !allowedByChunk.computeIfAbsent(
+                Chunk.getChunkKey(block.getX() >> 4, block.getZ() >> 4),
+                k -> isExplosionAllowed(block.getLocation())));
     }
 
     @EventHandler
@@ -120,7 +117,7 @@ public class BukkitExplosionListener implements Listener {
         return true;
     }
 
-    private boolean isFireAllowed(Location location) {
+    static boolean isFireAllowed(Location location) {
         var chunkCoordinates = CoordinateUtils.locationToChunkCoordinates(location);
         var settlementchunk = UnitedLandsDataManager.instance().getSettlementChunk(chunkCoordinates);
         if (settlementchunk != null) {
