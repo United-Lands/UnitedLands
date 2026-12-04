@@ -57,13 +57,13 @@ public class UnitedLandsEconomyManager {
     public String format(int amount) {
         if (economyProvider == null)
             return String.valueOf(amount);
-        return economyProvider.format(new BigDecimal(amount));
+        return economyProvider.format(BigDecimal.valueOf(amount));
     }
 
     public String format(double amount) {
         if (economyProvider == null)
             return String.valueOf(amount);
-        return economyProvider.format(new BigDecimal(amount));
+        return economyProvider.format(BigDecimal.valueOf(amount));
     }
 
     public String format(BigDecimal amount) {
@@ -91,7 +91,7 @@ public class UnitedLandsEconomyManager {
     }
 
     public boolean has(UUID uuid, double amount) {
-        return has(uuid, new BigDecimal(amount));
+        return has(uuid, BigDecimal.valueOf(amount));
     }
 
     public boolean has(UUID uuid, BigDecimal amount) {
@@ -101,11 +101,11 @@ public class UnitedLandsEconomyManager {
     }
 
     public boolean deposit(UUID uuid, int amount, BankRecordTransactionType type, String reason) {
-        return deposit(uuid, new BigDecimal(amount), type, reason);
+        return deposit(uuid, BigDecimal.valueOf(amount), type, reason);
     }
 
     public boolean deposit(UUID uuid, double amount, BankRecordTransactionType type, String reason) {
-        return deposit(uuid, new BigDecimal(amount), type, reason);
+        return deposit(uuid, BigDecimal.valueOf(amount), type, reason);
     }
 
     public boolean deposit(UUID uuid, BigDecimal amount, BankRecordTransactionType type, String reason) {
@@ -120,11 +120,11 @@ public class UnitedLandsEconomyManager {
     }
 
     public boolean withdraw(UUID uuid, int amount, BankRecordTransactionType type, String reason) {
-        return withdraw(uuid, new BigDecimal(amount), type, reason);
+        return withdraw(uuid, BigDecimal.valueOf(amount), type, reason);
     }
 
     public boolean withdraw(UUID uuid, double amount, BankRecordTransactionType type, String reason) {
-        return withdraw(uuid, new BigDecimal(amount), type, reason);
+        return withdraw(uuid, BigDecimal.valueOf(amount), type, reason);
     }
 
     public boolean withdraw(UUID uuid, BigDecimal amount, BankRecordTransactionType type, String reason) {

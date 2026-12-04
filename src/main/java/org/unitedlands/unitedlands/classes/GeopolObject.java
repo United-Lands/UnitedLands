@@ -303,16 +303,12 @@ public class GeopolObject implements Identifiable, MetadataHolder {
     }
 
     public void addAttribute(String key, GeopolAttribute attribute) {
-        if (attributes == null)
-            attributes = new HashMap<>();
-        attributes.put(key, attribute);
+        getAttributes().put(key, attribute);
         attributesSerialized = JsonUtils.serialize(attributes);
     }
 
     public void removeAttribute(String key) {
-        if (attributes == null)
-            return;
-        attributes.remove(key);
+        getAttributes().remove(key);
         attributesSerialized = JsonUtils.serialize(attributes);
     }
 

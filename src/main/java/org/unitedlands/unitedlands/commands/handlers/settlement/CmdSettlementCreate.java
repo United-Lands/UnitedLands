@@ -112,7 +112,7 @@ public class CmdSettlementCreate extends SettlementCommandHandler {
         }
 
         var costs = UnitedLandsConfig.get().economy().costs().settlement().createCosts();
-        if (!UnitedLandsEconomyManager.instance().has(citizen.getUuid(), new BigDecimal(costs))) {
+        if (!UnitedLandsEconomyManager.instance().has(citizen.getUuid(), BigDecimal.valueOf(costs))) {
             United.messenger().send(player, "general-errors.no-funds-player", UnitedLandsEconomyManager.instance().format(costs));
             return false;
         }

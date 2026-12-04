@@ -263,7 +263,7 @@ public class PermissionManager {
         var settlement = settlementChunk.getSettlement();
 
         // Settlement mayor
-        if (settlement.getMayor() != null && settlement.getMayor().equals(citizen)) {
+        if (citizen.isMayor() && settlement.equals(citizen.getSettlement())) {
             return LocationMembership.OWNER;
         }
 

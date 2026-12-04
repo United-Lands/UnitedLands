@@ -106,7 +106,7 @@ public class CmdCountryCreate implements UnitedCommandExecutor {
         }
 
         var costs = UnitedLandsConfig.get().economy().costs().country().createCosts();
-        if (!UnitedLandsEconomyManager.instance().has(citizen.getUuid(), new BigDecimal(costs))) {
+        if (!UnitedLandsEconomyManager.instance().has(citizen.getUuid(), BigDecimal.valueOf(costs))) {
             United.messenger().send(player, "general-errors.no-funds-player", UnitedLandsEconomyManager.instance().format(costs));
             return false;
         }

@@ -8,7 +8,8 @@ import java.util.UUID;
 
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
-import org.unitedlands.unitedlands.classes.Citizen;
+import org.unitedlands.unitedlands.UnitedLands;
+import org.unitedlands.unitedlands.classes.Coordinates;
 import org.unitedlands.unitedlands.classes.PlayerCache;
 import org.unitedlands.unitedlands.classes.Region;
 import org.unitedlands.unitedlands.classes.Settlement;
@@ -30,15 +31,9 @@ public class PlayerCacheManager {
     }
 
     public PlayerCache getPlayerCache(Player player) {
-        return getPlayerCache(player.getUniqueId());
-    }
-
-    public PlayerCache getPlayerCache(Citizen citizen) {
-        return getPlayerCache(citizen.getUuid());
-    }
-
-    public PlayerCache getPlayerCache(UUID playerUuid) {
-        return playerCache.computeIfAbsent(playerUuid, k -> new PlayerCache(Bukkit.getPlayer(playerUuid)));
+        if (!player.isOnline())
+            return new PlayerCache(player);
+        return playerCache.computeIfAbsent(player.getUniqueId(), k -> new PlayerCache(player));
     }
 
     public void removePlayerCache(Player player) {
@@ -78,7 +73,7 @@ public class PlayerCacheManager {
     }
 
     public void clearCache(Player player) {
-        var playerCache = getPlayerCache(player.getUniqueId());
+        var playerCache = getPlayerCache(player);
         playerCache.clearSettlementChunkCache();
         playerCache.clearRegionCache();
     }
@@ -112,20 +107,53 @@ public class PlayerCacheManager {
     // Cache rebuilding
     
     public void rebuildCache(Player player) {
-        var playerCache = getPlayerCache(player.getUniqueId());
+        var playerCache = getPlayerCache(player);
+        var location = player.getLocation();
 
-        var coords = CoordinateUtils.locationToChunkCoordinates(player.getLocation());
+        var coords = CoordinateUtils.locationToChunkCoordinates(location);
         var settlementChunk = UnitedLandsDataManager.instance().getSettlementChunk(coords);
         if (settlementChunk != null) {
             playerCache.updateSettlementChunkCache(coords, settlementChunk);
+        } else {
+            playerCache.clearSettlementChunkCache();
         }
-        
-        var region = UnitedLandsDataManager.instance().getRegion(coords);
+
+        var region = UnitedLandsDataManager.instance()
+                .getRegion(CoordinateUtils.locationToChunkCenterCoordinates(location));
         if (region != null) {
             playerCache.updateRegionCache(region);
+        } else {
+            playerCache.clearRegionCache();
         }
-        
+
         playerCache.calculateMemberships();
+    }
+
+    public void rebuildCachesInChunk(Coordinates chunkCoordinates) {
+        if (Bukkit.getOnlinePlayers().isEmpty())
+            return;
+        if (!Bukkit.isPrimaryThread()) {
+            Bukkit.getScheduler().runTask(UnitedLands.instance(), () -> rebuildCachesInChunk(chunkCoordinates));
+            return;
+        }
+        for (var player : Bukkit.getOnlinePlayers()) {
+            var location = player.getLocation();
+            if ((location.getBlockX() >> 4) == chunkCoordinates.getX()
+                    && (location.getBlockZ() >> 4) == chunkCoordinates.getZ()
+                    && location.getWorld().getName().equals(chunkCoordinates.getWorldName()))
+                rebuildCache(player);
+        }
+    }
+
+    public void rebuildOnlinePlayerCaches() {
+        if (Bukkit.getOnlinePlayers().isEmpty())
+            return;
+        if (!Bukkit.isPrimaryThread()) {
+            Bukkit.getScheduler().runTask(UnitedLands.instance(), this::rebuildOnlinePlayerCaches);
+            return;
+        }
+        for (var player : Bukkit.getOnlinePlayers())
+            rebuildCache(player);
     }
 
 }

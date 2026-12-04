@@ -7,6 +7,7 @@ import org.bukkit.event.entity.EntityExhaustionEvent;
 import org.unitedlands.annotations.UnitedListener;
 import org.unitedlands.unitedlands.classes.configs.UnitedLandsConfig;
 import org.unitedlands.unitedlands.classes.events.settlement.SettlmentExhaustionPreventedEvent;
+import org.unitedlands.unitedlands.managers.PlayerCacheManager;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 
 @UnitedListener
@@ -27,8 +28,9 @@ public class BukkitPlayerMiscListener implements Listener {
             if (!citizen.hasSettlement())
                 return;
 
-            var sc = UnitedLandsDataManager.instance().getSettlementChunk(player.getLocation());
-            if (sc != null && sc.getSettlement().equals(citizen.getSettlement())) {
+            var sc = PlayerCacheManager.instance().getPlayerCache(player).getCachedSettlementChunk();
+            if (sc != null && UnitedLandsDataManager.instance().getSettlementChunk(sc.getCoordinates()) == sc
+                    && sc.getSettlement().equals(citizen.getSettlement())) {
 
                 // Other plugins like UnitedWars may want to override hunger prevention
                 var exhaustionPreventedEvent = new SettlmentExhaustionPreventedEvent(sc.getSettlement(), player);

@@ -165,7 +165,7 @@ public class BukkitPlayerMovementListener implements Listener {
     }
 
     private void updatePlaytime(Player player) {
-        var logon = logons.get(player.getUniqueId());
+        var logon = logons.remove(player.getUniqueId());
         if (logon == null) {
             United.logger().error("Could not retrieve logon time of player " + player.getUniqueId());
             return;
@@ -192,8 +192,6 @@ public class BukkitPlayerMovementListener implements Listener {
         }
         citizen.setTotalPlaytime(citizen.getTotalPlaytime() + playtime);
         citizen.save();
-
-        logons.remove(player.getUniqueId());
     }
 
     private void updateCitizenRecord(Player player) {

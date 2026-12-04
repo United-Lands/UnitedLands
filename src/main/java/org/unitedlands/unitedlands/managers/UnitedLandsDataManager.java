@@ -175,6 +175,7 @@ public class UnitedLandsDataManager {
 
         regionIndex.build(regions.values(), worldXMin, worldZMin, worldXMax, worldZMax);
         coordinateRegionCache.clear();
+        PlayerCacheManager.instance().rebuildOnlinePlayerCaches();
     }
 
     public void buildCountries(List<Country> loadedCountries) {
@@ -437,6 +438,7 @@ public class UnitedLandsDataManager {
         removeSettlement(merging);
 
         prevailing.saveAndRender();
+        PlayerCacheManager.instance().rebuildOnlinePlayerCaches();
     }
 
     public void removeRegionAdministrations(Citizen citizen) {
@@ -592,10 +594,12 @@ public class UnitedLandsDataManager {
 
     public void registerSettlementChunk(SettlementChunk settlementChunk) {
         settlementChunks.put(settlementChunk.getCoordinates(), settlementChunk);
+        PlayerCacheManager.instance().rebuildCachesInChunk(settlementChunk.getCoordinates());
     }
 
     public void unregisterSettlementChunk(SettlementChunk settlementChunk) {
         settlementChunks.remove(settlementChunk.getCoordinates());
+        PlayerCacheManager.instance().rebuildCachesInChunk(settlementChunk.getCoordinates());
     }
 
     public SettlementChunk getSettlementChunk(Coordinates coords) {

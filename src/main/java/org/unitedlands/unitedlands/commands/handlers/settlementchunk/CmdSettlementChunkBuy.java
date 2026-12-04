@@ -53,7 +53,7 @@ public class CmdSettlementChunkBuy extends SettlementChunkCommandHandler {
         }
 
         if (!UnitedLandsEconomyManager.instance().has(context.citizen().getUuid(),
-                new BigDecimal(context.settlementChunk().getSalePrice()))) {
+                BigDecimal.valueOf(context.settlementChunk().getSalePrice()))) {
             United.messenger().send(context.player(), "general-errors.no-funds-player", UnitedLandsEconomyManager.instance().format(context.settlementChunk().getSalePrice()));
             return;
         }
