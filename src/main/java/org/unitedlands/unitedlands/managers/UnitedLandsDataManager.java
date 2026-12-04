@@ -2,7 +2,6 @@ package org.unitedlands.unitedlands.managers;
 
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -11,8 +10,10 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
 
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.unitedlands.unitedlands.classes.BankRecord;
@@ -61,11 +62,11 @@ public class UnitedLandsDataManager {
         return databaseManager;
     }
 
-    private Map<UUID, Citizen> citizens = new HashMap<>();
-    private Map<UUID, Settlement> settlements = new HashMap<>();
-    private Map<Coordinates, SettlementChunk> settlementChunks = new HashMap<>();
-    private Map<UUID, Region> regions = new HashMap<>();
-    private Map<UUID, Country> countries = new HashMap<>();
+    private final Map<UUID, Citizen> citizens = new ConcurrentHashMap<>();
+    private final Map<UUID, Settlement> settlements = new ConcurrentHashMap<>();
+    private final Map<Coordinates, SettlementChunk> settlementChunks = new ConcurrentHashMap<>();
+    private final Map<UUID, Region> regions = new ConcurrentHashMap<>();
+    private final Map<UUID, Country> countries = new ConcurrentHashMap<>();
 
     private RegionIndex regionIndex;
 
@@ -232,10 +233,10 @@ public class UnitedLandsDataManager {
     }
 
     public void clearData() {
-        settlements = new HashMap<>();
-        settlementChunks = new HashMap<>();
-        regions = new HashMap<>();
-        countries = new HashMap<>();
+        settlements.clear();
+        settlementChunks.clear();
+        regions.clear();
+        countries.clear();
     }
 
     //#region Generic
@@ -245,6 +246,8 @@ public class UnitedLandsDataManager {
     // **************************************************
 
     public GeopolObject getGeopolObject(UUID uuid) {
+        if (uuid == null)
+            return null;
         if (countries.containsKey(uuid))
             return getCountry(uuid);
         if (regions.containsKey(uuid))
@@ -310,7 +313,7 @@ public class UnitedLandsDataManager {
     }
 
     public Citizen getCitizen(UUID uuid) {
-        return citizens.get(uuid);
+        return uuid == null ? null : citizens.get(uuid);
     }
 
     public Citizen getCitizen(String name) {
@@ -529,7 +532,7 @@ public class UnitedLandsDataManager {
     }
 
     public Settlement getSettlement(Coordinates settlementCoordinates) {
-        var settlementChunk = settlementChunks.get(settlementCoordinates);
+        var settlementChunk = getSettlementChunk(settlementCoordinates);
         if (settlementChunk != null)
             return settlementChunk.getSettlement();
 
@@ -541,7 +544,7 @@ public class UnitedLandsDataManager {
     }
 
     public Settlement getSettlement(UUID settlementId) {
-        return settlements.get(settlementId);
+        return settlementId == null ? null : settlements.get(settlementId);
     }
 
     public Settlement getSettlement(Player player) {
@@ -596,7 +599,7 @@ public class UnitedLandsDataManager {
     }
 
     public SettlementChunk getSettlementChunk(Coordinates coords) {
-        return settlementChunks.get(coords);
+        return coords == null ? null : settlementChunks.get(coords);
     }
 
     public SettlementChunk getSettlementChunk(Location location) {
@@ -652,6 +655,12 @@ public class UnitedLandsDataManager {
     }
 
     public Region getRegion(Coordinates coordinates) {
+        if (!Bukkit.isPrimaryThread()) {
+            if (!UnitedLandsConfig.get().general().worlds().contains(coordinates.getWorldName()))
+                return null;
+            return regionIndex.findRegion(coordinates.getX(), coordinates.getZ());
+        }
+
         if (coordinateRegionCache.containsKey(coordinates)) {
             return coordinateRegionCache.get(coordinates);
         }
@@ -669,7 +678,7 @@ public class UnitedLandsDataManager {
     }
 
     public Region getRegion(UUID regionId) {
-        return regions.get(regionId);
+        return regionId == null ? null : regions.get(regionId);
     }
 
     public List<String> getRegionNames() {
@@ -821,7 +830,7 @@ public class UnitedLandsDataManager {
     }
 
     public Country getCountry(UUID countryId) {
-        return countries.get(countryId);
+        return countryId == null ? null : countries.get(countryId);
     }
 
     public Country getCountry(Citizen citizen) {
