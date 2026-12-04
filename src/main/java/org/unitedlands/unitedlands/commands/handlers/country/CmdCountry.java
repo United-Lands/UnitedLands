@@ -8,8 +8,7 @@ import org.unitedlands.registrars.command.UnitedCommandExecutor;
     name            = "country",
     aliases         = { "c" },
     description     = "Shows information about the country",
-    usage           = "/country",
-    playerOnly      = true
+    usage           = "/country"
 )
 public class CmdCountry implements UnitedCommandExecutor {
 

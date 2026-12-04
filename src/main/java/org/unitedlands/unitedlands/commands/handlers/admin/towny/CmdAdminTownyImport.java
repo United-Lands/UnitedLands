@@ -1,12 +1,16 @@
 package org.unitedlands.unitedlands.commands.handlers.admin.towny;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import java.util.stream.Collectors;
 
 import org.bukkit.Bukkit;
 import org.bukkit.World;
@@ -27,6 +31,8 @@ import org.unitedlands.unitedlands.classes.metadata.IntegerMetaDataField;
 import org.unitedlands.unitedlands.classes.metadata.LocationMetaDataField;
 import org.unitedlands.unitedlands.classes.metadata.LongMetaDataField;
 import org.unitedlands.unitedlands.classes.metadata.StringMetaDataField;
+import org.unitedlands.unitedlands.integrations.map.MapGeometry;
+import org.unitedlands.unitedlands.integrations.map.MapGeometry.ChunkCluster;
 import org.unitedlands.unitedlands.managers.UnitedLandsEconomyManager;
 import org.unitedlands.unitedlands.managers.IntegrationManager;
 import org.unitedlands.unitedlands.managers.PermissionManager;
@@ -49,18 +55,29 @@ import com.palmergames.bukkit.towny.object.metadata.IntegerDataField;
 import com.palmergames.bukkit.towny.object.metadata.LocationDataField;
 import com.palmergames.bukkit.towny.object.metadata.LongDataField;
 
-@UnitedSubCommand(parent = CmdAdminTowny.class, name = "import", description = "Admin towny import", usage = "/ula towny import [town]", requirePlugins = "Towny")
+@UnitedSubCommand(parent = CmdAdminTowny.class, name = "import", description = "Admin towny import", usage = "/ula towny import [town] [--removeOutposts]", requirePlugins = "Towny")
 public class CmdAdminTownyImport implements UnitedCommandExecutor {
+
+    private static final String REMOVE_OUTPOSTS_FLAG = "--removeOutposts";
 
     @Override
     public List<String> handleTab(CommandSender sender, String[] args) {
-        if (args.length == 1)
-            return IntegrationManager.instance().getTownyProvider().getTownNames();
+        if (args.length == 1) {
+            List<String> options = new ArrayList<>(IntegrationManager.instance().getTownyProvider().getTownNames());
+            options.add(REMOVE_OUTPOSTS_FLAG);
+            return options;
+        }
+        if (args.length == 2 && !args[0].equalsIgnoreCase(REMOVE_OUTPOSTS_FLAG))
+            return List.of(REMOVE_OUTPOSTS_FLAG);
         return null;
     }
 
     @Override
-    public void handleCommand(CommandSender sender, String[] args) {
+    public void handleCommand(CommandSender sender, String[] rawArgs) {
+
+        var removeOutposts = Arrays.stream(rawArgs).anyMatch(a -> a.equalsIgnoreCase(REMOVE_OUTPOSTS_FLAG));
+        var args = Arrays.stream(rawArgs).filter(a -> !a.equalsIgnoreCase(REMOVE_OUTPOSTS_FLAG))
+                .toArray(String[]::new);
 
         if (args.length > 1) {
             sendUsage(sender);
@@ -74,9 +91,14 @@ public class CmdAdminTownyImport implements UnitedCommandExecutor {
 
             List<PendingOwner> deferredOwners = Collections.synchronizedList(new ArrayList<>());
             List<PendingTrust> deferredTrusts = Collections.synchronizedList(new ArrayList<>());
-            importTown(sender, town, deferredOwners, deferredTrusts)
+            List<String> outpostRemovalLog = Collections.synchronizedList(new ArrayList<>());
+            importTown(sender, town, removeOutposts, deferredOwners, deferredTrusts, outpostRemovalLog)
                     .thenRun(() -> resolveDeferredOwners(deferredOwners))
                     .thenRun(() -> resolveDeferredTrusts(deferredTrusts))
+                    .thenRun(() -> {
+                        for (var line : outpostRemovalLog)
+                            United.logger().warning(line);
+                    })
                     .thenRun(() -> United.messenger().send(sender, "admin.towny.import.finished"));
 
         } else {
@@ -86,18 +108,23 @@ public class CmdAdminTownyImport implements UnitedCommandExecutor {
             var towns = IntegrationManager.instance().getTownyProvider().getTowns();
             List<PendingOwner> deferredOwners = Collections.synchronizedList(new ArrayList<>());
             List<PendingTrust> deferredTrusts = Collections.synchronizedList(new ArrayList<>());
+            List<String> outpostRemovalLog = Collections.synchronizedList(new ArrayList<>());
+
             List<CompletableFuture<Void>> settlementFutures = new ArrayList<>();
             for (Town town : towns) {
                 var spawnLocation = town.getSpawnOrNull();
                 if (spawnLocation == null)
                     continue;
-                settlementFutures.add(importTown(sender, town, deferredOwners, deferredTrusts));
+                settlementFutures.add(importTown(sender, town, removeOutposts, deferredOwners, deferredTrusts, outpostRemovalLog));
             }
 
             CompletableFuture.allOf(settlementFutures.toArray(new CompletableFuture[0])).join();
 
             resolveDeferredOwners(deferredOwners);
             resolveDeferredTrusts(deferredTrusts);
+
+            for (var line : outpostRemovalLog)
+                United.logger().warning(line);
 
             United.logger().info(
                     "---------------------------------------------------------------------- Finished town import, proceeding to nations...");
@@ -219,10 +246,8 @@ public class CmdAdminTownyImport implements UnitedCommandExecutor {
 
     }
 
-    private CompletableFuture<Void> importTown(CommandSender sender, Town town, List<PendingOwner> deferredOwners,
-            List<PendingTrust> deferredTrusts) {
-
-        var plots = town.getTownBlocks();
+    private CompletableFuture<Void> importTown(CommandSender sender, Town town, boolean removeOutposts,
+            List<PendingOwner> deferredOwners, List<PendingTrust> deferredTrusts, List<String> outpostRemovalLog) {
 
         if (UnitedLandsDataManager.instance().getSettlement(town.getUUID()) != null) {
             United.logger().info("Settlement " + town.getName() + " is already imported, skipping.");
@@ -254,6 +279,9 @@ public class CmdAdminTownyImport implements UnitedCommandExecutor {
             settlement.setSpawn(spawnLocation);
             settlement.setVisitorSpawn(spawnLocation);
             settlement.setWorld(spawnLocation.getWorld());
+
+            var plots = removeOutposts ? discardOutposts(town, town.getTownBlocks(), homeChunkCoord, outpostRemovalLog)
+                    : town.getTownBlocks();
 
             var region = UnitedLandsDataManager.instance()
                     .getRegion(CoordinateUtils.locationToChunkCenterCoordinates(spawnLocation));
@@ -461,6 +489,61 @@ public class CmdAdminTownyImport implements UnitedCommandExecutor {
             United.messenger().send(sender, "admin.towny.import.success-country", nation.getName());
         });
 
+    }
+
+    private Collection<TownBlock> discardOutposts(Town town, Collection<TownBlock> plots, Coordinates homeChunkCoord, List<String> outpostRemovalLog) {
+
+        Map<Coordinates, TownBlock> plotsByCoordinates = new HashMap<>();
+        for (var plot : plots)
+            plotsByCoordinates.put(new Coordinates(plot.getX(), plot.getZ(), plot.getWorld().getName()), plot);
+
+        var clusters = MapGeometry.findClusters(plotsByCoordinates.keySet().stream()
+                .map(MapGeometry.MapChunk::new)
+                .collect(Collectors.toSet()));
+
+        if (clusters.size() <= 1)
+            return plots;
+
+        ChunkCluster homeCluster = clusters.stream()
+                .filter(c -> c.getChunks().stream().anyMatch(ch -> ch.getCoordinates().equals(homeChunkCoord)))
+                .findFirst()
+                .orElse(null);
+
+        if (homeCluster == null) {
+            United.logger().warning("Town " + town.getName() + " has " + clusters.size()
+                    + " plot clusters, but none contains the home chunk " + homeChunkCoord.toCleanString()
+                    + ". No outposts were removed.");
+            return plots;
+        }
+
+        List<TownBlock> keptPlots = new ArrayList<>();
+        for (var chunk : homeCluster.getChunks())
+            keptPlots.add(plotsByCoordinates.get(chunk.getCoordinates()));
+
+        int discardedPlots = 0;
+        int discardedClusters = 0;
+        for (var cluster : clusters) {
+            if (cluster == homeCluster)
+                continue;
+
+            var anchor = cluster.getChunks().stream()
+                    .map(ch -> ch.getCoordinates())
+                    .min(Comparator.comparingInt(Coordinates::getX).thenComparingInt(Coordinates::getZ))
+                    .orElseThrow();
+
+            discardedPlots += cluster.getChunks().size();
+            discardedClusters++;
+
+            United.logger().warning("Outpost removal: discarded cluster of " + cluster.getChunks().size()
+                    + " plot(s) of town " + town.getName() + " (" + town.getUUID() + ") at "
+                    + anchor.toCleanString() + ".");
+        }
+
+        outpostRemovalLog.add("Outpost removal: town " + town.getName() + " (" + town.getUUID() + ") lost "
+                + discardedPlots + " plot(s) in " + discardedClusters + " cluster(s), keeping " + keptPlots.size()
+                + " plot(s) in the home cluster.");
+
+        return keptPlots;
     }
 
     private SettlementChunk convertTownBlockToSettlementChunk(Town town, TownBlock block) {
