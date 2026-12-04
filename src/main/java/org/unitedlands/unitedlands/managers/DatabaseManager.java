@@ -1,6 +1,10 @@
 package org.unitedlands.unitedlands.managers;
 
 import java.sql.SQLException;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 import org.unitedlands.unitedlands.classes.Citizen;
 import org.unitedlands.unitedlands.classes.BankRecord;
@@ -156,9 +160,34 @@ public class DatabaseManager {
         if (UnitedLandsConfig.get().mysql().resetDatabaseOnStart())
             TableUtils.dropTable(connectionSource, clazz, true);
 
-        TableUtils.createTableIfNotExists(connectionSource, clazz);
-        return DaoManager.createDao(connectionSource, clazz);
+        Dao<T, ID> dao = DaoManager.createDao(connectionSource, clazz);
+        if (!dao.isTableExists()) {
+            TableUtils.createTable(connectionSource, clazz);
+            createIndexes(dao);
+        }
+        return dao;
     }
+
+    private <T, ID> void createIndexes(Dao<T, ID> dao) throws SQLException {
+        for (var index : INDEXES.getOrDefault(dao.getDataClass(), List.of())) {
+            var columns = Arrays.stream(index.columns()).map(c -> "`" + c + "`").collect(Collectors.joining(", "));
+            dao.executeRaw("CREATE INDEX `" + index.name() + "` ON `" + dao.getTableName() + "` (" + columns + ")");
+        }
+    }
+
+    private record IndexDefinition(String name, String... columns) {
+    }
+
+    private static final Map<Class<?>, List<IndexDefinition>> INDEXES = Map.of(
+            BankRecord.class, List.of(
+                    new IndexDefinition("idx_bank_subject_ts", "subject", "timestamp"),
+                    new IndexDefinition("idx_bank_type_ts", "transaction_type", "timestamp")),
+            ULCINCRecord.class, List.of(
+                    new IndexDefinition("idx_ulcinc_country_ts", "countryId", "timestamp"),
+                    new IndexDefinition("idx_ulcinc_ts", "timestamp")),
+            PlaytimeRecord.class, List.of(
+                    new IndexDefinition("idx_playtime_player_logon", "player_uuid", "logon"),
+                    new IndexDefinition("idx_playtime_logon", "logon")));
 
     public void close() {
         if (connectionSource != null)

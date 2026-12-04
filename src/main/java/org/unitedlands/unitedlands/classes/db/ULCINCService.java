@@ -41,10 +41,11 @@ public class ULCINCService extends BaseDbService<ULCINCRecord> {
     }
 
     public CompletableFuture<Optional<ULCINCRecord>> getLastRecord(Country country) {
-        return readAsync("Query of latest ULCINC timestamp", () -> {
+        return readAsync("Query of latest ULCINC record for country " + country.getUuid(), () -> {
             var qb = dao.queryBuilder();
             qb.where().eq("countryId", country.getUuid());
             qb.orderBy("timestamp", false);
+            qb.limit(1L);
             return Optional.ofNullable(qb.queryForFirst());
         }, Optional.empty());
     }

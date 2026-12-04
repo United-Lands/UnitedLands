@@ -1,9 +1,9 @@
 package org.unitedlands.unitedlands.managers;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
 
 import org.apache.logging.log4j.util.InternalException;
 import org.bukkit.Bukkit;
@@ -220,13 +220,8 @@ public class UnitedLandsEconomyManager {
         }
     }
 
-    public List<BankRecord> getBankRecords(UUID objectId, int startIndex, int count) {
-        try {
-            return UnitedLandsDataManager.instance().getBankRecords(objectId, startIndex, count);
-        } catch (Exception ex) {
-            United.logger().error("Failed to bank records: " + ex.getMessage(), "UnitedLands");
-        }
-        return new ArrayList<>();
+    public CompletableFuture<List<BankRecord>> getBankRecordsAsync(UUID objectId, int page, int pageSize) {
+        return UnitedLandsDataManager.instance().getBankRecordsAsync(objectId, page, pageSize);
     }
 
 }

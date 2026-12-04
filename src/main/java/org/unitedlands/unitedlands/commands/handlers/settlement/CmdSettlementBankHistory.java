@@ -4,6 +4,7 @@ import java.text.SimpleDateFormat;
 
 import org.bukkit.command.CommandSender;
 import org.unitedlands.annotations.UnitedSubCommand;
+import org.unitedlands.unitedlands.UnitedLands;
 import org.unitedlands.unitedlands.classes.commandhandlers.SettlementCommandHandler;
 
 import org.unitedlands.unitedlands.managers.UnitedLandsEconomyManager;
@@ -42,18 +43,25 @@ public class CmdSettlementBankHistory extends SettlementCommandHandler {
             }
         }
 
-        var records = UnitedLandsEconomyManager.instance().getBankRecords(context.settlement().getUuid(), startIndex, PAGE_SIZE);
-        United.messenger().sendRaw(sender, "<bold>" + context.settlement().getCleanName() + " Bank History:</bold>");
-        for (var record : records) {
+        var player = context.player();
+        var title = context.settlement().getCleanName();
+        UnitedLandsEconomyManager.instance().getBankRecordsAsync(context.settlement().getUuid(), startIndex, PAGE_SIZE)
+                .thenAcceptAsync(records -> {
+                    if (!player.isOnline())
+                        return;
 
-            var timeStamp = "<gray>[" + new SimpleDateFormat("dd-MM-yyyy HH:mm").format(record.getTimestamp()) + "]</gray>";
-            var amount = record.getAmount() > 0 ?          
-                         "<green>+"  + UnitedLandsEconomyManager.instance().format(record.getAmount()) + "<green>" :
-                         "<red>"  + UnitedLandsEconomyManager.instance().format(record.getAmount()) + "<red>";
+                    United.messenger().sendRaw(player, "<bold>" + title + " Bank History:</bold>");
+                    for (var record : records) {
 
-            United.messenger().sendRaw(sender, 
-                timeStamp + " " + amount + " <gray>(" + record.getDetails() + ")</gray>");
-        }
+                        var timeStamp = "<gray>[" + new SimpleDateFormat("dd-MM-yyyy HH:mm").format(record.getTimestamp()) + "]</gray>";
+                        var amount = record.getAmount() > 0 ?
+                                     "<green>+"  + UnitedLandsEconomyManager.instance().format(record.getAmount()) + "<green>" :
+                                     "<red>"  + UnitedLandsEconomyManager.instance().format(record.getAmount()) + "<red>";
+
+                        United.messenger().sendRaw(player,
+                            timeStamp + " " + amount + " <gray>(" + record.getDetails() + ")</gray>");
+                    }
+                }, UnitedLands.mainThreadExecutor());
     }
 
 }

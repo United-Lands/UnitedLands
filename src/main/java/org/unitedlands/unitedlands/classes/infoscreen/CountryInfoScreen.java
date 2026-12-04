@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 import org.unitedlands.unitedlands.classes.Country;
 import org.unitedlands.unitedlands.classes.Region;
+import org.unitedlands.unitedlands.classes.ULCINCRecord;
 
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.unitedlands.managers.UnitedLandsEconomyManager;
@@ -17,7 +18,7 @@ import net.kyori.adventure.text.event.HoverEvent;
 
 public class CountryInfoScreen extends InfoScreen {
 
-    public CountryInfoScreen(Country country) {
+    public CountryInfoScreen(Country country, ULCINCRecord lastULCINC) {
 
         var header = buildHeader(country.getDisplayName());
         addComponent("header", header);
@@ -58,7 +59,6 @@ public class CountryInfoScreen extends InfoScreen {
             addComponent("claims", United.messenger().get("info-screens.country.claims", String.join(", ", claimsList)));
         }
 
-        var lastULCINC = UnitedLandsDataManager.instance().getLastUlcincRecord(country);
         if (lastULCINC != null) {
             addComponent("ulcinc", "info-screens.country.ulcinc",
                  String.format("%.1f", lastULCINC.getSmoothedTotalIndex()),

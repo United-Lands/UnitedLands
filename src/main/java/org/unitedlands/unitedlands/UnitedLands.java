@@ -1,5 +1,8 @@
 package org.unitedlands.unitedlands;
 
+import java.util.concurrent.Executor;
+
+import org.bukkit.Bukkit;
 import org.bukkit.plugin.ServicePriority;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.unitedlands.classes.ConfigFile;
@@ -110,6 +113,15 @@ public class UnitedLands extends JavaPlugin {
     public static UnitedLands instance() {
         return instance;
     }
+
+    public static Executor mainThreadExecutor() {
+        return MAIN_THREAD_EXECUTOR;
+    }
+
+    private static final Executor MAIN_THREAD_EXECUTOR = task -> {
+        if (instance != null && instance.isEnabled())
+            Bukkit.getScheduler().runTask(instance, task);
+    };
 
     public ConfigFile getPermissionConfig() {
         return permissionConfig;

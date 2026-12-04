@@ -5,6 +5,7 @@ import java.util.List;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.unitedlands.annotations.UnitedSubCommand;
+import org.unitedlands.unitedlands.UnitedLands;
 import org.unitedlands.unitedlands.classes.Country;
 import org.unitedlands.unitedlands.classes.commandhandlers.CountryCommandHandler;
 import org.unitedlands.unitedlands.classes.events.infoscreen.CountryInfoScreenEvent;
@@ -47,12 +48,19 @@ public class CmdCountryInfo extends CountryCommandHandler {
             }
         }
 
-        var infoScreen = new CountryInfoScreen(country);
+        var targetCountry = country;
+        UnitedLandsDataManager.instance().getLastUlcincRecordAsync(targetCountry)
+                .thenAcceptAsync(lastULCINC -> {
+                    if (!player.isOnline())
+                        return;
 
-        // Give other plugins the opportunity to alter the info screen
-        var infoScreenEvent = new CountryInfoScreenEvent(infoScreen, country);
-        infoScreenEvent.callEvent();
-        
-        infoScreenEvent.getInfoScreen().send(player);
+                    var infoScreen = new CountryInfoScreen(targetCountry, lastULCINC);
+
+                    // Give other plugins the opportunity to alter the info screen
+                    var infoScreenEvent = new CountryInfoScreenEvent(infoScreen, targetCountry);
+                    infoScreenEvent.callEvent();
+
+                    infoScreenEvent.getInfoScreen().send(player);
+                }, UnitedLands.mainThreadExecutor());
     }
 }

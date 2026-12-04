@@ -856,13 +856,8 @@ public class UnitedLandsDataManager {
         databaseManager.getBankRecordService().createAsync(record);
     }
 
-    public List<BankRecord> getBankRecords(UUID objectId, long page, int pageSize) {
-        try {
-            return databaseManager.getBankRecordService().getRecordsAsync(objectId, page, pageSize).get();
-        } catch (Exception ex) {
-            United.logger().error("Could not retrieve bank records for object " + objectId, "UnitedLands");
-            return new ArrayList<>();
-        }
+    public CompletableFuture<List<BankRecord>> getBankRecordsAsync(UUID objectId, long page, int pageSize) {
+        return databaseManager.getBankRecordService().getRecordsAsync(objectId, page, pageSize);
     }
 
     public List<BankRecord> getBankRecords(BankRecordTransactionType type, long from, long to) {
@@ -931,13 +926,8 @@ public class UnitedLandsDataManager {
         }
     }
 
-    public ULCINCRecord getLastUlcincRecord(Country country) {
-        try {
-            return databaseManager.getUlcincService().getLastRecord(country).get().orElse(null);
-        } catch (Exception ex) {
-            United.logger().error("Could not retrieve latest ULCINC record", "UnitedLands");
-            return null;
-        }
+    public CompletableFuture<ULCINCRecord> getLastUlcincRecordAsync(Country country) {
+        return databaseManager.getUlcincService().getLastRecord(country).thenApply(record -> record.orElse(null));
     }
 
     // #endregion
