@@ -5,6 +5,7 @@ import java.util.stream.Collectors;
 
 import com.palmergames.bukkit.towny.TownyAPI;
 import com.palmergames.bukkit.towny.object.Nation;
+import com.palmergames.bukkit.towny.object.Resident;
 import com.palmergames.bukkit.towny.object.Town;
 
 public class TownyProvider {
@@ -29,6 +30,10 @@ public class TownyProvider {
 
     public List<Nation> getNations() {
         return townyAPI.getNations();
+    }
+
+    public List<Resident> getResidents() {
+        return townyAPI.getResidents();
     }
 
 }
