@@ -93,7 +93,7 @@ public class SettlementChunkCommandHandler implements UnitedCommandExecutor {
         if (!chunk.getCoordinates().equals(playerCache.getCachedChunkCoordinates()))
             playerCache.calculateMemberships();
         var membership = playerCache.getChunkMembership();
-        if (membership == LocationMembership.OWNER || membership == LocationMembership.TRUSTED) {
+        if ((membership & (LocationMembership.OWNER | LocationMembership.TRUSTED)) != 0) {
             return true;
         } else {
             United.messenger().send(player, "general-errors.no-claim-permission");

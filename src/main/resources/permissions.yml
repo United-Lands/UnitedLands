@@ -93,6 +93,7 @@ country:
     - politics.pay.propaganda
     - politics.embargo
     - politics.ambassador
+    - politics.treaty
   assistant:
     - foo.bar
   general:

@@ -256,27 +256,28 @@ public class PermissionManager {
             return 0;
         }
 
-        if (settlementChunk.hasOwner() && settlementChunk.getOwner().equals(citizen)) {
-            return LocationMembership.OWNER;
-        }
-
         var settlement = settlementChunk.getSettlement();
+        int membership = calculateSettlementRelation(settlement, citizen);
+
+        if (settlementChunk.hasOwner() && settlementChunk.getOwner().equals(citizen)) {
+            membership |= LocationMembership.OWNER;
+        }
 
         // Settlement mayor
         if (citizen.isMayor() && settlement.equals(citizen.getSettlement())) {
-            return LocationMembership.OWNER;
+            membership |= LocationMembership.OWNER;
         }
 
         if (settlementChunk.getTrustList().contains(citizen)) {
-            return LocationMembership.TRUSTED;
+            membership |= LocationMembership.TRUSTED;
         }
 
         // Settlement Trusted
         if (settlement.getTrustList().contains(citizen)) {
-            return LocationMembership.TRUSTED;
+            membership |= LocationMembership.TRUSTED;
         }
 
-        return calculateSettlementRelation(settlement, citizen);
+        return membership;
     }
 
     public int calculateSettlementRelation(Settlement settlement, Citizen citizen) {
