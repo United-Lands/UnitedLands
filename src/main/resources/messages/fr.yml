@@ -315,6 +315,10 @@ player:
       rank-already-owned: <error>{1} possède déjà le rang {2}.</error>
       rank-received: <success>Vous avez reçu le rang de pays {1}.</success>
       success: <success>Rang {1} ajouté avec succès à {2}.</success>
+    attributes:
+      header: <primary><b>Attributs du pays ({1})</b></primary>
+      entry: "<body><label><b>{1}</b></label>: {2}</body>"
+      empty: <body>Ce pays n'a aucun attribut.</body>
     claim:
       already-being-claimed: <error>Cette région est déjà en cours de revendication par {1}.</error>
       already-claimed: <error>Cette région est déjà revendiquée par {1}.</error>
@@ -480,6 +484,10 @@ player:
       is-citizen: <error>{1} est citoyen de votre cité. Expulsez ce joueur avant de le bannir.</error>
       success: <success>{1} a été banni de la cité.</success>
       banished: <success>Vous avez été banni de {1}.</success>
+    attributes:
+      header: <primary><b>Attributs de la cité ({1})</b></primary>
+      entry: "<body><label><b>{1}</b></label>: {2}</body>"
+      empty: <body>Cette cité n'a aucun attribut.</body>
     autoclaim:
       not-in-chunk: <error>La revendication automatique ne peut être activée que lorsque vous vous trouvez dans l'un des chunks de votre cité.</error>
       stopped: <error>La revendication automatique a été désactivée car vous ne pouvez plus revendiquer ici pour cette cité.</error>

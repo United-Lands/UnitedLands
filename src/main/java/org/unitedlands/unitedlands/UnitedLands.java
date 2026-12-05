@@ -15,7 +15,6 @@ import org.unitedlands.unitedlands.managers.FlightManager;
 import org.unitedlands.unitedlands.managers.IntegrationManager;
 import org.unitedlands.unitedlands.managers.UnitedLandsEconomyManager;
 import org.unitedlands.unitedlands.schedulers.NewDayScheduler;
-import org.unitedlands.unitedlands.utils.FontUtils;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.unitedlands.managers.PermissionManager;
 import org.unitedlands.unitedlands.managers.PlayerCacheManager;
@@ -51,8 +50,6 @@ public class UnitedLands extends JavaPlugin {
         }
 
         getServer().getServicesManager().register(UnitedLanguageService.class, new UnitedLandsLanguageService(), this, ServicePriority.Highest);
-
-        FontUtils.load(this);
 
         getLogger().info("UnitedLands initialized.");
     }

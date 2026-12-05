@@ -315,6 +315,10 @@ player:
       rank-already-owned: <error>{1} ya tiene el rango {2}.</error>
       rank-received: <success>Has recibido el rango de país {1}.</success>
       success: <success>Rango {1} añadido correctamente a {2}.</success>
+    attributes:
+      header: <primary><b>Atributos del país ({1})</b></primary>
+      entry: "<body><label><b>{1}</b></label>: {2}</body>"
+      empty: <body>Este país no tiene atributos.</body>
     claim:
       already-being-claimed: <error>Esta región ya está siendo reclamada por {1}.</error>
       already-claimed: <error>Esta región ya está reclamada por {1}.</error>
@@ -480,6 +484,10 @@ player:
       is-citizen: <error>{1} es ciudadano de tu asentamiento. Expúlsalo antes de desterrarlo.</error>
       success: <success>{1} ha sido desterrado del asentamiento.</success>
       banished: <success>Has sido desterrado de {1}.</success>
+    attributes:
+      header: <primary><b>Atributos del asentamiento ({1})</b></primary>
+      entry: "<body><label><b>{1}</b></label>: {2}</body>"
+      empty: <body>Este asentamiento no tiene atributos.</body>
     autoclaim:
       not-in-chunk: <error>La reclamación automática solo se puede activar mientras estás en uno de los chunks de tu asentamiento.</error>
       stopped: <error>La reclamación automática se ha desactivado porque ya no puedes reclamar aquí para este asentamiento.</error>

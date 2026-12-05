@@ -315,6 +315,10 @@ player:
       rank-already-owned: <error>{1} already has the rank {2}.</error>
       rank-received: <success>You've received the country rank of {1}.</success>
       success: <success>Successfully added rank {1} to {2}.</success>
+    attributes:
+      header: <primary><b>Country attributes ({1})</b></primary>
+      entry: "<body><label><b>{1}</b></label>: {2}</body>"
+      empty: <body>This country has no attributes.</body>
     claim:
       already-being-claimed: <error>This region is already being claimed by {1}</error>
       already-claimed: <error>This region is already claimed by {1}.</error>
@@ -480,6 +484,10 @@ player:
       is-citizen: <error>{1} is a citizen of your settlement. Kick them before banishing them.</error>
       success: <success>Banished {1} from the settlement.</success>
       banished: <success>You have been banished from {1}.</success>
+    attributes:
+      header: <primary><b>Settlement attributes ({1})</b></primary>
+      entry: "<body><label><b>{1}</b></label>: {2}</body>"
+      empty: <body>This settlement has no attributes.</body>
     autoclaim:
       not-in-chunk: <error>Auto-claim can only be switched on while standing in one of your settlement's chunks.</error>
       stopped: <error>Auto-claim was switched off because you can no longer claim for this settlement here.</error>

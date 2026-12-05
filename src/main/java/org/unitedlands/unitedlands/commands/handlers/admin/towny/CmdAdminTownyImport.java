@@ -683,6 +683,8 @@ public class CmdAdminTownyImport implements UnitedCommandExecutor {
         if (!anyOverrides)
             return membership;
 
+        membership |= LocationMembership.OWNER | LocationMembership.TRUSTED;
+
         if (plotPerms.getResidentPerm(action)) {
             membership |= LocationMembership.SETTLEMENT_RESIDENT;
         }
@@ -703,7 +705,7 @@ public class CmdAdminTownyImport implements UnitedCommandExecutor {
     }
 
     private int getMembershipFlags(TownyPermission perms, ActionType action) {
-        int membership = LocationMembership.OWNER;
+        int membership = LocationMembership.OWNER | LocationMembership.TRUSTED;
         if (perms.getResidentPerm(action)) {
             membership |= LocationMembership.SETTLEMENT_RESIDENT;
         }

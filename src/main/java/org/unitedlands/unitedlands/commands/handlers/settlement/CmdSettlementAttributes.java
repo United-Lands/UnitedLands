@@ -8,8 +8,6 @@ import org.unitedlands.annotations.UnitedSubCommand;
 import org.unitedlands.unitedlands.classes.Settlement;
 import org.unitedlands.unitedlands.classes.commandhandlers.SettlementCommandHandler;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
-import org.unitedlands.unitedlands.utils.FontUtils;
-import org.unitedlands.unitedlands.utils.FontUtils.Align;
 import org.unitedlands.utils.United;
 
 @UnitedSubCommand(
@@ -17,8 +15,7 @@ import org.unitedlands.utils.United;
         name = "attributes",
         description = "Shows attributes of a settlement",
         usage = "/settlement attributes [settlement_name]",
-        playerOnly = true,
-        permission = "united.lands.admin"
+        playerOnly = true
 )
 public class CmdSettlementAttributes extends SettlementCommandHandler {
 
@@ -49,33 +46,26 @@ public class CmdSettlementAttributes extends SettlementCommandHandler {
             }
         }
 
-        var firstColWith = 150;
-        var colWith = 40;
+        United.messenger().send(player, "player.settlement.attributes.header", false, settlement.getCleanName());
 
-        var head1 = FontUtils.padTo(United.miniMessage().get().deserialize("<gray>Attribute</gray>"), firstColWith, Align.LEFT);
-        var head2 = FontUtils.padTo(United.miniMessage().get().deserialize("<gray>Value</gray>"), colWith, Align.LEFT);
-        var head3 = FontUtils.padTo(United.miniMessage().get().deserialize("<gray>Min</gray>"), colWith, Align.LEFT);
-        var head4 = FontUtils.padTo(United.miniMessage().get().deserialize("<gray>Max</gray>"), colWith, Align.LEFT);
-        var head5 = FontUtils.padTo(United.miniMessage().get().deserialize("<gray>Daily</gray>"), colWith, Align.LEFT);
-
-        var header = head1.append(head2).append(head3).append(head4).append(head5);
-        United.messenger().send(sender, header);
-
-
+        var shown = 0;
         var keys = settlement.getAttributeKeys();
         for (var key : keys) {
 
             var attribute = settlement.getModifiedAttribute(key);
+            if (attribute.getCurrentValue() == 0d && attribute.getDailyChange() == 0d)
+                continue;
 
-            var paddedComponent = FontUtils.padTo(United.miniMessage().get().deserialize("<gold><b>" + key + "</b>:</gold>"), firstColWith, Align.LEFT)
-                .append(FontUtils.padTo(United.miniMessage().get().deserialize("<gray>" + String.format("%.2f", attribute.getCurrentValue()) + "</gray>"), colWith, Align.LEFT))
-                .append(FontUtils.padTo(United.miniMessage().get().deserialize("<gray>" + String.format("%.2f", attribute.getMinValue()) + "</gray>"), colWith, Align.LEFT))
-                .append(FontUtils.padTo(United.miniMessage().get().deserialize("<gray>" + String.format("%.2f", attribute.getMaxValue()) + "</gray>"), colWith, Align.LEFT))
-                .append(FontUtils.padTo(United.miniMessage().get().deserialize("<gray>" + String.format("%.2f", attribute.getDailyChange()) + "</gray>"), colWith, Align.LEFT));
+            String valueStr = String.format("%.2f", attribute.getCurrentValue());
+            if (attribute.getDailyChange() != 0d) 
+                valueStr += " (" + String.format("%.2f", attribute.getDailyChange()) + "/d)";
 
-
-            United.messenger().send(sender, paddedComponent);
+            United.messenger().send(player, "player.settlement.attributes.entry", false, attribute.getDisplay(), valueStr);
+            shown++;
         }
+
+        if (shown == 0)
+            United.messenger().send(player, "player.settlement.attributes.empty", false);
 
     }
 }
