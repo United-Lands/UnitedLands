@@ -13,8 +13,7 @@ import org.unitedlands.utils.United;
         parent = CmdAdminSettlementTrust.class,
         name = "list",
         description = "Shows the settlement trust list",
-        usage = "/ula settlement trust list <settlement>",
-        playerOnly = true
+        usage = "/ula settlement trust list <settlement>"
 )
 public class CmdAdminSettlementTrustList extends AdminCommandHandler {
 

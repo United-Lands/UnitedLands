@@ -2,7 +2,6 @@ package org.unitedlands.unitedlands.commands.handlers.admin.settlement;
 
 import java.util.List;
 import org.bukkit.command.CommandSender;
-import org.bukkit.entity.Player;
 import org.unitedlands.annotations.UnitedSubCommand;
 import org.unitedlands.unitedlands.classes.LocationMembership;
 import org.unitedlands.unitedlands.classes.commandhandlers.AdminCommandHandler;
@@ -14,8 +13,7 @@ import org.unitedlands.utils.United;
         name = "permission",
         description = "Sets settlement permissions",
         usage = "/ula settlement permission <settlement> <permission> <group> <on|off>",
-        catchAll = true,
-        playerOnly = true
+        catchAll = true
 )
 public class CmdAdminSettlementPermission extends AdminCommandHandler {
 
@@ -47,9 +45,7 @@ public class CmdAdminSettlementPermission extends AdminCommandHandler {
             return;
         }
 
-        var player = (Player) sender;
-
-        var settlement = getSettlement(player, args[0]);
+        var settlement = getSettlement(sender, args[0]);
         if (settlement == null) {
             return;
         }
@@ -69,7 +65,7 @@ public class CmdAdminSettlementPermission extends AdminCommandHandler {
                 membership = LocationMembership.FOREIGNER;
                 break;
             default:
-                United.messenger().send(player, "admin.settlement.permission.unknown-membership", args[1]);
+                United.messenger().send(sender, "admin.settlement.permission.unknown-membership", args[1]);
                 return;
         }
 
@@ -126,13 +122,13 @@ public class CmdAdminSettlementPermission extends AdminCommandHandler {
                 settlement.setInteractPermissions(p);
                 break;
             default:
-                United.messenger().send(player, "admin.settlement.permission.unknown-permission", args[1]);
+                United.messenger().send(sender, "admin.settlement.permission.unknown-permission", args[1]);
                 return;
         }
 
         settlement.save();
 
-        United.messenger().send(player, "admin.settlement.permission.success", settlement.getCleanName(), args[1], args[2], add ? "<green>on</green>" : "<red>off</red>");
+        United.messenger().send(sender, "admin.settlement.permission.success", settlement.getCleanName(), args[1], args[2], add ? "<green>on</green>" : "<red>off</red>");
     }
 
 }

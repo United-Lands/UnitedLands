@@ -12,8 +12,7 @@ import org.unitedlands.utils.United;
         parent = CmdAdminSettlementTrust.class,
         name = "remove",
         description = "Removes settlement trust from a player",
-        usage = "/ula settlement trust remove <settlement> <player>",
-        playerOnly = true
+        usage = "/ula settlement trust remove <settlement> <player>"
 )
 public class CmdAdminSettlementTrustRemove extends AdminCommandHandler {
 

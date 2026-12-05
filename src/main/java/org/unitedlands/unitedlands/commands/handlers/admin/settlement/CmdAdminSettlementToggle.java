@@ -2,7 +2,6 @@ package org.unitedlands.unitedlands.commands.handlers.admin.settlement;
 
 import java.util.List;
 import org.bukkit.command.CommandSender;
-import org.bukkit.entity.Player;
 import org.unitedlands.annotations.UnitedSubCommand;
 import org.unitedlands.unitedlands.classes.commandhandlers.AdminCommandHandler;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
@@ -13,8 +12,7 @@ import org.unitedlands.utils.United;
         name = "toggle",
         description = "Sets settlement toggles",
         usage = "/ula settlement toggle <settlement> <toggle> <on|off|unset>",
-        catchAll = true,
-        playerOnly = true
+        catchAll = true
 )
 public class CmdAdminSettlementToggle extends AdminCommandHandler {
 
@@ -43,9 +41,7 @@ public class CmdAdminSettlementToggle extends AdminCommandHandler {
             return;
         }
 
-        var player = (Player) sender;
-
-        var settlement = getSettlement(player, args[0]);
+        var settlement = getSettlement(sender, args[0]);
         if (settlement == null) {
             return;
         }
@@ -80,13 +76,13 @@ public class CmdAdminSettlementToggle extends AdminCommandHandler {
                 settlement.setAllowExplosions(enable);
                 break;
             default:
-                United.messenger().send(player, "admin.settlement.toggle.unknown-toggle", args[1]);
+                United.messenger().send(sender, "admin.settlement.toggle.unknown-toggle", args[1]);
                 return;
         }
 
         settlement.save();
 
-        United.messenger().send(player, "admin.settlement.toggle.success", 
+        United.messenger().send(sender, "admin.settlement.toggle.success", 
             settlement.getCleanName(),
             args[1], 
             enable != null ? (enable == true ? "<green>on</green>" : "<red>off</red>") : "<yellow>unset</yellow>");

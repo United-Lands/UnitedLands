@@ -9,8 +9,7 @@ import org.unitedlands.unitedlands.commands.handlers.admin.settlement.CmdAdminSe
     parent          = CmdAdminSettlement.class,
     name            = "trust",
     description     = "Manages settlement trust",
-    usage           = "/ula settlement trust <add|remove|list> <settlement> [player]",
-    playerOnly      = true
+    usage           = "/ula settlement trust <add|remove|list> <settlement> [player]"
 )
 public class CmdAdminSettlementTrust implements UnitedCommandExecutor {
 

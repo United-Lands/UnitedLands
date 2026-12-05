@@ -12,8 +12,7 @@ import org.unitedlands.utils.United;
         parent = CmdAdminCountry.class,
         name = "create",
         description = "Created a country with a capital",
-        usage = "/ula country create <country_name> <capital>",
-        playerOnly = true
+        usage = "/ula country create <country_name> <capital>"
 )
 public class CmdAdminCountryCreate extends AdminCommandHandler {
 
@@ -25,13 +24,11 @@ public class CmdAdminCountryCreate extends AdminCommandHandler {
             return;
         }
 
-        var player = (Player) sender;
-
-        if (!hasPermission(player)) {
+        if (sender instanceof Player player && !hasPermission(player)) {
             return;
         }
 
-        var settlement = getSettlement(player, args[1]);
+        var settlement = getSettlement(sender, args[1]);
         if (settlement == null) {
             return;
         }
@@ -39,23 +36,23 @@ public class CmdAdminCountryCreate extends AdminCommandHandler {
         var region = settlement.getRegion();
 
         if (region == null) {
-            United.messenger().send(player, "admin.country.create.no-region", settlement.getCleanName());
+            United.messenger().send(sender, "admin.country.create.no-region", settlement.getCleanName());
             return;
         }
 
         if (settlement.hasCountry()) {
-            United.messenger().send(player, "admin.country.create.already-in-country", settlement.getCleanName());
+            United.messenger().send(sender, "admin.country.create.already-in-country", settlement.getCleanName());
             return;
         }
 
         if (region.hasCountry()) {
-            United.messenger().send(player, "admin.country.create.region-occupied", settlement.getCleanName());
+            United.messenger().send(sender, "admin.country.create.region-occupied", settlement.getCleanName());
             return;
         }
 
         var country = UnitedLandsDataManager.instance().createCountry(args[0], region, settlement, null);
 
-        United.messenger().send(player, "admin.country.create.success", country.getCleanName(), settlement.getName(), region.getName());
+        United.messenger().send(sender, "admin.country.create.success", country.getCleanName(), settlement.getName(), region.getName());
 
     }
 

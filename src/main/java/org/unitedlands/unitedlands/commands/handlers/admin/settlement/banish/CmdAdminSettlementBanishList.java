@@ -13,8 +13,7 @@ import org.unitedlands.utils.United;
         parent = CmdAdminSettlementBanish.class,
         name = "list",
         description = "Shows the settlement banish list",
-        usage = "/ula settlement banish list <settlement>",
-        playerOnly = true
+        usage = "/ula settlement banish list <settlement>"
 )
 public class CmdAdminSettlementBanishList extends AdminCommandHandler {
     
