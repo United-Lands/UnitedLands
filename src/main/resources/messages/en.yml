@@ -22,6 +22,8 @@ admin:
       success: <success>Country {1} successfully deleted.</success>
     deposit:
       success: <success>Deposited {1} into the country bank of {2}.</success>
+    merge:
+      success: <success>Successfully merged {1} into {2}.</success>
     removemodifier:
       success: <success>Removed all modifiers for attribute {1} with key {2} from {3}.</success>
     removerank:
@@ -347,6 +349,16 @@ player:
       citizens: "<label>Citizens of {1}: <body>{2}</body></label>"
       regions: "<label>Regions of {1}: <body>{2}</body></label>"
       settlements: "<label>Settlements of {1}: <body>{2}</body></label>"
+    merge:
+      bankrupt: <error><blue>{1}</blue> is bankrupt and cannot take part in a merge.</error>
+      broadcast: <success>The country of <blue>{2}</blue> has merged into <blue>{1}</blue>.</success>
+      cannot-merge-self: <error>You cannot merge a country into itself.</error>
+      confirm: <label><blue>{1}</blue> wants to merge <blue>{2}</blue> into their country. All regions, settlements and the bank balance of <blue>{2}</blue> will be transferred, all country ranks of its citizens will be removed and <blue>{2}</blue> will be dissolved. <bold>This cannot be undone!</bold> Accept?</label>
+      confirm-into: <label>Do you want to merge your country into <blue>{1}</blue>? All regions, settlements and the bank balance of your country will be transferred, all country ranks of its citizens will be removed and your country will be dissolved. <bold>This cannot be undone!</bold> The leader of <blue>{1}</blue> still has to accept.</label>
+      leader-offline: <error>The leader of <blue>{1}</blue> must be online to accept the merge.</error>
+      no-leader: <error><blue>{1}</blue> has no leader and cannot take part in a merge.</error>
+      out-of-range: <error><blue>{1}</blue> and <blue>{2}</blue> have no regions within claim range of each other ({3} chunks / {4} blocks).</error>
+      request: <label><blue>{1}</blue> wants to merge into your country. Its regions, settlements and bank balance will be added to your country. Accept?</label>
     not-in-country: <error>You're not member of a country.</error>
     release:
       not-in-country: <error>{1} is not a member of {2}.</error>

@@ -756,13 +756,8 @@ public class UnitedLandsDataManager {
 
         (new CountryPreRemoveEvent(country)).callEvent();
 
-        for (var claimedRegion : getRegionClaimsOngoing(country)) {
-            claimedRegion.cancelClaimTask();
-            claimedRegion.removeClaimantCountry();
-            claimedRegion.setClaimStartTime(null);
-            claimedRegion.setClaimEndTime(null);
-            claimedRegion.saveAndRender();
-        }
+        for (var claimedRegion : getRegionClaimsOngoing(country))
+            cancelRegionClaim(claimedRegion);
 
         for (var settlement : country.getSettlements()) {
             for (var settlementCitizen : settlement.getCitizens()) {
@@ -785,6 +780,89 @@ public class UnitedLandsDataManager {
         UnitedLandsDataManager.instance().removeCountryDbData(country);
 
         United.messenger().broadcast("general-broadcasts.country-removed", country.getCleanName());
+    }
+
+    public void mergeCountries(Country prevailing, Country merging) {
+
+        if (prevailing.equals(merging))
+            return;
+
+        (new CountryPreRemoveEvent(merging)).callEvent();
+
+        var leader = prevailing.getLeader();
+
+        for (var claimedRegion : getRegionClaimsOngoing(merging)) {
+            if (prevailing.equals(claimedRegion.getCountry())) {
+                cancelRegionClaim(claimedRegion);
+            } else {
+                claimedRegion.setClaimantCountry(prevailing);
+                claimedRegion.saveAndRender();
+            }
+        }
+
+        for (var region : new HashSet<>(merging.getRegions())) {
+            if (prevailing.equals(region.getClaimantCountry()))
+                cancelRegionClaim(region);
+
+            var claimedTime = region.getClaimedTime();
+            merging.removeRegion(region);
+            region.setCountry(prevailing);
+            region.setClaimedTime(claimedTime);
+            region.removeAdministrator();
+            region.setAdministrator(leader);
+            prevailing.addRegion(region);
+            region.saveAndRender();
+        }
+
+        for (var settlement : new HashSet<>(merging.getSettlements())) {
+            for (var citizen : settlement.getCitizens()) {
+                citizen.removeCountryRanks();
+                citizen.save();
+            }
+            merging.removeSettlement(settlement);
+            settlement.setCountry(prevailing);
+            prevailing.addSettlement(settlement);
+            settlement.saveAndRender();
+        }
+
+        for (var vassal : getCountryVassals(merging)) {
+            if (vassal.equals(prevailing))
+                vassal.removeOverlord();
+            else
+                vassal.setOverlord(prevailing);
+            vassal.saveAndRender();
+        }
+
+        var whitelist = new HashSet<>(prevailing.getSettlementClaimWhitelist());
+        whitelist.addAll(merging.getSettlementClaimWhitelist());
+        prevailing.setSettlementClaimWhitelist(whitelist);
+
+        prevailing.setBonusRegions(prevailing.getBonusRegions() + merging.getBonusRegions());
+
+        var titles = new HashSet<>(prevailing.getClaimedTitles());
+        titles.addAll(merging.getClaimedTitles());
+        prevailing.setClaimedTitles(titles);
+
+        var mergingBalance = UnitedLandsEconomyManager.instance().getBalance(merging.getUuid());
+        if (mergingBalance.signum() > 0)
+            UnitedLandsEconomyManager.instance().deposit(prevailing.getUuid(),
+                    mergingBalance,
+                    BankRecordTransactionType.SYSTEM,
+                    "Merging of country bank of " + merging.getName());
+
+        UnitedLandsEconomyManager.instance().deleteAccount(merging.getUuid());
+        removeCountryDbData(merging);
+
+        prevailing.saveAndRender();
+        PlayerCacheManager.instance().rebuildOnlinePlayerCaches();
+    }
+
+    private void cancelRegionClaim(Region region) {
+        region.cancelClaimTask();
+        region.removeClaimantCountry();
+        region.setClaimStartTime(null);
+        region.setClaimEndTime(null);
+        region.saveAndRender();
     }
 
     // Database operations

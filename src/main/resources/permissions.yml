@@ -81,6 +81,7 @@ country:
     - country.seticon
     - country.settaxes
     - country.claim
+    - country.merge
     - country.unclaim
     - country.title.claim
     - country.title.equip

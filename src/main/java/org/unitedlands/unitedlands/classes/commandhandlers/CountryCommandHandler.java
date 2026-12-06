@@ -1,11 +1,15 @@
 package org.unitedlands.unitedlands.classes.commandhandlers;
 
 import java.util.List;
+import java.util.Objects;
+
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.unitedlands.registrars.command.UnitedCommandExecutor;
 import org.unitedlands.unitedlands.classes.Citizen;
 import org.unitedlands.unitedlands.classes.Country;
+import org.unitedlands.unitedlands.classes.Region;
+import org.unitedlands.unitedlands.classes.events.country.CountryPreMergeEvent;
 import org.unitedlands.unitedlands.classes.configs.UnitedLandsConfig;
 import org.unitedlands.unitedlands.managers.PermissionManager;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
@@ -90,6 +94,76 @@ public class CountryCommandHandler implements UnitedCommandExecutor {
             return null;
         }
         return citizen.getCountry();
+    }
+
+    protected boolean checkMerge(Player player, Country prevailing, Country merging) {
+
+        var dataManager = UnitedLandsDataManager.instance();
+        if (dataManager.getCountry(prevailing.getUuid()) != prevailing) {
+            United.messenger().send(player, "general-errors.country-not-found", prevailing.getName());
+            return false;
+        }
+        if (dataManager.getCountry(merging.getUuid()) != merging) {
+            United.messenger().send(player, "general-errors.country-not-found", merging.getName());
+            return false;
+        }
+
+        if (prevailing.equals(merging)) {
+            United.messenger().send(player, "player.country.merge.cannot-merge-self");
+            return false;
+        }
+
+        if (prevailing.getLeader() == null) {
+            United.messenger().send(player, "player.country.merge.no-leader", prevailing.getCleanName());
+            return false;
+        }
+        if (merging.getLeader() == null) {
+            United.messenger().send(player, "player.country.merge.no-leader", merging.getCleanName());
+            return false;
+        }
+
+        if (prevailing.isBankrupt()) {
+            United.messenger().send(player, "player.country.merge.bankrupt", prevailing.getCleanName());
+            return false;
+        }
+        if (merging.isBankrupt()) {
+            United.messenger().send(player, "player.country.merge.bankrupt", merging.getCleanName());
+            return false;
+        }
+
+        var claimRange = prevailing.getModifiedAttribute("CLAIM_RANGE").getCurrentValue();
+        boolean inRange = prevailing.getRegions().stream()
+                .map(Region::getHomeChunkCoordinates)
+                .anyMatch(p -> merging.getRegions().stream()
+                        .map(Region::getHomeChunkCoordinates)
+                        .anyMatch(m -> Objects.equals(p.getWorldName(), m.getWorldName())
+                                && p.distance(m) <= claimRange));
+        if (!inRange) {
+            United.messenger().send(player, "player.country.merge.out-of-range",
+                    prevailing.getCleanName(), merging.getCleanName(),
+                    String.valueOf((int) claimRange), String.valueOf((int) (claimRange * 16)));
+            return false;
+        }
+
+        var preMergeEvent = new CountryPreMergeEvent(prevailing, merging);
+        preMergeEvent.callEvent();
+        if (preMergeEvent.isCancelled()) {
+            if (preMergeEvent.getCancelMessage() != null)
+                United.messenger().send(player, "general-errors.action-blocked", preMergeEvent.getCancelMessage());
+            return false;
+        }
+
+        return true;
+    }
+
+    protected Player getOnlineLeader(Player player, Country country) {
+        var leader = country.getLeader();
+        var leaderPlayer = leader != null ? leader.getPlayer() : null;
+        if (leaderPlayer == null || !leaderPlayer.isOnline()) {
+            United.messenger().send(player, "player.country.merge.leader-offline", country.getCleanName());
+            return null;
+        }
+        return leaderPlayer;
     }
 
     protected boolean hasPermission(String permission, Citizen citizen) {

@@ -22,6 +22,8 @@ admin:
       success: <success>Land {1} erfolgreich gelöscht.</success>
     deposit:
       success: <success>{1} in die Landesbank von {2} eingezahlt.</success>
+    merge:
+      success: <success>{1} wurde erfolgreich mit {2} fusioniert.</success>
     removemodifier:
       success: <success>Alle Modifikatoren für das Attribut {1} mit dem Schlüssel {2} wurden von {3} entfernt.</success>
     removerank:
@@ -347,6 +349,16 @@ player:
       citizens: "<label>Bürger von {1}: <body>{2}</body></label>"
       regions: "<label>Regionen von {1}: <body>{2}</body></label>"
       settlements: "<label>Siedlungen von {1}: <body>{2}</body></label>"
+    merge:
+      bankrupt: <error><blue>{1}</blue> ist bankrott und kann nicht an einer Fusion teilnehmen.</error>
+      broadcast: <success>Das Land <blue>{2}</blue> ist mit <blue>{1}</blue> fusioniert.</success>
+      cannot-merge-self: <error>Du kannst ein Land nicht mit sich selbst fusionieren.</error>
+      confirm: <label><blue>{1}</blue> möchte <blue>{2}</blue> in sein Land eingliedern. Alle Regionen, Siedlungen und das Bankguthaben von <blue>{2}</blue> werden übertragen, alle Landesränge seiner Bürger werden entfernt und <blue>{2}</blue> wird aufgelöst. <bold>Das kann nicht rückgängig gemacht werden!</bold> Annehmen?</label>
+      confirm-into: <label>Möchtest du dein Land in <blue>{1}</blue> eingliedern? Alle Regionen, Siedlungen und das Bankguthaben deines Landes werden übertragen, alle Landesränge seiner Bürger werden entfernt und dein Land wird aufgelöst. <bold>Das kann nicht rückgängig gemacht werden!</bold> Der Anführer von <blue>{1}</blue> muss noch zustimmen.</label>
+      leader-offline: <error>Der Anführer von <blue>{1}</blue> muss online sein, um die Fusion anzunehmen.</error>
+      no-leader: <error><blue>{1}</blue> hat keinen Anführer und kann nicht an einer Fusion teilnehmen.</error>
+      out-of-range: <error><blue>{1}</blue> und <blue>{2}</blue> haben keine Regionen in Beanspruchungsreichweite zueinander ({3} Chunks / {4} Blöcke).</error>
+      request: <label><blue>{1}</blue> möchte sich in dein Land eingliedern. Seine Regionen, Siedlungen und sein Bankguthaben werden deinem Land hinzugefügt. Annehmen?</label>
     not-in-country: <error>Du bist kein Mitglied eines Landes.</error>
     release:
       not-in-country: <error>{1} ist kein Mitglied von {2}.</error>
