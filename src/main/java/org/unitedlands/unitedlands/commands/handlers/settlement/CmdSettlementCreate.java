@@ -5,6 +5,7 @@ import java.math.BigDecimal;
 import java.util.List;
 import java.util.Objects;
 
+import org.bukkit.Location;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.unitedlands.annotations.UnitedSubCommand;
@@ -13,6 +14,7 @@ import org.unitedlands.unitedlands.classes.Confirmation;
 import org.unitedlands.unitedlands.classes.Coordinates;
 import org.unitedlands.unitedlands.classes.commandhandlers.SettlementCommandHandler;
 import org.unitedlands.unitedlands.classes.configs.UnitedLandsConfig;
+import org.unitedlands.unitedlands.classes.events.settlement.SettlementPreCreateEvent;
 import org.unitedlands.unitedlands.managers.UnitedLandsEconomyManager;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.unitedlands.utils.CoordinateUtils;
@@ -56,7 +58,7 @@ public class CmdSettlementCreate extends SettlementCommandHandler {
             return;
         var chunkCoords = CoordinateUtils.locationToChunkCoordinates(spawn);
 
-        if (!checkCreate(player, citizen, chunkCoords))
+        if (!checkCreate(player, citizen, chunkCoords, args[0], spawn))
             return;
 
         var confirmTitle = United.messenger().get("player.settlement.create.confirm",
@@ -72,7 +74,7 @@ public class CmdSettlementCreate extends SettlementCommandHandler {
 
         var confirmation = new Confirmation("settlement");
         confirmation.setValidator(() -> {
-            if (!checkCreate(player, citizen, chunkCoords) || !NameUtils.checkSettlementName(player, args[0], null))
+            if (!checkCreate(player, citizen, chunkCoords, args[0], spawn) ||!NameUtils.checkSettlementName(player, args[0], null))
                 return false;
             var currentCountry = region != null ? region.getCountry() : null;
             if (!Objects.equals(warnedCountry, currentCountry)) {
@@ -99,7 +101,7 @@ public class CmdSettlementCreate extends SettlementCommandHandler {
                 .send();
     }
 
-    private boolean checkCreate(Player player, Citizen citizen, Coordinates chunkCoords) {
+    private boolean checkCreate(Player player, Citizen citizen, Coordinates chunkCoords, String name, Location spawn) {
 
         if (citizen.hasSettlement()) {
             United.messenger().send(player, "player.settlement.create.already-in-settlement", citizen.getSettlement().getCleanName());
@@ -114,6 +116,14 @@ public class CmdSettlementCreate extends SettlementCommandHandler {
         var costs = UnitedLandsConfig.get().economy().costs().settlement().createCosts();
         if (!UnitedLandsEconomyManager.instance().has(citizen.getUuid(), BigDecimal.valueOf(costs))) {
             United.messenger().send(player, "general-errors.no-funds-player", UnitedLandsEconomyManager.instance().format(costs));
+            return false;
+        }
+
+        var preEvent = new SettlementPreCreateEvent(player, name, chunkCoords, spawn);
+        preEvent.callEvent();
+        if (preEvent.isCancelled()) {
+            if (preEvent.getCancelMessage() != null)
+                United.messenger().send(player, "general-errors.action-blocked", preEvent.getCancelMessage());
             return false;
         }
 
