@@ -329,7 +329,7 @@ player:
       start-broadcast: <success><success>{1}</success> has started claiming the region of <red>{2}</red>. They will take control of it in {3}.</success>
       too-many-claiming: <error>You cannot claim more than {1} region(s) at the same time.</error>
       disconnected: "<error>You cannot claim this region because it is not connected by a border or by a coast.</error>"
-      out-of-range: "<error>You cannot claim this region because it is more than {1} chunks ({2} blocks) away from your nearest region.</error>"
+      out-of-range: "<error>You cannot claim this region because it is more than {1} chunks ({2} blocks) away from your nearest coastal region.</error>"
       confirm: <label>Claiming <red>{1}</red> for <blue>{2}</blue> will cost <gold>{3}</gold> and will take {4} to complete. Continue?</label>
     create:
       confirm: <label>You will create the country of <success>{1}</success> with capital <blue>{2}</blue>. This will cost you {3}. Continue?</label>
@@ -357,7 +357,7 @@ player:
       confirm-into: <label>Do you want to merge your country into <blue>{1}</blue>? All regions, settlements and the bank balance of your country will be transferred, all country ranks of its citizens will be removed and your country will be dissolved. <bold>This cannot be undone!</bold> The leader of <blue>{1}</blue> still has to accept.</label>
       leader-offline: <error>The leader of <blue>{1}</blue> must be online to accept the merge.</error>
       no-leader: <error><blue>{1}</blue> has no leader and cannot take part in a merge.</error>
-      out-of-range: <error><blue>{1}</blue> and <blue>{2}</blue> have no regions within claim range of each other ({3} chunks / {4} blocks).</error>
+      out-of-range: <error><blue>{1}</blue> and <blue>{2}</blue> neither share a border nor have coastal regions within claim range of each other ({3} chunks / {4} blocks).</error>
       request: <label><blue>{1}</blue> wants to merge into your country. Its regions, settlements and bank balance will be added to your country. Accept?</label>
     not-in-country: <error>You're not member of a country.</error>
     release:

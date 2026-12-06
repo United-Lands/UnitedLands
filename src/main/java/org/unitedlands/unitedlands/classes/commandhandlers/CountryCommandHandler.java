@@ -13,6 +13,7 @@ import org.unitedlands.unitedlands.classes.events.country.CountryPreMergeEvent;
 import org.unitedlands.unitedlands.classes.configs.UnitedLandsConfig;
 import org.unitedlands.unitedlands.managers.PermissionManager;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
+import org.unitedlands.unitedlands.utils.PolygonUtils;
 import org.unitedlands.utils.United;
 
 public class CountryCommandHandler implements UnitedCommandExecutor {
@@ -131,14 +132,20 @@ public class CountryCommandHandler implements UnitedCommandExecutor {
             return false;
         }
 
+        boolean adjacent = prevailing.getRegions().stream()
+                .anyMatch(p -> merging.getRegions().stream()
+                        .anyMatch(m -> PolygonUtils.sharesVertex(p.getPolygon(), m.getPolygon())));
+
         var claimRange = prevailing.getModifiedAttribute("CLAIM_RANGE").getCurrentValue();
-        boolean inRange = prevailing.getRegions().stream()
+        boolean inCoastalRange = !adjacent && prevailing.getRegions().stream()
+                .filter(Region::isCoastal)
                 .map(Region::getHomeChunkCoordinates)
                 .anyMatch(p -> merging.getRegions().stream()
+                        .filter(Region::isCoastal)
                         .map(Region::getHomeChunkCoordinates)
                         .anyMatch(m -> Objects.equals(p.getWorldName(), m.getWorldName())
                                 && p.distance(m) <= claimRange));
-        if (!inRange) {
+        if (!adjacent && !inCoastalRange) {
             United.messenger().send(player, "player.country.merge.out-of-range",
                     prevailing.getCleanName(), merging.getCleanName(),
                     String.valueOf((int) claimRange), String.valueOf((int) (claimRange * 16)));

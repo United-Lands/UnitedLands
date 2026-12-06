@@ -329,7 +329,7 @@ player:
       start-broadcast: <success><success>{1}</success> hat begonnen, die Region <red>{2}</red> zu beanspruchen. Die Übernahme erfolgt in {3}.</success>
       too-many-claiming: <error>Du kannst nicht mehr als {1} Region(en) gleichzeitig beanspruchen.</error>
       disconnected: "<error>Du kannst diese Region nicht beanspruchen, weil sie weder über eine Grenze noch über eine Küste verbunden ist.</error>"
-      out-of-range: "<error>Du kannst diese Region nicht beanspruchen, weil sie mehr als {1} Chunks ({2} Blöcke) von deiner nächsten Region entfernt ist.</error>"
+      out-of-range: "<error>Du kannst diese Region nicht beanspruchen, weil sie mehr als {1} Chunks ({2} Blöcke) von deiner nächsten Küstenregion entfernt ist.</error>"
       confirm: <label>Die Beanspruchung von <red>{1}</red> für <blue>{2}</blue> kostet <gold>{3}</gold> und dauert {4}. Fortfahren?</label>
     create:
       confirm: <label>Du gründest das Land <success>{1}</success> mit der Hauptstadt <blue>{2}</blue>. Das kostet dich {3}. Fortfahren?</label>
@@ -357,7 +357,7 @@ player:
       confirm-into: <label>Möchtest du dein Land in <blue>{1}</blue> eingliedern? Alle Regionen, Siedlungen und das Bankguthaben deines Landes werden übertragen, alle Landesränge seiner Bürger werden entfernt und dein Land wird aufgelöst. <bold>Das kann nicht rückgängig gemacht werden!</bold> Der Anführer von <blue>{1}</blue> muss noch zustimmen.</label>
       leader-offline: <error>Der Anführer von <blue>{1}</blue> muss online sein, um die Fusion anzunehmen.</error>
       no-leader: <error><blue>{1}</blue> hat keinen Anführer und kann nicht an einer Fusion teilnehmen.</error>
-      out-of-range: <error><blue>{1}</blue> und <blue>{2}</blue> haben keine Regionen in Beanspruchungsreichweite zueinander ({3} Chunks / {4} Blöcke).</error>
+      out-of-range: <error><blue>{1}</blue> und <blue>{2}</blue> haben weder eine gemeinsame Grenze noch Küstenregionen in Beanspruchungsreichweite zueinander ({3} Chunks / {4} Blöcke).</error>
       request: <label><blue>{1}</blue> möchte sich in dein Land eingliedern. Seine Regionen, Siedlungen und sein Bankguthaben werden deinem Land hinzugefügt. Annehmen?</label>
     not-in-country: <error>Du bist kein Mitglied eines Landes.</error>
     release:

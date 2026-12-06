@@ -66,11 +66,6 @@ public class Country extends GeopolObject {
     private transient Set<Settlement> settlements = new HashSet<>();
     private transient Set<Settlement> settlementClaimWhitelist = new HashSet<>();
 
-    @Override
-    public boolean isCoastal() {
-        return getRegions().stream().anyMatch(r -> r.isCoastal());
-    }
-
     public String getBoard() {
         return board;
     }

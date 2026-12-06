@@ -129,30 +129,31 @@ public class CmdCountryClaim extends CountryCommandHandler {
             return false;
         }
 
-        // Region distance
-
-        var claimRange = context.country().getModifiedAttribute("CLAIM_RANGE").getCurrentValue();
-        var targetCoordinates = region.getHomeChunkCoordinates();
-        boolean inRange = context.country().getRegions().stream()
-                .map(Region::getHomeChunkCoordinates)
-                .anyMatch(c -> Objects.equals(c.getWorldName(), targetCoordinates.getWorldName())
-                        && c.distance(targetCoordinates) <= claimRange);
-        if (!inRange) {
-            United.messenger().send(context.player(), "player.country.claim.out-of-range",
-                    String.valueOf((int) claimRange), String.valueOf((int) (claimRange * 16)));
-            return false;
-        }
-
         // Region adjacency
 
-        boolean connected = false;
-        for (var countryRegion : context.country().getRegions()) {
-            if (PolygonUtils.sharesVertex(countryRegion.getPolygon(), region.getPolygon()))
-                connected = true;
-        }
-        if (!connected && !(region.isCoastal() && context.country().isCoastal())) {
-            United.messenger().send(context.player(), "player.country.claim.disconnected");
-            return false;
+        boolean adjacent =context.country().getRegions().stream()
+                .anyMatch(r -> PolygonUtils.sharesVertex(r.getPolygon(), region.getPolygon()));
+
+        if (!adjacent) {
+            if (!region.isCoastal()) {
+                United.messenger().send(context.player(), "player.country.claim.disconnected");
+                return false;
+            }
+
+            // Region distance
+
+            var claimRange =context.country().getModifiedAttribute("CLAIM_RANGE").getCurrentValue();
+            var targetCoordinates = region.getHomeChunkCoordinates();
+            boolean inCoastalRange = context.country().getRegions().stream()
+                    .filter(Region::isCoastal)
+                    .map(Region::getHomeChunkCoordinates)
+                    .anyMatch(c -> Objects.equals(c.getWorldName(), targetCoordinates.getWorldName())
+                            && c.distance(targetCoordinates) <= claimRange);
+            if (!inCoastalRange) {
+                United.messenger().send(context.player(), "player.country.claim.out-of-range",
+                        String.valueOf((int) claimRange), String.valueOf((int) (claimRange * 16)));
+                return false;
+            }
         }
 
         var claimCost = CostUtils.getRegionClaimCosts(context.country(), region);

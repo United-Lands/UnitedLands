@@ -329,7 +329,7 @@ player:
       start-broadcast: <success><success>{1}</success> a commencé à revendiquer la région <red>{2}</red>. Il en prendra le contrôle dans {3}.</success>
       too-many-claiming: <error>Vous ne pouvez pas revendiquer plus de {1} région(s) en même temps.</error>
       disconnected: "<error>Vous ne pouvez pas revendiquer cette région car elle n'est reliée ni par une frontière ni par une côte.</error>"
-      out-of-range: "<error>Vous ne pouvez pas revendiquer cette région car elle se trouve à plus de {1} chunks ({2} blocs) de votre région la plus proche.</error>"
+      out-of-range: "<error>Vous ne pouvez pas revendiquer cette région car elle se trouve à plus de {1} chunks ({2} blocs) de votre région côtière la plus proche.</error>"
       confirm: <label>Revendiquer <red>{1}</red> pour <blue>{2}</blue> coûtera <gold>{3}</gold> et prendra {4}. Continuer ?</label>
     create:
       confirm: <label>Vous allez créer le pays <success>{1}</success> avec pour capitale <blue>{2}</blue>. Cela vous coûtera {3}. Continuer ?</label>
@@ -357,7 +357,7 @@ player:
       confirm-into: <label>Voulez-vous intégrer votre pays à <blue>{1}</blue> ? Toutes les régions, cités et le solde bancaire de votre pays seront transférés, tous les rangs de pays de ses citoyens seront retirés et votre pays sera dissous. <bold>Cette action est irréversible !</bold> Le dirigeant de <blue>{1}</blue> doit encore accepter.</label>
       leader-offline: <error>Le dirigeant de <blue>{1}</blue> doit être en ligne pour accepter la fusion.</error>
       no-leader: <error><blue>{1}</blue> n'a pas de dirigeant et ne peut pas participer à une fusion.</error>
-      out-of-range: <error><blue>{1}</blue> et <blue>{2}</blue> n'ont aucune région à portée de revendication l'une de l'autre ({3} chunks / {4} blocs).</error>
+      out-of-range: <error><blue>{1}</blue> et <blue>{2}</blue> ne partagent aucune frontière et n'ont aucune région côtière à portée de revendication l'une de l'autre ({3} chunks / {4} blocs).</error>
       request: <label><blue>{1}</blue> souhaite s'intégrer à votre pays. Ses régions, cités et son solde bancaire seront ajoutés à votre pays. Accepter ?</label>
     not-in-country: <error>Vous n'êtes membre d'aucun pays.</error>
     release:

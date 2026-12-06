@@ -329,7 +329,7 @@ player:
       start-broadcast: <success><success>{1}</success> ha comenzado a reclamar la región de <red>{2}</red>. Tomará el control en {3}.</success>
       too-many-claiming: <error>No puedes reclamar más de {1} región(es) a la vez.</error>
       disconnected: "<error>No puedes reclamar esta región porque no está conectada ni por una frontera ni por una costa.</error>"
-      out-of-range: "<error>No puedes reclamar esta región porque está a más de {1} chunks ({2} bloques) de tu región más cercana.</error>"
+      out-of-range: "<error>No puedes reclamar esta región porque está a más de {1} chunks ({2} bloques) de tu región costera más cercana.</error>"
       confirm: <label>Reclamar <red>{1}</red> para <blue>{2}</blue> costará <gold>{3}</gold> y tardará {4}. ¿Continuar?</label>
     create:
       confirm: <label>Vas a crear el país de <success>{1}</success> con la capital <blue>{2}</blue>. Esto te costará {3}. ¿Continuar?</label>
@@ -357,7 +357,7 @@ player:
       confirm-into: <label>¿Quieres integrar tu país en <blue>{1}</blue>? Todas las regiones, asentamientos y el saldo bancario de tu país serán transferidos, se eliminarán todos los rangos de país de sus ciudadanos y tu país será disuelto. <bold>¡Esto no se puede deshacer!</bold> El líder de <blue>{1}</blue> todavía tiene que aceptar.</label>
       leader-offline: <error>El líder de <blue>{1}</blue> debe estar conectado para aceptar la fusión.</error>
       no-leader: <error><blue>{1}</blue> no tiene líder y no puede participar en una fusión.</error>
-      out-of-range: <error><blue>{1}</blue> y <blue>{2}</blue> no tienen regiones dentro del alcance de reclamación entre sí ({3} chunks / {4} bloques).</error>
+      out-of-range: <error><blue>{1}</blue> y <blue>{2}</blue> no comparten frontera ni tienen regiones costeras dentro del alcance de reclamación entre sí ({3} chunks / {4} bloques).</error>
       request: <label><blue>{1}</blue> quiere integrarse en tu país. Sus regiones, asentamientos y su saldo bancario se añadirán a tu país. ¿Aceptar?</label>
     not-in-country: <error>No eres miembro de ningún país.</error>
     release:
