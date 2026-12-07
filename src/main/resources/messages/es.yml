@@ -13,6 +13,14 @@ admin:
       already-claimed: <error>La región {1} ya está reclamada por {2}.</error>
       no-region: <error>Región {1} no encontrada.</error>
       success: <success>Reclamación de {1} para {2} iniciada correctamente.</success>
+    claimwhitelist:
+      add:
+        already-whitelisted: <error>{1} ya está en la lista blanca de reclamación de {2}.</error>
+        own-settlement: <error>{1} forma parte de {2} y no necesita estar en la lista blanca.</error>
+        success: <success>{1} se ha añadido a la lista blanca de reclamación de {2}.</success>
+      remove:
+        not-whitelisted: <error>{1} no está en la lista blanca de reclamación de {2}.</error>
+        success: <success>{1} se ha eliminado de la lista blanca de reclamación de {2}.</success>
     create:
       no-region: <error>{1} no se encuentra en ninguna región.</error>
       already-in-country: <error>{1} ya forma parte de un país.</error>
@@ -123,6 +131,12 @@ admin:
     withdraw:
       success: <success>Se han retirado {1} del banco del asentamiento {2}.</success>
   towny:
+    accounts:
+      error: '<error>No se pudo escribir el informe de cuentas: {1}</error>'
+      no-economy: <error>UnitedEconomy no está disponible.</error>
+      orphan-summary: '<body>Titulares de cuenta huérfanos: {1} pendientes de revisión, {2} con saldo, {3} sin saldo, {4} eliminados.</body>'
+      report: <success>Informe de cuentas guardado en {1}.</success>
+      summary: '<body>OK: {1}, coincidencias de nombre: {2}, movidas: {3}, resueltas: {4}, conflictos: {5}, ambiguas: {6}, faltantes: {7}.</body>'
     import:
       error: '<red>Error al importar los datos de Towny: {1}. Revisa la consola.</red>'
       finished: <success>Importación finalizada.</success>
@@ -331,6 +345,17 @@ player:
       disconnected: "<error>No puedes reclamar esta región porque no está conectada ni por una frontera ni por una costa.</error>"
       out-of-range: "<error>No puedes reclamar esta región porque está a más de {1} chunks ({2} bloques) de tu región costera más cercana.</error>"
       confirm: <label>Reclamar <red>{1}</red> para <blue>{2}</blue> costará <gold>{3}</gold> y tardará {4}. ¿Continuar?</label>
+    claimwhitelist:
+      add:
+        already-whitelisted: <error>{1} ya está en la lista blanca de reclamación de tu país.</error>
+        own-settlement: <error>{1} forma parte de tu país y no necesita estar en la lista blanca.</error>
+        success: <success><blue>{1}</blue> ahora puede reclamar chunks en las regiones de <blue>{2}</blue>.</success>
+      list:
+        empty: <body>{1} no tiene asentamientos en su lista blanca de reclamación.</body>
+        success: '<success>Lista blanca de reclamación de {1}: <body>{2}</body></success>'
+      remove:
+        not-whitelisted: <error>{1} no está en la lista blanca de reclamación de tu país.</error>
+        success: <success><blue>{1}</blue> ya no puede reclamar chunks en las regiones de <blue>{2}</blue>.</success>
     create:
       confirm: <label>Vas a crear el país de <success>{1}</success> con la capital <blue>{2}</blue>. Esto te costará {3}. ¿Continuar?</label>
       broadcast-message: '<success>{1} ha creado el país de <success>{2}</success> (Región: <red>{3}</red>)'

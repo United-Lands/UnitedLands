@@ -70,6 +70,7 @@ country:
     - country.withdraw
     - country.bankhistory
     - country.releasesettlement
+    - country.claimwhitelist
     - country.manage.ranks.leader
     - country.manage.ranks.other
     - country.manage.military-ranks

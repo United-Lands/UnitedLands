@@ -13,6 +13,14 @@ admin:
       already-claimed: <error>Die Region {1} wird bereits von {2} beansprucht.</error>
       no-region: <error>Region {1} nicht gefunden.</error>
       success: <success>Beanspruchung von {1} für {2} erfolgreich gestartet.</success>
+    claimwhitelist:
+      add:
+        already-whitelisted: <error>{1} steht bereits auf der Claim-Whitelist von {2}.</error>
+        own-settlement: <error>{1} gehört zu {2} und muss nicht auf die Whitelist gesetzt werden.</error>
+        success: <success>{1} wurde zur Claim-Whitelist von {2} hinzugefügt.</success>
+      remove:
+        not-whitelisted: <error>{1} steht nicht auf der Claim-Whitelist von {2}.</error>
+        success: <success>{1} wurde von der Claim-Whitelist von {2} entfernt.</success>
     create:
       no-region: <error>{1} liegt in keiner Region.</error>
       already-in-country: <error>{1} gehört bereits zu einem Land.</error>
@@ -123,6 +131,12 @@ admin:
     withdraw:
       success: <success>{1} aus der Siedlungsbank von {2} abgehoben.</success>
   towny:
+    accounts:
+      error: '<error>Der Kontobericht konnte nicht geschrieben werden: {1}</error>'
+      no-economy: <error>UnitedEconomy ist nicht verfügbar.</error>
+      orphan-summary: '<body>Verwaiste Kontoinhaber: {1} zur Prüfung offen, {2} mit Guthaben, {3} ohne Guthaben, {4} entfernt.</body>'
+      report: <success>Kontobericht nach {1} geschrieben.</success>
+      summary: '<body>OK: {1}, Namenstreffer: {2}, verschoben: {3}, bereinigt: {4}, Konflikte: {5}, mehrdeutig: {6}, fehlend: {7}.</body>'
     import:
       error: '<red>Fehler beim Importieren der Towny-Daten: {1}. Bitte prüfe die Konsole.</red>'
       finished: <success>Import abgeschlossen.</success>
@@ -331,6 +345,17 @@ player:
       disconnected: "<error>Du kannst diese Region nicht beanspruchen, weil sie weder über eine Grenze noch über eine Küste verbunden ist.</error>"
       out-of-range: "<error>Du kannst diese Region nicht beanspruchen, weil sie mehr als {1} Chunks ({2} Blöcke) von deiner nächsten Küstenregion entfernt ist.</error>"
       confirm: <label>Die Beanspruchung von <red>{1}</red> für <blue>{2}</blue> kostet <gold>{3}</gold> und dauert {4}. Fortfahren?</label>
+    claimwhitelist:
+      add:
+        already-whitelisted: <error>{1} steht bereits auf der Claim-Whitelist deines Landes.</error>
+        own-settlement: <error>{1} gehört zu deinem Land und muss nicht auf die Whitelist gesetzt werden.</error>
+        success: <success><blue>{1}</blue> darf jetzt Chunks in den Regionen von <blue>{2}</blue> beanspruchen.</success>
+      list:
+        empty: <body>{1} hat keine Siedlungen auf der Claim-Whitelist.</body>
+        success: '<success>Claim-Whitelist von {1}: <body>{2}</body></success>'
+      remove:
+        not-whitelisted: <error>{1} steht nicht auf der Claim-Whitelist deines Landes.</error>
+        success: <success><blue>{1}</blue> darf keine Chunks mehr in den Regionen von <blue>{2}</blue> beanspruchen.</success>
     create:
       confirm: <label>Du gründest das Land <success>{1}</success> mit der Hauptstadt <blue>{2}</blue>. Das kostet dich {3}. Fortfahren?</label>
       broadcast-message: '<success>{1} hat das Land <success>{2}</success> gegründet (Region: <red>{3}</red>)'

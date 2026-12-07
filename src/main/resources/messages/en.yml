@@ -13,6 +13,14 @@ admin:
       already-claimed: <error>The region {1} is already claimed by {2}.</error>
       no-region: <error>Region {1} not found.</error>
       success: <success>Successfully started claiming of {1} for {2}.</success>
+    claimwhitelist:
+      add:
+        already-whitelisted: <error>{1} is already on the claim whitelist of {2}.</error>
+        own-settlement: <error>{1} is part of {2} and doesn't need to be whitelisted.</error>
+        success: <success>Added {1} to the claim whitelist of {2}.</success>
+      remove:
+        not-whitelisted: <error>{1} is not on the claim whitelist of {2}.</error>
+        success: <success>Removed {1} from the claim whitelist of {2}.</success>
     create:
       no-region: <error>{1} is not in any region.</error>
       already-in-country: <error>{1} is already part of a country.</error>
@@ -123,6 +131,12 @@ admin:
     withdraw:
       success: <success>Withdrew {1} from the settlement bank of {2}.</success>
   towny:
+    accounts:
+      error: '<error>Could not write the account report: {1}</error>'
+      no-economy: <error>UnitedEconomy is not available.</error>
+      orphan-summary: '<body>Orphaned account holders: {1} pending review, {2} with balance, {3} without balance, {4} removed.</body>'
+      report: <success>Account report written to {1}.</success>
+      summary: '<body>OK: {1}, name matches: {2}, moved: {3}, resolved: {4}, conflicts: {5}, ambiguous: {6}, missing: {7}.</body>'
     import:
       error: '<red>Error while importing Towny data: {1}. Please review the console.</red>'
       finished: <success>Import finished.</success>
@@ -331,6 +345,17 @@ player:
       disconnected: "<error>You cannot claim this region because it is not connected by a border or by a coast.</error>"
       out-of-range: "<error>You cannot claim this region because it is more than {1} chunks ({2} blocks) away from your nearest coastal region.</error>"
       confirm: <label>Claiming <red>{1}</red> for <blue>{2}</blue> will cost <gold>{3}</gold> and will take {4} to complete. Continue?</label>
+    claimwhitelist:
+      add:
+        already-whitelisted: <error>{1} is already on your country's claim whitelist.</error>
+        own-settlement: <error>{1} is part of your country and doesn't need to be whitelisted.</error>
+        success: <success><blue>{1}</blue> may now claim chunks in the regions of <blue>{2}</blue>.</success>
+      list:
+        empty: <body>{1} has no settlements on its claim whitelist.</body>
+        success: '<success>Claim whitelist of {1}: <body>{2}</body></success>'
+      remove:
+        not-whitelisted: <error>{1} is not on your country's claim whitelist.</error>
+        success: <success><blue>{1}</blue> may no longer claim chunks in the regions of <blue>{2}</blue>.</success>
     create:
       confirm: <label>You will create the country of <success>{1}</success> with capital <blue>{2}</blue>. This will cost you {3}. Continue?</label>
       broadcast-message: '<success>{1} has created the country of <success>{2}</success> (Region: <red>{3}</red>)'

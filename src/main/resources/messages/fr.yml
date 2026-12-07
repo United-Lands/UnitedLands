@@ -13,6 +13,14 @@ admin:
       already-claimed: <error>La région {1} est déjà revendiquée par {2}.</error>
       no-region: <error>Région {1} introuvable.</error>
       success: <success>Revendication de {1} pour {2} lancée avec succès.</success>
+    claimwhitelist:
+      add:
+        already-whitelisted: <error>{1} figure déjà sur la liste blanche de revendication de {2}.</error>
+        own-settlement: <error>{1} fait partie de {2} et n'a pas besoin d'être ajouté à la liste blanche.</error>
+        success: <success>{1} a été ajouté à la liste blanche de revendication de {2}.</success>
+      remove:
+        not-whitelisted: <error>{1} ne figure pas sur la liste blanche de revendication de {2}.</error>
+        success: <success>{1} a été retiré de la liste blanche de revendication de {2}.</success>
     create:
       no-region: <error>{1} ne se trouve dans aucune région.</error>
       already-in-country: <error>{1} fait déjà partie d'un pays.</error>
@@ -123,6 +131,12 @@ admin:
     withdraw:
       success: <success>{1} retiré de la banque de la cité {2}.</success>
   towny:
+    accounts:
+      error: "<error>Impossible d'écrire le rapport des comptes: {1}</error>"
+      no-economy: <error>UnitedEconomy n'est pas disponible.</error>
+      orphan-summary: '<body>Titulaires de compte orphelins: {1} à vérifier, {2} avec solde, {3} sans solde, {4} supprimés.</body>'
+      report: <success>Rapport des comptes écrit dans {1}.</success>
+      summary: '<body>OK: {1}, correspondances de nom: {2}, déplacés: {3}, résolus: {4}, conflits: {5}, ambigus: {6}, manquants: {7}.</body>'
     import:
       error: "<red>Erreur lors de l'importation des données Towny: {1}. Veuillez consulter la console.</red>"
       finished: <success>Importation terminée.</success>
@@ -331,6 +345,17 @@ player:
       disconnected: "<error>Vous ne pouvez pas revendiquer cette région car elle n'est reliée ni par une frontière ni par une côte.</error>"
       out-of-range: "<error>Vous ne pouvez pas revendiquer cette région car elle se trouve à plus de {1} chunks ({2} blocs) de votre région côtière la plus proche.</error>"
       confirm: <label>Revendiquer <red>{1}</red> pour <blue>{2}</blue> coûtera <gold>{3}</gold> et prendra {4}. Continuer ?</label>
+    claimwhitelist:
+      add:
+        already-whitelisted: <error>{1} figure déjà sur la liste blanche de revendication de votre pays.</error>
+        own-settlement: <error>{1} fait partie de votre pays et n'a pas besoin d'être ajouté à la liste blanche.</error>
+        success: <success><blue>{1}</blue> peut désormais revendiquer des chunks dans les régions de <blue>{2}</blue>.</success>
+      list:
+        empty: <body>{1} n'a aucune colonie sur sa liste blanche de revendication.</body>
+        success: '<success>Liste blanche de revendication de {1} : <body>{2}</body></success>'
+      remove:
+        not-whitelisted: <error>{1} ne figure pas sur la liste blanche de revendication de votre pays.</error>
+        success: <success><blue>{1}</blue> ne peut plus revendiquer de chunks dans les régions de <blue>{2}</blue>.</success>
     create:
       confirm: <label>Vous allez créer le pays <success>{1}</success> avec pour capitale <blue>{2}</blue>. Cela vous coûtera {3}. Continuer ?</label>
       broadcast-message: "<success>{1} a créé le pays <success>{2}</success> (Région: <red>{3}</red>)"

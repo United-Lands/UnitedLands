@@ -411,7 +411,8 @@ public class Pl3xMapRenderer implements MapRenderer {
         infoBox = infoBox.replace("%leaderid%", country.getLeader() != null ? country.getLeader().getUuid().toString() : "");
         infoBox = infoBox.replace("%capital%", country.hasCapital() ? country.getCapital().getCleanName() : "");
         infoBox = infoBox.replace("%founded%",
-                new SimpleDateFormat("dd MMM yyyy").format(country.getFoundingTimestamp()));
+                country.getFoundingTimestamp() != 0 ? 
+                new SimpleDateFormat("dd MMM yyyy").format(country.getFoundingTimestamp()) : "(not set)");
         infoBox = infoBox.replace("%founder%", country.hasFounder() ? country.getFounderName() : "-");
         infoBox = infoBox.replace("%balance%", UnitedLandsEconomyManager.instance()
                 .format(UnitedLandsEconomyManager.instance().getBalance(country.getUuid())));
@@ -611,7 +612,8 @@ public class Pl3xMapRenderer implements MapRenderer {
         infoBox = infoBox.replace("%country%", settlement.hasCountry() ? settlement.getCountry().getCleanName() : "Independent");
         infoBox = infoBox.replace("%citizens%", String.valueOf(settlement.getCitizenCount()));
         infoBox = infoBox.replace("%founded%",
-                new SimpleDateFormat("dd MMM yyyy").format(settlement.getFoundingTimestamp()));
+                settlement.getFoundingTimestamp() != 0 ? 
+                new SimpleDateFormat("dd MMM yyyy").format(settlement.getFoundingTimestamp()) : "(not set)");
         infoBox = infoBox.replace("%founder%", settlement.hasFounder() ? settlement.getFounderName() : "-");
         infoBox = infoBox.replace("%balance%", UnitedLandsEconomyManager.instance()
                 .format(UnitedLandsEconomyManager.instance().getBalance(settlement.getUuid())));

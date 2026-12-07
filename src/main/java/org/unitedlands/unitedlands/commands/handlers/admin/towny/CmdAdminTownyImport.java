@@ -34,7 +34,6 @@ import org.unitedlands.unitedlands.classes.metadata.LongMetaDataField;
 import org.unitedlands.unitedlands.classes.metadata.StringMetaDataField;
 import org.unitedlands.unitedlands.integrations.map.MapGeometry;
 import org.unitedlands.unitedlands.integrations.map.MapGeometry.ChunkCluster;
-import org.unitedlands.unitedlands.managers.UnitedLandsEconomyManager;
 import org.unitedlands.unitedlands.managers.IntegrationManager;
 import org.unitedlands.unitedlands.managers.PermissionManager;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
@@ -398,28 +397,7 @@ public class CmdAdminTownyImport implements UnitedCommandExecutor {
             // Metadata
             convertTownyMetaData(town.getMetadata(), settlement);
 
-            // Workaround for CMI UUID chaos
-            // Check if there is an imported account for the settlement
-            var accountHolder = BankAccountManager.instance().getBankAccountHolder(town.getUUID());
-            if (accountHolder == null) {
-                United.logger()
-                        .warning("No imported bank account found for " + settlement.getName() + ", attempting fix...");
-
-                accountHolder = BankAccountManager.instance().getBankAccountHolder(settlement.getName());
-                if (accountHolder == null) {
-                    United.logger()
-                            .warning("Could not find named account for " + settlement.getName() + ", fix impossible.");
-                } else {
-                    var balance = accountHolder.getAccount().getBalance();
-                    BankAccountManager.instance().remove(accountHolder.getUuid());
-                    United.logger().warning(
-                            "Removed faulty bank account of " + settlement.getName() + ", adding new account...");
-                    BankAccountManager.instance().deposit(settlement.getUuid(), settlement.getName(), balance, null,
-                            null);
-                    United.logger().warning("New account created for " + settlement.getName() + ".");
-                }
-
-            }
+            warnIfAccountMissing(town.getUUID(), "settlement " + settlement.getName());
 
             for (var resident : town.getResidents()) {
                 var citizen = getImportedCitizen(resident, town, "resident");
@@ -440,10 +418,6 @@ public class CmdAdminTownyImport implements UnitedCommandExecutor {
             }
 
             return UnitedLandsDataManager.instance().createSettlementDbDataAsync(settlement).thenRun(() -> {
-
-                if (!UnitedLandsEconomyManager.instance().hasAccount(settlement.getUuid())) {
-                    United.logger().warning("Could not find imported CMI account!");
-                }
 
                 UnitedLandsDataManager.instance().registerSettlement(settlement);
 
@@ -515,25 +489,7 @@ public class CmdAdminTownyImport implements UnitedCommandExecutor {
             leaderResident.save();
         }
 
-        // Workaround for CMI UUID chaos
-        // Check if there is an imported account for the country
-        var accountHolder = BankAccountManager.instance().getBankAccountHolder(nation.getUUID());
-        if (accountHolder == null) {
-            United.logger().warning("No imported bank account found for " + country.getName() + ", attempting fix...");
-
-            accountHolder = BankAccountManager.instance().getBankAccountHolder(country.getName());
-            if (accountHolder == null) {
-                United.logger().warning("Could not find named account for " + country.getName() + ", fix impossible.");
-            } else {
-                var balance = accountHolder.getAccount().getBalance();
-                BankAccountManager.instance().remove(accountHolder.getUuid());
-                United.logger()
-                        .warning("Removed faulty bank account of " + country.getName() + ", adding new account...");
-                BankAccountManager.instance().deposit(country.getUuid(), country.getName(), balance, null, null);
-                United.logger().warning("New account created for " + country.getName() + ".");
-            }
-
-        }
+        warnIfAccountMissing(nation.getUUID(), "country " + country.getName());
 
         var finalCountry = country;
         return UnitedLandsDataManager.instance().createCountryDbDataAsync(country).thenAccept(result -> {
@@ -541,6 +497,14 @@ public class CmdAdminTownyImport implements UnitedCommandExecutor {
             United.messenger().send(sender, "admin.towny.import.success-country", nation.getName());
         });
 
+    }
+
+    private void warnIfAccountMissing(UUID uuid, String label) {
+        var bankAccountManager = BankAccountManager.instance();
+        if (bankAccountManager == null || bankAccountManager.getBankAccountHolder(uuid) != null)
+            return;
+        United.logger().warning("No bank account found for " + label + " (" + uuid
+                + "). Run /ula towny accounts to reconcile.");
     }
 
     private Collection<TownBlock> discardOutposts(Town town, Collection<TownBlock> plots, Coordinates homeChunkCoord, List<String> outpostRemovalLog) {
