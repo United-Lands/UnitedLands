@@ -16,6 +16,7 @@ public interface UnitedLandsChatConfig extends UnitedConfigHandler {
     @UnitedSetting(key = "tag-open", def = "[") String tagOpen();
     @UnitedSetting(key = "tag-close", def = "]") String tagClose();
     @UnitedSetting(key = "delimiter", def = ": ") String delimiter();
+    @UnitedSetting(key = "honorific-format", def = "{honorific} ") String honorificFormat();
     @UnitedSetting(key = "player-name-placeholder") String playerNamePlaceholder();
     @UnitedSetting(key = "local-chat-radius", def = "100") double localChatRadius();
     @UnitedSetting(key = "custom-channel-color", def = "white") String customChannelColor();

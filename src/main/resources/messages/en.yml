@@ -50,6 +50,10 @@ admin:
     seticonlocation:
       no-icon: <error>{1} has no icon set.</error>
       success: <success>Successfully moved the icon of {1} to this location.</success>
+    sethonorific:
+      cleared: <success>Successfully removed the country honorific of {1}.</success>
+      not-in-country: <error>{1} is not a member of a country.</error>
+      success: <success>Successfully changed the country honorific of {1} to {2}.</success>
     setname:
       success: <success>Successfully changed name of {1} to {2}.</success>
     setspawn:
@@ -110,6 +114,10 @@ admin:
       success: <success>Removed all modifiers for attribute {1} with key {2} from {3}.</success>
     removerank:
       success: <success>Successfully removed rank {1} from {2} in settlement {3}.</success>
+    sethonorific:
+      cleared: <success>Successfully removed the settlement honorific of {1}.</success>
+      not-in-settlement: <error>{1} is not a member of a settlement.</error>
+      success: <success>Successfully changed the settlement honorific of {1} to {2}.</success>
     setname:
       success: <success>Successfully changed name of {1} to {2}.</success>
     setspawn:
@@ -189,6 +197,8 @@ general-errors:
   country-bankrupt: <red>You cannot use this command while the country is bankrupt.</red>
   country-not-found: <error>Country {1} not found.</error>
   damage-disabled: <error>You cannot do any damage here.</error>
+  honorific-empty: <error>The honorific must contain at least one visible character.</error>
+  honorific-too-long: <error>The honorific can't be longer than {1} characters (formatting codes don't count).</error>
   illegal-characters: <error>Your input {1} contains blacklisted characters.</error>
   map-not-available: <error>The map is not available on this server.</error>
   no-citizen-data: <error>Missing citizen data for player {1}.</error>
@@ -399,6 +409,11 @@ player:
       rank-removed: <success>Removed country rank {1} from {2}.</success>
     setcolor:
       success: <success>Successfully changed your country's color to {1}</success>
+    sethonorific:
+      cleared: <success>The country honorific of {1} has been removed.</success>
+      received: <success>Your country honorific is now {1}.</success>
+      removed: <success>Your country honorific has been removed.</success>
+      success: <success>The country honorific of {1} is now {2}. Use "/c set honorific {1} none" to remove it.</success>
     setname:
       title-not-unlocked: "<error>You can't use the title \"{1}\" in your country's name yet, you need to own at least {2} regions. Visit the /wiki to see a list of titles and requirements.</error>"
       success: <success>Successfully changed your country's name to {1}</success>
@@ -609,6 +624,11 @@ player:
       success: <success>Your settlement's board has been updated. Use "/settlement set board EMPTY" to clear it.</success>
     setcolor:
       success: <success>Successfully changed your settlement color to {1}.</success>
+    sethonorific:
+      cleared: <success>The settlement honorific of {1} has been removed.</success>
+      received: <success>Your settlement honorific is now {1}.</success>
+      removed: <success>Your settlement honorific has been removed.</success>
+      success: <success>The settlement honorific of {1} is now {2}. Use "/s set honorific {1} none" to remove it.</success>
     setname:
       success: <success>Successfully changed your settlement name from {1} to {2}.</success>
     setspawn:

@@ -50,6 +50,10 @@ admin:
     seticonlocation:
       no-icon: <error>{1} no tiene ningún icono establecido.</error>
       success: <success>El icono de {1} se ha movido correctamente a esta ubicación.</success>
+    sethonorific:
+      cleared: <success>Se eliminó el título honorífico de país de {1}.</success>
+      not-in-country: <error>{1} no es miembro de ningún país.</error>
+      success: <success>El título honorífico de país de {1} se cambió a {2}.</success>
     setname:
       success: <success>El nombre de {1} se ha cambiado correctamente a {2}.</success>
     setspawn:
@@ -110,6 +114,10 @@ admin:
       success: <success>Se han eliminado todos los modificadores del atributo {1} con la clave {2} de {3}.</success>
     removerank:
       success: <success>Rango {1} retirado correctamente a {2} en el asentamiento {3}.</success>
+    sethonorific:
+      cleared: <success>Se eliminó el título honorífico de asentamiento de {1}.</success>
+      not-in-settlement: <error>{1} no es miembro de ningún asentamiento.</error>
+      success: <success>El título honorífico de asentamiento de {1} se cambió a {2}.</success>
     setname:
       success: <success>El nombre de {1} se ha cambiado correctamente a {2}.</success>
     setspawn:
@@ -189,6 +197,8 @@ general-errors:
   country-bankrupt: <red>No puedes usar este comando mientras el país esté en bancarrota.</red>
   country-not-found: <error>País {1} no encontrado.</error>
   damage-disabled: <error>Aquí no puedes causar daño.</error>
+  honorific-empty: <error>El título honorífico debe contener al menos un carácter visible.</error>
+  honorific-too-long: <error>El título honorífico no puede tener más de {1} caracteres (los códigos de formato no cuentan).</error>
   illegal-characters: <error>Tu entrada {1} contiene caracteres no permitidos.</error>
   map-not-available: <error>El mapa no está disponible en este servidor.</error>
   no-citizen-data: <error>Faltan los datos de ciudadano del jugador {1}.</error>
@@ -399,6 +409,11 @@ player:
       rank-removed: <success>Rango de país {1} retirado a {2}.</success>
     setcolor:
       success: <success>El color de tu país se ha cambiado correctamente a {1}.</success>
+    sethonorific:
+      cleared: <success>Se eliminó el título honorífico de país de {1}.</success>
+      received: <success>Tu título honorífico de país ahora es {1}.</success>
+      removed: <success>Tu título honorífico de país ha sido eliminado.</success>
+      success: <success>El título honorífico de país de {1} ahora es {2}. Usa "/c set honorific {1} none" para eliminarlo.</success>
     setname:
       title-not-unlocked: "<error>Todavía no puedes usar el título \"{1}\" en el nombre de tu país, necesitas al menos {2} regiones. Visita la /wiki para ver la lista de títulos y requisitos.</error>"
       success: <success>El nombre de tu país se ha cambiado correctamente a {1}.</success>
@@ -609,6 +624,11 @@ player:
       success: <success>El tablón de tu asentamiento se ha actualizado. Usa "/settlement set board EMPTY" para vaciarlo.</success>
     setcolor:
       success: <success>El color de tu asentamiento se ha cambiado correctamente a {1}.</success>
+    sethonorific:
+      cleared: <success>Se eliminó el título honorífico de asentamiento de {1}.</success>
+      received: <success>Tu título honorífico de asentamiento ahora es {1}.</success>
+      removed: <success>Tu título honorífico de asentamiento ha sido eliminado.</success>
+      success: <success>El título honorífico de asentamiento de {1} ahora es {2}. Usa "/s set honorific {1} none" para eliminarlo.</success>
     setname:
       success: <success>El nombre de tu asentamiento se ha cambiado correctamente de {1} a {2}.</success>
     setspawn:

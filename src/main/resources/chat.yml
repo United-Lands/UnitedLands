@@ -24,6 +24,11 @@ custom-channel-max-per-player: 1
 # use player.getName()
 player-name-placeholder: '%cmi_user_nickname%'
 
+# Format of the settlement / country honorific shown in front of the
+# player name in settlement and country chat. {honorific} is replaced
+# with the honorific of the player.
+honorific-format: '<gray>{honorific}</gray> '
+
 # The divider between the message header / name and the message
 delimiter: '<gray>: </gray>'
 

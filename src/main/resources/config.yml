@@ -65,6 +65,8 @@ general:
   max-board-length: 200
   # Display titles (e.g. region administrators)
   max-title-length: 24
+  # Citizen honorifics in settlements and countries (excluding formatting codes)
+  max-honorific-length: 24
 
   # How long a confirmation dialog or request stays valid (in seconds). After that, accepting it has no effect.
   # Set to 0 to disable expiry.

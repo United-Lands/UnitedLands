@@ -48,6 +48,11 @@ public class Citizen implements Identifiable, MetadataHolder {
     @DatabaseField(dataType = DataType.LONG_STRING, columnName = "country_ranks_serialized")
     private String countryRanksSerialized;
 
+    @DatabaseField(canBeNull = true, columnName = "settlement_honorific")
+    private String settlementHonorific;
+    @DatabaseField(canBeNull = true, columnName = "country_honorific")
+    private String countryHonorific;
+
     @DatabaseField(canBeNull = true, dataType = DataType.LONG_STRING, columnName = "metadata_serialized", columnDefinition = "MEDIUMTEXT")
     private String metadataSerialized;
 
@@ -189,6 +194,7 @@ public class Citizen implements Identifiable, MetadataHolder {
     public void removeSettlementRanks() {
         var r = new HashSet<String>();
         setSettlementRanks(r);
+        this.settlementHonorific = null;
     }
 
     public boolean hasSettlementRank(String rank) {
@@ -222,6 +228,7 @@ public class Citizen implements Identifiable, MetadataHolder {
     public void removeCountryRanks() {
         var r = new HashSet<String>();
         setCountryRanks(r);
+        this.countryHonorific = null;
     }
 
     public boolean hasCountry() {
@@ -250,6 +257,30 @@ public class Citizen implements Identifiable, MetadataHolder {
     public void setCountryRanks(Set<String> ranks) {
         this.countryRanks = ranks;
         this.countryRanksSerialized = SerializationUtils.serializeStringSet(ranks);
+    }
+
+    public String getSettlementHonorific() {
+        return settlementHonorific;
+    }
+
+    public void setSettlementHonorific(String settlementHonorific) {
+        this.settlementHonorific = settlementHonorific;
+    }
+
+    public boolean hasSettlementHonorific() {
+        return settlementHonorific != null && !settlementHonorific.isEmpty();
+    }
+
+    public String getCountryHonorific() {
+        return countryHonorific;
+    }
+
+    public void setCountryHonorific(String countryHonorific) {
+        this.countryHonorific = countryHonorific;
+    }
+
+    public boolean hasCountryHonorific() {
+        return countryHonorific != null && !countryHonorific.isEmpty();
     }
 
     @Override

@@ -658,7 +658,7 @@ public class ChatChannelManager {
                 playerName = miniMessage.escapeTags(playerName);
         }
 
-        var header = tag + prefix + playerName + UnitedLandsChatConfig.get().delimiter();
+        var header = tag + prefix + getHonorific(channelKey, source) + playerName + UnitedLandsChatConfig.get().delimiter();
 
         var content = allowFormatting
                 ? Placeholder.parsed("message", text)
@@ -673,6 +673,25 @@ public class ChatChannelManager {
         United.messenger().send(Bukkit.getConsoleSender(), message);
 
         return message;
+    }
+
+    private String getHonorific(String channelKey, Player source) {
+        var citizen = UnitedLandsDataManager.instance().getCitizen(source);
+        if (citizen == null)
+            return "";
+
+        String honorific = switch (channelKey) {
+            case "SETTLEMENT" -> citizen.hasSettlementHonorific() ? citizen.getSettlementHonorific() : null;
+            case "COUNTRY" -> citizen.hasCountryHonorific() ? citizen.getCountryHonorific() : null;
+            default -> null;
+        };
+        if (honorific == null)
+            return "";
+
+        var format = UnitedLandsChatConfig.get().honorificFormat();
+        if (format == null || format.isEmpty())
+            format = "{honorific} ";
+        return format.replace("{honorific}", honorific);
     }
 
 }

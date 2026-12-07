@@ -50,6 +50,10 @@ admin:
     seticonlocation:
       no-icon: <error>{1} hat kein Symbol gesetzt.</error>
       success: <success>Das Symbol von {1} wurde erfolgreich an diesen Ort verschoben.</success>
+    sethonorific:
+      cleared: <success>Der Landesehrentitel von {1} wurde entfernt.</success>
+      not-in-country: <error>{1} ist kein Mitglied eines Landes.</error>
+      success: <success>Der Landesehrentitel von {1} wurde zu {2} geändert.</success>
     setname:
       success: <success>Der Name von {1} wurde erfolgreich zu {2} geändert.</success>
     setspawn:
@@ -110,6 +114,10 @@ admin:
       success: <success>Alle Modifikatoren für das Attribut {1} mit dem Schlüssel {2} wurden von {3} entfernt.</success>
     removerank:
       success: <success>Rang {1} wurde {2} in der Siedlung {3} erfolgreich entzogen.</success>
+    sethonorific:
+      cleared: <success>Der Siedlungsehrentitel von {1} wurde entfernt.</success>
+      not-in-settlement: <error>{1} ist kein Mitglied einer Siedlung.</error>
+      success: <success>Der Siedlungsehrentitel von {1} wurde zu {2} geändert.</success>
     setname:
       success: <success>Der Name von {1} wurde erfolgreich zu {2} geändert.</success>
     setspawn:
@@ -189,6 +197,8 @@ general-errors:
   country-bankrupt: <red>Du kannst diesen Befehl nicht verwenden, solange das Land bankrott ist.</red>
   country-not-found: <error>Land {1} nicht gefunden.</error>
   damage-disabled: <error>Du kannst hier keinen Schaden verursachen.</error>
+  honorific-empty: <error>Der Ehrentitel muss mindestens ein sichtbares Zeichen enthalten.</error>
+  honorific-too-long: <error>Der Ehrentitel darf nicht länger als {1} Zeichen sein (Formatierungscodes zählen nicht).</error>
   illegal-characters: <error>Deine Eingabe {1} enthält unzulässige Zeichen.</error>
   map-not-available: <error>Die Karte ist auf diesem Server nicht verfügbar.</error>
   no-citizen-data: <error>Keine Bürgerdaten für Spieler {1} vorhanden.</error>
@@ -399,6 +409,11 @@ player:
       rank-removed: <success>Landesrang {1} wurde {2} entzogen.</success>
     setcolor:
       success: <success>Die Farbe deines Landes wurde erfolgreich zu {1} geändert.</success>
+    sethonorific:
+      cleared: <success>Der Landesehrentitel von {1} wurde entfernt.</success>
+      received: <success>Dein Landesehrentitel lautet jetzt {1}.</success>
+      removed: <success>Dein Landesehrentitel wurde entfernt.</success>
+      success: <success>Der Landesehrentitel von {1} lautet jetzt {2}. Nutze "/c set honorific {1} none", um ihn zu entfernen.</success>
     setname:
       title-not-unlocked: "<error>Du kannst den Titel \"{1}\" noch nicht im Namen deines Landes verwenden, dafür brauchst du mindestens {2} Regionen. Im /wiki findest du eine Liste der Titel und Voraussetzungen.</error>"
       success: <success>Der Name deines Landes wurde erfolgreich zu {1} geändert.</success>
@@ -609,6 +624,11 @@ player:
       success: <success>Die Anschlagtafel deiner Siedlung wurde aktualisiert. Verwende "/settlement set board EMPTY", um sie zu leeren.</success>
     setcolor:
       success: <success>Die Farbe deiner Siedlung wurde erfolgreich zu {1} geändert.</success>
+    sethonorific:
+      cleared: <success>Der Siedlungsehrentitel von {1} wurde entfernt.</success>
+      received: <success>Dein Siedlungsehrentitel lautet jetzt {1}.</success>
+      removed: <success>Dein Siedlungsehrentitel wurde entfernt.</success>
+      success: <success>Der Siedlungsehrentitel von {1} lautet jetzt {2}. Nutze "/s set honorific {1} none", um ihn zu entfernen.</success>
     setname:
       success: <success>Der Name deiner Siedlung wurde erfolgreich von {1} zu {2} geändert.</success>
     setspawn:

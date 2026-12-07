@@ -16,6 +16,7 @@ settlement:
     - settlement.setspawn
     - settlement.setcolor
     - settlement.settag
+    - settlement.sethonorific
     - settlement.invite
     - settlement.kick
     - settlement.plot.sell
@@ -78,6 +79,7 @@ country:
     - country.setcolor
     - country.setspawn
     - country.settag
+    - country.sethonorific
     - country.setboard
     - country.seticon
     - country.settaxes
