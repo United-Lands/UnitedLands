@@ -3,6 +3,7 @@ package org.unitedlands.unitedlands.managers;
 import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -202,11 +203,26 @@ public class TitleManager {
         return Math.max(0L, graceStart + gracePeriod - System.currentTimeMillis());
     }
 
-    private void revokeTitle(Country country, String title) {
+    public void grantTitle(Country country, String title) {
+        country.addClaimedTitle(title);
+        country.setTitleGraceStart(title, null);
+        country.save();
+    }
+
+    public void removeTitle(Country country, String title) {
+        clearTitle(country, title);
+        country.saveAndRender();
+    }
+
+    private void clearTitle(Country country, String title) {
         if (title.equals(country.getEquippedTitle()))
             country.setEquippedTitle(null);
         country.removeClaimedTitle(title);
         country.setTitleGraceStart(title, null);
+    }
+
+    private void revokeTitle(Country country, String title) {
+        clearTitle(country, title);
 
         United.logger().info("Country " + country.getName() + " lost unique title " + title
                 + " after its requirement grace period ran out.", "UnitedLands");
@@ -286,6 +302,27 @@ public class TitleManager {
         if (color.startsWith("#"))
             return TextColor.fromHexString(color) != null;
         return NamedTextColor.NAMES.value(color.toLowerCase(Locale.ROOT)) != null;
+    }
+
+    public String resolveUniqueTitle(String input) {
+        if (input == null)
+            return null;
+        var titles = UnitedLandsTitlesConfig.get().uniqueTitles();
+        if (titles.get(input) != null)
+            return input;
+        var normalized = normalize(input);
+        for (var key : titles.keys())
+            if (normalize(key).equals(normalized) || normalize(getTitleName(key)).equals(normalized))
+                return key;
+        return null;
+    }
+
+    public String getTitleArgument(String title) {
+        return getTitleName(title).trim().replaceAll("\s+", "_");
+    }
+
+    public List<String> getTitleArguments(Collection<String> titles) {
+        return titles.stream().map(this::getTitleArgument).sorted(String.CASE_INSENSITIVE_ORDER).toList();
     }
 
     public String getTitleName(String title) {

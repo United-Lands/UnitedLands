@@ -65,6 +65,14 @@ admin:
     unclaim:
       not-claimed: <error>The region is not claimed.</error>
       success: <success>Successfully unclaimed region {1} from {2}.</success>
+    title:
+      already-held: "<error>{1} already holds the title {2}.</error>"
+      held-by-other: "<error>The title {1} is held by {2}. Revoke it first.</error>"
+      grant-success: "<success>Granted the title {1} to {2}.</success>"
+      not-held: "<error>{1} doesn't hold the title {2}.</error>"
+      revoke-success: "<success>Revoked the title {1} from {2}.</success>"
+      none-equipped: "<error>{1} has no title equipped.</error>"
+      unequip-success: "<success>Unequipped the title {1} of {2}.</success>"
     unknown-rank: '<error>Unknown rank: {1}</error>'
     withdraw:
       success: <success>Withdrew {1} from the country bank of {2}.</success>
@@ -338,6 +346,9 @@ player:
     settlements:
       title: Settlements
       body: "{1}"
+    titles:
+      title: Unique Titles
+      body: "{1}"
     sorted-by: "<label>Sorted by <body>{1}</body> ({2}) <dark_gray>|</dark_gray> <body>{3}</body> total</label>"
     direction-asc: ascending
     direction-desc: descending
@@ -359,6 +370,9 @@ player:
       settlement: "{1}"
       settlements: "{1} settlements"
       upkeep: "{1} upkeep"
+      required-regions: "{1} regions required"
+      unclaimed: "Unclaimed"
+      held-by: "Held by {1}"
   country:
     addrank:
       target-player-not-in-country: <error>{1} is not a member of {2}.</error>
@@ -484,6 +498,7 @@ player:
       missing-secondary-regions: "<error>Your country owns {1} of the {2} secondary regions required to claim this title. Missing: {3}</error>"
       success-broadcast: <success>{1} has claimed the unique title {2}.</success>
       equipped: <success>Successfully equipped country title {1}.</success>
+      equip-offer: "<label>Equip the title {1} now?</label> <click:run_command:'/country title equip {2}'><hover:show_text:'<label>Click to equip</label>'><success>[Equip]</success></hover></click>"
       unequipped: <success>Successfully unequipped the current country title.</success>
       not-owned: <error>Your country doesn't own this title.</error>
       no-title-equipped: <error>Your country has no title equipped.</error>

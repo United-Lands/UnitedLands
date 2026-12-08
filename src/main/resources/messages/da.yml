@@ -65,6 +65,14 @@ admin:
     unclaim:
       not-claimed: <error>Regionen er ikke gjort krav på.</error>
       success: <success>Regionen {1} blev frigivet fra {2}.</success>
+    title:
+      already-held: "<error>{1} har allerede titlen {2}.</error>"
+      held-by-other: "<error>Titlen {1} tilhører {2}. Fratag den først.</error>"
+      grant-success: "<success>Titlen {1} er givet til {2}.</success>"
+      not-held: "<error>{1} har ikke titlen {2}.</error>"
+      revoke-success: "<success>Titlen {1} er frataget {2}.</success>"
+      none-equipped: "<error>{1} har ingen titel udstyret.</error>"
+      unequip-success: "<success>Titlen {1} er fjernet fra {2}.</success>"
     unknown-rank: '<error>Ukendt rang: {1}</error>'
     withdraw:
       success: <success>{1} blev hævet fra landets bank for {2}.</success>
@@ -338,6 +346,9 @@ player:
     settlements:
       title: Bosættelser
       body: "{1}"
+    titles:
+      title: Unikke titler
+      body: "{1}"
     sorted-by: "<label>Sorteret efter <body>{1}</body> ({2}) <dark_gray>|</dark_gray> <body>{3}</body> i alt</label>"
     direction-asc: stigende
     direction-desc: faldende
@@ -359,6 +370,9 @@ player:
       settlement: "{1}"
       settlements: "{1} bosættelser"
       upkeep: "{1} vedligeholdelse"
+      required-regions: "{1} regioner påkrævet"
+      unclaimed: "Ikke taget"
+      held-by: "Tilhører {1}"
   country:
     addrank:
       target-player-not-in-country: <error>{1} er ikke medlem af {2}.</error>
@@ -484,6 +498,7 @@ player:
       missing-secondary-regions: "<error>Dit land ejer {1} af de {2} sekundære regioner, der kræves for at tage denne titel. Mangler: {3}</error>"
       success-broadcast: <success>{1} har taget den unikke titel {2}.</success>
       equipped: <success>Landets titel {1} er nu aktiv.</success>
+      equip-offer: "<label>Udstyr titlen {1} nu?</label> <click:run_command:'/country title equip {2}'><hover:show_text:'<label>Klik for at udstyre</label>'><success>[Udstyr]</success></hover></click>"
       unequipped: <success>Landets nuværende titel er ikke længere aktiv.</success>
       not-owned: <error>Dit land ejer ikke denne titel.</error>
       no-title-equipped: <error>Dit land har ingen aktiv titel.</error>

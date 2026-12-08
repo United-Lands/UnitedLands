@@ -65,6 +65,14 @@ admin:
     unclaim:
       not-claimed: <error>Regionen er ikke gjort krav på.</error>
       success: <success>Regionen {1} ble frigitt fra {2}.</success>
+    title:
+      already-held: "<error>{1} har allerede tittelen {2}.</error>"
+      held-by-other: "<error>Tittelen {1} tilhører {2}. Frata den først.</error>"
+      grant-success: "<success>Tittelen {1} er gitt til {2}.</success>"
+      not-held: "<error>{1} har ikke tittelen {2}.</error>"
+      revoke-success: "<success>Tittelen {1} er fratatt {2}.</success>"
+      none-equipped: "<error>{1} har ingen tittel utstyrt.</error>"
+      unequip-success: "<success>Tittelen {1} er fjernet fra {2}.</success>"
     unknown-rank: '<error>Ukjent rang: {1}</error>'
     withdraw:
       success: <success>{1} ble tatt ut av landets bank for {2}.</success>
@@ -338,6 +346,9 @@ player:
     settlements:
       title: Bosetninger
       body: "{1}"
+    titles:
+      title: Unike titler
+      body: "{1}"
     sorted-by: "<label>Sortert etter <body>{1}</body> ({2}) <dark_gray>|</dark_gray> <body>{3}</body> totalt</label>"
     direction-asc: stigende
     direction-desc: synkende
@@ -359,6 +370,9 @@ player:
       settlement: "{1}"
       settlements: "{1} bosetninger"
       upkeep: "{1} vedlikehold"
+      required-regions: "{1} regioner kreves"
+      unclaimed: "Ikke tatt"
+      held-by: "Tilhører {1}"
   country:
     addrank:
       target-player-not-in-country: <error>{1} er ikke medlem av {2}.</error>
@@ -484,6 +498,7 @@ player:
       missing-secondary-regions: "<error>Landet ditt eier {1} av de {2} sekundære regionene som kreves for å ta denne tittelen. Mangler: {3}</error>"
       success-broadcast: <success>{1} har tatt den unike tittelen {2}.</success>
       equipped: <success>Landets tittel {1} er nå aktiv.</success>
+      equip-offer: "<label>Utstyr tittelen {1} nå?</label> <click:run_command:'/country title equip {2}'><hover:show_text:'<label>Klikk for å utstyre</label>'><success>[Utstyr]</success></hover></click>"
       unequipped: <success>Landets nåværende tittel er ikke lenger aktiv.</success>
       not-owned: <error>Landet ditt eier ikke denne tittelen.</error>
       no-title-equipped: <error>Landet ditt har ingen aktiv tittel.</error>

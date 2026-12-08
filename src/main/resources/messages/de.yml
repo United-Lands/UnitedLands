@@ -65,6 +65,14 @@ admin:
     unclaim:
       not-claimed: <error>Die Region ist nicht beansprucht.</error>
       success: <success>Region {1} wurde {2} erfolgreich entzogen.</success>
+    title:
+      already-held: "<error>{1} besitzt den Titel {2} bereits.</error>"
+      held-by-other: "<error>Der Titel {1} wird von {2} gehalten. Entziehe ihn zuerst.</error>"
+      grant-success: "<success>Titel {1} an {2} vergeben.</success>"
+      not-held: "<error>{1} besitzt den Titel {2} nicht.</error>"
+      revoke-success: "<success>Titel {1} wurde {2} entzogen.</success>"
+      none-equipped: "<error>{1} hat keinen Titel ausgerüstet.</error>"
+      unequip-success: "<success>Titel {1} von {2} abgelegt.</success>"
     unknown-rank: '<error>Unbekannter Rang: {1}</error>'
     withdraw:
       success: <success>{1} aus der Landesbank von {2} abgehoben.</success>
@@ -338,6 +346,9 @@ player:
     settlements:
       title: Siedlungen
       body: "{1}"
+    titles:
+      title: Einzigartige Titel
+      body: "{1}"
     sorted-by: "<label>Sortiert nach <body>{1}</body> ({2}) <dark_gray>|</dark_gray> <body>{3}</body> insgesamt</label>"
     direction-asc: aufsteigend
     direction-desc: absteigend
@@ -359,6 +370,9 @@ player:
       settlement: "{1}"
       settlements: "{1} Siedlungen"
       upkeep: "{1} Unterhalt"
+      required-regions: "{1} Regionen benötigt"
+      unclaimed: "Nicht beansprucht"
+      held-by: "Gehalten von {1}"
   country:
     addrank:
       target-player-not-in-country: <error>{1} ist kein Mitglied von {2}.</error>
@@ -484,6 +498,7 @@ player:
       missing-secondary-regions: "<error>Dein Land besitzt {1} der {2} sekundären Regionen, die für diesen Titel nötig sind. Es fehlen: {3}</error>"
       success-broadcast: <success>{1} hat den einzigartigen Titel {2} beansprucht.</success>
       equipped: <success>Landestitel {1} erfolgreich angelegt.</success>
+      equip-offer: "<label>Titel {1} jetzt ausrüsten?</label> <click:run_command:'/country title equip {2}'><hover:show_text:'<label>Klicken zum Ausrüsten</label>'><success>[Ausrüsten]</success></hover></click>"
       unequipped: <success>Der aktuelle Landestitel wurde erfolgreich abgelegt.</success>
       not-owned: <error>Dein Land besitzt diesen Titel nicht.</error>
       no-title-equipped: <error>Dein Land hat keinen Titel angelegt.</error>

@@ -65,6 +65,14 @@ admin:
     unclaim:
       not-claimed: <error>La región no está reclamada.</error>
       success: <success>La región {1} se ha retirado correctamente a {2}.</success>
+    title:
+      already-held: "<error>{1} ya posee el título {2}.</error>"
+      held-by-other: "<error>El título {1} lo posee {2}. Revócalo primero.</error>"
+      grant-success: "<success>Título {1} otorgado a {2}.</success>"
+      not-held: "<error>{1} no posee el título {2}.</error>"
+      revoke-success: "<success>Título {1} revocado a {2}.</success>"
+      none-equipped: "<error>{1} no tiene ningún título equipado.</error>"
+      unequip-success: "<success>Título {1} de {2} desequipado.</success>"
     unknown-rank: '<error>Rango desconocido: {1}</error>'
     withdraw:
       success: <success>Se han retirado {1} del banco del país {2}.</success>
@@ -338,6 +346,9 @@ player:
     settlements:
       title: Asentamientos
       body: "{1}"
+    titles:
+      title: Títulos únicos
+      body: "{1}"
     sorted-by: "<label>Ordenado por <body>{1}</body> ({2}) <dark_gray>|</dark_gray> <body>{3}</body> en total</label>"
     direction-asc: ascendente
     direction-desc: descendente
@@ -359,6 +370,9 @@ player:
       settlement: "{1}"
       settlements: "{1} asentamientos"
       upkeep: "{1} de mantenimiento"
+      required-regions: "{1} regiones necesarias"
+      unclaimed: "Sin reclamar"
+      held-by: "En manos de {1}"
   country:
     addrank:
       target-player-not-in-country: <error>{1} no es miembro de {2}.</error>
@@ -484,6 +498,7 @@ player:
       missing-secondary-regions: "<error>Tu país posee {1} de las {2} regiones secundarias necesarias para reclamar este título. Faltan: {3}</error>"
       success-broadcast: <success>{1} ha reclamado el título único {2}.</success>
       equipped: <success>Título de país {1} equipado correctamente.</success>
+      equip-offer: "<label>¿Equipar el título {1} ahora?</label> <click:run_command:'/country title equip {2}'><hover:show_text:'<label>Haz clic para equipar</label>'><success>[Equipar]</success></hover></click>"
       unequipped: <success>El título de país actual se ha retirado correctamente.</success>
       not-owned: <error>Tu país no posee este título.</error>
       no-title-equipped: <error>Tu país no tiene ningún título equipado.</error>

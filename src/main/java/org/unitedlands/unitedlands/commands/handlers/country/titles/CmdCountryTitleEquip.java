@@ -6,7 +6,6 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.unitedlands.annotations.UnitedSubCommand;
 import org.unitedlands.unitedlands.classes.commandhandlers.CountryCommandHandler;
-import org.unitedlands.unitedlands.classes.configs.UnitedLandsTitlesConfig;
 import org.unitedlands.unitedlands.managers.TitleManager;
 import org.unitedlands.utils.United;
 
@@ -26,7 +25,9 @@ public class CmdCountryTitleEquip extends CountryCommandHandler {
             if (citizen != null) {
                 var country = getCitizenCountry(citizen);
                 if (country != null) {
-                    return country.getClaimedTitles().stream().toList();
+                    return TitleManager.instance().getTitleArguments(country.getClaimedTitles().stream()
+                            .filter(t -> !t.equals(country.getEquippedTitle()))
+                            .toList());
                 }
             }
         }
@@ -46,20 +47,20 @@ public class CmdCountryTitleEquip extends CountryCommandHandler {
         if (context == null)
             return;
 
-        var titleConfig = UnitedLandsTitlesConfig.get().uniqueTitles().get(args[0]);
-        if (titleConfig == null) {
+        var title = TitleManager.instance().resolveUniqueTitle(args[0]);
+        if (title == null) {
             United.messenger().send(sender, "player.country.titles.unknown-title", args[0]);
             return;
         }
 
-        if (!context.country().hasClaimedTitle(args[0])) {
+        if (!context.country().hasClaimedTitle(title)) {
             United.messenger().send(context.player(), "player.country.titles.not-owned");
             return;
         }
 
-        TitleManager.instance().equipTitle(context.country(), args[0]);
+        TitleManager.instance().equipTitle(context.country(), title);
 
-        United.messenger().send(context.player(), "player.country.titles.equipped", TitleManager.instance().getTitleName(args[0]));
+        United.messenger().send(context.player(), "player.country.titles.equipped", TitleManager.instance().getTitleName(title));
     }
 
 }

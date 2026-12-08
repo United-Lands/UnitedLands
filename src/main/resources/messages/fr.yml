@@ -65,6 +65,14 @@ admin:
     unclaim:
       not-claimed: <error>La région n'est pas revendiquée.</error>
       success: <success>La région {1} a été retirée avec succès à {2}.</success>
+    title:
+      already-held: "<error>{1} détient déjà le titre {2}.</error>"
+      held-by-other: "<error>Le titre {1} est détenu par {2}. Retirez-le d'abord.</error>"
+      grant-success: "<success>Titre {1} attribué à {2}.</success>"
+      not-held: "<error>{1} ne détient pas le titre {2}.</error>"
+      revoke-success: "<success>Titre {1} retiré à {2}.</success>"
+      none-equipped: "<error>{1} n'a aucun titre équipé.</error>"
+      unequip-success: "<success>Titre {1} de {2} déséquipé.</success>"
     unknown-rank: "<error>Rang inconnu: {1}</error>"
     withdraw:
       success: <success>{1} retiré de la banque du pays {2}.</success>
@@ -338,6 +346,9 @@ player:
     settlements:
       title: Cités
       body: "{1}"
+    titles:
+      title: Titres uniques
+      body: "{1}"
     sorted-by: "<label>Trié par <body>{1}</body> ({2}) <dark_gray>|</dark_gray> <body>{3}</body> au total</label>"
     direction-asc: croissant
     direction-desc: décroissant
@@ -359,6 +370,9 @@ player:
       settlement: "{1}"
       settlements: "{1} cités"
       upkeep: "{1} d'entretien"
+      required-regions: "{1} régions requises"
+      unclaimed: "Non revendiqué"
+      held-by: "Détenu par {1}"
   country:
     addrank:
       target-player-not-in-country: <error>{1} n'est pas membre de {2}.</error>
@@ -484,6 +498,7 @@ player:
       missing-secondary-regions: "<error>Votre pays possède {1} des {2} régions secondaires requises pour revendiquer ce titre. Manquantes: {3}</error>"
       success-broadcast: <success>{1} a revendiqué le titre unique {2}.</success>
       equipped: <success>Titre de pays {1} équipé avec succès.</success>
+      equip-offer: "<label>Équiper le titre {1} maintenant ?</label> <click:run_command:'/country title equip {2}'><hover:show_text:'<label>Cliquez pour équiper</label>'><success>[Équiper]</success></hover></click>"
       unequipped: <success>Le titre de pays actuel a été retiré avec succès.</success>
       not-owned: <error>Votre pays ne possède pas ce titre.</error>
       no-title-equipped: <error>Votre pays n'a aucun titre équipé.</error>

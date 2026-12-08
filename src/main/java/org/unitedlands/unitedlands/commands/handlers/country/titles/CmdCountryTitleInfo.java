@@ -25,7 +25,7 @@ public class CmdCountryTitleInfo implements UnitedCommandExecutor {
     @Override
     public List<String> handleTab(CommandSender sender, String[] args) {
         if (args.length == 1)
-            return UnitedLandsTitlesConfig.get().uniqueTitles().keys().stream().toList();
+            return TitleManager.instance().getTitleArguments(UnitedLandsTitlesConfig.get().uniqueTitles().keys());
         return null;
     }
 
@@ -37,20 +37,21 @@ public class CmdCountryTitleInfo implements UnitedCommandExecutor {
             return;
         }
 
-        var titleConfig = UnitedLandsTitlesConfig.get().uniqueTitles().get(args[0]);
-        if (titleConfig == null) {
+        var title = TitleManager.instance().resolveUniqueTitle(args[0]);
+        if (title == null) {
             United.messenger().send(sender, "player.country.titles.unknown-title", args[0]);
             return;
         }
+        var titleConfig = UnitedLandsTitlesConfig.get().uniqueTitles().get(title);
 
         United.messenger().send(sender, "player.country.titles.info-header", false,
-                TitleManager.instance().getTitleName(args[0]));
+                TitleManager.instance().getTitleName(title));
         United.messenger().send(sender, "player.country.titles.info-description", false, titleConfig.description());
         United.messenger().send(sender, "player.country.titles.style-preview", false,
-                TitleManager.instance().styleCountryName(args[0], getPreviewName(sender, args[0])));
+                TitleManager.instance().styleCountryName(title, getPreviewName(sender, title)));
 
         var effectLines = GeopolModifierFormatter.describe(sender, GeopolAttributeScope.COUNTRY,
-                TitleManager.instance().getTitleModifiers(args[0]));
+                TitleManager.instance().getTitleModifiers(title));
         if (effectLines.isEmpty())
             return;
 

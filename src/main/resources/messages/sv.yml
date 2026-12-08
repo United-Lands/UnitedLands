@@ -65,6 +65,14 @@ admin:
     unclaim:
       not-claimed: <error>Regionen är inte gjord anspråk på.</error>
       success: <success>Regionen {1} frigjordes från {2}.</success>
+    title:
+      already-held: "<error>{1} innehar redan titeln {2}.</error>"
+      held-by-other: "<error>Titeln {1} innehas av {2}. Återkalla den först.</error>"
+      grant-success: "<success>Titeln {1} har getts till {2}.</success>"
+      not-held: "<error>{1} innehar inte titeln {2}.</error>"
+      revoke-success: "<success>Titeln {1} har återkallats från {2}.</success>"
+      none-equipped: "<error>{1} har ingen titel utrustad.</error>"
+      unequip-success: "<success>Titeln {1} har tagits av från {2}.</success>"
     unknown-rank: '<error>Okänd rang: {1}</error>'
     withdraw:
       success: <success>{1} togs ut från landets bank för {2}.</success>
@@ -338,6 +346,9 @@ player:
     settlements:
       title: Bosättningar
       body: "{1}"
+    titles:
+      title: Unika titlar
+      body: "{1}"
     sorted-by: "<label>Sorterat efter <body>{1}</body> ({2}) <dark_gray>|</dark_gray> <body>{3}</body> totalt</label>"
     direction-asc: stigande
     direction-desc: fallande
@@ -359,6 +370,9 @@ player:
       settlement: "{1}"
       settlements: "{1} bosättningar"
       upkeep: "{1} underhåll"
+      required-regions: "{1} regioner krävs"
+      unclaimed: "Ej tagen"
+      held-by: "Innehas av {1}"
   country:
     addrank:
       target-player-not-in-country: <error>{1} är inte medlem i {2}.</error>
@@ -484,6 +498,7 @@ player:
       missing-secondary-regions: "<error>Ditt land äger {1} av de {2} sekundära regioner som krävs för att ta denna titel. Saknas: {3}</error>"
       success-broadcast: <success>{1} har tagit den unika titeln {2}.</success>
       equipped: <success>Landets titel {1} är nu aktiv.</success>
+      equip-offer: "<label>Utrusta titeln {1} nu?</label> <click:run_command:'/country title equip {2}'><hover:show_text:'<label>Klicka för att utrusta</label>'><success>[Utrusta]</success></hover></click>"
       unequipped: <success>Landets nuvarande titel är inte längre aktiv.</success>
       not-owned: <error>Ditt land äger inte denna titel.</error>
       no-title-equipped: <error>Ditt land har ingen aktiv titel.</error>

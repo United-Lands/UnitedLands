@@ -6,6 +6,7 @@ import org.bukkit.command.CommandSender;
 import org.unitedlands.annotations.UnitedSubCommand;
 import org.unitedlands.unitedlands.classes.commandhandlers.CountryCommandHandler;
 import org.unitedlands.unitedlands.classes.configs.UnitedLandsTitlesConfig;
+import org.unitedlands.unitedlands.managers.PermissionManager;
 import org.unitedlands.unitedlands.managers.TitleManager;
 import org.unitedlands.utils.United;
 
@@ -21,7 +22,9 @@ public class CmdCountryTitleClaim extends CountryCommandHandler {
     @Override
     public List<String> handleTab(CommandSender sender, String[] args) {
         if (args.length == 1)
-            return UnitedLandsTitlesConfig.get().uniqueTitles().keys().stream().toList();
+            return TitleManager.instance().getTitleArguments(UnitedLandsTitlesConfig.get().uniqueTitles().keys().stream()
+                    .filter(t -> !TitleManager.instance().isUniqueTitleClaimed(t))
+                    .toList());
         return null;
     }
 
@@ -33,8 +36,8 @@ public class CmdCountryTitleClaim extends CountryCommandHandler {
             return;
         }
 
-        var titleConfig = UnitedLandsTitlesConfig.get().uniqueTitles().get(args[0]);
-        if (titleConfig == null) {
+        var title = TitleManager.instance().resolveUniqueTitle(args[0]);
+        if (title == null) {
             United.messenger().send(sender, "player.country.titles.unknown-title", args[0]);
             return;
         }
@@ -43,13 +46,13 @@ public class CmdCountryTitleClaim extends CountryCommandHandler {
         if (context == null)
             return;
 
-        if (TitleManager.instance().isUniqueTitleClaimed(args[0])) {
-            var holder = TitleManager.instance().getUniqueTitleHolder(args[0]);
+        if (TitleManager.instance().isUniqueTitleClaimed(title)) {
+            var holder = TitleManager.instance().getUniqueTitleHolder(title);
             United.messenger().send(sender, "player.country.titles.already-claimed", holder.getCleanName());
             return;
         }
 
-        var validation = TitleManager.instance().validateUniqueTitle(context.country(), args[0]);
+        var validation = TitleManager.instance().validateUniqueTitle(context.country(), title);
 
         if (!validation.missingPrimaryRegions().isEmpty()) {
             United.messenger().send(sender, "player.country.titles.missing-regions", String.join(", ", validation.missingPrimaryRegions()));
@@ -67,10 +70,14 @@ public class CmdCountryTitleClaim extends CountryCommandHandler {
         if (!validation.claimable())
             return;
 
-        context.country().addClaimedTitle(args[0]);
+        context.country().addClaimedTitle(title);
         context.country().save();
 
-        United.messenger().broadcast("player.country.titles.success-broadcast", context.country().getCleanName(), TitleManager.instance().getTitleName(args[0]));
+        United.messenger().broadcast("player.country.titles.success-broadcast", context.country().getCleanName(), TitleManager.instance().getTitleName(title));
+
+        if (PermissionManager.instance().hasRankPermission("country.title.equip", context.citizen()))
+            United.messenger().send(sender, "player.country.titles.equip-offer", false,
+                    TitleManager.instance().getTitleName(title), title);
     }
 
 }

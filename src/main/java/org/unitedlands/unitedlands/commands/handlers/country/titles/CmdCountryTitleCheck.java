@@ -23,7 +23,7 @@ public class CmdCountryTitleCheck extends CountryCommandHandler {
     @Override
     public List<String> handleTab(CommandSender sender, String[] args) {
         if (args.length == 1)
-            return UnitedLandsTitlesConfig.get().uniqueTitles().keys().stream().toList();
+            return TitleManager.instance().getTitleArguments(UnitedLandsTitlesConfig.get().uniqueTitles().keys());
         return null;
     }
 
@@ -35,8 +35,8 @@ public class CmdCountryTitleCheck extends CountryCommandHandler {
             return;
         }
 
-        var titleConfig = UnitedLandsTitlesConfig.get().uniqueTitles().get(args[0]);
-        if (titleConfig == null) {
+        var title = TitleManager.instance().resolveUniqueTitle(args[0]);
+        if (title == null) {
             United.messenger().send(sender, "player.country.titles.unknown-title", args[0]);
             return;
         }
@@ -46,10 +46,10 @@ public class CmdCountryTitleCheck extends CountryCommandHandler {
             return;
 
         var country = context.country();
-        var titleValidation = TitleManager.instance().validateUniqueTitle(country, args[0]);
+        var titleValidation = TitleManager.instance().validateUniqueTitle(country, title);
 
         United.messenger().send(sender, "player.country.titles.check.header", false,
-                TitleManager.instance().getTitleName(args[0]));
+                TitleManager.instance().getTitleName(title));
         United.messenger().send(sender, "player.country.titles.check.primary-regions", false,
                 formatRegions(sender, titleValidation.ownedPrimaryRegions(), titleValidation.missingPrimaryRegions()),
                 String.valueOf(titleValidation.ownedPrimaryRegions().size()),
@@ -59,7 +59,7 @@ public class CmdCountryTitleCheck extends CountryCommandHandler {
                 String.valueOf(titleValidation.ownedSecondaryRegions().size()),
                 String.valueOf(titleValidation.requiredSecondaryRegionCount()));
 
-        var holder = TitleManager.instance().getUniqueTitleHolder(args[0]);
+        var holder = TitleManager.instance().getUniqueTitleHolder(title);
         if (holder != null && holder.equals(country))
             United.messenger().send(sender, "player.country.titles.check.held", false);
         else if (holder != null)
@@ -69,8 +69,8 @@ public class CmdCountryTitleCheck extends CountryCommandHandler {
         else
             United.messenger().send(sender, "player.country.titles.check.not-claimable", false);
 
-        var remainingGraceTime = TitleManager.instance().getRemainingGraceTime(country, args[0]);
-        if (remainingGraceTime != null && country.hasClaimedTitle(args[0]))
+        var remainingGraceTime = TitleManager.instance().getRemainingGraceTime(country, title);
+        if (remainingGraceTime != null && country.hasClaimedTitle(title))
             United.messenger().send(sender, "player.country.titles.grace-remaining",
                     United.formatter().formatDuration(remainingGraceTime));
     }
