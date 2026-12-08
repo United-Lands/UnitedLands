@@ -5,6 +5,7 @@ import java.util.List;
 
 import org.bukkit.command.CommandSender;
 import org.unitedlands.annotations.UnitedSubCommand;
+import org.unitedlands.unitedlands.UnitedLands;
 import org.unitedlands.unitedlands.classes.commandhandlers.CountryCommandHandler;
 import org.unitedlands.unitedlands.classes.configs.UnitedLandsTitlesConfig;
 import org.unitedlands.unitedlands.managers.TitleManager;
@@ -44,44 +45,43 @@ public class CmdCountryTitleCheck extends CountryCommandHandler {
         if (context == null)
             return;
 
-        var titleValidation = TitleManager.instance().validateUniqueTitle(context.country(), args[0]);
+        var country = context.country();
+        var titleValidation = TitleManager.instance().validateUniqueTitle(country, args[0]);
 
-        List<String> primaryRegions = new ArrayList<>();
+        United.messenger().send(sender, "player.country.titles.check.header", false,
+                TitleManager.instance().getTitleName(args[0]));
+        United.messenger().send(sender, "player.country.titles.check.primary-regions", false,
+                formatRegions(sender, titleValidation.ownedPrimaryRegions(), titleValidation.missingPrimaryRegions()),
+                String.valueOf(titleValidation.ownedPrimaryRegions().size()),
+                String.valueOf(titleValidation.requiredPrimaryRegionCount()));
+        United.messenger().send(sender, "player.country.titles.check.secondary-regions", false,
+                formatRegions(sender, titleValidation.ownedSecondaryRegions(), titleValidation.missingSecondaryRegions()),
+                String.valueOf(titleValidation.ownedSecondaryRegions().size()),
+                String.valueOf(titleValidation.requiredSecondaryRegionCount()));
 
-        for (var region : titleValidation.ownedPrimaryRegions()) {
-            primaryRegions.add("<green>" + region + "</green>");
-        }
-        for (var region : titleValidation.missingPrimaryRegions()) {
-            primaryRegions.add("<red>" + region + "</red>");
-        }
+        var holder = TitleManager.instance().getUniqueTitleHolder(args[0]);
+        if (holder != null && holder.equals(country))
+            United.messenger().send(sender, "player.country.titles.check.held", false);
+        else if (holder != null)
+            United.messenger().send(sender, "player.country.titles.check.held-by-other", false, holder.getCleanName());
+        else if (titleValidation.claimable())
+            United.messenger().send(sender, "player.country.titles.check.claimable", false);
+        else
+            United.messenger().send(sender, "player.country.titles.check.not-claimable", false);
 
-        List<String> secondaryRegions = new ArrayList<>();
-        for (var region : titleValidation.ownedSecondaryRegions()) {
-            secondaryRegions.add("<green>" + region + "</green>");
-        }
-        for (var region : titleValidation.missingecondaryRegions()) {
-            secondaryRegions.add("<red>" + region + "</red>");
-        }
-
-        String validationResult = titleValidation.claimable() ? "<green>You can claim this title</green>"
-                : "<red>You can't claim this title at this point.</red>";
-
-        United.messenger().sendRaw(sender, "<gray>Title check: <bold>" + TitleManager.instance().getTitleName(args[0]) + "</bold></gray>");
-        United.messenger().sendRaw(sender,
-                "<gray><bold>Primary regions</bold>: " + String.join(", ", primaryRegions) + " ("
-                        + titleValidation.ownedPrimaryRegions().size() + "/"
-                        + titleValidation.requiredPrimaryRegionCount() + ")</gray>");
-        United.messenger().sendRaw(sender,
-                "<gray><bold>Secondary regions</bold>: " + String.join(", ", secondaryRegions) + " ("
-                        + titleValidation.ownedSecondaryRegions().size() + "/"
-                        + titleValidation.requiredSecondaryRegionCount() + ")</gray>");
-
-        United.messenger().sendRaw(sender, validationResult);
-
-        var remainingGraceTime = TitleManager.instance().getRemainingGraceTime(context.country(), args[0]);
-        if (remainingGraceTime != null && context.country().hasClaimedTitle(args[0]))
+        var remainingGraceTime = TitleManager.instance().getRemainingGraceTime(country, args[0]);
+        if (remainingGraceTime != null && country.hasClaimedTitle(args[0]))
             United.messenger().send(sender, "player.country.titles.grace-remaining",
                     United.formatter().formatDuration(remainingGraceTime));
+    }
+
+    private String formatRegions(CommandSender sender, List<String> owned, List<String> missing) {
+        List<String> regions = new ArrayList<>();
+        for (var region : owned)
+            regions.add(United.messenger().get(sender, "player.country.titles.check.region-owned", UnitedLands.instance(), region));
+        for (var region : missing)
+            regions.add(United.messenger().get(sender, "player.country.titles.check.region-missing", UnitedLands.instance(), region));
+        return String.join(United.messenger().get(sender, "player.country.titles.check.region-separator", UnitedLands.instance()), regions);
     }
 
 }

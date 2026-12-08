@@ -479,7 +479,7 @@ player:
       success: <success>Your country tag is now {1}. Use "/c set tag none" to remove it.</success>
     titles:
       unknown-title: "<error>Unknown title: {1}</error>"
-      already-claimed: <error>This title is alreay claimed by {1}</error>
+      already-claimed: <error>This title is already claimed by {1}.</error>
       missing-regions: "<error>Your country misses necessary regions to claim this title: {1}</error>"
       missing-secondary-regions: "<error>Your country owns {1} of the {2} secondary regions required to claim this title. Missing: {3}</error>"
       success-broadcast: <success>{1} has claimed the unique title {2}.</success>
@@ -497,6 +497,17 @@ player:
       style-preview: "<label><b>Title style:</b></label> {1}"
       effects-header: "<label><b>Effects when equipped:</b></label> {1}"
       effects-entry: "<body> • {1}</body>"
+      check:
+        header: "<label><b>Title check:</b></label> <primary><b>{1}</b></primary>"
+        primary-regions: "<label><b>Primary regions:</b></label> {1} <body>({2}/{3})</body>"
+        secondary-regions: "<label><b>Secondary regions:</b></label> {1} <body>({2}/{3})</body>"
+        region-owned: "<success>{1}</success>"
+        region-missing: "<error>{1}</error>"
+        region-separator: "<body>, </body>"
+        held: "<success>Your country holds this title.</success>"
+        held-by-other: "<error>This title is held by {1}.</error>"
+        claimable: "<success>Your country can claim this title.</success>"
+        not-claimable: "<error>Your country can't claim this title at this point.</error>"
     unclaim:
       confirm: <error>You will lose control of this region. Continue?</error>
       confirm-warn-leader: '<red>WARNING: You will lose leadership of the country!</red>'

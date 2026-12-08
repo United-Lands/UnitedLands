@@ -398,7 +398,7 @@ public class TitleManager {
             List<String> missingPrimaryRegions,
             int requiredPrimaryRegionCount,
             List<String> ownedSecondaryRegions,
-            List<String> missingecondaryRegions,
+            List<String> missingSecondaryRegions,
             int requiredSecondaryRegionCount,
             boolean claimable) {
     }

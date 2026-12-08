@@ -497,6 +497,17 @@ player:
       style-preview: "<label><b>Titelstil:</b></label> {1}"
       effects-header: "<label><b>Effekte, wenn angelegt:</b></label> {1}"
       effects-entry: "<body> • {1}</body>"
+      check:
+        header: "<label><b>Titelprüfung:</b></label> <primary><b>{1}</b></primary>"
+        primary-regions: "<label><b>Primäre Regionen:</b></label> {1} <body>({2}/{3})</body>"
+        secondary-regions: "<label><b>Sekundäre Regionen:</b></label> {1} <body>({2}/{3})</body>"
+        region-owned: "<success>{1}</success>"
+        region-missing: "<error>{1}</error>"
+        region-separator: "<body>, </body>"
+        held: "<success>Dein Land besitzt diesen Titel.</success>"
+        held-by-other: "<error>Dieser Titel wird von {1} gehalten.</error>"
+        claimable: "<success>Dein Land kann diesen Titel beanspruchen.</success>"
+        not-claimable: "<error>Dein Land kann diesen Titel derzeit nicht beanspruchen.</error>"
     unclaim:
       confirm: <error>Du verlierst die Kontrolle über diese Region. Fortfahren?</error>
       confirm-warn-leader: '<red>WARNUNG: Du verlierst die Führung des Landes!</red>'

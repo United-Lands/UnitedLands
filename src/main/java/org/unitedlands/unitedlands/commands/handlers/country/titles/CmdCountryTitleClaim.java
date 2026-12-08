@@ -60,7 +60,7 @@ public class CmdCountryTitleClaim extends CountryCommandHandler {
             United.messenger().send(sender, "player.country.titles.missing-secondary-regions",
                     String.valueOf(validation.ownedSecondaryRegions().size()),
                     String.valueOf(validation.requiredSecondaryRegionCount()),
-                    String.join(", ", validation.missingecondaryRegions()));
+                    String.join(", ", validation.missingSecondaryRegions()));
             return;
         }
 
