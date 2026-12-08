@@ -230,6 +230,12 @@ general-errors:
   wrong-world: <error>Du kan ikke bruge kommandoen i denne verden.</error>
 general-broadcasts:
   country-removed: <success>Landet {1} er ophørt med at eksistere!</success>
+geopol-attributes:
+  CLAIM_DISCOUNT: "Reduktion af kravomkostninger"
+  UPKEEP_DISCOUNT: "Reduktion af vedligeholdelse"
+  REGION_CLAIM_TIME: "Tid til at gøre krav på en region (sekunder)"
+  MAX_PARELLEL_CLAIMS: "Maksimalt antal samtidige regionskrav"
+  CLAIM_RANGE: "Maksimal rækkevidde for regionskrav (chunks)"
 info-screens:
   citizen:
     balance: <label><bold>Saldo:</bold> {1}</label>

@@ -52,8 +52,8 @@ public interface UnitedLandsTitlesConfig extends UnitedConfigHandler {
             @UnitedSetting(key = "attribute-key") String attributeKey,
             @UnitedSetting(key = "mode", def = "ADD") Mode mode,
             @UnitedSetting(key = "value-modifier") double valueModifier,
-            @UnitedSetting(key = "min-value-modifier") double minValueModifier,
-            @UnitedSetting(key = "max-value-modifier") double maxValueModifier,
+            @UnitedSetting(key = "daily-change-floor-modifier") double dailyChangeFloorModifier,
+            @UnitedSetting(key = "daily-change-ceiling-modifier") double dailyChangeCeilingModifier,
             @UnitedSetting(key = "daily-change-modifier") double dailyChangeModifier) {
     }
 

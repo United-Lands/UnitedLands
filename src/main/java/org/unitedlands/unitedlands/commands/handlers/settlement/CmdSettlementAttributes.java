@@ -60,7 +60,7 @@ public class CmdSettlementAttributes extends SettlementCommandHandler {
             if (attribute.getDailyChange() != 0d) 
                 valueStr += " (" + String.format("%.2f", attribute.getDailyChange()) + "/d)";
 
-            United.messenger().send(player, "player.settlement.attributes.entry", false, attribute.getDisplay(), valueStr);
+            United.messenger().send(player, "player.settlement.attributes.entry", false, attribute.getDisplayName(player), valueStr);
             shown++;
         }
 

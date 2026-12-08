@@ -10,21 +10,21 @@ public class GeopolAttributeModifier {
     private String modifierKey;
     private Mode mode;
     private double valueModifier;
-    private double minValueModifier;
-    private double maxValueModifier;
+    private double dailyChangeFloorModifier;
+    private double dailyChangeCeilingModifier;
     private double dailyChangeModifier;
 
     public GeopolAttributeModifier() {
     }
 
-    public GeopolAttributeModifier(String attributeKey, String modifierKey, Mode mode, double valueModifier, double minValueModifier, double maxValueModifier,
+    public GeopolAttributeModifier(String attributeKey, String modifierKey, Mode mode, double valueModifier, double dailyChangeFloorModifier, double dailyChangeCeilingModifier,
             double dailyChangeModifier) {
         this.attributeKey = attributeKey;
         this.modifierKey = modifierKey;
         this.mode = mode;
         this.valueModifier = valueModifier;
-        this.minValueModifier = minValueModifier;
-        this.maxValueModifier = maxValueModifier;
+        this.dailyChangeFloorModifier = dailyChangeFloorModifier;
+        this.dailyChangeCeilingModifier = dailyChangeCeilingModifier;
         this.dailyChangeModifier = dailyChangeModifier;
     }
 
@@ -60,20 +60,20 @@ public class GeopolAttributeModifier {
         this.valueModifier = valueModifier;
     }
 
-    public double getMinValueModifier() {
-        return minValueModifier;
+    public double getDailyChangeFloorModifier() {
+        return dailyChangeFloorModifier;
     }
 
-    public void setMinValueModifier(double minValueModifier) {
-        this.minValueModifier = minValueModifier;
+    public void setDailyChangeFloorModifier(double dailyChangeFloorModifier) {
+        this.dailyChangeFloorModifier = dailyChangeFloorModifier;
     }
 
-    public double getMaxValueModifier() {
-        return maxValueModifier;
+    public double getDailyChangeCeilingModifier() {
+        return dailyChangeCeilingModifier;
     }
 
-    public void setMaxValueModifier(double maxValueModifier) {
-        this.maxValueModifier = maxValueModifier;
+    public void setDailyChangeCeilingModifier(double dailyChangeCeilingModifier) {
+        this.dailyChangeCeilingModifier = dailyChangeCeilingModifier;
     }
 
     public double getDailyChangeModifier() {

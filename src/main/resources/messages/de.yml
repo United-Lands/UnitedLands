@@ -230,6 +230,12 @@ general-errors:
   wrong-world: <error>Du kannst den Befehl in dieser Welt nicht verwenden.</error>
 general-broadcasts:
   country-removed: <success>Das Land {1} existiert nicht mehr!</success>
+geopol-attributes:
+  CLAIM_DISCOUNT: "Reduzierung der Beanspruchungskosten"
+  UPKEEP_DISCOUNT: "Reduzierung der Unterhaltskosten"
+  REGION_CLAIM_TIME: "Dauer einer Regionsbeanspruchung (Sekunden)"
+  MAX_PARELLEL_CLAIMS: "Maximale gleichzeitige Regionsbeanspruchungen"
+  CLAIM_RANGE: "Maximale Reichweite für Regionsbeanspruchungen (Chunks)"
 info-screens:
   citizen:
     balance: <label><bold>Kontostand:</bold> {1}</label>

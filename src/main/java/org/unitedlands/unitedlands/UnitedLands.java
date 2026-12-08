@@ -12,6 +12,7 @@ import org.unitedlands.unitedlands.managers.ChatChannelManager;
 import org.unitedlands.unitedlands.managers.ConfirmationManager;
 import org.unitedlands.unitedlands.managers.DisplayManager;
 import org.unitedlands.unitedlands.managers.FlightManager;
+import org.unitedlands.unitedlands.managers.GeopolAttributeManager;
 import org.unitedlands.unitedlands.managers.IntegrationManager;
 import org.unitedlands.unitedlands.managers.UnitedLandsEconomyManager;
 import org.unitedlands.unitedlands.schedulers.NewDayScheduler;
@@ -86,6 +87,7 @@ public class UnitedLands extends JavaPlugin {
     private void createManagers() {
 
         new PermissionManager();
+        new GeopolAttributeManager();
         new UnitedLandsDataManager();
         new DisplayManager();
         new ConfirmationManager();

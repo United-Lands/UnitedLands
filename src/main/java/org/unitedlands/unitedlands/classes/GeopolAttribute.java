@@ -1,76 +1,77 @@
 package org.unitedlands.unitedlands.classes;
 
-import org.unitedlands.unitedlands.classes.configs.UnitedLandsConfig.GeopolAttributeDefaults;
+import net.kyori.adventure.audience.Audience;
 
 public class GeopolAttribute {
 
-    private String display;
+    private final GeopolAttributeDefinition definition;
     private double currentValue;
-    private double minValue;
-    private double maxValue;
+    private double dailyChangeFloor;
+    private double dailyChangeCeiling;
     private double dailyChange;
 
-    public GeopolAttribute() {
-    }
-
-    public GeopolAttribute(String display, double currentValue, double minValue, double maxValue, double dailyChange) {
-        this.display = display;
+    public GeopolAttribute(GeopolAttributeDefinition definition, double currentValue) {
+        this.definition = definition;
         this.currentValue = currentValue;
-        this.minValue = minValue;
-        this.maxValue = maxValue;
-        this.dailyChange = dailyChange;
+        this.dailyChangeFloor = definition.dailyChangeFloor();
+        this.dailyChangeCeiling = definition.dailyChangeCeiling();
+        this.dailyChange = definition.dailyChange();
     }
 
-    public GeopolAttribute(GeopolAttributeDefaults defaults) {
-        this.display = defaults.display();
-        this.currentValue = defaults.currentValue();
-        this.minValue = defaults.minValue();
-        this.maxValue = defaults.maxValue();
-        this.dailyChange = defaults.dailyChange();
+    private GeopolAttribute(GeopolAttribute source) {
+        this.definition = source.definition;
+        this.currentValue = source.currentValue;
+        this.dailyChangeFloor = source.dailyChangeFloor;
+        this.dailyChangeCeiling = source.dailyChangeCeiling;
+        this.dailyChange = source.dailyChange;
     }
 
-    public String getDisplay() {
-        return display;
+    public GeopolAttributeDefinition getDefinition() {
+        return definition;
     }
 
-    public void setDisplay(String display) {
-        this.display = display;
+    public String getKey() {
+        return definition.key();
+    }
+
+    public String getDisplayName(Audience target) {
+        return definition.getDisplayName(target);
     }
 
     public double getCurrentValue() {
         return currentValue;
     }
 
-    public void setCurrentValue(double currentValue) {
+    void setCurrentValue(double currentValue) {
         this.currentValue = currentValue;
     }
 
-    public double getMinValue() {
-        return minValue;
+    public double getDailyChangeFloor() {
+        return dailyChangeFloor;
     }
 
-    public void setMinValue(double minValue) {
-        this.minValue = minValue;
+    void setDailyChangeFloor(double dailyChangeFloor) {
+        this.dailyChangeFloor = dailyChangeFloor;
     }
 
-    public double getMaxValue() {
-        return maxValue;
+    public double getDailyChangeCeiling() {
+        return dailyChangeCeiling;
     }
 
-    public void setMaxValue(double maxValue) {
-        this.maxValue = maxValue;
+    void setDailyChangeCeiling(double dailyChangeCeiling) {
+        this.dailyChangeCeiling = dailyChangeCeiling;
     }
 
     public double getDailyChange() {
         return dailyChange;
     }
 
-    public void setDailyChange(double dailaChange) {
-        this.dailyChange = dailaChange;
+    void setDailyChange(double dailyChange) {
+        this.dailyChange = dailyChange;
     }
 
     public GeopolAttribute clone() {
-        return new GeopolAttribute(display, currentValue, minValue, maxValue, dailyChange);
+        return new GeopolAttribute(this);
     }
 
 }

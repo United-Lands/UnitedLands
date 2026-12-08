@@ -18,8 +18,8 @@ public class GeopolAttributeModifierSerializer implements JsonSerializer<GeopolA
         jsonAttributeModifier.addProperty("modifierKey", src.getModifierKey());
         jsonAttributeModifier.addProperty("mode", src.getMode().toString());
         jsonAttributeModifier.addProperty("valueModifier", src.getValueModifier());
-        jsonAttributeModifier.addProperty("minValueModifier", src.getMinValueModifier());
-        jsonAttributeModifier.addProperty("maxValueModifier", src.getMaxValueModifier());
+        jsonAttributeModifier.addProperty("dailyChangeFloorModifier", src.getDailyChangeFloorModifier());
+        jsonAttributeModifier.addProperty("dailyChangeCeilingModifier", src.getDailyChangeCeilingModifier());
         jsonAttributeModifier.addProperty("dailyChangeModifier", src.getDailyChangeModifier());
         return jsonAttributeModifier;
     }

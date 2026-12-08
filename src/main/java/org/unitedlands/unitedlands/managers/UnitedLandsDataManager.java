@@ -21,7 +21,6 @@ import org.unitedlands.unitedlands.classes.BankRecordTransactionType;
 import org.unitedlands.unitedlands.classes.Citizen;
 import org.unitedlands.unitedlands.classes.Coordinates;
 import org.unitedlands.unitedlands.classes.Country;
-import org.unitedlands.unitedlands.classes.GeopolAttribute;
 import org.unitedlands.unitedlands.classes.GeopolObject;
 import org.unitedlands.unitedlands.classes.PlaytimeRecord;
 import org.unitedlands.unitedlands.classes.Region;
@@ -189,33 +188,8 @@ public class UnitedLandsDataManager {
 
         // Make sure all geopol objects have the correct attributes and properties
 
-        for (var settlement : settlements.values()) {
-            boolean changed = false;
-
-            for (var key : UnitedLandsConfig.get().geopolAttributeDefaults().settlement().keys()) {
-                if (!settlement.hasAttribute(key)) {
-                    United.logger().info(
-                            "Settlement " + settlement.getName() + " is missing attribute " + key + ", adding...");
-                    changed = true;
-                    settlement.addAttribute(key, new GeopolAttribute(
-                            UnitedLandsConfig.get().geopolAttributeDefaults().settlement().get(key)));
-                }
-            }
-            if (changed)
-                settlement.save();
-        }
-
         for (var country : countries.values()) {
             boolean changed = false;
-            for (var key : UnitedLandsConfig.get().geopolAttributeDefaults().country().keys()) {
-                if (!country.hasAttribute(key)) {
-                    United.logger()
-                            .info("Country " + country.getName() + " is missing attribute " + key + ", adding...");
-                    changed = true;
-                    country.addAttribute(key,
-                            new GeopolAttribute(UnitedLandsConfig.get().geopolAttributeDefaults().country().get(key)));
-                }
-            }
             if (country.getSpawn() == null) {
                 var capital = country.getCapital();
                 if (capital != null && capital.getSpawn() != null) {
@@ -388,12 +362,6 @@ public class UnitedLandsDataManager {
                     UnitedLandsConfig.get().economy().costs().settlement().createCosts(),
                     BankRecordTransactionType.CREATION,
                     "Settlement creation payment");
-        }
-
-        // Add default attributes
-        for (var key : UnitedLandsConfig.get().geopolAttributeDefaults().settlement().keys()) {
-            settlement.addAttribute(key,
-                    new GeopolAttribute(UnitedLandsConfig.get().geopolAttributeDefaults().settlement().get(key)));
         }
 
         UnitedLandsEconomyManager.instance().createAccount(settlement.getUuid(), settlement.getName());
@@ -738,12 +706,6 @@ public class UnitedLandsDataManager {
 
         capital.setCountry(country);
         capital.saveAndRender();
-
-        // Add default attributes
-        for (var key : UnitedLandsConfig.get().geopolAttributeDefaults().country().keys()) {
-            country.addAttribute(key,
-                    new GeopolAttribute(UnitedLandsConfig.get().geopolAttributeDefaults().country().get(key)));
-        }
 
         UnitedLandsEconomyManager.instance().createAccount(country.getUuid(), country.getName());
 

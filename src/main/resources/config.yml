@@ -185,48 +185,41 @@ economy:
 geopol-attribute-defaults:
   settlement:
     CLAIM_DISCOUNT:
-      display: "Claim cost reduction"
-      current-value: 0
-      max-value: 0
-      min-value: 0
+      start-value: 0
       daily-change: 0
+      daily-change-floor: 0
+      daily-change-ceiling: 0
     UPKEEP_DISCOUNT:
-      display: "Upkeep reduction"
-      current-value: 0
-      max-value: 0
-      min-value: 0
+      start-value: 0
       daily-change: 0
+      daily-change-floor: 0
+      daily-change-ceiling: 0
   country:
     CLAIM_DISCOUNT:
-      display: "Claim cost reduction"
-      current-value: 0
-      max-value: 0
-      min-value: 0
+      start-value: 0
       daily-change: 0
+      daily-change-floor: 0
+      daily-change-ceiling: 0
     UPKEEP_DISCOUNT:
-      display: "Upkeep reduction"
-      current-value: 0
-      max-value: 0
-      min-value: 0
+      start-value: 0
       daily-change: 0
+      daily-change-floor: 0
+      daily-change-ceiling: 0
     REGION_CLAIM_TIME:
-      display: "Time to claim a region (seconds)"
-      current-value: 86400
-      max-value: 0
-      min-value: 0
+      start-value: 86400
       daily-change: 0
+      daily-change-floor: 0
+      daily-change-ceiling: 0
     MAX_PARELLEL_CLAIMS:
-      display: "Maximum parallel region claims"
-      current-value: 1
-      max-value: 0
-      min-value: 0
+      start-value: 1
       daily-change: 0
+      daily-change-floor: 0
+      daily-change-ceiling: 0
     CLAIM_RANGE:
-      display: "Maximum region claim range (chunks)"
-      current-value: 300
-      max-value: 0
-      min-value: 0
+      start-value: 300
       daily-change: 0
+      daily-change-floor: 0
+      daily-change-ceiling: 0
 
 # MiniMessage color placeholders for messages
 color-placeholders:

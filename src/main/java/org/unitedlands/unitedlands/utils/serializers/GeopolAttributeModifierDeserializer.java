@@ -17,9 +17,9 @@ public class GeopolAttributeModifierDeserializer implements JsonDeserializer<Geo
         var modifierKey = jsonObj.get("modifierKey").getAsString();
         var mode = Mode.valueOf(jsonObj.get("mode").getAsString());
         var valueModifier = jsonObj.get("valueModifier").getAsDouble();
-        var minValueModifier = jsonObj.get("minValueModifier").getAsDouble();
-        var maxValueModifier = jsonObj.get("maxValueModifier").getAsDouble();
+        var dailyChangeFloorModifier = jsonObj.get("dailyChangeFloorModifier").getAsDouble();
+        var dailyChangeCeilingModifier = jsonObj.get("dailyChangeCeilingModifier").getAsDouble();
         var dailyChangeModifier = jsonObj.get("dailyChangeModifier").getAsDouble();
-        return new GeopolAttributeModifier(attributeKey, modifierKey, mode, valueModifier, minValueModifier, maxValueModifier, dailyChangeModifier);
+        return new GeopolAttributeModifier(attributeKey, modifierKey, mode, valueModifier, dailyChangeFloorModifier, dailyChangeCeilingModifier, dailyChangeModifier);
     }
 }

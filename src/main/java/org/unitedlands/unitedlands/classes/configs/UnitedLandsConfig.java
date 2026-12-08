@@ -114,10 +114,9 @@ public interface UnitedLandsConfig extends UnitedConfigHandler {
     ) { }
 
     public record GeopolAttributeDefaults(
-        @UnitedSetting(key = "display",         def = "")  String display, 
-        @UnitedSetting(key = "current-value",   def = "0") double currentValue, 
-        @UnitedSetting(key = "min-value",       def = "0") double minValue, 
-        @UnitedSetting(key = "max-value",       def = "0") double maxValue, 
+        @UnitedSetting(key = "start-value",     def = "0") double startValue, 
+        @UnitedSetting(key = "daily-change-floor",   def = "0") double dailyChangeFloor, 
+        @UnitedSetting(key = "daily-change-ceiling", def = "0") double dailyChangeCeiling, 
         @UnitedSetting(key = "daily-change",    def = "0") double dailyChange
     ) { }
 

@@ -361,4 +361,9 @@ public class Country extends GeopolObject {
         UnitedLandsDataManager.instance().saveCountry(this, true);
     }
 
+    @Override
+    public GeopolAttributeScope getAttributeScope() {
+        return GeopolAttributeScope.COUNTRY;
+    }
+
 }

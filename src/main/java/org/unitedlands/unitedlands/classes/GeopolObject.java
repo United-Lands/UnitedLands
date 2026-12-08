@@ -3,7 +3,6 @@ package org.unitedlands.unitedlands.classes;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -12,7 +11,7 @@ import java.util.UUID;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.World;
-import org.unitedlands.unitedlands.classes.configs.UnitedLandsConfig.GeopolAttributeDefaults;
+import org.unitedlands.unitedlands.managers.GeopolAttributeManager;
 import org.unitedlands.classes.database.Identifiable;
 import org.unitedlands.unitedlands.classes.interfaces.MetadataHolder;
 import org.unitedlands.unitedlands.classes.metadata.MetaDataField;
@@ -61,7 +60,7 @@ public class GeopolObject implements Identifiable, MetadataHolder {
 
     protected transient World world;
     protected transient Map<String, MetaDataField<?>> metadata;
-    protected transient Map<String, GeopolAttribute> attributes;
+    protected transient Map<String, Double> attributeValues;
     protected transient List<GeopolAttributeModifier> attributeModifiers;
 
     @Override
@@ -222,58 +221,88 @@ public class GeopolObject implements Identifiable, MetadataHolder {
         metadataSerialized = JsonUtils.serialize(metadata.values());
     }
 
-    public Map<String, GeopolAttribute> getAttributes() {
-        if (attributes == null) {
+    public GeopolAttributeScope getAttributeScope() {
+        return null;
+    }
+
+    private Map<String, Double> getAttributeValues() {
+        if (attributeValues == null) {
             if (attributesSerialized != null && !attributesSerialized.isEmpty()) {
                 try {
-                    var t = new TypeToken<Map<String, GeopolAttribute>>() {
+                    var t = new TypeToken<HashMap<String, Double>>() {
                     };
-                    attributes = JsonUtils.deserialize(attributesSerialized, t);
+                    attributeValues = JsonUtils.deserialize(attributesSerialized, t);
                 } catch (Exception ignore) {
-                    attributes = new HashMap<>();
+                    attributeValues = null;
                 }
-            } else {
-                attributes = new HashMap<>();
             }
+            if (attributeValues == null)
+                attributeValues = new HashMap<>();
         }
-        return attributes;
+        return attributeValues;
     }
 
     public Set<String> getAttributeKeys() {
-        if (getAttributes() == null)
-            return new HashSet<>();
-
-        return getAttributes().keySet();
+        var manager = GeopolAttributeManager.instance();
+        if (manager == null)
+            return Set.of();
+        return manager.getKeys(getAttributeScope());
     }
 
     public boolean hasAttribute(String key) {
-        return getAttributes().containsKey(key);
+        return getAttributeDefinition(key) != null;
+    }
+
+    public GeopolAttributeDefinition getAttributeDefinition(String key) {
+        var manager = GeopolAttributeManager.instance();
+        if (manager == null)
+            return null;
+        return manager.getDefinition(getAttributeScope(), key);
     }
 
     public GeopolAttribute getAttribute(String key) {
-        return getAttribute(key, null);
+        var definition = getAttributeDefinition(key);
+        if (definition == null)
+            return null;
+
+        var storedValue = getAttributeValues().get(key);
+        return new GeopolAttribute(definition, storedValue != null ? storedValue : definition.startValue());
     }
 
-    public GeopolAttribute getAttribute(String key, GeopolAttributeDefaults defaults) {
-        var attribute = getAttributes().get(key);
-        if (attribute == null && defaults != null) {
-            attribute = new GeopolAttribute(defaults.display(), defaults.currentValue(), defaults.minValue(),
-                    defaults.maxValue(),
-                    defaults.dailyChange());
-            addAttribute(key, attribute);
-            save();
-        }
+    public void setAttributeValue(String key, double value) {
+        getAttributeValues().put(key, value);
+        attributesSerialized = JsonUtils.serialize(attributeValues);
+    }
 
-        return attribute;
+    public boolean applyDailyAttributeChanges() {
+        boolean changed = false;
+        for (var key : getAttributeKeys()) {
+            var attribute = getAttribute(key);
+            var modifiedAttribute = getModifiedAttribute(key);
+            if (attribute == null || modifiedAttribute == null)
+                continue;
+
+            var dailyChange = modifiedAttribute.getDailyChange();
+            var currentValue = attribute.getCurrentValue();
+            var newValue = currentValue;
+
+            if (dailyChange > 0d && currentValue < modifiedAttribute.getDailyChangeCeiling()) {
+                newValue = Math.min(currentValue + dailyChange, modifiedAttribute.getDailyChangeCeiling());
+            } else if (dailyChange < 0d && currentValue > modifiedAttribute.getDailyChangeFloor()) {
+                newValue = Math.max(currentValue + dailyChange, modifiedAttribute.getDailyChangeFloor());
+            }
+
+            if (newValue != currentValue) {
+                setAttributeValue(key, newValue);
+                changed = true;
+            }
+        }
+        return changed;
     }
 
     public GeopolAttribute getModifiedAttribute(String key) {
-        return getModifiedAttribute(key, null);
-    }
 
-    public GeopolAttribute getModifiedAttribute(String key, GeopolAttributeDefaults defaults) {
-
-        var attribute = getAttribute(key, defaults);
+        var attribute = getAttribute(key);
         if (attribute == null)
             return null;
 
@@ -286,30 +315,20 @@ public class GeopolObject implements Identifiable, MetadataHolder {
             switch (modifier.getMode()) {
                 case ADD:
                     finalAttribute.setCurrentValue(finalAttribute.getCurrentValue() + modifier.getValueModifier());
-                    finalAttribute.setMaxValue(finalAttribute.getMaxValue() + modifier.getMaxValueModifier());
-                    finalAttribute.setMinValue(finalAttribute.getMinValue() + modifier.getMinValueModifier());
+                    finalAttribute.setDailyChangeCeiling(finalAttribute.getDailyChangeCeiling() + modifier.getDailyChangeCeilingModifier());
+                    finalAttribute.setDailyChangeFloor(finalAttribute.getDailyChangeFloor() + modifier.getDailyChangeFloorModifier());
                     finalAttribute.setDailyChange(finalAttribute.getDailyChange() + modifier.getDailyChangeModifier());
                     break;
                 case MULTIPLY:
                     finalAttribute.setCurrentValue(finalAttribute.getCurrentValue() * modifier.getValueModifier());
-                    finalAttribute.setMaxValue(finalAttribute.getMaxValue() * modifier.getMaxValueModifier());
-                    finalAttribute.setMinValue(finalAttribute.getMinValue() * modifier.getMinValueModifier());
+                    finalAttribute.setDailyChangeCeiling(finalAttribute.getDailyChangeCeiling() * modifier.getDailyChangeCeilingModifier());
+                    finalAttribute.setDailyChangeFloor(finalAttribute.getDailyChangeFloor() * modifier.getDailyChangeFloorModifier());
                     finalAttribute.setDailyChange(finalAttribute.getDailyChange() * modifier.getDailyChangeModifier());
                     break;
             }
         }
 
         return finalAttribute;
-    }
-
-    public void addAttribute(String key, GeopolAttribute attribute) {
-        getAttributes().put(key, attribute);
-        attributesSerialized = JsonUtils.serialize(attributes);
-    }
-
-    public void removeAttribute(String key) {
-        getAttributes().remove(key);
-        attributesSerialized = JsonUtils.serialize(attributes);
     }
 
     public List<GeopolAttributeModifier> getAttributeModifiers() {

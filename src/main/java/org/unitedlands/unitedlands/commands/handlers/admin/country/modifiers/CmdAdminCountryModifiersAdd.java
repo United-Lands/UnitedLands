@@ -7,8 +7,9 @@ import org.bukkit.command.CommandSender;
 import org.unitedlands.annotations.UnitedSubCommand;
 import org.unitedlands.unitedlands.classes.GeopolAttributeModifier;
 import org.unitedlands.unitedlands.classes.GeopolAttributeModifier.Mode;
+import org.unitedlands.unitedlands.classes.GeopolAttributeScope;
 import org.unitedlands.unitedlands.classes.commandhandlers.AdminCommandHandler;
-import org.unitedlands.unitedlands.classes.configs.UnitedLandsConfig;
+import org.unitedlands.unitedlands.managers.GeopolAttributeManager;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.utils.United;
 
@@ -16,7 +17,7 @@ import org.unitedlands.utils.United;
         parent = CmdAdminCountryModifiers.class,
         name = "add",
         description = "Add a country modifier",
-        usage = "/ula country modifiers add <country_name> <attr_key> <mod_key> <mode> <value_mod> <max_value_mod> <min_value_mod> <daily_change_mod>",
+        usage = "/ula country modifiers add <country_name> <attr_key> <mod_key> <mode> <value_mod> <daily_change_ceiling_mod> <daily_change_floor_mod> <daily_change_mod>",
         catchAll = true
 )
 
@@ -27,7 +28,7 @@ public class CmdAdminCountryModifiersAdd extends AdminCommandHandler {
         if (args.length == 1) {
             return UnitedLandsDataManager.instance().getCountryNames();
         } else if (args.length == 2) {
-            return UnitedLandsConfig.get().geopolAttributeDefaults().country().keys().stream().toList();
+            return GeopolAttributeManager.instance().getKeys(GeopolAttributeScope.COUNTRY).stream().toList();
         } else if (args.length == 4) {
             return Arrays.stream(Mode.values()).map(Enum::toString).toList();
         }
@@ -63,17 +64,17 @@ public class CmdAdminCountryModifiersAdd extends AdminCommandHandler {
             return;
         }
 
-        var maxValueMod = 0d;
+        var dailyChangeCeilingMod = 0d;
         try {
-            maxValueMod = Double.parseDouble(args[5]);
+            dailyChangeCeilingMod = Double.parseDouble(args[5]);
         } catch (Exception ex) {
             United.logger().warning("Invalid number: " + args[5]);
             return;
         }
 
-        var minValueMod = 0d;
+        var dailyChangeFloorMod = 0d;
         try {
-            minValueMod = Double.parseDouble(args[6]);
+            dailyChangeFloorMod = Double.parseDouble(args[6]);
         } catch (Exception ex) {
             United.logger().warning("Invalid number: " + args[6]);
             return;
@@ -87,7 +88,7 @@ public class CmdAdminCountryModifiersAdd extends AdminCommandHandler {
             return;
         }
 
-        GeopolAttributeModifier attrModifier = new GeopolAttributeModifier(args[1], args[2], mode, valueMod, maxValueMod, minValueMod, dailyChangeMod);
+        GeopolAttributeModifier attrModifier = new GeopolAttributeModifier(args[1], args[2], mode, valueMod, dailyChangeFloorMod, dailyChangeCeilingMod, dailyChangeMod);
         country.addAttributeModifier(attrModifier);
         country.save();
 

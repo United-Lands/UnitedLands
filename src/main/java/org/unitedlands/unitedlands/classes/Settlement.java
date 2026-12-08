@@ -706,4 +706,9 @@ public class Settlement extends GeopolObject implements PermissionHolder {
         UnitedLandsDataManager.instance().saveSettlement(this, true);
     }
 
+    @Override
+    public GeopolAttributeScope getAttributeScope() {
+        return GeopolAttributeScope.SETTLEMENT;
+    }
+
 }

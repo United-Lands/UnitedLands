@@ -230,6 +230,12 @@ general-errors:
   wrong-world: <error>No puedes usar este comando en este mundo.</error>
 general-broadcasts:
   country-removed: <success>¡El país {1} ha dejado de existir!</success>
+geopol-attributes:
+  CLAIM_DISCOUNT: "Reducción del coste de reclamación"
+  UPKEEP_DISCOUNT: "Reducción del mantenimiento"
+  REGION_CLAIM_TIME: "Tiempo para reclamar una región (segundos)"
+  MAX_PARELLEL_CLAIMS: "Máximo de reclamaciones de región simultáneas"
+  CLAIM_RANGE: "Alcance máximo de reclamación de región (chunks)"
 info-screens:
   citizen:
     balance: <label><bold>Saldo:</bold> {1}</label>

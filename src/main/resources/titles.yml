@@ -50,16 +50,16 @@ unique-titles:
           mod-key: 
           mode: ADD
           value-modifier: 1
-          min-value-modifier: 0
-          max-value-modifier: 0
           daily-change-modifier: 0
+          daily-change-floor-modifier: 0
+          daily-change-ceiling-modifier: 0
         mod2:
           attribute-key: MOBILIZATION
           mode: MULTIPLY
           value-modifier: 1
-          min-value-modifier: 1
-          max-value-modifier: 1
           daily-change-modifier: 1.2
+          daily-change-floor-modifier: 1
+          daily-change-ceiling-modifier: 1
   Crown_of_Aragon:
     display-name: "Crown of Aragon"
     description: "Lorem ipsum dolor sit amet."

@@ -43,8 +43,8 @@ public class CmdAdminSettlementModifiersList extends AdminCommandHandler {
         var modifiers = settlement.getAttributeModifiers();
         for (var mod : modifiers) {
             String entry = "<bold>" + mod.getAttributeKey() + "</bold> - Modifier key: " + mod.getModifierKey() + " | Mode: " + mod.getMode() +
-                    " | Value modifier: " + mod.getValueModifier() + " | Max value modifier: " + mod.getMaxValueModifier() + " | Min value modifier: "
-                    + mod.getMinValueModifier() + " | Daily change modifier: " + mod.getDailyChangeModifier();
+                    " | Value modifier: " + mod.getValueModifier() + " | Daily change ceiling modifier: " + mod.getDailyChangeCeilingModifier() + " | Daily change floor modifier: "
+                    + mod.getDailyChangeFloorModifier() + " | Daily change modifier: " + mod.getDailyChangeModifier();
             United.messenger().sendRaw(sender, entry);
         }
     }

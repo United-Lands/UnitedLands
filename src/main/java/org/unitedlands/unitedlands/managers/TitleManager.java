@@ -113,8 +113,8 @@ public class TitleManager {
                     "unique-title-" + title,
                     titleModifier.mode(),
                     titleModifier.valueModifier(),
-                    titleModifier.minValueModifier(),
-                    titleModifier.maxValueModifier(),
+                    titleModifier.dailyChangeFloorModifier(),
+                    titleModifier.dailyChangeCeilingModifier(),
                     titleModifier.dailyChangeModifier());
             country.addAttributeModifier(countryModifer);
         }

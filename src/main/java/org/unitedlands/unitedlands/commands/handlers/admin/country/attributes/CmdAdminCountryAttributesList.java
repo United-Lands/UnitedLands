@@ -57,8 +57,8 @@ public class CmdAdminCountryAttributesList extends AdminCommandHandler {
                 v = country.getModifiedAttribute(key);
             }
 
-            String entry = "<bold>" + key + "</bold> - Current value: " + v.getCurrentValue() + " | Min value: " + v.getMinValue() + " | Max value: "
-                    + v.getMaxValue() + " | Daily change: "
+            String entry = "<bold>" + key + "</bold> - Current value: " + v.getCurrentValue() + " | Daily change floor: " + v.getDailyChangeFloor() + " | Daily change ceiling: "
+                    + v.getDailyChangeCeiling() + " | Daily change: "
                     + v.getDailyChange();
             United.messenger().sendRaw(sender, entry);
         }

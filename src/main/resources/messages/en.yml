@@ -230,6 +230,12 @@ general-errors:
   wrong-world: <error>You cannot use the command in this world.</error>
 general-broadcasts:
   country-removed: <success>The country of {1} has ceased to exist!</success>
+geopol-attributes:
+  CLAIM_DISCOUNT: "Claim cost reduction"
+  UPKEEP_DISCOUNT: "Upkeep reduction"
+  REGION_CLAIM_TIME: "Time to claim a region (seconds)"
+  MAX_PARELLEL_CLAIMS: "Maximum parallel region claims"
+  CLAIM_RANGE: "Maximum region claim range (chunks)"
 info-screens:
   citizen:
     balance: <label><bold>Balance:</bold> {1}</label>

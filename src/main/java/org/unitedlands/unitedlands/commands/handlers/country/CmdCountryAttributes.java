@@ -1,5 +1,6 @@
 package org.unitedlands.unitedlands.commands.handlers.country;
 
+import java.text.DecimalFormat;
 import java.util.List;
 
 import org.bukkit.command.CommandSender;
@@ -49,6 +50,7 @@ public class CmdCountryAttributes extends CountryCommandHandler {
         United.messenger().send(player, "player.country.attributes.header", false, country.getCleanName());
 
         var shown = 0;
+        DecimalFormat f = new DecimalFormat("0.##");
         var keys = country.getAttributeKeys();
         for (var key : keys) {
 
@@ -56,11 +58,11 @@ public class CmdCountryAttributes extends CountryCommandHandler {
             if (attribute.getCurrentValue() == 0d && attribute.getDailyChange() == 0d)
                 continue;
 
-            String valueStr = String.format("%.2f", attribute.getCurrentValue());
+            String valueStr = f.format(attribute.getCurrentValue());
             if (attribute.getDailyChange() != 0d)
-                valueStr += " (" + String.format("%.2f", attribute.getDailyChange()) + "/d)";
+                valueStr += " (" + f.format(attribute.getDailyChange()) + "/d)";
 
-            United.messenger().send(player, "player.country.attributes.entry", false, attribute.getDisplay(), valueStr);
+            United.messenger().send(player, "player.country.attributes.entry", false, attribute.getDisplayName(player), valueStr);
             shown++;
         }
 

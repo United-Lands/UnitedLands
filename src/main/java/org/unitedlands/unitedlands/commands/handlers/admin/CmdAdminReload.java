@@ -9,6 +9,7 @@ import org.unitedlands.unitedlands.classes.configs.UnitedLandsChatConfig;
 import org.unitedlands.unitedlands.classes.configs.UnitedLandsConfig;
 import org.unitedlands.unitedlands.classes.configs.UnitedLandsTitlesConfig;
 import org.unitedlands.unitedlands.managers.ChatChannelManager;
+import org.unitedlands.unitedlands.managers.GeopolAttributeManager;
 import org.unitedlands.unitedlands.managers.IntegrationManager;
 import org.unitedlands.unitedlands.managers.PermissionManager;
 import org.unitedlands.unitedlands.managers.TitleManager;
@@ -35,6 +36,7 @@ public class CmdAdminReload implements UnitedCommandExecutor {
         IntegrationManager.instance().getMapRenderer().loadMessages();
 
         TitleManager.instance().loadSettings();
+        GeopolAttributeManager.instance().loadSettings();
         PermissionManager.instance().loadSettings();
 
         United.messenger().send(sender, "reload");

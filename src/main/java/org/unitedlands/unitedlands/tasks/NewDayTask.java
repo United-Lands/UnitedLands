@@ -162,6 +162,11 @@ public class NewDayTask implements Runnable {
 
         for (Settlement settlement : settlements) {
             try {
+                applyDailyAttributeChanges(settlement);
+            } catch (Exception ex) {
+                logError("applying daily attribute changes to settlement " + settlement.getName(), ex);
+            }
+            try {
                 handleSettlement(settlement);
             } catch (Exception ex) {
                 logError("processing settlement " + settlement.getName(), ex);
@@ -275,6 +280,12 @@ public class NewDayTask implements Runnable {
         List<ULCINCRecord> newUlcincRecords = new ArrayList<>();
 
         for (Country country : new ArrayList<>(UnitedLandsDataManager.instance().getCountries())) {
+
+            try {
+                applyDailyAttributeChanges(country);
+            } catch (Exception ex) {
+                logError("applying daily attribute changes to country " + country.getName(), ex);
+            }
 
             try {
 
@@ -493,6 +504,11 @@ public class NewDayTask implements Runnable {
 
         United.logger().info("Removed country " + country.getName()
                 + " after exceeding the bankruptcy grace period.", "UnitedLands");
+    }
+
+    private void applyDailyAttributeChanges(GeopolObject object) {
+        if (object.applyDailyAttributeChanges())
+            object.save();
     }
 
     private long getIncomeWindowStart() {
