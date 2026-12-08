@@ -199,8 +199,8 @@ public class Country extends GeopolObject {
     @Override
     public String getDisplayName() {
         var titleManager = TitleManager.instance();
-        var titleDisplayName = titleManager != null ? titleManager.getTitleDisplayName(equippedTitle) : null;
-        return titleDisplayName != null ? titleDisplayName : super.getDisplayName();
+        var styledName = titleManager != null ? titleManager.styleCountryName(equippedTitle, getCleanName()) : null;
+        return styledName != null ? styledName : super.getDisplayName();
     }
 
     public float getTax() {

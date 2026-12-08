@@ -66,7 +66,7 @@ public class CmdCountryTitleCheck extends CountryCommandHandler {
         String validationResult = titleValidation.claimable() ? "<green>You can claim this title</green>"
                 : "<red>You can't claim this title at this point.</red>";
 
-        United.messenger().sendRaw(sender, "<gray>Title check: <bold>" + titleConfig.displayName() + "</bold></gray>");
+        United.messenger().sendRaw(sender, "<gray>Title check: <bold>" + TitleManager.instance().getTitleName(args[0]) + "</bold></gray>");
         United.messenger().sendRaw(sender,
                 "<gray><bold>Primary regions</bold>: " + String.join(", ", primaryRegions) + " ("
                         + titleValidation.ownedPrimaryRegions().size() + "/"

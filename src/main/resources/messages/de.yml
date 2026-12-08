@@ -492,6 +492,9 @@ player:
       requirements-restored: "<success>Dein Land erfüllt die Voraussetzungen für den Titel {1} wieder. Der Titel ist nicht mehr gefährdet.</success>"
       revoked-broadcast: "<error>{1} hat den einzigartigen Titel {2} verloren.</error>"
       grace-remaining: "<error>Dein Land erfüllt die Voraussetzungen für diesen Titel nicht mehr. Er wird in {1} entzogen, wenn die Voraussetzungen bis dahin nicht wieder erfüllt sind.</error>"
+      info-header: "<primary><b>{1}</b></primary>"
+      info-description: "<gray>{1}</gray>"
+      style-preview: "<label><b>Titelstil:</b></label> {1}"
       effects-header: "<label><b>Effekte, wenn angelegt:</b></label> {1}"
       effects-entry: "<body> • {1}</body>"
     unclaim:
@@ -731,3 +734,4 @@ player:
       success: <success>Grundstückseinstellung {1} auf {2} gesetzt.</success>
 prefix: <bold><red>U</red><label>L</label> <dark_gray>» </dark_gray></bold>
 reload: <success>Plugin neu geladen.</success>
+reload-title-issues: "<warn>Die Titelkonfiguration hat {1} Problem(e). Details stehen in der Serverkonsole.</warn>"

@@ -492,6 +492,9 @@ player:
       requirements-restored: "<success>Votre pays remplit à nouveau les conditions du titre {1}. Le titre n'est plus menacé.</success>"
       revoked-broadcast: "<error>{1} a perdu le titre unique {2}.</error>"
       grace-remaining: "<error>Votre pays ne remplit plus les conditions de ce titre. Il vous sera retiré dans {1} si les conditions ne sont pas de nouveau remplies.</error>"
+      info-header: "<primary><b>{1}</b></primary>"
+      info-description: "<gray>{1}</gray>"
+      style-preview: "<label><b>Style du titre :</b></label> {1}"
       effects-header: "<label><b>Effets une fois équipé :</b></label> {1}"
       effects-entry: "<body> • {1}</body>"
     unclaim:
@@ -731,3 +734,4 @@ player:
       success: <success>Option de parcelle {1} définie sur {2}.</success>
 prefix: <bold><red>U</red><label>L</label> <dark_gray>» </dark_gray></bold>
 reload: <success>Plugin rechargé.</success>
+reload-title-issues: "<warn>La configuration des titres comporte {1} problème(s). Consultez la console du serveur pour plus de détails.</warn>"

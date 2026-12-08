@@ -40,6 +40,10 @@ public class CmdAdminReload implements UnitedCommandExecutor {
         PermissionManager.instance().loadSettings();
 
         United.messenger().send(sender, "reload");
+
+        var titleIssues = TitleManager.instance().validateTitleConfig();
+        if (!titleIssues.isEmpty())
+            United.messenger().send(sender, "reload-title-issues", String.valueOf(titleIssues.size()));
     }
 
 

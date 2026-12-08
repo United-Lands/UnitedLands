@@ -3,11 +3,13 @@ package org.unitedlands.unitedlands.commands.handlers.country.titles;
 import java.util.List;
 
 import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
 import org.unitedlands.annotations.UnitedSubCommand;
 import org.unitedlands.registrars.command.UnitedCommandExecutor;
 import org.unitedlands.unitedlands.classes.GeopolAttributeScope;
 import org.unitedlands.unitedlands.classes.configs.UnitedLandsTitlesConfig;
 import org.unitedlands.unitedlands.managers.TitleManager;
+import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.unitedlands.utils.GeopolModifierFormatter;
 import org.unitedlands.utils.United;
 
@@ -41,8 +43,12 @@ public class CmdCountryTitleInfo implements UnitedCommandExecutor {
             return;
         }
 
-        United.messenger().sendRaw(sender, "<gold><bold>" + titleConfig.displayName() + "</bold></gold>");
-        United.messenger().sendRaw(sender, "<gray>" + titleConfig.description() + "</gray>");
+        United.messenger().send(sender, "player.country.titles.info-header", false,
+                TitleManager.instance().getTitleName(args[0]));
+        United.messenger().send(sender, "player.country.titles.info-description", false, titleConfig.description());
+        United.messenger().send(sender, "player.country.titles.style-preview", false,
+                TitleManager.instance().styleCountryName(args[0], getPreviewName(sender, args[0])));
+
         var effectLines = GeopolModifierFormatter.describe(sender, GeopolAttributeScope.COUNTRY,
                 TitleManager.instance().getTitleModifiers(args[0]));
         if (effectLines.isEmpty())
@@ -51,6 +57,20 @@ public class CmdCountryTitleInfo implements UnitedCommandExecutor {
         United.messenger().send(sender, "player.country.titles.effects-header", false, titleConfig.effectsName());
         for (var line : effectLines)
             United.messenger().send(sender, "player.country.titles.effects-entry", false, line);
+    }
+
+    private String getPreviewName(CommandSender sender, String title) {
+        var holder = TitleManager.instance().getUniqueTitleHolder(title);
+        if (holder != null)
+            return holder.getCleanName();
+
+        if (sender instanceof Player player) {
+            var citizen = UnitedLandsDataManager.instance().getCitizen(player.getUniqueId());
+            if (citizen != null && citizen.hasCountry())
+                return citizen.getCountry().getCleanName();
+        }
+
+        return TitleManager.instance().getTitleName(title);
     }
 
 }

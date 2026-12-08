@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
@@ -16,10 +17,14 @@ import java.util.regex.Pattern;
 import org.unitedlands.unitedlands.UnitedLands;
 import org.unitedlands.unitedlands.classes.Country;
 import org.unitedlands.unitedlands.classes.GeopolAttributeModifier;
+import org.unitedlands.unitedlands.classes.GeopolAttributeScope;
 import org.unitedlands.unitedlands.classes.GeopolObject;
 import org.unitedlands.unitedlands.classes.Region;
 import org.unitedlands.unitedlands.classes.configs.UnitedLandsTitlesConfig;
 import org.unitedlands.utils.United;
+
+import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.format.TextColor;
 
 public class TitleManager {
 
@@ -148,7 +153,7 @@ public class TitleManager {
             if (UnitedLandsTitlesConfig.get().uniqueTitles().get(title) == null)
                 continue;
 
-            var displayName = getTitleDisplayName(title);
+            var titleName = getTitleName(title);
             var graceStart = country.getTitleGraceStart(title);
 
             if (validateUniqueTitle(country, title).claimable()) {
@@ -156,7 +161,7 @@ public class TitleManager {
                     country.setTitleGraceStart(title, null);
                     changed = true;
                     United.messenger().send(country.getOnlinePlayers(),
-                            "player.country.titles.requirements-restored", displayName);
+                            "player.country.titles.requirements-restored", titleName);
                 }
                 continue;
             }
@@ -165,7 +170,7 @@ public class TitleManager {
                 country.setTitleGraceStart(title, now);
                 changed = true;
                 United.messenger().send(country.getOnlinePlayers(), "player.country.titles.requirements-lost",
-                        displayName, title, United.formatter().formatDuration(gracePeriod));
+                        titleName, title, United.formatter().formatDuration(gracePeriod));
                 continue;
             }
 
@@ -179,7 +184,7 @@ public class TitleManager {
                 revoked = true;
             } else {
                 United.messenger().send(country.getOnlinePlayers(), "player.country.titles.requirements-reminder",
-                        displayName, title, United.formatter().formatDuration(remaining));
+                        titleName, title, United.formatter().formatDuration(remaining));
             }
         }
 
@@ -206,14 +211,115 @@ public class TitleManager {
         United.logger().info("Country " + country.getName() + " lost unique title " + title
                 + " after its requirement grace period ran out.", "UnitedLands");
         United.messenger().broadcast("player.country.titles.revoked-broadcast", country.getCleanName(),
-                getTitleDisplayName(title));
+                getTitleName(title));
     }
 
-    public String getTitleDisplayName(String title) {
+    public List<String> validateTitleConfig() {
+
+        var issues = new ArrayList<String>();
+        var regionNames = new HashSet<String>();
+        for (var region : UnitedLandsDataManager.instance().getRegions())
+            regionNames.add(region.getDefaultName());
+
+        var uniqueTitles = UnitedLandsTitlesConfig.get().uniqueTitles();
+        for (var title : uniqueTitles.keys()) {
+            var definition = uniqueTitles.get(title);
+            var primaryRegions = definition.primaryRegions() != null ? definition.primaryRegions() : List.<String>of();
+            var secondaryRegions = definition.secondaryRegions() != null ? definition.secondaryRegions()
+                    : List.<String>of();
+
+            for (var region : primaryRegions) {
+                if (!regionNames.contains(region))
+                    issues.add(title + ": primary region '" + region + "' does not exist.");
+                if (secondaryRegions.contains(region))
+                    issues.add(title + ": region '" + region + "' is listed as both primary and secondary.");
+            }
+            for (var region : secondaryRegions) {
+                if (!regionNames.contains(region))
+                    issues.add(title + ": secondary region '" + region + "' does not exist.");
+            }
+
+            var requiredSecondary = definition.requiredSecondaryRegions();
+            if (requiredSecondary < 0)
+                issues.add(title + ": required-secondary-regions is negative (" + requiredSecondary + ").");
+            else if (requiredSecondary > secondaryRegions.size())
+                issues.add(title + ": required-secondary-regions (" + requiredSecondary + ") is higher than the "
+                        + secondaryRegions.size() + " secondary region(s) listed, so the title can never be claimed.");
+            if (primaryRegions.isEmpty() && requiredSecondary <= 0)
+                issues.add(title + ": requires no regions at all, so any country can claim it.");
+
+            var gradient = definition.gradient() != null ? definition.gradient() : List.<String>of();
+            for (var color : gradient) {
+                if (!isValidColor(color))
+                    issues.add(title + ": gradient color '" + color + "' is not a valid hex or named color.");
+            }
+
+            var effects = definition.effects();
+            if (effects == null || effects.modifiers() == null)
+                continue;
+            for (var modifierKey : effects.modifiers().keys()) {
+                var modifier = effects.modifiers().get(modifierKey);
+                var attributeKey = modifier.attributeKey();
+                if (attributeKey == null || attributeKey.isBlank())
+                    issues.add(title + ": modifier '" + modifierKey + "' has no attribute-key.");
+                else if (GeopolAttributeManager.instance().getDefinition(GeopolAttributeScope.COUNTRY,
+                        attributeKey) == null)
+                    issues.add(title + ": modifier '" + modifierKey + "' uses unknown country attribute '"
+                            + attributeKey + "'.");
+                if (modifier.mode() == null)
+                    issues.add(title + ": modifier '" + modifierKey + "' has no valid mode (ADD or MULTIPLY).");
+            }
+        }
+
+        for (var issue : issues)
+            United.logger().warning("Title config: " + issue, "UnitedLands");
+        if (issues.isEmpty())
+            United.logger().info("Title config: " + uniqueTitles.keys().size() + " unique titles validated.",
+                    "UnitedLands");
+
+        return issues;
+    }
+
+    private static boolean isValidColor(String color) {
+        if (color == null || color.isBlank())
+            return false;
+        if (color.startsWith("#"))
+            return TextColor.fromHexString(color) != null;
+        return NamedTextColor.NAMES.value(color.toLowerCase(Locale.ROOT)) != null;
+    }
+
+    public String getTitleName(String title) {
         if (title == null)
             return null;
         var titleDefinition = UnitedLandsTitlesConfig.get().uniqueTitles().get(title);
-        return titleDefinition != null ? titleDefinition.displayName() : null;
+        if (titleDefinition != null && titleDefinition.name() != null && !titleDefinition.name().isBlank())
+            return titleDefinition.name();
+        return title.replace("_", " ");
+    }
+
+    public String styleCountryName(String title, String countryName) {
+        if (title == null || countryName == null)
+            return null;
+        var titleDefinition = UnitedLandsTitlesConfig.get().uniqueTitles().get(title);
+        if (titleDefinition == null)
+            return null;
+
+        var styled = countryName;
+
+        var emblem = titleDefinition.emblem();
+        if (emblem != null && !emblem.isBlank())
+            styled = emblem + " " + styled + " " + emblem;
+
+        var gradient = titleDefinition.gradient();
+        if (gradient != null && gradient.size() == 1)
+            styled = "<color:" + gradient.get(0) + ">" + styled + "</color>";
+        else if (gradient != null && gradient.size() > 1)
+            styled = "<gradient:" + String.join(":", gradient) + ">" + styled + "</gradient>";
+
+        if (Boolean.TRUE.equals(titleDefinition.bold()))
+            styled = "<b>" + styled + "</b>";
+
+        return styled;
     }
 
     public List<GeopolAttributeModifier> getTitleModifiers(String title) {

@@ -492,6 +492,9 @@ player:
       requirements-restored: "<success>Your country meets the requirements of the title {1} again. The title is no longer at risk.</success>"
       revoked-broadcast: "<error>{1} has lost the unique title {2}.</error>"
       grace-remaining: "<error>Your country no longer meets the requirements of this title. It will be removed in {1} unless the requirements are met again.</error>"
+      info-header: "<primary><b>{1}</b></primary>"
+      info-description: "<gray>{1}</gray>"
+      style-preview: "<label><b>Title style:</b></label> {1}"
       effects-header: "<label><b>Effects when equipped:</b></label> {1}"
       effects-entry: "<body> • {1}</body>"
     unclaim:
@@ -731,3 +734,4 @@ player:
       success: <success>Toggled plot {1} to {2}</success>
 prefix: <bold><red>U</red><label>L</label> <dark_gray>» </dark_gray></bold>
 reload: <success>Plugin reloaded.</success>
+reload-title-issues: "<warn>The title config has {1} problem(s). See the server console for details.</warn>"

@@ -29,38 +29,49 @@ requirement-grace-period: 604800
 
 unique-titles:
   Empire_Francais:
-    display-name: "<b><gradient:#FF0000:#E0E0E0:#1F3DE5>⚜ Empire Français ⚜</gradient></b>"
+    name: "Empire Français"
+    emblem: "⚜"
+    gradient:
+    - "#FF0000"
+    - "#E0E0E0"
+    - "#1F3DE5"
+    bold: true
     description: "A unified France under one <i>Empereur des Français</i>."
     effects-name: "<gray><aqua><i>L'administration Préfectorale</i></aqua>"
     primary-regions:
     - Ile-de-France
-    - Orleans
-    - Gascogne
+    - Orleanais
+    - Gascony
     - Provence
     secondary-regions:
     - Champagne
-    - Bourgogne
-    - Hauts-de-France
-    - Normandie
-    - Bretagne
-    - Poitiers
+    - Burgundy
+    - Picardy
+    - Normandy
+    - Brittany
+    - Poitou
     - Anjou
     - Limousin
-    - Occitanie
+    - Languedoc
     required-secondary-regions: 2
     effects:
       cosmetic-unlocks: []
       modifiers:
         mod1:
           attribute-key: UPKEEP_DISCOUNT
-          mode: ADD
-          value-modifier: 0.1
+          mode: MULTIPLY
+          value-modifier: 1.1
         mod2:
           attribute-key: REGION_CLAIM_TIME
           mode: MULTIPLY
           value-modifier: 0.85
   Kingdom_of_Spain:
-    display-name: "<b><gradient:#FCD05C:#FF0000:#FCD05C:#FF0000:#FCD05C>|||||</gradient></b> <b><gradient:#FCD05C:#FF1500>Kingdom of Spain</gradient></b> <b><gradient:#FCD05C:#FF0000:#FCD05C:#FF0000:#FCD05C>|||||</gradient></b>"
+    name: "Kingdom of Spain"
+    emblem: "<gradient:#FCD05C:#FF0000:#FCD05C:#FF0000:#FCD05C>|||||</gradient>"
+    gradient:
+    - "#FCD05C"
+    - "#FF1500"
+    bold: true
     description: "Lorem ipsum dolor sit amet."
     effects-name: "<gray><aqua><i>Un perro cazador, no un perro guardián!</i></aqua>"
     primary-regions:

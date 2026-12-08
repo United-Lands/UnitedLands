@@ -492,6 +492,9 @@ player:
       requirements-restored: "<success>Tu país vuelve a cumplir los requisitos del título {1}. El título ya no está en peligro.</success>"
       revoked-broadcast: "<error>{1} ha perdido el título único {2}.</error>"
       grace-remaining: "<error>Tu país ya no cumple los requisitos de este título. Lo perderás en {1} si no vuelves a cumplirlos.</error>"
+      info-header: "<primary><b>{1}</b></primary>"
+      info-description: "<gray>{1}</gray>"
+      style-preview: "<label><b>Estilo del título:</b></label> {1}"
       effects-header: "<label><b>Efectos al equiparlo:</b></label> {1}"
       effects-entry: "<body> • {1}</body>"
     unclaim:
@@ -731,3 +734,4 @@ player:
       success: <success>Opción de parcela {1} establecida en {2}.</success>
 prefix: <bold><red>U</red><label>L</label> <dark_gray>» </dark_gray></bold>
 reload: <success>Plugin recargado.</success>
+reload-title-issues: "<warn>La configuración de títulos tiene {1} problema(s). Consulta la consola del servidor para más detalles.</warn>"

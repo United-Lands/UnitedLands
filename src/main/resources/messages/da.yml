@@ -492,6 +492,9 @@ player:
       requirements-restored: "<success>Dit land opfylder igen kravene til titlen {1}. Titlen er ikke længere i fare.</success>"
       revoked-broadcast: "<error>{1} har mistet den unikke titel {2}.</error>"
       grace-remaining: "<error>Dit land opfylder ikke længere kravene til denne titel. I mister den om {1}, medmindre kravene bliver opfyldt igen.</error>"
+      info-header: "<primary><b>{1}</b></primary>"
+      info-description: "<gray>{1}</gray>"
+      style-preview: "<label><b>Titelstil:</b></label> {1}"
       effects-header: "<label><b>Effekter når aktiv:</b></label> {1}"
       effects-entry: "<body> • {1}</body>"
     unclaim:
@@ -731,3 +734,4 @@ player:
       success: <success>Grundens indstilling {1} er sat til {2}</success>
 prefix: <bold><red>U</red><label>L</label> <dark_gray>» </dark_gray></bold>
 reload: <success>Plugin genindlæst.</success>
+reload-title-issues: "<warn>Titelkonfigurationen har {1} problem(er). Se serverkonsollen for detaljer.</warn>"

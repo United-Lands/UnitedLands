@@ -70,7 +70,7 @@ public class CmdCountryTitleClaim extends CountryCommandHandler {
         context.country().addClaimedTitle(args[0]);
         context.country().save();
 
-        United.messenger().broadcast("player.country.titles.success-broadcast", context.country().getCleanName(), titleConfig.displayName());
+        United.messenger().broadcast("player.country.titles.success-broadcast", context.country().getCleanName(), TitleManager.instance().getTitleName(args[0]));
     }
 
 }

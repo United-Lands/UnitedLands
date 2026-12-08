@@ -36,7 +36,10 @@ public interface UnitedLandsTitlesConfig extends UnitedConfigHandler {
     }
 
     public record UniqueTitleDefinition(
-            @UnitedSetting(key = "display-name", def = "Unnamed Title") String displayName,
+            @UnitedSetting(key = "name", def = "") String name,
+            @UnitedSetting(key = "emblem", def = "") String emblem,
+            @UnitedSetting(key = "gradient") List<String> gradient,
+            @UnitedSetting(key = "bold") Boolean bold,
             @UnitedSetting(key = "description", def = "") String description,
             @UnitedSetting(key = "effects-name", def = "") String effectsName,
             @UnitedSetting(key = "primary-regions") List<String> primaryRegions,
