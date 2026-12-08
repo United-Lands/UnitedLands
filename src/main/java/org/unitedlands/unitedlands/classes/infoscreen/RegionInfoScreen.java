@@ -35,7 +35,7 @@ public class RegionInfoScreen extends InfoScreen {
                     United.formatter().formatDuration(region.getClaimEndTime() - System.currentTimeMillis()));
             } else {
                 addComponent(player, "owner", "info-screens.region.owner", 
-                    "(unclaimed)", "-");
+                    common(player, "unclaimed"), "-");
                 var citizen = UnitedLandsDataManager.instance().getCitizen(player);
                 if (citizen != null && citizen.hasCountry()) {
                     addComponent(player, "upkeep", "info-screens.region.costs-projected",
@@ -62,11 +62,11 @@ public class RegionInfoScreen extends InfoScreen {
         addComponent(player, "area", "info-screens.region.area",
                 String.format("%,.0f", region.getArea()));
 
-        var pvp = region.allowPvp() ? "<green>PVP</green>" : "<red>PVP</red>";
-        var mobs = region.allowMonsters() ? "<green>Monsters</green>" : "<red>Monsters</red>";
-        var animals = region.allowAnimals() ? "<green>Animals</green>" : "<red>Animals</red>";
-        var fire = region.allowFire() ? "<green>Fire</green>" : "<red>Fire</red>";
-        var explosions = region.allowExplosions() ? "<green>Explosions</green>" : "<red>Explosions</red>";
+        var pvp = toggle(player, region.allowPvp(), "pvp");
+        var mobs = toggle(player, region.allowMonsters(), "monsters");
+        var animals = toggle(player, region.allowAnimals(), "animals");
+        var fire = toggle(player, region.allowFire(), "fire");
+        var explosions = toggle(player, region.allowExplosions(), "explosions");
 
         addComponent(player, "toggles", "info-screens.region.toggles",
                 pvp, mobs, animals, fire, explosions);

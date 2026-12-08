@@ -238,6 +238,19 @@ info-screens:
     metadata: <label>{1}</label>
     registered: <dark_gray><label><bold>Inscrit:</bold> {1}</label> | <label><bold>Dernière connexion:</bold> {2} </label></dark_gray>
     settlement-ranks: <label><bold>Rangs de cité:</bold> {1}</label>
+  common:
+    public: 'Public'
+    private: 'Privé'
+    pvp: 'PVP'
+    monsters: 'Monstres'
+    animals: 'Animaux'
+    fire: 'Feu'
+    explosions: 'Explosions'
+    value-yes: 'Oui'
+    value-no: 'Non'
+    none: 'Aucun'
+    no-citizens: '(aucun citoyen)'
+    unclaimed: '(non revendiquée)'
   country:
     area: <dark_gray><label><bold>Régions:</bold> [<success>{1}</success>]</label> | <label><bold>Superficie:</bold> <body>{2}</body> blocs²</label></dark_gray>
     board: <label><bold>Tableau:</bold> {1}</label>
@@ -285,7 +298,7 @@ info-screens:
     perm-1: <dark_gray><label><bold>Perms:</bold></label>  <label>Casser</label> {1} | <label>Placer</label> {2} | <label>Ouvrir</label> {3}<dark_gray>
     perm-2: <dark_gray><label><bold>         </bold></label><label>Activer</label> {1} | <label>Utiliser</label> {2}   | <label>Interagir</label> {3}<dark_gray>
     sale: <dark_gray><label><bold>À vendre:</bold> {1}</label> | <label><bold>Prix:</bold> {2}</label></dark_gray>
-    toggles: <label><bold>Options:</bold> <dark_gray>{1} | {2} | {3} | {4} | {5} | {6} </dark_gray>
+    toggles: <label><bold>Options:</bold> <dark_gray>{1} | {2} | {3} | {4} | {5} </dark_gray>
     trusted: <label><bold>De confiance:</bold> <body>{1}</body></label>
     type: <dark_gray><label><bold>Type de parcelle:</bold> {1}</label></dark_gray>
 new-day:

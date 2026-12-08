@@ -50,12 +50,12 @@ public class SettlementInfoScreen extends InfoScreen {
                 "info-screens.settlement.mayor",
                 settlement.getMayor() != null ? settlement.getMayor().getName() : "-");
 
-        var isPublic = settlement.isPublic() ? "<green>Public</green>" : "<red>Private</red>";
-        var pvp = settlement.allowPvp() ? "<green>PVP</green>" : "<red>PVP</red>";
-        var mobs = settlement.allowMonsters() ? "<green>Monsters</green>" : "<red>Monsters</red>";
-        var animals = settlement.allowAnimals() ? "<green>Animals</green>" : "<red>Animals</red>";
-        var fire = settlement.allowFire() ? "<green>Fire</green>" : "<red>Fire</red>";
-        var explosions = settlement.allowExplosions() ? "<green>Explosions</green>" : "<red>Explosions</red>";
+        var isPublic = settlement.isPublic() ? "<green>" + common(player, "public") + "</green>" : "<red>" + common(player, "private") + "</red>";
+        var pvp = toggle(player, settlement.allowPvp(), "pvp");
+        var mobs = toggle(player, settlement.allowMonsters(), "monsters");
+        var animals = toggle(player, settlement.allowAnimals(), "animals");
+        var fire = toggle(player, settlement.allowFire(), "fire");
+        var explosions = toggle(player, settlement.allowExplosions(), "explosions");
 
         addComponent(player, "toggles",
                 "info-screens.settlement.toggles",
@@ -84,7 +84,7 @@ public class SettlementInfoScreen extends InfoScreen {
                 "info-screens.settlement.taxes",
                 String.format("%.2f%%", settlement.getTax() * 100));
 
-        var citizenNames = "(no citizens)";
+        var citizenNames = common(player, "no-citizens");
         var citizenCount = 0;
         if (settlement.getCitizens() != null) {
             citizenCount = settlement.getCitizens().size();
@@ -127,13 +127,13 @@ public class SettlementInfoScreen extends InfoScreen {
                 } else if (m instanceof DoubleMetaDataField typedData) {
                     field += String.format("%.2f", typedData.getValue());
                 } else if (m instanceof BooleanMetaDataField typedData) {
-                    field += typedData.getValue() ? "Yes" : "No";
+                    field += common(player, typedData.getValue() ? "value-yes" : "value-no");
                 }
                 fields.add(field);
             }
 
             if (!fields.isEmpty()) {
-                var finalMetaDataString = United.messenger().get("info-screens.settlement.metadata",
+                var finalMetaDataString = United.messenger().get(player, "info-screens.settlement.metadata",
                         String.join("<dark_gray> | </dark_gray>", fields));
                 addComponent("metadata", United.miniMessage().get().deserialize(finalMetaDataString));
             }

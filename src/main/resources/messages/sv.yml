@@ -1,0 +1,714 @@
+admin:
+  country:
+    addmodifier:
+      success: <success>Attributmodifierare tillagd till {1}.</success>
+    addrank:
+      success: <success>Rangen {1} gavs till {2} i landet {3}.</success>
+    addsettlement:
+      not-country-region: <error>{1} ligger inte i en region som tillhör detta land.</error>
+      settlement-has-country: <error>{1} är redan med i ett land.</error>
+      success: <success>{1} lades till i {2}.</success>
+    citizen-not-in-country: <error>{1} är inte med i {2}.</error>
+    claim:
+      already-claimed: <error>Regionen {1} är redan gjord anspråk på av {2}.</error>
+      no-region: <error>Regionen {1} hittades inte.</error>
+      success: <success>Anspråket på {1} för {2} har startat.</success>
+    claimwhitelist:
+      add:
+        already-whitelisted: <error>{1} finns redan på claim-vitlistan för {2}.</error>
+        own-settlement: <error>{1} är en del av {2} och behöver inte stå på vitlistan.</error>
+        success: <success>{1} lades till på claim-vitlistan för {2}.</success>
+      remove:
+        not-whitelisted: <error>{1} finns inte på claim-vitlistan för {2}.</error>
+        success: <success>{1} togs bort från claim-vitlistan för {2}.</success>
+    create:
+      no-region: <error>{1} ligger inte i någon region.</error>
+      already-in-country: <error>{1} är redan en del av ett land.</error>
+      region-occupied: <error>{1} ligger inte i en region utan ägare.</error>
+      success: <success>{1} skapades med huvudstaden {2} i regionen {3}.</success>
+    delete:
+      success: <success>Landet {1} raderades.</success>
+    deposit:
+      success: <success>{1} sattes in i landets bank för {2}.</success>
+    merge:
+      success: <success>{1} slogs samman med {2}.</success>
+    removemodifier:
+      success: <success>Alla modifierare för attributet {1} med nyckeln {2} togs bort från {3}.</success>
+    removerank:
+      success: <success>Rangen {1} togs bort från {2} i landet {3}.</success>
+    removesettlement:
+      not-in-country: <error>{1} är inte en del av landet.</error>
+      success: <success>{1} togs bort från {2}.</success>
+    setcapital:
+      settlement-not-in-country: <error>{1} är inte med i {2}.</error>
+      success: <success>Huvudstaden för {1} är nu {2}.</success>
+    setcolor:
+      success: <success>Färgen för {1} ändrades till {2}.</success>
+    seticon:
+      removed: <success>Ikonen för {1} togs bort.</success>
+      success: <success>Ikonen för {1} sattes. Den har placerats vid landets spawn.</success>
+    seticonlocation:
+      no-icon: <error>{1} har ingen ikon.</error>
+      success: <success>Ikonen för {1} flyttades hit.</success>
+    sethonorific:
+      cleared: <success>Landets hederstitel för {1} togs bort.</success>
+      not-in-country: <error>{1} är inte medlem i ett land.</error>
+      success: <success>Landets hederstitel för {1} är nu {2}.</success>
+    setname:
+      success: <success>Namnet på {1} ändrades till {2}.</success>
+    setspawn:
+      not-in-region: <error>Spawnen för {1} måste ligga i en av dess regioner.</error>
+      success: <success>Spawnen för {1} flyttades hit.</success>
+    settag:
+      cleared: <success>Taggen för {1} togs bort.</success>
+      success: <success>Taggen för {1} är nu {2}.</success>
+    unclaim:
+      not-claimed: <error>Regionen är inte gjord anspråk på.</error>
+      success: <success>Regionen {1} frigjordes från {2}.</success>
+    unknown-rank: '<error>Okänd rang: {1}</error>'
+    withdraw:
+      success: <success>{1} togs ut från landets bank för {2}.</success>
+  region:
+    set:
+      success: <success>Ägaren av regionen {1} är nu {2}.</success>
+  settlement:
+    addbanish:
+      success: <success>{1} förvisades från {2}.</success>
+    addcitizen:
+      already-in-settlement: <error>{1} är redan en del av {2}.</error>
+      success: <success>{1} lades till i bosättningen {2}.</success>
+    addmodifier:
+      success: <success>Attributmodifierare tillagd till {1}.</success>
+    addrank:
+      success: <success>Rangen {1} gavs till {2} i bosättningen {3}.</success>
+    citizen-not-in-settlement: <error>{1} är inte medlem i {2}.</error>
+    addtrust:
+      success: <success>{1} är nu betrodd i {2}.</success>
+    claim:
+      already-claimed: <error>Denna chunk är redan gjord anspråk på.</error>
+      success: <success>Chunk {1} gjord anspråk på för {2}.</success>
+    create:
+      already-claimed: <error>Denna chunk är redan gjord anspråk på.</error>
+      success: <success>Bosättningen {1} skapades.</success>
+    delete:
+      is-capital: <error>En huvudstad kan inte raderas.</error>
+      success: <success>Bosättningen {1} raderades.</success>
+    deposit:
+      success: <success>{1} sattes in i bosättningens bank för {2}.</success>
+    merge:
+      is-capital: <error>{1} är huvudstad i {2} och kan inte slås samman med en annan bosättning.</error>
+      success: <success>{1} slogs samman med {2}.</success>
+    permission:
+      success: <success>Behörigheten {2} i bosättningen {1} för {3} är satt till {4}.</success>
+      unknown-membership: '<error>Okänd grupp: {1}.</error>'
+      unknown-permission: '<error>Okänd behörighet: {1}.</error>'
+    removebanish:
+      not-banished: <error>{1} finns inte på förvisningslistan.</error>
+      success: <success>{1} togs bort från förvisningslistan för {2}</success>
+    removetrust:
+      not-trusted: <error>{1} finns inte på listan över betrodda.</error>
+      success: <success>{1} är inte längre betrodd i {2}</success>
+    removecitizen:
+      success: <success>{1} togs bort från bosättningen {2}.</success>
+    removemodifier:
+      success: <success>Alla modifierare för attributet {1} med nyckeln {2} togs bort från {3}.</success>
+    removerank:
+      success: <success>Rangen {1} togs bort från {2} i bosättningen {3}.</success>
+    sethonorific:
+      cleared: <success>Bosättningens hederstitel för {1} togs bort.</success>
+      not-in-settlement: <error>{1} är inte medlem i en bosättning.</error>
+      success: <success>Bosättningens hederstitel för {1} är nu {2}.</success>
+    setname:
+      success: <success>Namnet på {1} ändrades till {2}.</success>
+    setspawn:
+      not-in-claims: <error>Platsen ligger inte inom bosättningens områden.</error>
+      success: <success>Spawnen för {1} ändrades.</success>
+    settag:
+      cleared: <success>Taggen för {1} togs bort.</success>
+      success: <success>Taggen för {1} är nu {2}.</success>
+    toggle:
+      success: <success>{2} satt till {3} för bosättningen {1}.</success>
+      unknown-toggle: '<error>Okänd inställning: {1}.</error>'
+    unclaim:
+      has-spawn: <error>Chunken med bosättningens spawn kan inte frigöras. Flytta spawnen först.</error>
+      has-visitor-spawn: <error>Chunken med bosättningens besökarspawn kan inte frigöras. Flytta spawnen först.</error>
+      is-home-chunk: <error>Bosättningens hem-chunk kan inte frigöras.</error>
+      not-claimed: <error>Denna chunk är inte gjord anspråk på.</error>
+      success: <success>Chunk {1} från {2} har frigjorts.</success>
+    unknown-rank: '<error>Okänd rang: {1}</error>'
+    withdraw:
+      success: <success>{1} togs ut från bosättningens bank för {2}.</success>
+  towny:
+    accounts:
+      error: '<error>Kontorapporten kunde inte skrivas: {1}</error>'
+      no-economy: <error>UnitedEconomy är inte tillgängligt.</error>
+      orphan-summary: '<body>Föräldralösa kontoinnehavare: {1} väntar på granskning, {2} med saldo, {3} utan saldo, {4} borttagna.</body>'
+      report: <success>Kontorapporten skrevs till {1}.</success>
+      summary: '<body>OK: {1}, namn matchar: {2}, flyttade: {3}, lösta: {4}, konflikter: {5}, tvetydiga: {6}, saknas: {7}.</body>'
+    import:
+      error: '<red>Fel vid import av Towny-data: {1}. Kontrollera konsolen.</red>'
+      finished: <success>Importen är klar.</success>
+      success-settlement: <success>Bosättningen {1} importerades ({2} tomter).</success>
+      success-country: <success>Landet {1} importerades.</success>
+
+chat:
+  create:
+    channel-exists: <error>Denna kanal finns redan.</error>
+    invalid-name: '<error>Ogiltigt kanalnamn. Använd upp till {1} bokstäver, siffror, understreck eller bindestreck.</error>'
+    limit-reached: <error>Du äger redan maximalt antal kanaler ({1}).</error>
+    success: <body>Chattkanalen <b>{1}</b> skapades. Kom ihåg att egna chattkanaler också omfattas av reglerna och moderering.</body>
+    success-private: <body>Chattkanalen <b>{1}</b> skapades med ett lösenord. Kom ihåg att egna chattkanaler också omfattas av reglerna och moderering.</body>
+  already-in-channel: <body>Du skriver redan i <{1}>{2}</{1}>.</body>
+  blocked: <success>{1} är blockerad från denna kanal.</success>
+  color-set: <success>Kanalens färg är satt till {1}.</success>
+  got-blocked: <error>Du är blockerad från att gå med i kanalen {1}.</error>
+  got-kicked: <error>Du sparkades ut ur kanalen {1}.</error>
+  got-unblocked: <success>Du är inte längre blockerad från kanalen {1}.</success>
+  join: <success>{1} gick med i kanalen {2}.</success>
+  kicked: <success>Spelaren {1} sparkades ut ur kanalen.</success>
+  left: <success>{1} lämnade kanalen {2}.</success>
+  no-audience: <dark_gray>Ingen kan höra dig.</dark_gray>
+  not-blocked: <error>Spelaren är inte blockerad.</error>
+  not-creator: <error>Detta kommando kan bara användas av den som skapade kanalen.</error>
+  not-in-channel: <error>Du är inte i en kanal.</error>
+  no-password: <error>Denna kanal har inget lösenord.</error>
+  password-removed: <success>Kanalens lösenord har tagits bort. Kanalen är nu offentlig.</success>
+  password-set: <success>Kanalens lösenord har uppdaterats.</success>
+  player-not-in-channel: <error>Spelaren är inte i kanalen.</error>
+  removed: <success>Kanalen {1} togs bort.</success>
+  tag-set: <success>Taggen är satt till {1}.</success>
+  switch: <body>Du skriver nu i <{1}>{2}</{1}></body>
+  unblocked: <success>{1} är inte längre blockerad från denna kanal.</success>
+  unknown-channel: <error>Okänd kanal.</error>
+  wrong-password: <error>Fel lösenord.</error>
+confirmation:
+  conditions-changed: <error>Situationen har ändrats sedan denna förfrågan skickades. Kör kommandot igen.</error>
+  expired: <error>Denna förfrågan har gått ut.</error>
+  receiver-busy: <error>{1} har redan en väntande förfrågan av denna typ. Vänta tills den har besvarats eller gått ut.</error>
+  request-expired: <error>Din förfrågan till {1} har gått ut.</error>
+  request-rejected: <error>Din förfrågan avvisades.</error>
+  request-sent: <success>Din förfrågan har skickats.</success>
+
+general-errors:
+  action-blocked: <error>{1}</error>
+  amount-negative: <error>Beloppet kan inte vara negativt.</error>
+  amount-not-positive: <error>Beloppet måste vara större än 0.</error>
+  citizen-not-found: <error>Medborgaren {1} hittades inte.</error>
+  country-bankrupt: <red>Du kan inte använda detta kommando medan landet är i konkurs.</red>
+  country-not-found: <error>Landet {1} hittades inte.</error>
+  damage-disabled: <error>Du kan inte göra skada här.</error>
+  honorific-empty: <error>Hederstiteln måste innehålla minst ett synligt tecken.</error>
+  honorific-too-long: <error>Hederstiteln får inte vara längre än {1} tecken (formateringskoder räknas inte).</error>
+  illegal-characters: <error>Din inmatning {1} innehåller förbjudna tecken.</error>
+  map-not-available: <error>Kartan är inte tillgänglig på denna server.</error>
+  no-citizen-data: <error>Medborgardata saknas för spelaren {1}.</error>
+  no-claim-permission: <error>Du har inga behörigheter i detta område.</error>
+  no-country-permission: <error>Du har inte den nödvändiga rangen i landet för att göra detta ({1}).</error>
+  no-funds-country: <error>Landet har inte {1} i sin bank.</error>
+  no-funds-player: <error>Du har inte {1} på ditt konto.</error>
+  no-funds-settlement: <error>Bosättningen har inte {1} i sin bank.</error>
+  no-permission: <error>Du har inte behörighet att göra detta.</error>
+  no-region-permission: <error>Du har inga behörigheter i denna region.</error>
+  no-settlement-permission: <error>Du har inte den nödvändiga rangen i bosättningen för att göra detta ({1}).</error>
+  not-allowed: <error>Tyvärr, det får du inte göra här. Detta område är skyddat.</error>
+  not-in-bank-plot: <error>Du måste stå på en banktomt för att göra detta.</error>
+  not-in-claim: <error>Du är inte i ett område som är gjort anspråk på.</error>
+  not-in-country: <error>Du är inte en del av ett land.</error>
+  not-in-settlement: <error>Du är inte medlem i en bosättning.</error>
+  player-not-found: <error>Spelaren {1} hittades inte.</error>
+  player-not-in-country: <error>Du är inte medlem i {1}.</error>
+  region-not-found: <error>Regionen {1} hittades inte.</error>
+  settlement-bankrupt: <error>Du kan inte använda detta kommando medan bosättningen är i konkurs.</error>
+  settlement-not-found: <error>Bosättningen {1} hittades inte.</error>
+  tag-empty: <error>Taggen måste innehålla minst ett synligt tecken.</error>
+  tag-too-long: <error>Taggen får inte vara längre än {1} tecken (formateringskoder räknas inte).</error>
+  invalid-page: <error>Sidnumret måste vara 1 eller högre.</error>
+  text-too-long: <error>Din inmatning får inte vara längre än {1} tecken.</error>
+  name-taken: <error>Namnet {1} är redan upptaget.</error>
+  wrong-color-format: <error>Fel färgformat, måste vara hex (#000000).</error>
+  wrong-number-format: '<error>Ogiltigt talformat: {1}</error>'
+  wrong-world: <error>Du kan inte använda kommandot i denna värld.</error>
+general-broadcasts:
+  country-removed: <success>Landet {1} har upphört att existera!</success>
+info-screens:
+  citizen:
+    balance: <label><bold>Saldo:</bold> {1}</label>
+    country: <dark_gray><label><bold>Bosättning:</bold> {1}</label> | <label><bold>Land:</bold> {2} </label></dark_gray>
+    country-ranks: <label><bold>Rang i landet:</bold> {1}</label>
+    metadata: <label>{1}</label>
+    registered: <dark_gray><label><bold>Registrerad:</bold> {1}</label> | <label><bold>Senast inloggad:</bold> {2} </label></dark_gray>
+    settlement-ranks: <label><bold>Rang i bosättningen:</bold> {1}</label>
+  common:
+    public: 'Offentlig'
+    private: 'Privat'
+    pvp: 'PVP'
+    monsters: 'Monster'
+    animals: 'Djur'
+    fire: 'Eld'
+    explosions: 'Explosioner'
+    value-yes: 'Ja'
+    value-no: 'Nej'
+    none: 'Ingen'
+    no-citizens: '(inga medborgare)'
+    unclaimed: '(ledig)'
+  country:
+    area: <dark_gray><label><bold>Regioner:</bold> [<success>{1}</success>]</label> | <label><bold>Yta:</bold> <body>{2}</body> block²</label></dark_gray>
+    board: <label><bold>Anslagstavla:</bold> {1}</label>
+    balance: <dark_gray><label><bold>Saldo:</bold> <body>{1}</body></label> | <label><bold>Underhåll:</bold> <body>{2}</body></label></dark_gray>
+    capital: <label><bold>Huvudstad:</bold> <body>{1}</body></label>
+    citizens: '<dark_gray>[<label>Medborgare: <body>{1}</body></label>]</dark_gray>'
+    claims: '<label>Anspråk (återstående tid): <body>{1}</body></label>'
+    founded: <dark_gray><label><bold>Grundat:</bold> <body>{1}</body></label> | <label><bold>Av:</bold> <body>{2}</body> </label></dark_gray>
+    leader: <label><bold>Ledare:</bold> <body>{1}</body></label>
+    ulcinc: '<label><bold>ULCINC-maktpoäng: {1}</bold></label> <dark_gray>(<body>Aktivitet: {2}</body> | <body>Ekonomi: {3}</body> | <body>Militär: {4}</body> | <body>Geografi: {5}</body>)</dark_gray>'
+  header:
+    filler: _
+    filler-color: primary
+    filler-end: .oOo.
+    filler-start: .oOo.
+    max-chars: 55
+    title-color: body
+    title-end: ' ].'
+    title-start: '.[ '
+  region:
+    administrator: <label><b>Administratör:</b> <body>{1}</body></label>
+    area: <label><b>Yta:</b> <body>{1} block²</body></label>
+    costs: <label><b>Underhåll:</b> <body>{1}</body></label>
+    costs-projected: '<label><b>Anspråkskostnad: <body>{1}</body> <dark_gray>|</dark_gray> Underhåll efter anspråk:</b> <body>{2}</body></label>'
+    owner: <dark_gray><label><b>Land:</b> <body>{1}</body></label> | <label><b>Gjort anspråk på:</b> <body>{2}</body> </label></dark_gray>
+    claiming: <red>Görs anspråk på av {1} ({2} kvar)</red>
+    perm-1: <dark_gray><label><b>Behörigheter:</b></label>  <body>Förstör</body> {1} | <body>Placera</body> {2} | <body>Öppna</body> {3}<dark_gray>
+    perm-2: <dark_gray><label><b>         </b></label><body>Brytare</body> {1} | <body>Använd</body> {2}   | <body>Interagera</body> {3}<dark_gray>
+    toggles: <label><b>Inställningar:</b> <dark_gray>{1} | {2} | {3} | {4} | {5} </dark_gray></label>
+  settlement:
+    balance: <label><bold>Saldo:</bold> {1}</label>
+    board: <label><bold>Anslagstavla:</bold> {1}</label>
+    citizens: <label><bold>Medborgare:</bold> [<success>{1}</success>]</label>
+    founded: <dark_gray><label><bold>Grundad:</bold> {1}</label> | <label><bold>Av:</bold> {2} </label></dark_gray>
+    mayor: <label><bold>Borgmästare:</bold> {1}
+    metadata: <label>{1}</label>
+    perm-1: <dark_gray><label><bold>Behörigheter:</bold></label>  <label>Förstör</label> {1} | <label>Placera</label> {2} | <label>Öppna</label> {3}<dark_gray>
+    perm-2: <dark_gray><label><bold>         </bold></label><label>Brytare</label> {1} | <label>Använd</label> {2}   | <label>Interagera</label> {3}<dark_gray>
+    region: <dark_gray><label><bold>Region:</bold> {1}</label> | <label><bold>Land:</bold> {2}</label></dark_gray>
+    sizeupkeep: <dark_gray><label><bold>Storlek:</bold> [<success>{1}</success>]</label> | <label><bold>Underhåll:</bold> [<success>{2}</success>]</label></dark_gray>
+    taxes: <label><bold>Medborgarskatt:</bold> {1} per dag</label>
+    toggles: <label><bold>Inställningar:</bold> <dark_gray>{1} | {2} | {3} | {4} | {5} | {6} </dark_gray>
+  settlement-chunk:
+    owner: <dark_gray><label><bold>Ägare:</bold> {1}</label> | <label><bold>Gjort anspråk på:</bold> {2}</label></dark_gray>
+    perm-1: <dark_gray><label><bold>Behörigheter:</bold></label>  <label>Förstör</label> {1} | <label>Placera</label> {2} | <label>Öppna</label> {3}<dark_gray>
+    perm-2: <dark_gray><label><bold>         </bold></label><label>Brytare</label> {1} | <label>Använd</label> {2}   | <label>Interagera</label> {3}<dark_gray>
+    sale: <dark_gray><label><bold>Till salu:</bold> {1}</label> | <label><bold>Pris:</bold> {2}</label></dark_gray>
+    toggles: <label><bold>Inställningar:</bold> <dark_gray>{1} | {2} | {3} | {4} | {5} </dark_gray>
+    trusted: <label><bold>Betrodda:</bold> <body>{1}</body></label>
+    type: <dark_gray><label><bold>Tomttyp:</bold> {1}</label></dark_gray>
+new-day:
+  citizen-bankrupt: <error>{1} kunde inte betala sin skatt.</error>
+  citizen-tax-notice: <success>Du har betalat {1} i skatt till din bosättning.</success>
+  country-tax-notice: <success>Ditt land har tagit in {1} i skatt från sina bosättningar.</success>
+  country-upkeep-notice: <success>Ditt land har betalat {1} i underhåll.</success>
+  country-bankrupt-notice: <red><b>Ditt land har gått i konkurs.</b> Höj landets saldo över {1} för att undvika att det tas bort om {2}.</red>
+  country-bankrupt-broadcast: <red><b>Landet {1} har just gått i konkurs.</b></red>
+  settlement-tax-notice: <success>Din bosättning har tagit in {1} i skatt från sina invånare.</success>
+  settlement-upkeep-notice: <success>Din bosättning har betalat {1} i underhåll.</success>
+  settlement-bankrupt-notice: <red><b>Din bosättning har gått i konkurs.</b> Höj bosättningens saldo över {1} för att undvika att den tas bort om {2}.</red>
+  settlement-bankrupt-broadcast: <red><b>Bosättningen {1} har just gått i konkurs.</b></red>
+  settlement-removed-broadcast: <red><b>Bosättningen {1} har förfallit till ruiner efter att inte ha kunnat betala sina skulder.</b></red>
+  capital-removed-broadcast: <red><b>Huvudstaden {1} har förfallit till ruiner efter att inte ha kunnat betala sina skulder.</b> {2} är nu huvudstad i {3}.</red>
+  start: <success><bold>En ny dag börjar.</bold> Tar in skatt från bosättningar och länder...</success>
+player:
+  lists:
+    citizens:
+      title: Medborgare
+      body: "{1}"
+    countries:
+      title: Länder
+      body: "{1}"
+    settlements:
+      title: Bosättningar
+      body: "{1}"
+    sorted-by: "<label>Sorterat efter <body>{1}</body> ({2}) <dark_gray>|</dark_gray> <body>{3}</body> totalt</label>"
+    direction-asc: stigande
+    direction-desc: fallande
+    entry: "<dark_gray>{1}.</dark_gray> <click:run_command:'{2}'><hover:show_text:'<label>Klicka för detaljer</label>'><body>{3}</body></hover></click> <dark_gray>-</dark_gray> <label>{4}</label>"
+    navigation: "{1} <dark_gray>|</dark_gray> <label>Sida <body>{2}</body>/<body>{3}</body></label> <dark_gray>|</dark_gray> {4}"
+    previous: "<click:run_command:'{1}'><hover:show_text:'<label>Föregående sida</label>'><success>« Föregående</success></hover></click>"
+    previous-disabled: <dark_gray>« Föregående</dark_gray>
+    next: "<click:run_command:'{1}'><hover:show_text:'<label>Nästa sida</label>'><success>Nästa »</success></hover></click>"
+    next-disabled: <dark_gray>Nästa »</dark_gray>
+    empty: <error>Det finns inget att visa.</error>
+    invalid-argument: "<error>Okänt argument \"{1}\". Giltiga kriterier: {2}. Riktning: asc, desc. Sida: ett tal.</error>"
+    values:
+      balance: "{1}"
+      chunks: "{1} chunks"
+      citizens: "{1} medborgare"
+      founded: "Grundad {1}"
+      joined: "Gick med {1}"
+      regions: "{1} regioner"
+      settlement: "{1}"
+      settlements: "{1} bosättningar"
+      upkeep: "{1} underhåll"
+  country:
+    addrank:
+      target-player-not-in-country: <error>{1} är inte medlem i {2}.</error>
+      confirm-new-leader: <label>Är du säker på att du vill ge ledarskapet för ditt land till <blue>{1}</blue> permanent?</label>
+      rank-already-owned: <error>{1} har redan rangen {2}.</error>
+      rank-received: <success>Du har fått rangen {1} i landet.</success>
+      success: <success>Rangen {1} gavs till {2}.</success>
+    attributes:
+      header: <primary><b>Landets attribut ({1})</b></primary>
+      entry: "<body><label><b>{1}</b></label>: {2}</body>"
+      empty: <body>Detta land har inga attribut.</body>
+    claim:
+      already-being-claimed: <error>Denna region görs redan anspråk på av {1}</error>
+      already-claimed: <error>Denna region är redan gjord anspråk på av {1}.</error>
+      claimed-broadcast: <success><success>{1}</success> har gjort anspråk på regionen <red>{2}</red></success>
+      no-region: <error>Det finns ingen region på denna plats.</error>
+      start-broadcast: <success><success>{1}</success> har börjat göra anspråk på regionen <red>{2}</red>. De tar kontroll över den om {3}.</success>
+      too-many-claiming: <error>Du kan inte göra anspråk på mer än {1} region(er) samtidigt.</error>
+      disconnected: "<error>Du kan inte göra anspråk på denna region eftersom den inte är förbunden via en gräns eller en kust.</error>"
+      out-of-range: "<error>Du kan inte göra anspråk på denna region eftersom den ligger mer än {1} chunks ({2} block) från din närmaste kustregion.</error>"
+      confirm: <label>Att göra anspråk på <red>{1}</red> för <blue>{2}</blue> kostar <gold>{3}</gold> och tar {4}. Fortsätta?</label>
+    claimwhitelist:
+      add:
+        already-whitelisted: <error>{1} finns redan på ditt lands claim-vitlista.</error>
+        own-settlement: <error>{1} är en del av ditt land och behöver inte stå på vitlistan.</error>
+        success: <success><blue>{1}</blue> får nu göra anspråk på chunks i regionerna som tillhör <blue>{2}</blue>.</success>
+      list:
+        empty: <body>{1} har inga bosättningar på sin claim-vitlista.</body>
+        success: '<success>Claim-vitlista för {1}: <body>{2}</body></success>'
+      remove:
+        not-whitelisted: <error>{1} finns inte på ditt lands claim-vitlista.</error>
+        success: <success><blue>{1}</blue> får inte längre göra anspråk på chunks i regionerna som tillhör <blue>{2}</blue>.</success>
+    create:
+      confirm: <label>Du skapar landet <success>{1}</success> med huvudstaden <blue>{2}</blue>. Detta kostar dig {3}. Fortsätta?</label>
+      broadcast-message: '<success>{1} har skapat landet <success>{2}</success> (Region: <red>{3}</red>)'
+      player-message: <success>Grattis, du har skapat landet <success>{1}</success>! Läs hur du styr det på vår /wiki och tveka inte att fråga andra spelare i chatten.</success>
+      already-in-country: <error>{1} är redan en del av ett land.</error>
+      no-region: <error>{1} ligger inte i en region.</error>
+      not-mayor: <error>Bara borgmästaren i en bosättning kan skapa ett land.</error>
+      region-occupied: <error>Denna region ägs redan av {1}</error>
+    delete:
+      broadcast-message: <success>{1} har upphört att existera.</success>
+      confirm: <error>Är du säker på att du vill radera landet <blue>{1}</blue>? <bold>Detta kan inte ångras!</bold></error>
+    deposit:
+      bankruptcy-stopped: <success>Du har satt in {1}. Ditt land är inte längre i konkurs, alla kommandon har aktiverats igen.</success>
+      success: <success>Du har satt in {1} i landets bank.</success>
+    list:
+      citizens: "<label>Medborgare i {1}: <body>{2}</body></label>"
+      regions: "<label>Regioner i {1}: <body>{2}</body></label>"
+      settlements: "<label>Bosättningar i {1}: <body>{2}</body></label>"
+    merge:
+      bankrupt: <error><blue>{1}</blue> är i konkurs och kan inte delta i en sammanslagning.</error>
+      broadcast: <success>Landet <blue>{2}</blue> har slagits samman med <blue>{1}</blue>.</success>
+      cannot-merge-self: <error>Du kan inte slå samman ett land med sig självt.</error>
+      confirm: <label><blue>{1}</blue> vill slå samman <blue>{2}</blue> med sitt land. Alla regioner, bosättningar och banksaldot för <blue>{2}</blue> överförs, alla medborgares rang i landet tas bort och <blue>{2}</blue> upplöses. <bold>Detta kan inte ångras!</bold> Acceptera?</label>
+      confirm-into: <label>Vill du slå samman ditt land med <blue>{1}</blue>? Alla regioner, bosättningar och banksaldot för ditt land överförs, alla medborgares rang i landet tas bort och ditt land upplöses. <bold>Detta kan inte ångras!</bold> Ledaren för <blue>{1}</blue> måste fortfarande acceptera.</label>
+      leader-offline: <error>Ledaren för <blue>{1}</blue> måste vara online för att acceptera sammanslagningen.</error>
+      no-leader: <error><blue>{1}</blue> har ingen ledare och kan inte delta i en sammanslagning.</error>
+      out-of-range: <error><blue>{1}</blue> och <blue>{2}</blue> delar varken gräns eller har kustregioner inom anspråksräckvidd från varandra ({3} chunks / {4} block).</error>
+      request: <label><blue>{1}</blue> vill slås samman med ditt land. Dess regioner, bosättningar och banksaldo läggs till i ditt land. Acceptera?</label>
+    not-in-country: <error>Du är inte medlem i ett land.</error>
+    release:
+      not-in-country: <error>{1} är inte medlem i {2}.</error>
+      is-capital: <error>Du kan inte frige ditt lands huvudstad.</error>
+      is-leader: <error>Du kan inte frige landsledarens bosättning.</error>
+      confirm: <error>Är du säker på att du vill frige <blue>{1}</blue> från <blue>{2}</blue>? <bold>Detta kan inte ångras!</bold> Bosättningen kan bara återvända till landet genom att gå med frivilligt eller genom att tvingas tillbaka i ett underkastelsekrig.</error>
+      released: <error>Din bosättning har frigetts från <blue>{1}</blue>.</error>
+      broadcast-message: <success>{1} har frigetts från landet {2}.</success>
+    removerank:
+      cannot-remove-leader: <error>Du kan inte ta bort ledarrangen. Du kan bara lämna över den till en annan medborgare.</error>
+      rank-lost: <success>Du har förlorat rangen {1} i landet.</success>
+      rank-not-owned: <error>{1} har inte rangen {2}</error>
+      rank-removed: <success>Rangen {1} i landet togs bort från {2}.</success>
+    setcolor:
+      success: <success>Ditt lands färg har ändrats till {1}</success>
+    sethonorific:
+      cleared: <success>Landets hederstitel för {1} har tagits bort.</success>
+      received: <success>Din hederstitel i landet är nu {1}.</success>
+      removed: <success>Din hederstitel i landet har tagits bort.</success>
+      success: <success>Landets hederstitel för {1} är nu {2}. Använd "/c set honorific {1} none" för att ta bort den.</success>
+    setname:
+      title-not-unlocked: "<error>Du kan inte använda titeln \"{1}\" i ditt lands namn än, du måste äga minst {2} regioner. Besök vår /wiki för en lista över titlar och krav.</error>"
+      success: <success>Ditt lands namn har ändrats till {1}</success>
+    settax:
+      above-max: <error>Du kan inte sätta skatten högre än {1}, högsta tillåtna värde används.</error>
+      below-min: <error>Du kan inte sätta skatten lägre än {1}, lägsta tillåtna värde används.</error>
+      success: <success>Skatten för {1} är satt till {2}</success>
+    seticon:
+      invalid-url: <error>Ogiltig URL.</error>
+      download-error: <error>Ikonen kunde inte laddas ned.</error>
+      no-location-header: <error>Omdirigering utan Location-header.</error>
+      wrong-status: <error>Servern svarade med HTTP {1}</error>
+      file-too-large: <error>Filen är för stor.</error>
+      too-many-redirects: <error>För många omdirigeringar.</error>
+      only-http: <error>Bara http://- och https://-URL:er är tillåtna.</error>
+      local-not-allowed: <error>URL:er som pekar på lokala eller privata adresser är inte tillåtna.</error>
+      unresolvable-host: <error>Värden {1} kunde inte slås upp</error>
+      invalid-png: <error>Filen är inte en PNG-bild.</error>
+      wrong-size: <error>Bilden måste vara {1}x{2} pixlar.</error>
+      no-host: <error>URL:en har ingen värd.</error>
+      png-read-error: <error>PNG-bilden kunde inte läsas.</error>
+      invalid-filename: <error>Ogiltigt filnamn.</error>
+      write-error: '<error>Fel vid skrivning av fil: {1}</error>'
+      removed: <success>Ditt lands ikon har tagits bort.</success>
+      success: <success>Ditt lands ikon har satts. Använd ""/c set icon none"" för att ta bort den från kartan, eller ""/c set iconlocation"" för att flytta den till din nuvarande position.</success>
+    seticonlocation:
+      no-icon: <error>Du har ingen ikon. Använd ""/c set icon <url>"" först.</error>
+      not-in-region: <error>Ikonens plats måste vara i en region du äger.</error>
+      success: <success>Ditt lands ikon har flyttats hit. Använd ""/c set icon none"" för att ta bort den från kartan.</success>
+    setspawn:
+      not-in-region: <error>Landets spawn måste ligga i en region du äger.</error>
+      success: <success>Ditt lands spawn har satts till denna plats.</success>
+    setboard:
+      cleared: <success>Ditt lands anslagstavla har rensats.</success>
+      success: <success>Ditt lands anslagstavla har uppdaterats. Använd "/country set board EMPTY" för att rensa den.</success>
+    settag:
+      cleared: <success>Ditt lands tagg har tagits bort.</success>
+      success: <success>Ditt lands tagg är nu {1}. Använd "/c set tag none" för att ta bort den.</success>
+    titles:
+      unknown-title: "<error>Okänd titel: {1}</error>"
+      already-claimed: <error>Denna titel är redan tagen av {1}</error>
+      missing-regions: "<error>Ditt land saknar nödvändiga regioner för att ta denna titel: {1}</error>"
+      missing-secondary-regions: "<error>Ditt land äger {1} av de {2} sekundära regioner som krävs för att ta denna titel. Saknas: {3}</error>"
+      success-broadcast: <success>{1} har tagit den unika titeln {2}.</success>
+      equipped: <success>Landets titel {1} är nu aktiv.</success>
+      unequipped: <success>Landets nuvarande titel är inte längre aktiv.</success>
+      not-owned: <error>Ditt land äger inte denna titel.</error>
+      no-title-equipped: <error>Ditt land har ingen aktiv titel.</error>
+    unclaim:
+      confirm: <error>Du förlorar kontrollen över denna region. Fortsätta?</error>
+      confirm-warn-leader: '<red>VARNING: Du förlorar ledarskapet för landet!</red>'
+      confirm-warn-settlements: '<red>VARNING: Du förlorar kontrollen över bosättningar!</red>'
+      is-capital: <error>Du kan inte frigöra regionen med din huvudstad.</error>
+      last-region: <error>Du kan inte frigöra din sista region.</error>
+      no-region: <error>Det finns ingen region att frigöra på denna plats.</error>
+      other-country-claiming: <error>Denna region görs anspråk på av {1}.</error>
+      region-not-claimed: <error>Denna region är inte gjord anspråk på och ditt land håller inte heller på att göra anspråk på den.</error>
+      region-not-owned: <error>Denna region tillhör inte ditt land.</error>
+      success: <success>Du har gett upp ditt anspråk på regionen {1}.</success>
+    withdraw:
+      success: <success>Du har tagit ut {1} från landets bank.</success>
+  language:
+    current: '<body>Ditt visningsspråk är <b>{1}</b>. Tillgängliga: {2}</body>'
+    invalid: '<error>Okänt språk "{1}". Tillgängliga: {2}</error>'
+    set: <success>Ditt visningsspråk är nu <b>{1}</b>.</success>
+    reset: <success>Ditt visningsspråk följer nu inställningen i din Minecraft-klient.</success>
+    client-default: klientens standard
+  flight:
+    activated: <success>Flygläge aktiverat</success>
+    disabled: <error>Flygning är för närvarande inaktiverad på denna server.</error>
+    no-permission: <error>Tyvärr, du får inte flyga här.</error>
+    removing: <error>Du är utanför en tillåten flygzon. Flygning tas bort om 5 s om du inte återvänder till en tillåten zon.</error>
+    removed: <body>Flygning borttagen.</body>
+  merge:
+    cannot-merge-foreign-settlement: <error><blue>{1}</blue> tillhör ett annat land. Du kan bara slå dig samman med bosättningar i ditt eget land.</error>
+    cannot-merge-self: <error>Du kan inte slå samman en bosättning med sig själv.</error>
+    country-mismatch: <error>Bosättningar kan bara slås samman om de tillhör samma land eller båda är självständiga.</error>
+    confirm: <label>Vill du slå samman din bosättning med <blue>{1}</blue>? Alla chunks, medborgare och banksaldot för din bosättning överförs och din bosättning upplöses. <bold>Detta kan inte ångras!</bold> Borgmästaren i <blue>{1}</blue> måste fortfarande acceptera.</label>
+    request: <label><blue>{1}</blue> vill slås samman med din bosättning. Dess chunks, medborgare och banksaldo läggs till i din bosättning. Acceptera?</label>
+    target-in-region: <error>Bosättningar utanför en region kan bara slås samman med andra bosättningar utanför en region.</error>
+    target-is-npc: <error>Denna bosättning har ingen borgmästare och kan inte acceptera en sammanslagning.</error>
+    target-mayor-offline: <error>Borgmästaren i målbosättningen måste vara online för att acceptera sammanslagningen.</error>
+    target-not-adjacent: <error>Bosättningar kan bara slås samman med bosättningar i samma eller en angränsande region.</error>
+    target-not-in-region: <error>Bosättningar i en region kan bara slås samman med andra bosättningar i en region.</error>
+  money:
+    paid-taxes: "<body>Du har betalat {1} i skatt till din bosättning.</body>"
+    balance: "<body>Saldo för <b>{1}</b>: {2}</body>"
+    pay:
+      received: "<success>Du har tagit emot {1} från {2}.</success>"
+      success: "<success>Du har betalat {1} till {2}.</success>"
+  region:
+    info:
+      not-in-region: <error>Du är inte i en region.</error>
+    permission:
+      success: <success>Regionbehörigheten {1} för {2} är satt till {3}.</success>
+      unknown-membership: '<error>Okänd grupp: {1}.</error>'
+      unknown-permission: '<error>Okänd behörighet: {1}.</error>'
+    setadministrator:
+      not-in-country: <error>{1} är inte en del av ditt land.</error>
+      success: <success>{1} är nu administratör för {2}.</success>
+    setadministratortitle:
+      success: <success>Administratörstiteln är satt till {1}.</success>
+    setname:
+      success: <success>Regionens namn har ändrats från {1} till {2}.</success>
+    toggle:
+      success: <success>{1} satt till {2} för regionen {3}.</success>
+      unknown-toggle: '<error>Okänd inställning: {1}</error>'
+  settlement:
+    addrank:
+      confirm-new-mayor: <label>Är du säker på att du vill ge borgmästarposten till <blue>{1}</blue> permanent?</label>
+      rank-already-owned: <error>{1} har redan rangen {2}.</error>
+      rank-received: <success>Du har fått rangen {1} i bosättningen.</success>
+      success: <success>Rangen {1} gavs till {2}.</success>
+    addtrust:
+      cannot-trust-yourself: <error>Du kan inte lägga till dig själv.</error>
+      success: <success>{1} har lagts till på listan över betrodda.</success>
+      trusted: <success>Du är nu betrodd i {1}.</success>
+    addbanish:
+      cannot-banish-yourself: <error>Du kan inte lägga till dig själv.</error>
+      is-citizen: <error>{1} är medborgare i din bosättning. Sparka ut personen innan du förvisar hen.</error>
+      success: <success>{1} har förvisats från bosättningen.</success>
+      banished: <success>Du har förvisats från {1}.</success>
+    attributes:
+      header: <primary><b>Bosättningens attribut ({1})</b></primary>
+      entry: "<body><label><b>{1}</b></label>: {2}</body>"
+      empty: <body>Denna bosättning har inga attribut.</body>
+    autoclaim:
+      not-in-chunk: <error>Auto-anspråk kan bara slås på medan du står i en av din bosättnings chunks.</error>
+      stopped: <error>Auto-anspråk stängdes av eftersom du inte längre kan göra anspråk här för denna bosättning.</error>
+      switched-on: <success>Auto-anspråk <success><b>på</b></success>. Gå in i lediga chunks för att göra anspråk på dem för din bosättning.</success>
+      switched-off: <success>Auto-anspråk <red><b>av</b></red>.</success>
+    banishlist: '<success>Förvisade spelare i {1}: <body>{2}</body></success>'
+    banish-notice: "<error>Du är förvisad från denna bosättning. Om du dör släpps ditt inventarie på marken.</error>"
+    banish-punishment: "<red>Eftersom du dog i en bosättning som har förvisat dig får du ingen grav. Ditt inventarie har släppts på marken.</red>"
+    claim:
+      already-claimed: <error>Denna chunk är redan gjord anspråk på.</error>
+      has-country: <error>Denna region tillhör {1} och du saknar behörighet att göra anspråk här.</error>
+      outside-of-region: <error>Du kan inte göra anspråk utanför din region.</error>
+      disconnected-warning: "<error>Denna chunk är inte förbunden med ett befintligt anspråk. Se till att läsa reglerna om osammanhängande anspråk på vår /wiki.</error>"
+      success: <success>Chunk {2} gjord anspråk på för {1} för {3}</success>
+    create:
+      already-claimed: <error>Detta område är redan gjort anspråk på.</error>
+      already-in-settlement: <error>Du är redan medlem i {1}. Lämna din nuvarande bosättning först.</error>
+      broadcast-message: '<success>{1} har just skapat bosättningen <blue>{2}</blue> (Region: <red>{3}</red> | Land: <success>{4}</success>)</success>'
+      confirm: <success>Du skapar den nya bosättningen <blue>{1}</blue> på denna plats. Detta kostar {2}. Fortsätta?</success>
+      country-warning: <error>Om du skapar en bosättning här går du automatiskt med i landet <success>{1}</success>.</error>
+      player-message: <success>Grattis, du har skapat bosättningen <bold>{1}</bold>! Läs hur du styr din bosättning på vår /wiki och tveka inte att fråga andra spelare i chatten.</success>
+    delete:
+      broadcast-message: <success>Bosättningen <blue>{1}</blue> har övergetts.</success>
+      confirm: <success>Är du säker på att du vill radera <blue>{1}</blue>? <bold>Detta kan inte ångras!</bold></success>
+      is-capital: <error>Du kan inte radera ett lands huvudstad. Flytta huvudstaden eller radera landet först.</error>
+    deposit:
+      bankruptcy-stopped: <success>Du har satt in {1}. Din bosättning är inte längre i konkurs, alla kommandon har aktiverats igen.</success>
+      success: <success>Du har satt in {1} i bosättningens bank.</success>
+    invite:
+      already-in-settlement: <error>Den spelaren är redan med i en bosättning.</error>
+      invite-message: <success>Du har bjudits in att gå med i <blue>{1}</blue>.</success>
+      player-joined: <success>{1} har gått med i bosättningen!</success>
+      player-message: <success>Du har gått med i <blue>{1}</blue>! Använd [<error>/s spawn</error>] för att åka dit.</success>
+    joincountry:
+      already-in-country: <error>Bosättningen är redan en del av ett land.</error>
+      broadcast-message: <success>Bosättningen <blue>{1}</blue> har gått med i landet <success>{2}</success>.</success>
+      confirm: <success>Din bosättning blir en del av <success>{1}</success> och kan inte lämna utan att friges - eller göra uppror. Vill du fortsätta?</success>
+      country-bankrupt: <error>Landet {1} är i konkurs och kan inte ta emot nya bosättningar.</error>
+      no-country: <error>Det finns inget land i denna region.</error>
+      no-region: <error>Denna bosättning tillhör ingen region.</error>
+    kick:
+      cannot-kick-yourself: <error>Du kan inte sparka ut dig själv från bosättningen.</error>
+      is-leader: <error>Du kan inte sparka ut landets ledare.</error>
+      is-mayor: <error>Du kan inte sparka ut borgmästaren.</error>
+      kicked: <error>Du har sparkats ut från <blue>{1}</blue>.</error>
+      not-in-settlement: <error>Spelaren är inte medborgare i denna bosättning.</error>
+      success: <success>Spelaren {1} har sparkats ut från bosättningen.</success>
+    leave:
+      confirm: <success>Är du säker på att du vill lämna <blue>{1}</blue>?</success>
+      is-leader: <error>Du är landets ledare och kan inte lämna bosättningen.</error>
+      is-mayor: <error>Du är borgmästare i denna bosättning och kan inte lämna den.</error>
+      settlement-left: <success>Du har lämnat <blue>{1}</blue>.</success>
+    merge:
+      broadcast: <success>Bosättningen <blue>{2}</blue> har slagits samman med <blue>{1}</blue>.</success>
+      confirm: <label><blue>{1}</blue> vill slå samman <blue>{2}</blue> med sin bosättning. Alla chunks, medborgare och banksaldot för <blue>{2}</blue> överförs och <blue>{2}</blue> upplöses. <bold>Detta kan inte ångras!</bold> Acceptera?</label>
+      is-capital: <error>{1} är ett lands huvudstad och kan inte slås samman med en annan bosättning. Flytta huvudstaden först.</error>
+      mayor-not-online: <error>Borgmästaren i <blue>{1}</blue> måste vara online för att acceptera sammanslagningen.</error>
+      target-has-country: <error><blue>{1}</blue> tillhör ett land. Bosättningar utan land kan bara slås samman med andra bosättningar utan land.</error>
+      target-is-npc: <error><blue>{1}</blue> har ingen borgmästare och kan inte slås samman.</error>
+      target-not-in-country: <error><blue>{1}</blue> är inte en del av ditt land.</error>
+    not-in-settlement: <error>{1} är inte medlem i bosättningen.</error>
+    permission:
+      success: <success>Bosättningens behörighet {1} för {2} är satt till {3}.</success>
+      unknown-membership: '<error>Okänd grupp: {1}.</error>'
+      unknown-permission: '<error>Okänd behörighet: {1}.</error>'
+    player-left: <error>{1} är inte medlem i bosättningen.</error>
+    removebanish:
+      not-banished: <error>{1} finns inte på förvisningslistan.</error>
+      success: <success>{1} har tagits bort från förvisningslistan.</success>
+      unbanished: <success>Du är inte längre förvisad från {1}.</success>
+    removerank:
+      cannot-remove-mayor: <error>Du kan inte ta bort borgmästarrangen. Du kan bara lämna över den till en annan medborgare.</error>
+      lost: <success>Du har förlorat rangen {1} i bosättningen.</success>
+      rank-not-owned: <error>Medborgaren {1} har inte rangen {2}.</error>
+      success: <success>Rangen {1} i bosättningen togs bort från {2}.</success>
+    removetrust:
+      not-trusted: <error>{1} finns inte på listan över betrodda.</error>
+      success: <success>{1} har tagits bort från listan över betrodda.</success>
+      untrusted: <success>Du är inte längre betrodd i {1}.</success>
+    setboard:
+      cleared: <success>Din bosättnings anslagstavla har rensats.</success>
+      success: <success>Din bosättnings anslagstavla har uppdaterats. Använd "/settlement set board EMPTY" för att rensa den.</success>
+    setcolor:
+      success: <success>Din bosättnings färg har ändrats till {1}.</success>
+    sethonorific:
+      cleared: <success>Bosättningens hederstitel för {1} har tagits bort.</success>
+      received: <success>Din hederstitel i bosättningen är nu {1}.</success>
+      removed: <success>Din hederstitel i bosättningen har tagits bort.</success>
+      success: <success>Bosättningens hederstitel för {1} är nu {2}. Använd "/s set honorific {1} none" för att ta bort den.</success>
+    setname:
+      success: <success>Din bosättnings namn har ändrats från {1} till {2}.</success>
+    setspawn:
+      not-in-claims: <error>Spawnen måste ligga inom bosättningens områden.</error>
+      success: <success>Din bosättnings spawn har ändrats.</success>
+    settag:
+      cleared: <success>Din bosättnings tagg har tagits bort.</success>
+      success: <success>Din bosättnings tagg är nu {1}. Använd "/s set tag none" för att ta bort den.</success>
+    settax:
+      above-max: <error>Du kan inte sätta skatten högre än {1}, högsta tillåtna värde används.</error>
+      below-min: <error>Du kan inte sätta skatten lägre än {1}, lägsta tillåtna värde används.</error>
+      success: <success>Skatten för {1} är satt till {2}</success>
+    spawn:
+      no-spawn: <error>Målet har ingen spawnpunkt.</error>
+      not-public: <error>Målets spawn är inte offentlig.</error>
+      tp-cancel: <label>Teleportering avbruten.</label>
+      tp-start: <label>Teleporterar om 3 sekunder. Rör dig för att avbryta.</label>
+    toggle:
+      success: <success>Bosättningens inställning {1} är satt till {2}</success>
+      unknown-toggle: '<error>Okänd inställning: {1}.</error>'
+    trustlist: '<success>Betrodda spelare i {1}: <body>{2}</body></success>'
+    unclaim:
+      has-spawn: <error>Chunken med bosättningens spawn kan inte frigöras. Flytta spawnen först.</error>
+      has-visitor-spawn: <error>Chunken med bosättningens besökarspawn kan inte frigöras. Flytta spawnen först.</error>
+      is-home-chunk: <error>Du kan inte frigöra bosättningens hem-chunk</error>
+      not-claimed: <error>Denna chunk är inte gjord anspråk på</error>
+      not-in-settlement: <error>Denna chunk tillhör inte din bosättning</error>
+      success: <success>Chunken vid {2} har frigjorts från {1}</success>
+    usetaxpercent:
+      success: <success>Procentskatt för {1} är nu {2}.</success>
+    withdraw:
+      success: <success>Du har tagit ut {1} från bosättningens bank.</success>
+  settlementchunk:
+    trust:
+      already-trusted: <error>{1} är redan betrodd på denna tomt.</error>
+      cannot-trust-yourself: <error>Du kan inte lägga till dig själv.</error>
+      not-trusted: <error>{1} finns inte på denna tomts lista över betrodda.</error>
+      add-success: <success>{1} har lagts till på denna tomts lista över betrodda.</success>
+      remove-success: <success>{1} har tagits bort från denna tomts lista över betrodda.</success>
+      trusted: <success>Du är nu betrodd på tomt {1} i {2}.</success>
+      untrusted: <success>Du är inte längre betrodd på tomt {1} i {2}.</success>
+      list: '<success>Betrodda spelare på tomt {1}: <body>{2}</body></success>'
+    abandon:
+      not-owner: <error>Du äger inte denna tomt.</error>
+      success: <success>Du har gett upp denna tomt.</success>
+    buy:
+      banished: <error>Du är förvisad från denna bosättning och kan inte köpa tomter här.</error>
+      not-for-sale: <error>Denna tomt är inte till salu.</error>
+      not-resident: <error>Bara invånare i denna bosättning kan köpa denna tomt.</error>
+      success: <success>Du har köpt tomten för {1}.</success>
+    evict:
+      is-mayor: <error>Du kan inte vräka borgmästaren från sin tomt.</error>
+      not-owner: <error>Denna tomt ägs inte av någon.</error>
+      success: <success>Du har vräkt den nuvarande ägaren av denna tomt.</success>
+    forsale:
+      cleared: <success>Denna tomt är inte längre till salu.</success>
+      has-owner: <error>Denna tomt ägs redan av {1}. Vräk den nuvarande ägaren innan du sätter tomten till salu.</error>
+      success: <success>Denna tomt är nu till salu för {1}. Använd [<error>/plot forsale clear</error>] för att avbryta försäljningen.</success>
+    permission:
+      success: <success>Tomtbehörigheten {1} för {2} är satt till {3}</success>
+    settype:
+      already-type: <error>Denna tomt är redan av typen {1}.</error>
+      success: <success>Tomten är satt till {1}.</success>
+      success-cost: <success>Tomten är satt till {1} för {2}.</success>
+      too-many-of-type: <error>Bosättningen kan bara ha {1} tomter av typen {2}.</error>
+      unknown-type: '<error>Okänd typ: {1}.</error>'
+    toggle:
+      success: <success>Tomtens inställning {1} är satt till {2}</success>
+prefix: <bold><red>U</red><label>L</label> <dark_gray>» </dark_gray></bold>
+reload: <success>Plugin omladdat.</success>

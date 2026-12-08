@@ -41,7 +41,7 @@ public class CmdCitizenInfo implements UnitedCommandExecutor {
             }
         }
 
-        var screen = new CitizenInfoScreen(citizen);
+        var screen = new CitizenInfoScreen(citizen, (Player) sender);
         screen.send(sender);
     }
 

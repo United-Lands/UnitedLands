@@ -1,0 +1,714 @@
+admin:
+  country:
+    addmodifier:
+      success: <success>Attributtmodifikator lagt til {1}.</success>
+    addrank:
+      success: <success>Rangen {1} ble gitt til {2} i landet {3}.</success>
+    addsettlement:
+      not-country-region: <error>{1} ligger ikke i en region som tilhører dette landet.</error>
+      settlement-has-country: <error>{1} er allerede i et land.</error>
+      success: <success>{1} ble lagt til i {2}.</success>
+    citizen-not-in-country: <error>{1} er ikke i {2}.</error>
+    claim:
+      already-claimed: <error>Regionen {1} er allerede gjort krav på av {2}.</error>
+      no-region: <error>Regionen {1} ble ikke funnet.</error>
+      success: <success>Kravet på {1} for {2} er startet.</success>
+    claimwhitelist:
+      add:
+        already-whitelisted: <error>{1} er allerede på claim-hvitelisten til {2}.</error>
+        own-settlement: <error>{1} er en del av {2} og trenger ikke å stå på hvitelisten.</error>
+        success: <success>{1} ble lagt til på claim-hvitelisten til {2}.</success>
+      remove:
+        not-whitelisted: <error>{1} er ikke på claim-hvitelisten til {2}.</error>
+        success: <success>{1} ble fjernet fra claim-hvitelisten til {2}.</success>
+    create:
+      no-region: <error>{1} ligger ikke i noen region.</error>
+      already-in-country: <error>{1} er allerede en del av et land.</error>
+      region-occupied: <error>{1} ligger ikke i en region uten eier.</error>
+      success: <success>{1} ble opprettet med hovedstaden {2} i regionen {3}.</success>
+    delete:
+      success: <success>Landet {1} ble slettet.</success>
+    deposit:
+      success: <success>{1} ble satt inn i landets bank for {2}.</success>
+    merge:
+      success: <success>{1} ble slått sammen med {2}.</success>
+    removemodifier:
+      success: <success>Alle modifikatorer for attributtet {1} med nøkkelen {2} ble fjernet fra {3}.</success>
+    removerank:
+      success: <success>Rangen {1} ble fjernet fra {2} i landet {3}.</success>
+    removesettlement:
+      not-in-country: <error>{1} er ikke en del av landet.</error>
+      success: <success>{1} ble fjernet fra {2}.</success>
+    setcapital:
+      settlement-not-in-country: <error>{1} er ikke i {2}.</error>
+      success: <success>Hovedstaden til {1} er nå {2}.</success>
+    setcolor:
+      success: <success>Fargen til {1} ble endret til {2}.</success>
+    seticon:
+      removed: <success>Ikonet til {1} ble fjernet.</success>
+      success: <success>Ikonet til {1} ble satt. Det er plassert ved landets spawn.</success>
+    seticonlocation:
+      no-icon: <error>{1} har ikke noe ikon.</error>
+      success: <success>Ikonet til {1} ble flyttet hit.</success>
+    sethonorific:
+      cleared: <success>Landets ærestittel for {1} ble fjernet.</success>
+      not-in-country: <error>{1} er ikke medlem av et land.</error>
+      success: <success>Landets ærestittel for {1} er nå {2}.</success>
+    setname:
+      success: <success>Navnet på {1} ble endret til {2}.</success>
+    setspawn:
+      not-in-region: <error>Spawnen til {1} må ligge i en av dets regioner.</error>
+      success: <success>Spawnen til {1} ble flyttet hit.</success>
+    settag:
+      cleared: <success>Taggen til {1} ble fjernet.</success>
+      success: <success>Taggen til {1} er nå {2}.</success>
+    unclaim:
+      not-claimed: <error>Regionen er ikke gjort krav på.</error>
+      success: <success>Regionen {1} ble frigitt fra {2}.</success>
+    unknown-rank: '<error>Ukjent rang: {1}</error>'
+    withdraw:
+      success: <success>{1} ble tatt ut av landets bank for {2}.</success>
+  region:
+    set:
+      success: <success>Eieren av regionen {1} er nå {2}.</success>
+  settlement:
+    addbanish:
+      success: <success>{1} ble forvist fra {2}.</success>
+    addcitizen:
+      already-in-settlement: <error>{1} er allerede en del av {2}.</error>
+      success: <success>{1} ble lagt til i bosetningen {2}.</success>
+    addmodifier:
+      success: <success>Attributtmodifikator lagt til {1}.</success>
+    addrank:
+      success: <success>Rangen {1} ble gitt til {2} i bosetningen {3}.</success>
+    citizen-not-in-settlement: <error>{1} er ikke medlem av {2}.</error>
+    addtrust:
+      success: <success>{1} er nå klarert i {2}.</success>
+    claim:
+      already-claimed: <error>Denne chunken er allerede gjort krav på.</error>
+      success: <success>Chunk {1} gjort krav på for {2}.</success>
+    create:
+      already-claimed: <error>Denne chunken er allerede gjort krav på.</error>
+      success: <success>Bosetningen {1} ble opprettet.</success>
+    delete:
+      is-capital: <error>En hovedstad kan ikke slettes.</error>
+      success: <success>Bosetningen {1} ble slettet.</success>
+    deposit:
+      success: <success>{1} ble satt inn i bosetningens bank for {2}.</success>
+    merge:
+      is-capital: <error>{1} er hovedstaden i {2} og kan ikke slås sammen med en annen bosetning.</error>
+      success: <success>{1} ble slått sammen med {2}.</success>
+    permission:
+      success: <success>Tillatelsen {2} i bosetningen {1} for {3} er satt til {4}.</success>
+      unknown-membership: '<error>Ukjent gruppe: {1}.</error>'
+      unknown-permission: '<error>Ukjent tillatelse: {1}.</error>'
+    removebanish:
+      not-banished: <error>{1} er ikke på forvisningslisten.</error>
+      success: <success>{1} ble fjernet fra forvisningslisten til {2}</success>
+    removetrust:
+      not-trusted: <error>{1} er ikke på listen over klarerte.</error>
+      success: <success>{1} er ikke lenger klarert i {2}</success>
+    removecitizen:
+      success: <success>{1} ble fjernet fra bosetningen {2}.</success>
+    removemodifier:
+      success: <success>Alle modifikatorer for attributtet {1} med nøkkelen {2} ble fjernet fra {3}.</success>
+    removerank:
+      success: <success>Rangen {1} ble fjernet fra {2} i bosetningen {3}.</success>
+    sethonorific:
+      cleared: <success>Bosetningens ærestittel for {1} ble fjernet.</success>
+      not-in-settlement: <error>{1} er ikke medlem av en bosetning.</error>
+      success: <success>Bosetningens ærestittel for {1} er nå {2}.</success>
+    setname:
+      success: <success>Navnet på {1} ble endret til {2}.</success>
+    setspawn:
+      not-in-claims: <error>Stedet ligger ikke innenfor bosetningens områder.</error>
+      success: <success>Spawnen til {1} ble endret.</success>
+    settag:
+      cleared: <success>Taggen til {1} ble fjernet.</success>
+      success: <success>Taggen til {1} er nå {2}.</success>
+    toggle:
+      success: <success>{2} satt til {3} for bosetningen {1}.</success>
+      unknown-toggle: '<error>Ukjent innstilling: {1}.</error>'
+    unclaim:
+      has-spawn: <error>Chunken med bosetningens spawn kan ikke frigis. Flytt spawnen først.</error>
+      has-visitor-spawn: <error>Chunken med bosetningens besøksspawn kan ikke frigis. Flytt spawnen først.</error>
+      is-home-chunk: <error>Bosetningens hjemme-chunk kan ikke frigis.</error>
+      not-claimed: <error>Denne chunken er ikke gjort krav på.</error>
+      success: <success>Chunk {1} fra {2} er frigitt.</success>
+    unknown-rank: '<error>Ukjent rang: {1}</error>'
+    withdraw:
+      success: <success>{1} ble tatt ut av bosetningens bank for {2}.</success>
+  towny:
+    accounts:
+      error: '<error>Kontorapporten kunne ikke skrives: {1}</error>'
+      no-economy: <error>UnitedEconomy er ikke tilgjengelig.</error>
+      orphan-summary: '<body>Foreldreløse kontoinnehavere: {1} venter på gjennomgang, {2} med saldo, {3} uten saldo, {4} fjernet.</body>'
+      report: <success>Kontorapporten ble skrevet til {1}.</success>
+      summary: '<body>OK: {1}, navn samsvarer: {2}, flyttet: {3}, løst: {4}, konflikter: {5}, tvetydige: {6}, mangler: {7}.</body>'
+    import:
+      error: '<red>Feil under import av Towny-data: {1}. Sjekk konsollen.</red>'
+      finished: <success>Importen er ferdig.</success>
+      success-settlement: <success>Bosetningen {1} ble importert ({2} tomter).</success>
+      success-country: <success>Landet {1} ble importert.</success>
+
+chat:
+  create:
+    channel-exists: <error>Denne kanalen finnes allerede.</error>
+    invalid-name: '<error>Ugyldig kanalnavn. Bruk opptil {1} bokstaver, tall, understreker eller bindestreker.</error>'
+    limit-reached: <error>Du eier allerede maksimalt antall kanaler ({1}).</error>
+    success: <body>Chattekanalen <b>{1}</b> ble opprettet. Husk at egne chattekanaler også er underlagt reglene og moderering.</body>
+    success-private: <body>Chattekanalen <b>{1}</b> ble opprettet med passord. Husk at egne chattekanaler også er underlagt reglene og moderering.</body>
+  already-in-channel: <body>Du skriver allerede i <{1}>{2}</{1}>.</body>
+  blocked: <success>{1} er blokkert fra denne kanalen.</success>
+  color-set: <success>Kanalfargen er satt til {1}.</success>
+  got-blocked: <error>Du er blokkert fra å bli med i kanalen {1}.</error>
+  got-kicked: <error>Du ble kastet ut av kanalen {1}.</error>
+  got-unblocked: <success>Du er ikke lenger blokkert fra kanalen {1}.</success>
+  join: <success>{1} ble med i kanalen {2}.</success>
+  kicked: <success>Spilleren {1} ble kastet ut av kanalen.</success>
+  left: <success>{1} forlot kanalen {2}.</success>
+  no-audience: <dark_gray>Ingen kan høre deg.</dark_gray>
+  not-blocked: <error>Spilleren er ikke blokkert.</error>
+  not-creator: <error>Denne kommandoen kan bare brukes av den som opprettet kanalen.</error>
+  not-in-channel: <error>Du er ikke i en kanal.</error>
+  no-password: <error>Denne kanalen har ikke passord.</error>
+  password-removed: <success>Kanalens passord er fjernet. Kanalen er nå offentlig.</success>
+  password-set: <success>Kanalens passord er oppdatert.</success>
+  player-not-in-channel: <error>Spilleren er ikke i kanalen.</error>
+  removed: <success>Kanalen {1} ble fjernet.</success>
+  tag-set: <success>Taggen er satt til {1}.</success>
+  switch: <body>Du skriver nå i <{1}>{2}</{1}></body>
+  unblocked: <success>{1} er ikke lenger blokkert fra denne kanalen.</success>
+  unknown-channel: <error>Ukjent kanal.</error>
+  wrong-password: <error>Feil passord.</error>
+confirmation:
+  conditions-changed: <error>Situasjonen har endret seg siden denne forespørselen ble sendt. Kjør kommandoen på nytt.</error>
+  expired: <error>Denne forespørselen har utløpt.</error>
+  receiver-busy: <error>{1} har allerede en ventende forespørsel av denne typen. Vent til den er besvart eller har utløpt.</error>
+  request-expired: <error>Forespørselen din til {1} har utløpt.</error>
+  request-rejected: <error>Forespørselen din ble avslått.</error>
+  request-sent: <success>Forespørselen din er sendt.</success>
+
+general-errors:
+  action-blocked: <error>{1}</error>
+  amount-negative: <error>Beløpet kan ikke være negativt.</error>
+  amount-not-positive: <error>Beløpet må være større enn 0.</error>
+  citizen-not-found: <error>Borgeren {1} ble ikke funnet.</error>
+  country-bankrupt: <red>Du kan ikke bruke denne kommandoen mens landet er konkurs.</red>
+  country-not-found: <error>Landet {1} ble ikke funnet.</error>
+  damage-disabled: <error>Du kan ikke gjøre skade her.</error>
+  honorific-empty: <error>Ærestittelen må inneholde minst ett synlig tegn.</error>
+  honorific-too-long: <error>Ærestittelen kan ikke være lengre enn {1} tegn (formateringskoder teller ikke).</error>
+  illegal-characters: <error>Inndataene dine {1} inneholder forbudte tegn.</error>
+  map-not-available: <error>Kartet er ikke tilgjengelig på denne serveren.</error>
+  no-citizen-data: <error>Borgerdata mangler for spilleren {1}.</error>
+  no-claim-permission: <error>Du har ingen tillatelser i dette området.</error>
+  no-country-permission: <error>Du har ikke den nødvendige rangen i landet for å gjøre dette ({1}).</error>
+  no-funds-country: <error>Landet har ikke {1} i banken sin.</error>
+  no-funds-player: <error>Du har ikke {1} på kontoen din.</error>
+  no-funds-settlement: <error>Bosetningen har ikke {1} i banken sin.</error>
+  no-permission: <error>Du har ikke tillatelse til å gjøre dette.</error>
+  no-region-permission: <error>Du har ingen tillatelser i denne regionen.</error>
+  no-settlement-permission: <error>Du har ikke den nødvendige rangen i bosetningen for å gjøre dette ({1}).</error>
+  not-allowed: <error>Beklager, det har du ikke lov til her. Dette området er beskyttet.</error>
+  not-in-bank-plot: <error>Du må stå på en banktomt for å gjøre dette.</error>
+  not-in-claim: <error>Du er ikke i et område som er gjort krav på.</error>
+  not-in-country: <error>Du er ikke en del av et land.</error>
+  not-in-settlement: <error>Du er ikke medlem av en bosetning.</error>
+  player-not-found: <error>Spilleren {1} ble ikke funnet.</error>
+  player-not-in-country: <error>Du er ikke medlem av {1}.</error>
+  region-not-found: <error>Regionen {1} ble ikke funnet.</error>
+  settlement-bankrupt: <error>Du kan ikke bruke denne kommandoen mens bosetningen er konkurs.</error>
+  settlement-not-found: <error>Bosetningen {1} ble ikke funnet.</error>
+  tag-empty: <error>Taggen må inneholde minst ett synlig tegn.</error>
+  tag-too-long: <error>Taggen kan ikke være lengre enn {1} tegn (formateringskoder teller ikke).</error>
+  invalid-page: <error>Sidetallet må være 1 eller høyere.</error>
+  text-too-long: <error>Inndataene dine kan ikke være lengre enn {1} tegn.</error>
+  name-taken: <error>Navnet {1} er allerede tatt.</error>
+  wrong-color-format: <error>Feil fargeformat, må være hex (#000000).</error>
+  wrong-number-format: '<error>Ugyldig tallformat: {1}</error>'
+  wrong-world: <error>Du kan ikke bruke kommandoen i denne verdenen.</error>
+general-broadcasts:
+  country-removed: <success>Landet {1} har opphørt å eksistere!</success>
+info-screens:
+  citizen:
+    balance: <label><bold>Saldo:</bold> {1}</label>
+    country: <dark_gray><label><bold>Bosetning:</bold> {1}</label> | <label><bold>Land:</bold> {2} </label></dark_gray>
+    country-ranks: <label><bold>Rang i landet:</bold> {1}</label>
+    metadata: <label>{1}</label>
+    registered: <dark_gray><label><bold>Registrert:</bold> {1}</label> | <label><bold>Sist pålogget:</bold> {2} </label></dark_gray>
+    settlement-ranks: <label><bold>Rang i bosetningen:</bold> {1}</label>
+  common:
+    public: 'Offentlig'
+    private: 'Privat'
+    pvp: 'PVP'
+    monsters: 'Monstre'
+    animals: 'Dyr'
+    fire: 'Ild'
+    explosions: 'Eksplosjoner'
+    value-yes: 'Ja'
+    value-no: 'Nei'
+    none: 'Ingen'
+    no-citizens: '(ingen borgere)'
+    unclaimed: '(ledig)'
+  country:
+    area: <dark_gray><label><bold>Regioner:</bold> [<success>{1}</success>]</label> | <label><bold>Areal:</bold> <body>{2}</body> blokker²</label></dark_gray>
+    board: <label><bold>Oppslagstavle:</bold> {1}</label>
+    balance: <dark_gray><label><bold>Saldo:</bold> <body>{1}</body></label> | <label><bold>Vedlikehold:</bold> <body>{2}</body></label></dark_gray>
+    capital: <label><bold>Hovedstad:</bold> <body>{1}</body></label>
+    citizens: '<dark_gray>[<label>Borgere: <body>{1}</body></label>]</dark_gray>'
+    claims: '<label>Krav (gjenværende tid): <body>{1}</body></label>'
+    founded: <dark_gray><label><bold>Grunnlagt:</bold> <body>{1}</body></label> | <label><bold>Av:</bold> <body>{2}</body> </label></dark_gray>
+    leader: <label><bold>Leder:</bold> <body>{1}</body></label>
+    ulcinc: '<label><bold>ULCINC-maktpoeng: {1}</bold></label> <dark_gray>(<body>Aktivitet: {2}</body> | <body>Økonomi: {3}</body> | <body>Militær: {4}</body> | <body>Geografi: {5}</body>)</dark_gray>'
+  header:
+    filler: _
+    filler-color: primary
+    filler-end: .oOo.
+    filler-start: .oOo.
+    max-chars: 55
+    title-color: body
+    title-end: ' ].'
+    title-start: '.[ '
+  region:
+    administrator: <label><b>Administrator:</b> <body>{1}</body></label>
+    area: <label><b>Areal:</b> <body>{1} blokker²</body></label>
+    costs: <label><b>Vedlikehold:</b> <body>{1}</body></label>
+    costs-projected: '<label><b>Kravkostnad: <body>{1}</body> <dark_gray>|</dark_gray> Vedlikehold etter krav:</b> <body>{2}</body></label>'
+    owner: <dark_gray><label><b>Land:</b> <body>{1}</body></label> | <label><b>Gjort krav på:</b> <body>{2}</body> </label></dark_gray>
+    claiming: <red>Blir gjort krav på av {1} ({2} igjen)</red>
+    perm-1: <dark_gray><label><b>Rettigheter:</b></label>  <body>Ødelegg</body> {1} | <body>Plasser</body> {2} | <body>Åpne</body> {3}<dark_gray>
+    perm-2: <dark_gray><label><b>         </b></label><body>Bryter</body> {1} | <body>Bruk</body> {2}   | <body>Samhandle</body> {3}<dark_gray>
+    toggles: <label><b>Innstillinger:</b> <dark_gray>{1} | {2} | {3} | {4} | {5} </dark_gray></label>
+  settlement:
+    balance: <label><bold>Saldo:</bold> {1}</label>
+    board: <label><bold>Oppslagstavle:</bold> {1}</label>
+    citizens: <label><bold>Borgere:</bold> [<success>{1}</success>]</label>
+    founded: <dark_gray><label><bold>Grunnlagt:</bold> {1}</label> | <label><bold>Av:</bold> {2} </label></dark_gray>
+    mayor: <label><bold>Ordfører:</bold> {1}
+    metadata: <label>{1}</label>
+    perm-1: <dark_gray><label><bold>Rettigheter:</bold></label>  <label>Ødelegg</label> {1} | <label>Plasser</label> {2} | <label>Åpne</label> {3}<dark_gray>
+    perm-2: <dark_gray><label><bold>         </bold></label><label>Bryter</label> {1} | <label>Bruk</label> {2}   | <label>Samhandle</label> {3}<dark_gray>
+    region: <dark_gray><label><bold>Region:</bold> {1}</label> | <label><bold>Land:</bold> {2}</label></dark_gray>
+    sizeupkeep: <dark_gray><label><bold>Størrelse:</bold> [<success>{1}</success>]</label> | <label><bold>Vedlikehold:</bold> [<success>{2}</success>]</label></dark_gray>
+    taxes: <label><bold>Borgerskatt:</bold> {1} per dag</label>
+    toggles: <label><bold>Innstillinger:</bold> <dark_gray>{1} | {2} | {3} | {4} | {5} | {6} </dark_gray>
+  settlement-chunk:
+    owner: <dark_gray><label><bold>Eier:</bold> {1}</label> | <label><bold>Gjort krav på:</bold> {2}</label></dark_gray>
+    perm-1: <dark_gray><label><bold>Rettigheter:</bold></label>  <label>Ødelegg</label> {1} | <label>Plasser</label> {2} | <label>Åpne</label> {3}<dark_gray>
+    perm-2: <dark_gray><label><bold>         </bold></label><label>Bryter</label> {1} | <label>Bruk</label> {2}   | <label>Samhandle</label> {3}<dark_gray>
+    sale: <dark_gray><label><bold>Til salgs:</bold> {1}</label> | <label><bold>Pris:</bold> {2}</label></dark_gray>
+    toggles: <label><bold>Innstillinger:</bold> <dark_gray>{1} | {2} | {3} | {4} | {5} </dark_gray>
+    trusted: <label><bold>Klarerte:</bold> <body>{1}</body></label>
+    type: <dark_gray><label><bold>Tomtetype:</bold> {1}</label></dark_gray>
+new-day:
+  citizen-bankrupt: <error>{1} klarte ikke å betale skatten sin.</error>
+  citizen-tax-notice: <success>Du har betalt {1} i skatt til bosetningen din.</success>
+  country-tax-notice: <success>Landet ditt har krevd inn {1} i skatt fra bosetningene sine.</success>
+  country-upkeep-notice: <success>Landet ditt har betalt {1} i vedlikehold.</success>
+  country-bankrupt-notice: <red><b>Landet ditt har gått konkurs.</b> Øk landets saldo over {1} for å unngå at det fjernes om {2}.</red>
+  country-bankrupt-broadcast: <red><b>Landet {1} har nettopp gått konkurs.</b></red>
+  settlement-tax-notice: <success>Bosetningen din har krevd inn {1} i skatt fra innbyggerne sine.</success>
+  settlement-upkeep-notice: <success>Bosetningen din har betalt {1} i vedlikehold.</success>
+  settlement-bankrupt-notice: <red><b>Bosetningen din har gått konkurs.</b> Øk bosetningens saldo over {1} for å unngå at den fjernes om {2}.</red>
+  settlement-bankrupt-broadcast: <red><b>Bosetningen {1} har nettopp gått konkurs.</b></red>
+  settlement-removed-broadcast: <red><b>Bosetningen {1} har forfalt til ruiner etter å ikke ha betalt gjelden sin.</b></red>
+  capital-removed-broadcast: <red><b>Hovedstaden {1} har forfalt til ruiner etter å ikke ha betalt gjelden sin.</b> {2} er nå hovedstaden i {3}.</red>
+  start: <success><bold>En ny dag begynner.</bold> Krever inn skatt fra bosetninger og land...</success>
+player:
+  lists:
+    citizens:
+      title: Borgere
+      body: "{1}"
+    countries:
+      title: Land
+      body: "{1}"
+    settlements:
+      title: Bosetninger
+      body: "{1}"
+    sorted-by: "<label>Sortert etter <body>{1}</body> ({2}) <dark_gray>|</dark_gray> <body>{3}</body> totalt</label>"
+    direction-asc: stigende
+    direction-desc: synkende
+    entry: "<dark_gray>{1}.</dark_gray> <click:run_command:'{2}'><hover:show_text:'<label>Klikk for detaljer</label>'><body>{3}</body></hover></click> <dark_gray>-</dark_gray> <label>{4}</label>"
+    navigation: "{1} <dark_gray>|</dark_gray> <label>Side <body>{2}</body>/<body>{3}</body></label> <dark_gray>|</dark_gray> {4}"
+    previous: "<click:run_command:'{1}'><hover:show_text:'<label>Forrige side</label>'><success>« Forrige</success></hover></click>"
+    previous-disabled: <dark_gray>« Forrige</dark_gray>
+    next: "<click:run_command:'{1}'><hover:show_text:'<label>Neste side</label>'><success>Neste »</success></hover></click>"
+    next-disabled: <dark_gray>Neste »</dark_gray>
+    empty: <error>Det er ingenting å vise.</error>
+    invalid-argument: "<error>Ukjent argument \"{1}\". Gyldige kriterier: {2}. Retning: asc, desc. Side: et tall.</error>"
+    values:
+      balance: "{1}"
+      chunks: "{1} chunks"
+      citizens: "{1} borgere"
+      founded: "Grunnlagt {1}"
+      joined: "Ble med {1}"
+      regions: "{1} regioner"
+      settlement: "{1}"
+      settlements: "{1} bosetninger"
+      upkeep: "{1} vedlikehold"
+  country:
+    addrank:
+      target-player-not-in-country: <error>{1} er ikke medlem av {2}.</error>
+      confirm-new-leader: <label>Er du sikker på at du vil gi lederskapet av landet ditt til <blue>{1}</blue> permanent?</label>
+      rank-already-owned: <error>{1} har allerede rangen {2}.</error>
+      rank-received: <success>Du har fått rangen {1} i landet.</success>
+      success: <success>Rangen {1} ble gitt til {2}.</success>
+    attributes:
+      header: <primary><b>Landets attributter ({1})</b></primary>
+      entry: "<body><label><b>{1}</b></label>: {2}</body>"
+      empty: <body>Dette landet har ingen attributter.</body>
+    claim:
+      already-being-claimed: <error>Denne regionen blir allerede gjort krav på av {1}</error>
+      already-claimed: <error>Denne regionen er allerede gjort krav på av {1}.</error>
+      claimed-broadcast: <success><success>{1}</success> har gjort krav på regionen <red>{2}</red></success>
+      no-region: <error>Det er ingen region på dette stedet.</error>
+      start-broadcast: <success><success>{1}</success> har begynt å gjøre krav på regionen <red>{2}</red>. De tar kontroll over den om {3}.</success>
+      too-many-claiming: <error>Du kan ikke gjøre krav på mer enn {1} region(er) samtidig.</error>
+      disconnected: "<error>Du kan ikke gjøre krav på denne regionen fordi den ikke er forbundet via en grense eller en kyst.</error>"
+      out-of-range: "<error>Du kan ikke gjøre krav på denne regionen fordi den ligger mer enn {1} chunks ({2} blokker) fra din nærmeste kystregion.</error>"
+      confirm: <label>Å gjøre krav på <red>{1}</red> for <blue>{2}</blue> koster <gold>{3}</gold> og tar {4}. Fortsette?</label>
+    claimwhitelist:
+      add:
+        already-whitelisted: <error>{1} er allerede på landets claim-hviteliste.</error>
+        own-settlement: <error>{1} er en del av landet ditt og trenger ikke å stå på hvitelisten.</error>
+        success: <success><blue>{1}</blue> kan nå gjøre krav på chunks i regionene til <blue>{2}</blue>.</success>
+      list:
+        empty: <body>{1} har ingen bosetninger på claim-hvitelisten sin.</body>
+        success: '<success>Claim-hviteliste for {1}: <body>{2}</body></success>'
+      remove:
+        not-whitelisted: <error>{1} er ikke på landets claim-hviteliste.</error>
+        success: <success><blue>{1}</blue> kan ikke lenger gjøre krav på chunks i regionene til <blue>{2}</blue>.</success>
+    create:
+      confirm: <label>Du oppretter landet <success>{1}</success> med hovedstaden <blue>{2}</blue>. Dette koster deg {3}. Fortsette?</label>
+      broadcast-message: '<success>{1} har opprettet landet <success>{2}</success> (Region: <red>{3}</red>)'
+      player-message: <success>Gratulerer, du har opprettet landet <success>{1}</success>! Les hvordan du styrer det på vår /wiki, og ikke nøl med å spørre andre spillere i chatten.</success>
+      already-in-country: <error>{1} er allerede en del av et land.</error>
+      no-region: <error>{1} ligger ikke i en region.</error>
+      not-mayor: <error>Bare ordføreren i en bosetning kan opprette et land.</error>
+      region-occupied: <error>Denne regionen eies allerede av {1}</error>
+    delete:
+      broadcast-message: <success>{1} har opphørt å eksistere.</success>
+      confirm: <error>Er du sikker på at du vil slette landet <blue>{1}</blue>? <bold>Dette kan ikke angres!</bold></error>
+    deposit:
+      bankruptcy-stopped: <success>Du har satt inn {1}. Landet ditt er ikke lenger konkurs, alle kommandoer er aktivert igjen.</success>
+      success: <success>Du har satt inn {1} i landets bank.</success>
+    list:
+      citizens: "<label>Borgere i {1}: <body>{2}</body></label>"
+      regions: "<label>Regioner i {1}: <body>{2}</body></label>"
+      settlements: "<label>Bosetninger i {1}: <body>{2}</body></label>"
+    merge:
+      bankrupt: <error><blue>{1}</blue> er konkurs og kan ikke delta i en sammenslåing.</error>
+      broadcast: <success>Landet <blue>{2}</blue> har blitt slått sammen med <blue>{1}</blue>.</success>
+      cannot-merge-self: <error>Du kan ikke slå sammen et land med seg selv.</error>
+      confirm: <label><blue>{1}</blue> vil slå <blue>{2}</blue> sammen med sitt land. Alle regioner, bosetninger og banksaldoen til <blue>{2}</blue> overføres, alle borgeres rang i landet fjernes, og <blue>{2}</blue> oppløses. <bold>Dette kan ikke angres!</bold> Godta?</label>
+      confirm-into: <label>Vil du slå landet ditt sammen med <blue>{1}</blue>? Alle regioner, bosetninger og banksaldoen til landet ditt overføres, alle borgeres rang i landet fjernes, og landet ditt oppløses. <bold>Dette kan ikke angres!</bold> Lederen av <blue>{1}</blue> må fortsatt godta.</label>
+      leader-offline: <error>Lederen av <blue>{1}</blue> må være pålogget for å godta sammenslåingen.</error>
+      no-leader: <error><blue>{1}</blue> har ingen leder og kan ikke delta i en sammenslåing.</error>
+      out-of-range: <error><blue>{1}</blue> og <blue>{2}</blue> deler verken grense eller har kystregioner innenfor kravrekkevidde av hverandre ({3} chunks / {4} blokker).</error>
+      request: <label><blue>{1}</blue> vil slås sammen med landet ditt. Regionene, bosetningene og banksaldoen deres legges til landet ditt. Godta?</label>
+    not-in-country: <error>Du er ikke medlem av et land.</error>
+    release:
+      not-in-country: <error>{1} er ikke medlem av {2}.</error>
+      is-capital: <error>Du kan ikke frigi landets hovedstad.</error>
+      is-leader: <error>Du kan ikke frigi bosetningen til landets leder.</error>
+      confirm: <error>Er du sikker på at du vil frigi <blue>{1}</blue> fra <blue>{2}</blue>? <bold>Dette kan ikke angres!</bold> Bosetningen kan bare komme tilbake til landet ved å bli med frivillig eller ved å bli tvunget gjennom en underkastelseskrig.</error>
+      released: <error>Bosetningen din har blitt frigitt fra <blue>{1}</blue>.</error>
+      broadcast-message: <success>{1} har blitt frigitt fra landet {2}.</success>
+    removerank:
+      cannot-remove-leader: <error>Du kan ikke fjerne lederrangen. Du kan bare gi den videre til en annen borger.</error>
+      rank-lost: <success>Du har mistet rangen {1} i landet.</success>
+      rank-not-owned: <error>{1} har ikke rangen {2}</error>
+      rank-removed: <success>Rangen {1} i landet ble fjernet fra {2}.</success>
+    setcolor:
+      success: <success>Landets farge er endret til {1}</success>
+    sethonorific:
+      cleared: <success>Landets ærestittel for {1} har blitt fjernet.</success>
+      received: <success>Ærestittelen din i landet er nå {1}.</success>
+      removed: <success>Ærestittelen din i landet har blitt fjernet.</success>
+      success: <success>Landets ærestittel for {1} er nå {2}. Bruk "/c set honorific {1} none" for å fjerne den.</success>
+    setname:
+      title-not-unlocked: "<error>Du kan ikke bruke tittelen \"{1}\" i landets navn ennå, du må eie minst {2} regioner. Se vår /wiki for en liste over titler og krav.</error>"
+      success: <success>Landets navn er endret til {1}</success>
+    settax:
+      above-max: <error>Du kan ikke sette skatten høyere enn {1}, høyeste tillatte verdi brukes.</error>
+      below-min: <error>Du kan ikke sette skatten lavere enn {1}, laveste tillatte verdi brukes.</error>
+      success: <success>Skatten for {1} er satt til {2}</success>
+    seticon:
+      invalid-url: <error>Ugyldig URL.</error>
+      download-error: <error>Ikonet kunne ikke lastes ned.</error>
+      no-location-header: <error>Omdirigering uten Location-header.</error>
+      wrong-status: <error>Serveren svarte med HTTP {1}</error>
+      file-too-large: <error>Filen er for stor.</error>
+      too-many-redirects: <error>For mange omdirigeringer.</error>
+      only-http: <error>Bare http://- og https://-URL-er er tillatt.</error>
+      local-not-allowed: <error>URL-er som peker til lokale eller private adresser er ikke tillatt.</error>
+      unresolvable-host: <error>Verten {1} kunne ikke slås opp</error>
+      invalid-png: <error>Filen er ikke et PNG-bilde.</error>
+      wrong-size: <error>Bildet må være {1}x{2} piksler.</error>
+      no-host: <error>URL-en har ingen vert.</error>
+      png-read-error: <error>PNG-bildet kunne ikke leses.</error>
+      invalid-filename: <error>Ugyldig filnavn.</error>
+      write-error: '<error>Feil ved skriving av fil: {1}</error>'
+      removed: <success>Landets ikon er fjernet.</success>
+      success: <success>Landets ikon er satt. Bruk ""/c set icon none"" for å fjerne det fra kartet, eller ""/c set iconlocation"" for å flytte det til din nåværende posisjon.</success>
+    seticonlocation:
+      no-icon: <error>Du har ikke noe ikon. Bruk ""/c set icon <url>"" først.</error>
+      not-in-region: <error>Ikonets plassering må være i en region du eier.</error>
+      success: <success>Landets ikon er flyttet hit. Bruk ""/c set icon none"" for å fjerne det fra kartet.</success>
+    setspawn:
+      not-in-region: <error>Landets spawn må ligge i en region du eier.</error>
+      success: <success>Landets spawn er satt til dette stedet.</success>
+    setboard:
+      cleared: <success>Landets oppslagstavle er tømt.</success>
+      success: <success>Landets oppslagstavle er oppdatert. Bruk "/country set board EMPTY" for å tømme den.</success>
+    settag:
+      cleared: <success>Landets tagg er fjernet.</success>
+      success: <success>Landets tagg er nå {1}. Bruk "/c set tag none" for å fjerne den.</success>
+    titles:
+      unknown-title: "<error>Ukjent tittel: {1}</error>"
+      already-claimed: <error>Denne tittelen er allerede tatt av {1}</error>
+      missing-regions: "<error>Landet ditt mangler nødvendige regioner for å ta denne tittelen: {1}</error>"
+      missing-secondary-regions: "<error>Landet ditt eier {1} av de {2} sekundære regionene som kreves for å ta denne tittelen. Mangler: {3}</error>"
+      success-broadcast: <success>{1} har tatt den unike tittelen {2}.</success>
+      equipped: <success>Landets tittel {1} er nå aktiv.</success>
+      unequipped: <success>Landets nåværende tittel er ikke lenger aktiv.</success>
+      not-owned: <error>Landet ditt eier ikke denne tittelen.</error>
+      no-title-equipped: <error>Landet ditt har ingen aktiv tittel.</error>
+    unclaim:
+      confirm: <error>Du mister kontrollen over denne regionen. Fortsette?</error>
+      confirm-warn-leader: '<red>ADVARSEL: Du mister lederskapet av landet!</red>'
+      confirm-warn-settlements: '<red>ADVARSEL: Du mister kontrollen over bosetninger!</red>'
+      is-capital: <error>Du kan ikke frigi regionen med hovedstaden din.</error>
+      last-region: <error>Du kan ikke frigi din siste region.</error>
+      no-region: <error>Det er ingen region å frigi på dette stedet.</error>
+      other-country-claiming: <error>Denne regionen blir gjort krav på av {1}.</error>
+      region-not-claimed: <error>Denne regionen er ikke gjort krav på, og landet ditt er heller ikke i ferd med å gjøre krav på den.</error>
+      region-not-owned: <error>Denne regionen tilhører ikke landet ditt.</error>
+      success: <success>Du har gitt opp kravet ditt på regionen {1}.</success>
+    withdraw:
+      success: <success>Du har tatt ut {1} fra landets bank.</success>
+  language:
+    current: '<body>Visningsspråket ditt er <b>{1}</b>. Tilgjengelige: {2}</body>'
+    invalid: '<error>Ukjent språk "{1}". Tilgjengelige: {2}</error>'
+    set: <success>Visningsspråket ditt er nå <b>{1}</b>.</success>
+    reset: <success>Visningsspråket ditt følger nå innstillingen i Minecraft-klienten din.</success>
+    client-default: klientens standard
+  flight:
+    activated: <success>Flymodus aktivert</success>
+    disabled: <error>Flyging er for øyeblikket deaktivert på denne serveren.</error>
+    no-permission: <error>Beklager, du har ikke lov til å fly her.</error>
+    removing: <error>Du er utenfor en tillatt flysone. Flyging fjernes om 5 sek. med mindre du går tilbake til en tillatt sone.</error>
+    removed: <body>Flyging fjernet.</body>
+  merge:
+    cannot-merge-foreign-settlement: <error><blue>{1}</blue> tilhører et annet land. Du kan bare slå deg sammen med bosetninger i ditt eget land.</error>
+    cannot-merge-self: <error>Du kan ikke slå sammen en bosetning med seg selv.</error>
+    country-mismatch: <error>Bosetninger kan bare slås sammen hvis de tilhører samme land eller begge er uavhengige.</error>
+    confirm: <label>Vil du slå bosetningen din sammen med <blue>{1}</blue>? Alle chunks, borgere og banksaldoen til bosetningen din overføres, og bosetningen din oppløses. <bold>Dette kan ikke angres!</bold> Ordføreren i <blue>{1}</blue> må fortsatt godta.</label>
+    request: <label><blue>{1}</blue> vil slås sammen med bosetningen din. Chunkene, borgerne og banksaldoen deres legges til bosetningen din. Godta?</label>
+    target-in-region: <error>Bosetninger utenfor en region kan bare slås sammen med andre bosetninger utenfor en region.</error>
+    target-is-npc: <error>Denne bosetningen har ingen ordfører og kan ikke godta en sammenslåing.</error>
+    target-mayor-offline: <error>Ordføreren i målbosetningen må være pålogget for å godta sammenslåingen.</error>
+    target-not-adjacent: <error>Bosetninger kan bare slås sammen med bosetninger i samme eller en nabo-region.</error>
+    target-not-in-region: <error>Bosetninger i en region kan bare slås sammen med andre bosetninger i en region.</error>
+  money:
+    paid-taxes: "<body>Du har betalt {1} i skatt til bosetningen din.</body>"
+    balance: "<body>Saldo for <b>{1}</b>: {2}</body>"
+    pay:
+      received: "<success>Du har mottatt {1} fra {2}.</success>"
+      success: "<success>Du har betalt {1} til {2}.</success>"
+  region:
+    info:
+      not-in-region: <error>Du er ikke i en region.</error>
+    permission:
+      success: <success>Regionstillatelsen {1} for {2} er satt til {3}.</success>
+      unknown-membership: '<error>Ukjent gruppe: {1}.</error>'
+      unknown-permission: '<error>Ukjent tillatelse: {1}.</error>'
+    setadministrator:
+      not-in-country: <error>{1} er ikke en del av landet ditt.</error>
+      success: <success>{1} er nå administrator for {2}.</success>
+    setadministratortitle:
+      success: <success>Administratortittelen er satt til {1}.</success>
+    setname:
+      success: <success>Regionens navn er endret fra {1} til {2}.</success>
+    toggle:
+      success: <success>{1} satt til {2} for regionen {3}.</success>
+      unknown-toggle: '<error>Ukjent innstilling: {1}</error>'
+  settlement:
+    addrank:
+      confirm-new-mayor: <label>Er du sikker på at du vil gi ordførervervet til <blue>{1}</blue> permanent?</label>
+      rank-already-owned: <error>{1} har allerede rangen {2}.</error>
+      rank-received: <success>Du har fått rangen {1} i bosetningen.</success>
+      success: <success>Rangen {1} ble gitt til {2}.</success>
+    addtrust:
+      cannot-trust-yourself: <error>Du kan ikke legge til deg selv.</error>
+      success: <success>{1} er lagt til på listen over klarerte.</success>
+      trusted: <success>Du er nå klarert i {1}.</success>
+    addbanish:
+      cannot-banish-yourself: <error>Du kan ikke legge til deg selv.</error>
+      is-citizen: <error>{1} er borger i bosetningen din. Kast personen ut før du forviser vedkommende.</error>
+      success: <success>{1} er forvist fra bosetningen.</success>
+      banished: <success>Du har blitt forvist fra {1}.</success>
+    attributes:
+      header: <primary><b>Bosetningens attributter ({1})</b></primary>
+      entry: "<body><label><b>{1}</b></label>: {2}</body>"
+      empty: <body>Denne bosetningen har ingen attributter.</body>
+    autoclaim:
+      not-in-chunk: <error>Auto-krav kan bare slås på mens du står i en av bosetningens chunks.</error>
+      stopped: <error>Auto-krav ble slått av fordi du ikke lenger kan gjøre krav på noe her for denne bosetningen.</error>
+      switched-on: <success>Auto-krav slått <success><b>på</b></success>. Gå inn i ledige chunks for å gjøre krav på dem for bosetningen din.</success>
+      switched-off: <success>Auto-krav slått <red><b>av</b></red>.</success>
+    banishlist: '<success>Forviste spillere i {1}: <body>{2}</body></success>'
+    banish-notice: "<error>Du er forvist fra denne bosetningen. Hvis du dør, blir inventaret ditt sluppet på bakken.</error>"
+    banish-punishment: "<red>Fordi du døde i en bosetning som har forvist deg, får du ingen grav. Inventaret ditt har blitt sluppet på bakken.</red>"
+    claim:
+      already-claimed: <error>Denne chunken er allerede gjort krav på.</error>
+      has-country: <error>Denne regionen tilhører {1}, og du har ikke tillatelse til å gjøre krav på noe her.</error>
+      outside-of-region: <error>Du kan ikke gjøre krav på noe utenfor regionen din.</error>
+      disconnected-warning: "<error>Denne chunken er ikke forbundet med et eksisterende krav. Sørg for å lese reglene om usammenhengende krav på vår /wiki.</error>"
+      success: <success>Chunk {2} gjort krav på for {1} for {3}</success>
+    create:
+      already-claimed: <error>Dette området er allerede gjort krav på.</error>
+      already-in-settlement: <error>Du er allerede medlem av {1}. Forlat den nåværende bosetningen din først.</error>
+      broadcast-message: '<success>{1} har nettopp opprettet bosetningen <blue>{2}</blue> (Region: <red>{3}</red> | Land: <success>{4}</success>)</success>'
+      confirm: <success>Du oppretter den nye bosetningen <blue>{1}</blue> på dette stedet. Dette koster {2}. Fortsette?</success>
+      country-warning: <error>Hvis du oppretter en bosetning her, blir du automatisk med i landet <success>{1}</success>.</error>
+      player-message: <success>Gratulerer, du har opprettet bosetningen <bold>{1}</bold>! Les hvordan du styrer bosetningen din på vår /wiki, og ikke nøl med å spørre andre spillere i chatten.</success>
+    delete:
+      broadcast-message: <success>Bosetningen <blue>{1}</blue> har blitt forlatt.</success>
+      confirm: <success>Er du sikker på at du vil slette <blue>{1}</blue>? <bold>Dette kan ikke angres!</bold></success>
+      is-capital: <error>Du kan ikke slette et lands hovedstad. Flytt hovedstaden eller slett landet først.</error>
+    deposit:
+      bankruptcy-stopped: <success>Du har satt inn {1}. Bosetningen din er ikke lenger konkurs, alle kommandoer er aktivert igjen.</success>
+      success: <success>Du har satt inn {1} i bosetningens bank.</success>
+    invite:
+      already-in-settlement: <error>Den spilleren er allerede i en bosetning.</error>
+      invite-message: <success>Du har blitt invitert til å bli med i <blue>{1}</blue>.</success>
+      player-joined: <success>{1} har blitt med i bosetningen!</success>
+      player-message: <success>Du har blitt med i <blue>{1}</blue>! Bruk [<error>/s spawn</error>] for å dra dit.</success>
+    joincountry:
+      already-in-country: <error>Bosetningen er allerede en del av et land.</error>
+      broadcast-message: <success>Bosetningen <blue>{1}</blue> har blitt med i landet <success>{2}</success>.</success>
+      confirm: <success>Bosetningen din blir en del av <success>{1}</success> og kan ikke forlate det uten å bli frigitt - eller gjøre opprør. Vil du fortsette?</success>
+      country-bankrupt: <error>Landet {1} er konkurs og kan ikke ta inn nye bosetninger.</error>
+      no-country: <error>Det er ikke noe land i denne regionen.</error>
+      no-region: <error>Denne bosetningen tilhører ingen region.</error>
+    kick:
+      cannot-kick-yourself: <error>Du kan ikke kaste deg selv ut av bosetningen.</error>
+      is-leader: <error>Du kan ikke kaste ut landets leder.</error>
+      is-mayor: <error>Du kan ikke kaste ut ordføreren.</error>
+      kicked: <error>Du har blitt kastet ut av <blue>{1}</blue>.</error>
+      not-in-settlement: <error>Spilleren er ikke borger i denne bosetningen.</error>
+      success: <success>Spilleren {1} har blitt kastet ut av bosetningen.</success>
+    leave:
+      confirm: <success>Er du sikker på at du vil forlate <blue>{1}</blue>?</success>
+      is-leader: <error>Du er landets leder og kan ikke forlate bosetningen.</error>
+      is-mayor: <error>Du er ordfører i denne bosetningen og kan ikke forlate den.</error>
+      settlement-left: <success>Du har forlatt <blue>{1}</blue>.</success>
+    merge:
+      broadcast: <success>Bosetningen <blue>{2}</blue> har blitt slått sammen med <blue>{1}</blue>.</success>
+      confirm: <label><blue>{1}</blue> vil slå <blue>{2}</blue> sammen med sin bosetning. Alle chunks, borgere og banksaldoen til <blue>{2}</blue> overføres, og <blue>{2}</blue> oppløses. <bold>Dette kan ikke angres!</bold> Godta?</label>
+      is-capital: <error>{1} er et lands hovedstad og kan ikke slås sammen med en annen bosetning. Flytt hovedstaden først.</error>
+      mayor-not-online: <error>Ordføreren i <blue>{1}</blue> må være pålogget for å godta sammenslåingen.</error>
+      target-has-country: <error><blue>{1}</blue> tilhører et land. Bosetninger uten land kan bare slås sammen med andre bosetninger uten land.</error>
+      target-is-npc: <error><blue>{1}</blue> har ingen ordfører og kan ikke slås sammen.</error>
+      target-not-in-country: <error><blue>{1}</blue> er ikke en del av landet ditt.</error>
+    not-in-settlement: <error>{1} er ikke medlem av bosetningen.</error>
+    permission:
+      success: <success>Bosetningens tillatelse {1} for {2} er satt til {3}.</success>
+      unknown-membership: '<error>Ukjent gruppe: {1}.</error>'
+      unknown-permission: '<error>Ukjent tillatelse: {1}.</error>'
+    player-left: <error>{1} er ikke medlem av bosetningen.</error>
+    removebanish:
+      not-banished: <error>{1} er ikke på forvisningslisten.</error>
+      success: <success>{1} er fjernet fra forvisningslisten.</success>
+      unbanished: <success>Du er ikke lenger forvist fra {1}.</success>
+    removerank:
+      cannot-remove-mayor: <error>Du kan ikke fjerne ordførerrangen. Du kan bare gi den videre til en annen borger.</error>
+      lost: <success>Du har mistet rangen {1} i bosetningen.</success>
+      rank-not-owned: <error>Borgeren {1} har ikke rangen {2}.</error>
+      success: <success>Rangen {1} i bosetningen ble fjernet fra {2}.</success>
+    removetrust:
+      not-trusted: <error>{1} er ikke på listen over klarerte.</error>
+      success: <success>{1} er fjernet fra listen over klarerte.</success>
+      untrusted: <success>Du er ikke lenger klarert i {1}.</success>
+    setboard:
+      cleared: <success>Bosetningens oppslagstavle er tømt.</success>
+      success: <success>Bosetningens oppslagstavle er oppdatert. Bruk "/settlement set board EMPTY" for å tømme den.</success>
+    setcolor:
+      success: <success>Bosetningens farge er endret til {1}.</success>
+    sethonorific:
+      cleared: <success>Bosetningens ærestittel for {1} har blitt fjernet.</success>
+      received: <success>Ærestittelen din i bosetningen er nå {1}.</success>
+      removed: <success>Ærestittelen din i bosetningen har blitt fjernet.</success>
+      success: <success>Bosetningens ærestittel for {1} er nå {2}. Bruk "/s set honorific {1} none" for å fjerne den.</success>
+    setname:
+      success: <success>Bosetningens navn er endret fra {1} til {2}.</success>
+    setspawn:
+      not-in-claims: <error>Spawnen må ligge innenfor bosetningens områder.</error>
+      success: <success>Bosetningens spawn er endret.</success>
+    settag:
+      cleared: <success>Bosetningens tagg er fjernet.</success>
+      success: <success>Bosetningens tagg er nå {1}. Bruk "/s set tag none" for å fjerne den.</success>
+    settax:
+      above-max: <error>Du kan ikke sette skatten høyere enn {1}, høyeste tillatte verdi brukes.</error>
+      below-min: <error>Du kan ikke sette skatten lavere enn {1}, laveste tillatte verdi brukes.</error>
+      success: <success>Skatten for {1} er satt til {2}</success>
+    spawn:
+      no-spawn: <error>Målet har ikke noe spawnpunkt.</error>
+      not-public: <error>Målets spawn er ikke offentlig.</error>
+      tp-cancel: <label>Teleportering avbrutt.</label>
+      tp-start: <label>Teleporterer om 3 sekunder. Beveg deg for å avbryte.</label>
+    toggle:
+      success: <success>Bosetningens innstilling {1} er satt til {2}</success>
+      unknown-toggle: '<error>Ukjent innstilling: {1}.</error>'
+    trustlist: '<success>Klarerte spillere i {1}: <body>{2}</body></success>'
+    unclaim:
+      has-spawn: <error>Chunken med bosetningens spawn kan ikke frigis. Flytt spawnen først.</error>
+      has-visitor-spawn: <error>Chunken med bosetningens besøksspawn kan ikke frigis. Flytt spawnen først.</error>
+      is-home-chunk: <error>Du kan ikke frigi bosetningens hjemme-chunk</error>
+      not-claimed: <error>Denne chunken er ikke gjort krav på</error>
+      not-in-settlement: <error>Denne chunken tilhører ikke bosetningen din</error>
+      success: <success>Chunken ved {2} er frigitt fra {1}</success>
+    usetaxpercent:
+      success: <success>Prosentskatt for {1} er nå {2}.</success>
+    withdraw:
+      success: <success>Du har tatt ut {1} fra bosetningens bank.</success>
+  settlementchunk:
+    trust:
+      already-trusted: <error>{1} er allerede klarert på denne tomten.</error>
+      cannot-trust-yourself: <error>Du kan ikke legge til deg selv.</error>
+      not-trusted: <error>{1} er ikke på denne tomtens liste over klarerte.</error>
+      add-success: <success>{1} er lagt til på denne tomtens liste over klarerte.</success>
+      remove-success: <success>{1} er fjernet fra denne tomtens liste over klarerte.</success>
+      trusted: <success>Du er nå klarert på tomt {1} i {2}.</success>
+      untrusted: <success>Du er ikke lenger klarert på tomt {1} i {2}.</success>
+      list: '<success>Klarerte spillere på tomt {1}: <body>{2}</body></success>'
+    abandon:
+      not-owner: <error>Du eier ikke denne tomten.</error>
+      success: <success>Du har gitt opp denne tomten.</success>
+    buy:
+      banished: <error>Du er forvist fra denne bosetningen og kan ikke kjøpe tomter her.</error>
+      not-for-sale: <error>Denne tomten er ikke til salgs.</error>
+      not-resident: <error>Bare innbyggere i denne bosetningen kan kjøpe denne tomten.</error>
+      success: <success>Du har kjøpt tomten for {1}.</success>
+    evict:
+      is-mayor: <error>Du kan ikke kaste ordføreren ut av tomten sin.</error>
+      not-owner: <error>Denne tomten eies ikke av noen.</error>
+      success: <success>Du har kastet ut den nåværende eieren av denne tomten.</success>
+    forsale:
+      cleared: <success>Denne tomten er ikke lenger til salgs.</success>
+      has-owner: <error>Denne tomten eies allerede av {1}. Kast ut den nåværende eieren før du legger tomten ut for salg.</error>
+      success: <success>Denne tomten er nå til salgs for {1}. Bruk [<error>/plot forsale clear</error>] for å avbryte salget.</success>
+    permission:
+      success: <success>Tomtetillatelsen {1} for {2} er satt til {3}</success>
+    settype:
+      already-type: <error>Denne tomten er allerede av typen {1}.</error>
+      success: <success>Tomten er satt til {1}.</success>
+      success-cost: <success>Tomten er satt til {1} for {2}.</success>
+      too-many-of-type: <error>Bosetningen kan bare ha {1} tomter av typen {2}.</error>
+      unknown-type: '<error>Ukjent type: {1}.</error>'
+    toggle:
+      success: <success>Tomtens innstilling {1} er satt til {2}</success>
+prefix: <bold><red>U</red><label>L</label> <dark_gray>» </dark_gray></bold>
+reload: <success>Plugin lastet inn på nytt.</success>

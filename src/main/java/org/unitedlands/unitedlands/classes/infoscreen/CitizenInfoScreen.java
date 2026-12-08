@@ -1,5 +1,6 @@
 package org.unitedlands.unitedlands.classes.infoscreen;
 
+import org.bukkit.entity.Player;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.List;
@@ -16,7 +17,7 @@ import org.unitedlands.utils.United;
 
 public class CitizenInfoScreen extends InfoScreen {
 
-    public CitizenInfoScreen(Citizen citizen) {
+    public CitizenInfoScreen(Citizen citizen, Player player) {
 
         var header = buildHeader(citizen.getName());
         addComponent("header", header);
@@ -24,23 +25,23 @@ public class CitizenInfoScreen extends InfoScreen {
         var joinDate = new SimpleDateFormat("dd-MM-yyyy HH:mm").format(citizen.getJoined());
         var logonDate = new SimpleDateFormat("dd-MM-yyyy HH:mm").format(citizen.getLastLogon());
 
-        addComponent("registered",
+        addComponent(player, "registered",
                 "info-screens.citizen.registered", joinDate, logonDate);
 
-        addComponent("settlement-country",
+        addComponent(player, "settlement-country",
                 "info-screens.citizen.country",
                 citizen.getSettlement() != null ? citizen.getSettlement().getCleanName() : "-",
                 citizen.getCountry() != null ? citizen.getCountry().getCleanName() : "-");
 
-        addComponent("settlement-ranks",
+        addComponent(player, "settlement-ranks",
                 "info-screens.citizen.settlement-ranks",
                 citizen.getSettlementRanks());
 
-        addComponent("country-ranks",
+        addComponent(player, "country-ranks",
                 "info-screens.citizen.country-ranks",
                 String.join(", ", citizen.getCountryRanks()));
 
-        addComponent("balance",
+        addComponent(player, "balance",
                 "info-screens.citizen.balance",
                 UnitedLandsEconomyManager.instance().format(UnitedLandsEconomyManager.instance().getBalance(citizen.getUuid())));
 
@@ -66,13 +67,13 @@ public class CitizenInfoScreen extends InfoScreen {
                 } else if (m instanceof DoubleMetaDataField typedData) {
                     field += String.format("%.2f", typedData.getValue());
                 } else if (m instanceof BooleanMetaDataField typedData) {
-                    field += typedData.getValue() ? "Yes" : "No";
+                    field += common(player, typedData.getValue() ? "value-yes" : "value-no");
                 }
                 fields.add(field);
             }
 
             if (!fields.isEmpty()) {
-                var finalMetaDataString = United.messenger().get("info-screens.citizen.metadata",
+                var finalMetaDataString = United.messenger().get(player, "info-screens.citizen.metadata",
                         String.join("<dark_gray> | </dark_gray>", fields));
                 var metadataComponent = United.miniMessage().get().deserialize(finalMetaDataString);
                 addComponent("metadata", metadataComponent);

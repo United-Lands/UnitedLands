@@ -54,7 +54,7 @@ public class CmdCountryInfo extends CountryCommandHandler {
                     if (!player.isOnline())
                         return;
 
-                    var infoScreen = new CountryInfoScreen(targetCountry, lastULCINC);
+                    var infoScreen = new CountryInfoScreen(targetCountry, lastULCINC, player);
 
                     // Give other plugins the opportunity to alter the info screen
                     var infoScreenEvent = new CountryInfoScreenEvent(infoScreen, targetCountry);

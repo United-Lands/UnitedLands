@@ -1,5 +1,6 @@
 package org.unitedlands.unitedlands.classes.infoscreen;
 
+import org.bukkit.entity.Player;
 import org.unitedlands.unitedlands.utils.ColorUtils;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -18,25 +19,25 @@ import net.kyori.adventure.text.event.HoverEvent;
 
 public class CountryInfoScreen extends InfoScreen {
 
-    public CountryInfoScreen(Country country, ULCINCRecord lastULCINC) {
+    public CountryInfoScreen(Country country, ULCINCRecord lastULCINC, Player player) {
 
         var header = buildHeader(country.getDisplayName());
         addComponent("header", header);
 
-        addComponent("board", "info-screens.country.board",
+        addComponent(player, "board", "info-screens.country.board",
                 country.getBoard() != null ? ColorUtils.escapeMiniMessage(country.getBoard()) : "/country set board [msg]");
 
-        addComponent("founded", "info-screens.country.founded",
+        addComponent(player, "founded", "info-screens.country.founded",
                 new SimpleDateFormat("dd-MM-yyyy HH:mm").format(country.getFoundingTimestamp()),
                 country.getFounderName() != null ? country.getFounderName() : "-");
 
-        addComponent("leader", "info-screens.country.leader",
+        addComponent(player, "leader", "info-screens.country.leader",
                 country.getLeader() != null ? country.getLeader().getName() : "-");
 
-        addComponent("capital", "info-screens.country.capital",
+        addComponent(player, "capital", "info-screens.country.capital",
                 country.getCapital() != null ? country.getCapital().getCleanName() : "-");
 
-        var areaComponent = United.miniMessage().get().deserialize(United.messenger().get("info-screens.country.area",
+        var areaComponent = United.miniMessage().get().deserialize(United.messenger().get(player, "info-screens.country.area",
                 String.valueOf(country.getRegionCount()),
                 String.format("%,.0f", country.getArea())))
                 .hoverEvent(
@@ -45,7 +46,7 @@ public class CountryInfoScreen extends InfoScreen {
                                         String.join(", ", country.getRegions().stream().map(Region::getCleanName).toList()))));
         addComponent("area", areaComponent);
 
-        addComponent("balance", "info-screens.country.balance",
+        addComponent(player, "balance", "info-screens.country.balance",
                 UnitedLandsEconomyManager.instance().format(UnitedLandsEconomyManager.instance().getBalance(country.getUuid())),
                 UnitedLandsEconomyManager.instance().format(CostUtils.getCountryUpkeep(country)));
 
@@ -56,11 +57,11 @@ public class CountryInfoScreen extends InfoScreen {
                 claimsList.add("<red>" + claim.getCleanName() + "</red> ("
                         + United.formatter().formatDuration(claim.getClaimEndTime() - System.currentTimeMillis()) + ")");
 
-            addComponent("claims", United.messenger().get("info-screens.country.claims", String.join(", ", claimsList)));
+            addComponent("claims", United.miniMessage().get().deserialize(United.messenger().get(player, "info-screens.country.claims", String.join(", ", claimsList))));
         }
 
         if (lastULCINC != null) {
-            addComponent("ulcinc", "info-screens.country.ulcinc",
+            addComponent(player, "ulcinc", "info-screens.country.ulcinc",
                  String.format("%.1f", lastULCINC.getSmoothedTotalIndex()),
                  String.format("%.1f", lastULCINC.getActivityIndex()),
                  String.format("%.1f", lastULCINC.getEconomyIndex()),

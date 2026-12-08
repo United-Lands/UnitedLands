@@ -238,6 +238,19 @@ info-screens:
     metadata: <label>{1}</label>
     registered: <dark_gray><label><bold>Registered:</bold> {1}</label> | <label><bold>Last log-on:</bold> {2} </label></dark_gray>
     settlement-ranks: <label><bold>Settlement ranks:</bold> {1}</label>
+  common:
+    public: 'Public'
+    private: 'Private'
+    pvp: 'PVP'
+    monsters: 'Monsters'
+    animals: 'Animals'
+    fire: 'Fire'
+    explosions: 'Explosions'
+    value-yes: 'Yes'
+    value-no: 'No'
+    none: 'None'
+    no-citizens: '(no citizens)'
+    unclaimed: '(unclaimed)'
   country:
     area: <dark_gray><label><bold>Regions:</bold> [<success>{1}</success>]</label> | <label><bold>Area:</bold> <body>{2}</body> blocks²</label></dark_gray>
     board: <label><bold>Board:</bold> {1}</label>
@@ -285,7 +298,7 @@ info-screens:
     perm-1: <dark_gray><label><bold>Perms:</bold></label>  <label>Break</label> {1} | <label>Place</label> {2} | <label>Open</label> {3}<dark_gray>
     perm-2: <dark_gray><label><bold>         </bold></label><label>Switch</label> {1} | <label>Use</label> {2}   | <label>Interact</label> {3}<dark_gray>
     sale: <dark_gray><label><bold>For sale:</bold> {1}</label> | <label><bold>Price:</bold> {2}</label></dark_gray>
-    toggles: <label><bold>Toggles:</bold> <dark_gray>{1} | {2} | {3} | {4} | {5} | {6} </dark_gray>
+    toggles: <label><bold>Toggles:</bold> <dark_gray>{1} | {2} | {3} | {4} | {5} </dark_gray>
     trusted: <label><bold>Trusted:</bold> <body>{1}</body></label>
     type: <dark_gray><label><bold>Plot type:</bold> {1}</label></dark_gray>
 new-day:

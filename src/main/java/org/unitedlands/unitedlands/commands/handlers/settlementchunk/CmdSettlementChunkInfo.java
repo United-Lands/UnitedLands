@@ -31,7 +31,7 @@ public class CmdSettlementChunkInfo extends SettlementChunkCommandHandler {
         if (context == null)
             return;
 
-        var screen = new SettlementChunkInfoScreen(context.settlementChunk());
+        var screen = new SettlementChunkInfoScreen(context.settlementChunk(), context.player());
         screen.send(context.player());
 
     }

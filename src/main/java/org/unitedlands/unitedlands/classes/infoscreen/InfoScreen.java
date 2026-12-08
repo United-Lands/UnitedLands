@@ -90,6 +90,15 @@ public abstract class InfoScreen {
         }
     }
 
+    protected String common(Audience viewer, String key) {
+        return United.messenger().get(viewer, "info-screens.common." + key);
+    }
+
+    protected String toggle(Audience viewer, boolean enabled, String key) {
+        var text = common(viewer, key);
+        return enabled ? "<green>" + text + "</green>" : "<red>" + text + "</red>";
+    }
+
     public Component buildHeader(String name) {
 
         var header = "";

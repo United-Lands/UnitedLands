@@ -78,6 +78,9 @@ general:
     - de
     - fr
     - es
+    - da
+    - "no"
+    - sv
 
   # Manage flight permissions
   flight:
