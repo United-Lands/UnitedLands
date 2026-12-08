@@ -124,15 +124,13 @@ public class TitleManager {
         country.save();
     }
 
-    public void unequipTitle(Country country, UniqueTitleDefinition titleDefinition) {
+    public void unequipTitle(Country country) {
 
         var title = country.getEquippedTitle();
         if (title == null)
             return;
 
-        for (var titleModifier : titleDefinition.effects().modifiers().values()) {
-            country.removeAttributeModifiers(titleModifier.attributeKey(), "unique-title-" + title);
-        }
+        country.removeAttributeModifiersByModifierKey("unique-title-" + title);
 
         country.setDisplayName(null);
         country.setEquippedTitle(null);

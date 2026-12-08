@@ -36,6 +36,7 @@ public class CmdCountryTitleCheck extends CountryCommandHandler {
 
         var titleConfig = UnitedLandsTitlesConfig.get().uniqueTitles().get(args[0]);
         if (titleConfig == null) {
+            United.messenger().send(sender, "player.country.titles.unknown-title", args[0]);
             return;
         }
 
