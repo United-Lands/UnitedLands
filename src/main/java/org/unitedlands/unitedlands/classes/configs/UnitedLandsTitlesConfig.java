@@ -51,10 +51,10 @@ public interface UnitedLandsTitlesConfig extends UnitedConfigHandler {
     record UniqueTitleEffectsModifier(
             @UnitedSetting(key = "attribute-key") String attributeKey,
             @UnitedSetting(key = "mode", def = "ADD") Mode mode,
-            @UnitedSetting(key = "value-modifier") double valueModifier,
-            @UnitedSetting(key = "daily-change-floor-modifier") double dailyChangeFloorModifier,
-            @UnitedSetting(key = "daily-change-ceiling-modifier") double dailyChangeCeilingModifier,
-            @UnitedSetting(key = "daily-change-modifier") double dailyChangeModifier) {
+            @UnitedSetting(key = "value-modifier") Double valueModifier,
+            @UnitedSetting(key = "daily-change-floor-modifier") Double dailyChangeFloorModifier,
+            @UnitedSetting(key = "daily-change-ceiling-modifier") Double dailyChangeCeilingModifier,
+            @UnitedSetting(key = "daily-change-modifier") Double dailyChangeModifier) {
     }
 
 }

@@ -27,8 +27,6 @@ public class GeopolObject implements Identifiable, MetadataHolder {
     protected UUID uuid;
     @DatabaseField(width = 255)
     protected String name;
-    @DatabaseField(width = 255, columnName = "display_name")
-    protected String displayName;
     @DatabaseField(canBeNull = true, width = 255, columnName = "tag")
     protected String tag;
 
@@ -86,13 +84,7 @@ public class GeopolObject implements Identifiable, MetadataHolder {
     }
 
     public String getDisplayName() {
-        if (this.displayName == null)
-            return getCleanName();
-        return displayName;
-    }
-
-    public void setDisplayName(String displayName) {
-        this.displayName = displayName;
+        return getCleanName();
     }
 
     public String getTag() {
@@ -306,29 +298,40 @@ public class GeopolObject implements Identifiable, MetadataHolder {
         if (attribute == null)
             return null;
 
-        var modifiers = getAttributeModifiers(key);
-        if (modifiers == null || modifiers.size() == 0)
+        var modifiers = new ArrayList<GeopolAttributeModifier>();
+        var savedModifiers = getAttributeModifiers(key);
+        if (savedModifiers != null)
+            modifiers.addAll(savedModifiers);
+        for (var modifier : GeopolAttributeManager.instance().getProvidedModifiers(this)) {
+            if (key.equals(modifier.getAttributeKey()))
+                modifiers.add(modifier);
+        }
+
+        if (modifiers.isEmpty())
             return attribute;
 
         var finalAttribute = attribute.clone();
-        for (var modifier : modifiers) {
-            switch (modifier.getMode()) {
-                case ADD:
-                    finalAttribute.setCurrentValue(finalAttribute.getCurrentValue() + modifier.getValueModifier());
-                    finalAttribute.setDailyChangeCeiling(finalAttribute.getDailyChangeCeiling() + modifier.getDailyChangeCeilingModifier());
-                    finalAttribute.setDailyChangeFloor(finalAttribute.getDailyChangeFloor() + modifier.getDailyChangeFloorModifier());
-                    finalAttribute.setDailyChange(finalAttribute.getDailyChange() + modifier.getDailyChangeModifier());
-                    break;
-                case MULTIPLY:
-                    finalAttribute.setCurrentValue(finalAttribute.getCurrentValue() * modifier.getValueModifier());
-                    finalAttribute.setDailyChangeCeiling(finalAttribute.getDailyChangeCeiling() * modifier.getDailyChangeCeilingModifier());
-                    finalAttribute.setDailyChangeFloor(finalAttribute.getDailyChangeFloor() * modifier.getDailyChangeFloorModifier());
-                    finalAttribute.setDailyChange(finalAttribute.getDailyChange() * modifier.getDailyChangeModifier());
-                    break;
-            }
-        }
-
+        applyModifiers(finalAttribute, modifiers, GeopolAttributeModifier.Mode.ADD);
+        applyModifiers(finalAttribute, modifiers, GeopolAttributeModifier.Mode.MULTIPLY);
         return finalAttribute;
+    }
+
+    private static void applyModifiers(GeopolAttribute attribute, List<GeopolAttributeModifier> modifiers,
+            GeopolAttributeModifier.Mode mode) {
+        for (var modifier : modifiers) {
+            if (modifier.getMode() != mode)
+                continue;
+            attribute.setCurrentValue(apply(attribute.getCurrentValue(), modifier.getValueModifier(), mode));
+            attribute.setDailyChangeCeiling(apply(attribute.getDailyChangeCeiling(), modifier.getDailyChangeCeilingModifier(), mode));
+            attribute.setDailyChangeFloor(apply(attribute.getDailyChangeFloor(), modifier.getDailyChangeFloorModifier(), mode));
+            attribute.setDailyChange(apply(attribute.getDailyChange(), modifier.getDailyChangeModifier(), mode));
+        }
+    }
+
+    private static double apply(double value, Double modifier, GeopolAttributeModifier.Mode mode) {
+        if (modifier == null)
+            return value;
+        return mode == GeopolAttributeModifier.Mode.ADD ? value + modifier : value * modifier;
     }
 
     public List<GeopolAttributeModifier> getAttributeModifiers() {

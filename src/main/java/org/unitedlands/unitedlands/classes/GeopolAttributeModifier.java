@@ -9,16 +9,16 @@ public class GeopolAttributeModifier {
     private String attributeKey;
     private String modifierKey;
     private Mode mode;
-    private double valueModifier;
-    private double dailyChangeFloorModifier;
-    private double dailyChangeCeilingModifier;
-    private double dailyChangeModifier;
+    private Double valueModifier;
+    private Double dailyChangeFloorModifier;
+    private Double dailyChangeCeilingModifier;
+    private Double dailyChangeModifier;
 
     public GeopolAttributeModifier() {
     }
 
-    public GeopolAttributeModifier(String attributeKey, String modifierKey, Mode mode, double valueModifier, double dailyChangeFloorModifier, double dailyChangeCeilingModifier,
-            double dailyChangeModifier) {
+    public GeopolAttributeModifier(String attributeKey, String modifierKey, Mode mode, Double valueModifier, Double dailyChangeFloorModifier, Double dailyChangeCeilingModifier,
+            Double dailyChangeModifier) {
         this.attributeKey = attributeKey;
         this.modifierKey = modifierKey;
         this.mode = mode;
@@ -52,35 +52,35 @@ public class GeopolAttributeModifier {
         this.mode = mode;
     }
 
-    public double getValueModifier() {
+    public Double getValueModifier() {
         return valueModifier;
     }
 
-    public void setValueModifier(double valueModifier) {
+    public void setValueModifier(Double valueModifier) {
         this.valueModifier = valueModifier;
     }
 
-    public double getDailyChangeFloorModifier() {
+    public Double getDailyChangeFloorModifier() {
         return dailyChangeFloorModifier;
     }
 
-    public void setDailyChangeFloorModifier(double dailyChangeFloorModifier) {
+    public void setDailyChangeFloorModifier(Double dailyChangeFloorModifier) {
         this.dailyChangeFloorModifier = dailyChangeFloorModifier;
     }
 
-    public double getDailyChangeCeilingModifier() {
+    public Double getDailyChangeCeilingModifier() {
         return dailyChangeCeilingModifier;
     }
 
-    public void setDailyChangeCeilingModifier(double dailyChangeCeilingModifier) {
+    public void setDailyChangeCeilingModifier(Double dailyChangeCeilingModifier) {
         this.dailyChangeCeilingModifier = dailyChangeCeilingModifier;
     }
 
-    public double getDailyChangeModifier() {
+    public Double getDailyChangeModifier() {
         return dailyChangeModifier;
     }
 
-    public void setDailyChangeModifier(double dailaChangeModifier) {
+    public void setDailyChangeModifier(Double dailaChangeModifier) {
         this.dailyChangeModifier = dailaChangeModifier;
     }
 

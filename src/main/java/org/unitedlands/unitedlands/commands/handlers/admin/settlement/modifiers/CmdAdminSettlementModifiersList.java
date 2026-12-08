@@ -6,7 +6,6 @@ import org.bukkit.command.CommandSender;
 import org.unitedlands.annotations.UnitedSubCommand;
 import org.unitedlands.unitedlands.classes.commandhandlers.AdminCommandHandler;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
-import org.unitedlands.utils.United;
 
 @UnitedSubCommand(
         parent = CmdAdminSettlementModifiers.class,
@@ -38,15 +37,7 @@ public class CmdAdminSettlementModifiersList extends AdminCommandHandler {
             return;
         }
 
-        United.messenger().sendRaw(sender, "<aqua><bold>" + settlement.getCleanName() + " Modifiers</bold></aqua>");
-
-        var modifiers = settlement.getAttributeModifiers();
-        for (var mod : modifiers) {
-            String entry = "<bold>" + mod.getAttributeKey() + "</bold> - Modifier key: " + mod.getModifierKey() + " | Mode: " + mod.getMode() +
-                    " | Value modifier: " + mod.getValueModifier() + " | Daily change ceiling modifier: " + mod.getDailyChangeCeilingModifier() + " | Daily change floor modifier: "
-                    + mod.getDailyChangeFloorModifier() + " | Daily change modifier: " + mod.getDailyChangeModifier();
-            United.messenger().sendRaw(sender, entry);
-        }
+        sendModifierList(sender, settlement);
     }
 
 }

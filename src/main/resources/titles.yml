@@ -46,7 +46,7 @@ unique-titles:
       cosmetic-unlocks: []
       modifiers:
         mod1:
-          attribute-key: MAX_REGION_CLAIMS
+          attribute-key: MAX_PARELLEL_CLAIMS
           mod-key: 
           mode: ADD
           value-modifier: 1

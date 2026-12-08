@@ -1,5 +1,6 @@
 package org.unitedlands.unitedlands.managers;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.EnumMap;
@@ -8,11 +9,15 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 import org.bukkit.plugin.java.JavaPlugin;
 import org.unitedlands.registrars.config.UnitedDynamicSection;
 import org.unitedlands.unitedlands.UnitedLands;
 import org.unitedlands.unitedlands.classes.GeopolAttributeDefinition;
+import org.unitedlands.unitedlands.classes.GeopolAttributeModifier;
+import org.unitedlands.unitedlands.classes.GeopolObject;
+import org.unitedlands.unitedlands.classes.interfaces.GeopolModifierProvider;
 import org.unitedlands.unitedlands.classes.GeopolAttributeScope;
 import org.unitedlands.unitedlands.classes.configs.UnitedLandsConfig;
 import org.unitedlands.unitedlands.classes.configs.UnitedLandsConfig.GeopolAttributeDefaults;
@@ -28,6 +33,11 @@ public class GeopolAttributeManager {
 
     private final Map<GeopolAttributeScope, Map<String, GeopolAttributeDefinition>> definitions = new EnumMap<>(
             GeopolAttributeScope.class);
+
+    private final List<RegisteredModifierProvider> modifierProviders = new CopyOnWriteArrayList<>();
+
+    private record RegisteredModifierProvider(JavaPlugin owner, GeopolModifierProvider provider) {
+    }
 
     public GeopolAttributeManager() {
         instance = this;
@@ -68,6 +78,34 @@ public class GeopolAttributeManager {
     public void unregisterAll(JavaPlugin owner) {
         for (var scopeDefinitions : definitions.values())
             scopeDefinitions.values().removeIf(d -> d.owner() == owner);
+    }
+
+    public void registerModifierProvider(JavaPlugin owner, GeopolModifierProvider provider) {
+        if (owner == null || provider == null)
+            return;
+        modifierProviders.add(new RegisteredModifierProvider(owner, provider));
+    }
+
+    public void unregisterModifierProviders(JavaPlugin owner) {
+        modifierProviders.removeIf(p -> p.owner() == owner);
+    }
+
+    public List<GeopolAttributeModifier> getProvidedModifiers(GeopolObject target) {
+        if (target == null || modifierProviders.isEmpty())
+            return List.of();
+
+        var result = new ArrayList<GeopolAttributeModifier>();
+        for (var registered : modifierProviders) {
+            try {
+                var modifiers = registered.provider().getModifiers(target);
+                if (modifiers != null)
+                    result.addAll(modifiers);
+            } catch (Exception ex) {
+                United.logger().warning("Geopol modifier provider of " + registered.owner().getName()
+                        + " failed for " + target.getName() + ": " + ex.getMessage());
+            }
+        }
+        return result;
     }
 
     public GeopolAttributeDefinition getDefinition(GeopolAttributeScope scope, String key) {

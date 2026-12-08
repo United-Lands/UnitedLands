@@ -5,7 +5,6 @@ import java.util.List;
 import org.bukkit.command.CommandSender;
 import org.unitedlands.annotations.UnitedSubCommand;
 import org.unitedlands.unitedlands.classes.commandhandlers.CountryCommandHandler;
-import org.unitedlands.unitedlands.classes.configs.UnitedLandsTitlesConfig;
 import org.unitedlands.unitedlands.managers.TitleManager;
 import org.unitedlands.utils.United;
 
@@ -32,12 +31,6 @@ public class CmdCountryTitleUnequip extends CountryCommandHandler {
 
         if (context.country().getEquippedTitle() == null) {
             United.messenger().send(context.player(), "player.country.titles.no-title-equipped");
-            return;
-        }
-
-        var titleConfig = UnitedLandsTitlesConfig.get().uniqueTitles().get(context.country().getEquippedTitle());
-        if (titleConfig == null) {
-            United.messenger().send(sender, "player.country.titles.unknown-title", context.country().getEquippedTitle());
             return;
         }
 

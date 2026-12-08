@@ -57,8 +57,7 @@ public class CmdCountryTitleEquip extends CountryCommandHandler {
             return;
         }
 
-        TitleManager.instance().unequipTitle(context.country());
-        TitleManager.instance().equipTitle(context.country(), args[0], titleConfig);
+        TitleManager.instance().equipTitle(context.country(), args[0]);
 
         United.messenger().send(context.player(), "player.country.titles.equipped", titleConfig.displayName());
     }

@@ -6,9 +6,12 @@ import org.bukkit.entity.Player;
 import org.unitedlands.registrars.command.UnitedCommandExecutor;
 import org.unitedlands.unitedlands.classes.Citizen;
 import org.unitedlands.unitedlands.classes.Country;
+import org.unitedlands.unitedlands.classes.GeopolAttributeModifier;
+import org.unitedlands.unitedlands.classes.GeopolObject;
 import org.unitedlands.unitedlands.classes.Region;
 import org.unitedlands.unitedlands.classes.Settlement;
 
+import org.unitedlands.unitedlands.managers.GeopolAttributeManager;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.unitedlands.managers.PermissionManager;
 import org.unitedlands.utils.United;
@@ -67,6 +70,31 @@ public class AdminCommandHandler implements UnitedCommandExecutor {
             return false;
         }
         return true;
+    }
+
+    protected void sendModifierList(CommandSender sender, GeopolObject target) {
+        United.messenger().sendRaw(sender, "<aqua><bold>" + target.getCleanName() + " Modifiers</bold></aqua>");
+
+        var savedModifiers = target.getAttributeModifiers();
+        if (savedModifiers != null) {
+            for (var mod : savedModifiers)
+                United.messenger().sendRaw(sender, formatModifier(mod));
+        }
+
+        for (var mod : GeopolAttributeManager.instance().getProvidedModifiers(target))
+            United.messenger().sendRaw(sender, "<gray>[read-only]</gray> " + formatModifier(mod));
+    }
+
+    private static String formatModifier(GeopolAttributeModifier mod) {
+        return "<bold>" + mod.getAttributeKey() + "</bold> - Modifier key: " + mod.getModifierKey() + " | Mode: " + mod.getMode()
+                + " | Value modifier: " + formatModifierValue(mod.getValueModifier())
+                + " | Daily change ceiling modifier: " + formatModifierValue(mod.getDailyChangeCeilingModifier())
+                + " | Daily change floor modifier: " + formatModifierValue(mod.getDailyChangeFloorModifier())
+                + " | Daily change modifier: " + formatModifierValue(mod.getDailyChangeModifier());
+    }
+
+    private static String formatModifierValue(Double value) {
+        return value == null ? "-" : value.toString();
     }
 
 }

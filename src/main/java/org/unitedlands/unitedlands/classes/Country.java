@@ -11,6 +11,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.unitedlands.unitedlands.UnitedLands;
+import org.unitedlands.unitedlands.managers.TitleManager;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.unitedlands.utils.ColorUtils;
 import org.unitedlands.unitedlands.utils.CostUtils;
@@ -157,6 +158,13 @@ public class Country extends GeopolObject {
 
     public void setEquippedTitle(String equippedTitle) {
         this.equippedTitle = equippedTitle;
+    }
+
+    @Override
+    public String getDisplayName() {
+        var titleManager = TitleManager.instance();
+        var titleDisplayName = titleManager != null ? titleManager.getTitleDisplayName(equippedTitle) : null;
+        return titleDisplayName != null ? titleDisplayName : super.getDisplayName();
     }
 
     public float getTax() {

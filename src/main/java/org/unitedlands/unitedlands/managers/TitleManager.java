@@ -13,11 +13,12 @@ import java.util.TreeMap;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import org.unitedlands.unitedlands.UnitedLands;
 import org.unitedlands.unitedlands.classes.Country;
 import org.unitedlands.unitedlands.classes.GeopolAttributeModifier;
+import org.unitedlands.unitedlands.classes.GeopolObject;
 import org.unitedlands.unitedlands.classes.Region;
 import org.unitedlands.unitedlands.classes.configs.UnitedLandsTitlesConfig;
-import org.unitedlands.unitedlands.classes.configs.UnitedLandsTitlesConfig.UniqueTitleDefinition;
 
 public class TitleManager {
 
@@ -27,15 +28,21 @@ public class TitleManager {
         return instance;
     }
 
+    public static final String TITLE_MODIFIER_KEY_PREFIX = "unique-title-";
+
     private List<GenericTitleEntry> entries = new ArrayList<>();
     private Map<String, Integer> tierByTitle = new HashMap<>();
+    private Map<String, List<GeopolAttributeModifier>> modifiersByTitle = new HashMap<>();
 
     public TitleManager() {
         instance = this;
         loadSettings();
+        GeopolAttributeManager.instance().registerModifierProvider(UnitedLands.instance(), this::getTitleModifiers);
     }
 
     public void loadSettings() {
+
+        loadTitleModifiers();
 
         entries = new ArrayList<>();
         tierByTitle = new HashMap<>();
@@ -105,36 +112,54 @@ public class TitleManager {
         return getUniqueTitleHolder(title) != null;
     }
 
-    public void equipTitle(Country country, String title, UniqueTitleDefinition titleDefinition) {
-
-        for (var titleModifier : titleDefinition.effects().modifiers().values()) {
-            GeopolAttributeModifier countryModifer = new GeopolAttributeModifier(
-                    titleModifier.attributeKey(),
-                    "unique-title-" + title,
-                    titleModifier.mode(),
-                    titleModifier.valueModifier(),
-                    titleModifier.dailyChangeFloorModifier(),
-                    titleModifier.dailyChangeCeilingModifier(),
-                    titleModifier.dailyChangeModifier());
-            country.addAttributeModifier(countryModifer);
-        }
-
-        country.setDisplayName(titleDefinition.displayName());
+    public void equipTitle(Country country, String title) {
         country.setEquippedTitle(title);
         country.save();
     }
 
     public void unequipTitle(Country country) {
-
-        var title = country.getEquippedTitle();
-        if (title == null)
+        if (country.getEquippedTitle() == null)
             return;
 
-        country.removeAttributeModifiersByModifierKey("unique-title-" + title);
-
-        country.setDisplayName(null);
         country.setEquippedTitle(null);
         country.save();
+    }
+
+    public String getTitleDisplayName(String title) {
+        if (title == null)
+            return null;
+        var titleDefinition = UnitedLandsTitlesConfig.get().uniqueTitles().get(title);
+        return titleDefinition != null ? titleDefinition.displayName() : null;
+    }
+
+    private List<GeopolAttributeModifier> getTitleModifiers(GeopolObject target) {
+        if (!(target instanceof Country country) || country.getEquippedTitle() == null)
+            return List.of();
+        return modifiersByTitle.getOrDefault(country.getEquippedTitle(), List.of());
+    }
+
+    private void loadTitleModifiers() {
+        modifiersByTitle = new HashMap<>();
+
+        var uniqueTitles = UnitedLandsTitlesConfig.get().uniqueTitles();
+        for (var title : uniqueTitles.keys()) {
+            var effects = uniqueTitles.get(title).effects();
+            if (effects == null || effects.modifiers() == null)
+                continue;
+
+            var modifiers = new ArrayList<GeopolAttributeModifier>();
+            for (var titleModifier : effects.modifiers().values()) {
+                modifiers.add(new GeopolAttributeModifier(
+                        titleModifier.attributeKey(),
+                        TITLE_MODIFIER_KEY_PREFIX + title,
+                        titleModifier.mode(),
+                        titleModifier.valueModifier(),
+                        titleModifier.dailyChangeFloorModifier(),
+                        titleModifier.dailyChangeCeilingModifier(),
+                        titleModifier.dailyChangeModifier()));
+            }
+            modifiersByTitle.put(title, List.copyOf(modifiers));
+        }
     }
 
     public UniqueTitleValidation validateUniqueTitle(Country country, String titleName) {
