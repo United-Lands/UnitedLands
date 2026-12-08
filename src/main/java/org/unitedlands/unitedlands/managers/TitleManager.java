@@ -19,6 +19,7 @@ import org.unitedlands.unitedlands.classes.GeopolAttributeModifier;
 import org.unitedlands.unitedlands.classes.GeopolObject;
 import org.unitedlands.unitedlands.classes.Region;
 import org.unitedlands.unitedlands.classes.configs.UnitedLandsTitlesConfig;
+import org.unitedlands.utils.United;
 
 public class TitleManager {
 
@@ -125,6 +126,89 @@ public class TitleManager {
         country.save();
     }
 
+    public void checkTitleRequirements(Country country, boolean newDay) {
+
+        var claimedTitles = List.copyOf(country.getClaimedTitles());
+        if (claimedTitles.isEmpty() && country.getTitleGraceStarts().isEmpty())
+            return;
+
+        var gracePeriod = UnitedLandsTitlesConfig.get().requirementGracePeriod() * 1000L;
+        var now = System.currentTimeMillis();
+        var changed = false;
+        var revoked = false;
+
+        for (var staleTitle : List.copyOf(country.getTitleGraceStarts().keySet())) {
+            if (!claimedTitles.contains(staleTitle)) {
+                country.setTitleGraceStart(staleTitle, null);
+                changed = true;
+            }
+        }
+
+        for (var title : claimedTitles) {
+            if (UnitedLandsTitlesConfig.get().uniqueTitles().get(title) == null)
+                continue;
+
+            var displayName = getTitleDisplayName(title);
+            var graceStart = country.getTitleGraceStart(title);
+
+            if (validateUniqueTitle(country, title).claimable()) {
+                if (graceStart != null) {
+                    country.setTitleGraceStart(title, null);
+                    changed = true;
+                    United.messenger().send(country.getOnlinePlayers(),
+                            "player.country.titles.requirements-restored", displayName);
+                }
+                continue;
+            }
+
+            if (graceStart == null) {
+                country.setTitleGraceStart(title, now);
+                changed = true;
+                United.messenger().send(country.getOnlinePlayers(), "player.country.titles.requirements-lost",
+                        displayName, title, United.formatter().formatDuration(gracePeriod));
+                continue;
+            }
+
+            if (!newDay)
+                continue;
+
+            var remaining = graceStart + gracePeriod - now;
+            if (remaining <= 0) {
+                revokeTitle(country, title);
+                changed = true;
+                revoked = true;
+            } else {
+                United.messenger().send(country.getOnlinePlayers(), "player.country.titles.requirements-reminder",
+                        displayName, title, United.formatter().formatDuration(remaining));
+            }
+        }
+
+        if (revoked)
+            country.saveAndRender();
+        else if (changed)
+            country.save();
+    }
+
+    public Long getRemainingGraceTime(Country country, String title) {
+        var graceStart = country.getTitleGraceStart(title);
+        if (graceStart == null)
+            return null;
+        var gracePeriod = UnitedLandsTitlesConfig.get().requirementGracePeriod() * 1000L;
+        return Math.max(0L, graceStart + gracePeriod - System.currentTimeMillis());
+    }
+
+    private void revokeTitle(Country country, String title) {
+        if (title.equals(country.getEquippedTitle()))
+            country.setEquippedTitle(null);
+        country.removeClaimedTitle(title);
+        country.setTitleGraceStart(title, null);
+
+        United.logger().info("Country " + country.getName() + " lost unique title " + title
+                + " after its requirement grace period ran out.", "UnitedLands");
+        United.messenger().broadcast("player.country.titles.revoked-broadcast", country.getCleanName(),
+                getTitleDisplayName(title));
+    }
+
     public String getTitleDisplayName(String title) {
         if (title == null)
             return null;
@@ -132,10 +216,16 @@ public class TitleManager {
         return titleDefinition != null ? titleDefinition.displayName() : null;
     }
 
-    private List<GeopolAttributeModifier> getTitleModifiers(GeopolObject target) {
-        if (!(target instanceof Country country) || country.getEquippedTitle() == null)
+    public List<GeopolAttributeModifier> getTitleModifiers(String title) {
+        if (title == null)
             return List.of();
-        return modifiersByTitle.getOrDefault(country.getEquippedTitle(), List.of());
+        return modifiersByTitle.getOrDefault(title, List.of());
+    }
+
+    private List<GeopolAttributeModifier> getTitleModifiers(GeopolObject target) {
+        if (!(target instanceof Country country))
+            return List.of();
+        return getTitleModifiers(country.getEquippedTitle());
     }
 
     private void loadTitleModifiers() {

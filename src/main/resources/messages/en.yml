@@ -234,8 +234,14 @@ geopol-attributes:
   CLAIM_DISCOUNT: "Claim cost reduction"
   UPKEEP_DISCOUNT: "Upkeep reduction"
   REGION_CLAIM_TIME: "Time to claim a region (seconds)"
-  MAX_PARELLEL_CLAIMS: "Maximum parallel region claims"
+  MAX_PARALLEL_CLAIMS: "Maximum parallel region claims"
   CLAIM_RANGE: "Maximum region claim range (chunks)"
+geopol-modifiers:
+  value: "{1} {2}"
+  daily-change: "{1} {2} per day"
+  daily-change-multiply: "{1} daily {2} change"
+  daily-change-ceiling: "{1} {2} daily growth limit"
+  daily-change-floor: "{1} {2} daily decline limit"
 info-screens:
   citizen:
     balance: <label><bold>Balance:</bold> {1}</label>
@@ -481,6 +487,13 @@ player:
       unequipped: <success>Successfully unequipped the current country title.</success>
       not-owned: <error>Your country doesn't own this title.</error>
       no-title-equipped: <error>Your country has no title equipped.</error>
+      requirements-lost: "<error>Your country no longer meets the requirements of the title {1}. Use /country title check {2} to see what is missing. Regain the regions within {3} or the title will be removed.</error>"
+      requirements-reminder: "<error>Your country still does not meet the requirements of the title {1}. Use /country title check {2} to see what is missing. The title will be removed in {3}.</error>"
+      requirements-restored: "<success>Your country meets the requirements of the title {1} again. The title is no longer at risk.</success>"
+      revoked-broadcast: "<error>{1} has lost the unique title {2}.</error>"
+      grace-remaining: "<error>Your country no longer meets the requirements of this title. It will be removed in {1} unless the requirements are met again.</error>"
+      effects-header: "<label><b>Effects when equipped:</b></label> {1}"
+      effects-entry: "<body> • {1}</body>"
     unclaim:
       confirm: <error>You will lose control of this region. Continue?</error>
       confirm-warn-leader: '<red>WARNING: You will lose leadership of the country!</red>'

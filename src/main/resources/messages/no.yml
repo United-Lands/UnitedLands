@@ -234,8 +234,14 @@ geopol-attributes:
   CLAIM_DISCOUNT: "Reduksjon av kravkostnader"
   UPKEEP_DISCOUNT: "Reduksjon av vedlikehold"
   REGION_CLAIM_TIME: "Tid for å gjøre krav på en region (sekunder)"
-  MAX_PARELLEL_CLAIMS: "Maksimalt antall samtidige regionskrav"
+  MAX_PARALLEL_CLAIMS: "Maksimalt antall samtidige regionskrav"
   CLAIM_RANGE: "Maksimal rekkevidde for regionskrav (chunks)"
+geopol-modifiers:
+  value: "{1} {2}"
+  daily-change: "{1} {2} per dag"
+  daily-change-multiply: "{1} daglig endring av {2}"
+  daily-change-ceiling: "{1} daglig vekstgrense for {2}"
+  daily-change-floor: "{1} daglig nedgangsgrense for {2}"
 info-screens:
   citizen:
     balance: <label><bold>Saldo:</bold> {1}</label>
@@ -481,6 +487,13 @@ player:
       unequipped: <success>Landets nåværende tittel er ikke lenger aktiv.</success>
       not-owned: <error>Landet ditt eier ikke denne tittelen.</error>
       no-title-equipped: <error>Landet ditt har ingen aktiv tittel.</error>
+      requirements-lost: "<error>Landet ditt oppfyller ikke lenger kravene til tittelen {1}. Bruk /country title check {2} for å se hva som mangler. Ta tilbake regionene innen {3}, ellers mister dere tittelen.</error>"
+      requirements-reminder: "<error>Landet ditt oppfyller fortsatt ikke kravene til tittelen {1}. Bruk /country title check {2} for å se hva som mangler. Dere mister tittelen om {3}.</error>"
+      requirements-restored: "<success>Landet ditt oppfyller igjen kravene til tittelen {1}. Tittelen er ikke lenger i fare.</success>"
+      revoked-broadcast: "<error>{1} har mistet den unike tittelen {2}.</error>"
+      grace-remaining: "<error>Landet ditt oppfyller ikke lenger kravene til denne tittelen. Dere mister den om {1} med mindre kravene blir oppfylt igjen.</error>"
+      effects-header: "<label><b>Effekter når aktiv:</b></label> {1}"
+      effects-entry: "<body> • {1}</body>"
     unclaim:
       confirm: <error>Du mister kontrollen over denne regionen. Fortsette?</error>
       confirm-warn-leader: '<red>ADVARSEL: Du mister lederskapet av landet!</red>'

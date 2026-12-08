@@ -234,8 +234,14 @@ geopol-attributes:
   CLAIM_DISCOUNT: "Réduction du coût de revendication"
   UPKEEP_DISCOUNT: "Réduction de l'entretien"
   REGION_CLAIM_TIME: "Durée de revendication d'une région (secondes)"
-  MAX_PARELLEL_CLAIMS: "Revendications de région simultanées maximales"
+  MAX_PARALLEL_CLAIMS: "Revendications de région simultanées maximales"
   CLAIM_RANGE: "Portée maximale de revendication de région (chunks)"
+geopol-modifiers:
+  value: "{1} {2}"
+  daily-change: "{1} {2} par jour"
+  daily-change-multiply: "{1} de variation quotidienne de {2}"
+  daily-change-ceiling: "{1} à la limite de croissance quotidienne de {2}"
+  daily-change-floor: "{1} à la limite de baisse quotidienne de {2}"
 info-screens:
   citizen:
     balance: <label><bold>Solde:</bold> {1}</label>
@@ -481,6 +487,13 @@ player:
       unequipped: <success>Le titre de pays actuel a été retiré avec succès.</success>
       not-owned: <error>Votre pays ne possède pas ce titre.</error>
       no-title-equipped: <error>Votre pays n'a aucun titre équipé.</error>
+      requirements-lost: "<error>Votre pays ne remplit plus les conditions du titre {1}. Utilisez /country title check {2} pour voir ce qui manque. Récupérez les régions dans un délai de {3}, sinon le titre vous sera retiré.</error>"
+      requirements-reminder: "<error>Votre pays ne remplit toujours pas les conditions du titre {1}. Utilisez /country title check {2} pour voir ce qui manque. Le titre vous sera retiré dans {3}.</error>"
+      requirements-restored: "<success>Votre pays remplit à nouveau les conditions du titre {1}. Le titre n'est plus menacé.</success>"
+      revoked-broadcast: "<error>{1} a perdu le titre unique {2}.</error>"
+      grace-remaining: "<error>Votre pays ne remplit plus les conditions de ce titre. Il vous sera retiré dans {1} si les conditions ne sont pas de nouveau remplies.</error>"
+      effects-header: "<label><b>Effets une fois équipé :</b></label> {1}"
+      effects-entry: "<body> • {1}</body>"
     unclaim:
       confirm: <error>Vous allez perdre le contrôle de cette région. Continuer ?</error>
       confirm-warn-leader: "<red>ATTENTION: Vous allez perdre la direction du pays !</red>"

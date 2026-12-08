@@ -11,7 +11,8 @@ public record GeopolAttributeDefinition(
         double startValue,
         double dailyChangeFloor,
         double dailyChangeCeiling,
-        double dailyChange) {
+        double dailyChange,
+        boolean lowerIsBetter) {
 
     public static final String MESSAGE_PATH_PREFIX = "geopol-attributes.";
 

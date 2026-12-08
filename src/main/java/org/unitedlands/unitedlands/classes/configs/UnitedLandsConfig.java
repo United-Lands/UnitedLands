@@ -117,7 +117,8 @@ public interface UnitedLandsConfig extends UnitedConfigHandler {
         @UnitedSetting(key = "start-value",     def = "0") double startValue, 
         @UnitedSetting(key = "daily-change-floor",   def = "0") double dailyChangeFloor, 
         @UnitedSetting(key = "daily-change-ceiling", def = "0") double dailyChangeCeiling, 
-        @UnitedSetting(key = "daily-change",    def = "0") double dailyChange
+        @UnitedSetting(key = "daily-change",    def = "0") double dailyChange,
+        @UnitedSetting(key = "lower-is-better")        Boolean lowerIsBetter
     ) { }
 
     record ImportSettings(

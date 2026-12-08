@@ -77,6 +77,11 @@ public class CmdCountryTitleCheck extends CountryCommandHandler {
                         + titleValidation.requiredSecondaryRegionCount() + ")</gray>");
 
         United.messenger().sendRaw(sender, validationResult);
+
+        var remainingGraceTime = TitleManager.instance().getRemainingGraceTime(context.country(), args[0]);
+        if (remainingGraceTime != null && context.country().hasClaimedTitle(args[0]))
+            United.messenger().send(sender, "player.country.titles.grace-remaining",
+                    United.formatter().formatDuration(remainingGraceTime));
     }
 
 }

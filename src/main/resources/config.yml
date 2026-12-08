@@ -207,10 +207,11 @@ geopol-attribute-defaults:
       daily-change-ceiling: 0
     REGION_CLAIM_TIME:
       start-value: 86400
+      lower-is-better: true
       daily-change: 0
       daily-change-floor: 0
       daily-change-ceiling: 0
-    MAX_PARELLEL_CLAIMS:
+    MAX_PARALLEL_CLAIMS:
       start-value: 1
       daily-change: 0
       daily-change-floor: 0

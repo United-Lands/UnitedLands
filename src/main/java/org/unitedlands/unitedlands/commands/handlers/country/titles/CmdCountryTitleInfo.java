@@ -5,7 +5,10 @@ import java.util.List;
 import org.bukkit.command.CommandSender;
 import org.unitedlands.annotations.UnitedSubCommand;
 import org.unitedlands.registrars.command.UnitedCommandExecutor;
+import org.unitedlands.unitedlands.classes.GeopolAttributeScope;
 import org.unitedlands.unitedlands.classes.configs.UnitedLandsTitlesConfig;
+import org.unitedlands.unitedlands.managers.TitleManager;
+import org.unitedlands.unitedlands.utils.GeopolModifierFormatter;
 import org.unitedlands.utils.United;
 
 @UnitedSubCommand(
@@ -40,8 +43,14 @@ public class CmdCountryTitleInfo implements UnitedCommandExecutor {
 
         United.messenger().sendRaw(sender, "<gold><bold>" + titleConfig.displayName() + "</bold></gold>");
         United.messenger().sendRaw(sender, "<gray>" + titleConfig.description() + "</gray>");
-        United.messenger().sendRaw(sender, "<bold>Effects when equipped:</bold>");
-        United.messenger().sendRaw(sender, titleConfig.effectsDescription());
+        var effectLines = GeopolModifierFormatter.describe(sender, GeopolAttributeScope.COUNTRY,
+                TitleManager.instance().getTitleModifiers(args[0]));
+        if (effectLines.isEmpty())
+            return;
+
+        United.messenger().send(sender, "player.country.titles.effects-header", false, titleConfig.effectsName());
+        for (var line : effectLines)
+            United.messenger().send(sender, "player.country.titles.effects-entry", false, line);
     }
 
 }

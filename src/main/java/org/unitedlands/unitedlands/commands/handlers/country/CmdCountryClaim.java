@@ -165,7 +165,7 @@ public class CmdCountryClaim extends CountryCommandHandler {
             return false;
         }
 
-        var maxClaimAttribute = context.country().getModifiedAttribute("MAX_PARELLEL_CLAIMS");
+        var maxClaimAttribute = context.country().getModifiedAttribute("MAX_PARALLEL_CLAIMS");
         var currentClaims = UnitedLandsDataManager.instance().getRegionClaimsOngoing(context.country());
         if (currentClaims.size() >= maxClaimAttribute.getCurrentValue()) {
             United.messenger().send(context.player(), "player.country.claim.too-many-claiming", String.valueOf(maxClaimAttribute.getCurrentValue()));

@@ -234,8 +234,14 @@ geopol-attributes:
   CLAIM_DISCOUNT: "Reducción del coste de reclamación"
   UPKEEP_DISCOUNT: "Reducción del mantenimiento"
   REGION_CLAIM_TIME: "Tiempo para reclamar una región (segundos)"
-  MAX_PARELLEL_CLAIMS: "Máximo de reclamaciones de región simultáneas"
+  MAX_PARALLEL_CLAIMS: "Máximo de reclamaciones de región simultáneas"
   CLAIM_RANGE: "Alcance máximo de reclamación de región (chunks)"
+geopol-modifiers:
+  value: "{1} {2}"
+  daily-change: "{1} {2} por día"
+  daily-change-multiply: "{1} al cambio diario de {2}"
+  daily-change-ceiling: "{1} al límite de crecimiento diario de {2}"
+  daily-change-floor: "{1} al límite de descenso diario de {2}"
 info-screens:
   citizen:
     balance: <label><bold>Saldo:</bold> {1}</label>
@@ -481,6 +487,13 @@ player:
       unequipped: <success>El título de país actual se ha retirado correctamente.</success>
       not-owned: <error>Tu país no posee este título.</error>
       no-title-equipped: <error>Tu país no tiene ningún título equipado.</error>
+      requirements-lost: "<error>Tu país ya no cumple los requisitos del título {1}. Usa /country title check {2} para ver lo que falta. Recupera las regiones en un plazo de {3} o perderás el título.</error>"
+      requirements-reminder: "<error>Tu país sigue sin cumplir los requisitos del título {1}. Usa /country title check {2} para ver lo que falta. Perderás el título en {3}.</error>"
+      requirements-restored: "<success>Tu país vuelve a cumplir los requisitos del título {1}. El título ya no está en peligro.</success>"
+      revoked-broadcast: "<error>{1} ha perdido el título único {2}.</error>"
+      grace-remaining: "<error>Tu país ya no cumple los requisitos de este título. Lo perderás en {1} si no vuelves a cumplirlos.</error>"
+      effects-header: "<label><b>Efectos al equiparlo:</b></label> {1}"
+      effects-entry: "<body> • {1}</body>"
     unclaim:
       confirm: <error>Perderás el control de esta región. ¿Continuar?</error>
       confirm-warn-leader: '<red>ADVERTENCIA: ¡Perderás el liderazgo del país!</red>'

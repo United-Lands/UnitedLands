@@ -67,7 +67,8 @@ public class GeopolAttributeManager {
             return;
 
         var definition = new GeopolAttributeDefinition(key, owner, defaults.startValue(), defaults.dailyChangeFloor(),
-                defaults.dailyChangeCeiling(), defaults.dailyChange());
+                defaults.dailyChangeCeiling(), defaults.dailyChange(),
+                Boolean.TRUE.equals(defaults.lowerIsBetter()));
 
         var previous = definitions.get(scope).put(key, definition);
         if (previous != null && previous.owner() != owner)

@@ -24,6 +24,7 @@ import org.unitedlands.unitedlands.classes.events.NewDayEvent;
 import org.unitedlands.unitedlands.classes.events.country.CountryPreBankruptcyRemovalEvent;
 import org.unitedlands.unitedlands.classes.events.country.CountryULCINCCalculationEvent;
 import org.unitedlands.unitedlands.classes.events.settlement.SettlementPreBankruptcyRemovalEvent;
+import org.unitedlands.unitedlands.managers.TitleManager;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.unitedlands.managers.UnitedLandsEconomyManager;
 import org.unitedlands.unitedlands.schedulers.NewDayScheduler;
@@ -285,6 +286,12 @@ public class NewDayTask implements Runnable {
                 applyDailyAttributeChanges(country);
             } catch (Exception ex) {
                 logError("applying daily attribute changes to country " + country.getName(), ex);
+            }
+
+            try {
+                TitleManager.instance().checkTitleRequirements(country, true);
+            } catch (Exception ex) {
+                logError("checking title requirements of country " + country.getName(), ex);
             }
 
             try {

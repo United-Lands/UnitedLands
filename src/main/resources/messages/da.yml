@@ -234,8 +234,14 @@ geopol-attributes:
   CLAIM_DISCOUNT: "Reduktion af kravomkostninger"
   UPKEEP_DISCOUNT: "Reduktion af vedligeholdelse"
   REGION_CLAIM_TIME: "Tid til at gøre krav på en region (sekunder)"
-  MAX_PARELLEL_CLAIMS: "Maksimalt antal samtidige regionskrav"
+  MAX_PARALLEL_CLAIMS: "Maksimalt antal samtidige regionskrav"
   CLAIM_RANGE: "Maksimal rækkevidde for regionskrav (chunks)"
+geopol-modifiers:
+  value: "{1} {2}"
+  daily-change: "{1} {2} pr. dag"
+  daily-change-multiply: "{1} daglig ændring af {2}"
+  daily-change-ceiling: "{1} daglig vækstgrænse for {2}"
+  daily-change-floor: "{1} daglig faldgrænse for {2}"
 info-screens:
   citizen:
     balance: <label><bold>Saldo:</bold> {1}</label>
@@ -481,6 +487,13 @@ player:
       unequipped: <success>Landets nuværende titel er ikke længere aktiv.</success>
       not-owned: <error>Dit land ejer ikke denne titel.</error>
       no-title-equipped: <error>Dit land har ingen aktiv titel.</error>
+      requirements-lost: "<error>Dit land opfylder ikke længere kravene til titlen {1}. Brug /country title check {2} for at se, hvad der mangler. Generobr regionerne inden for {3}, ellers mister I titlen.</error>"
+      requirements-reminder: "<error>Dit land opfylder stadig ikke kravene til titlen {1}. Brug /country title check {2} for at se, hvad der mangler. I mister titlen om {3}.</error>"
+      requirements-restored: "<success>Dit land opfylder igen kravene til titlen {1}. Titlen er ikke længere i fare.</success>"
+      revoked-broadcast: "<error>{1} har mistet den unikke titel {2}.</error>"
+      grace-remaining: "<error>Dit land opfylder ikke længere kravene til denne titel. I mister den om {1}, medmindre kravene bliver opfyldt igen.</error>"
+      effects-header: "<label><b>Effekter når aktiv:</b></label> {1}"
+      effects-entry: "<body> • {1}</body>"
     unclaim:
       confirm: <error>Du mister kontrollen over denne region. Fortsæt?</error>
       confirm-warn-leader: '<red>ADVARSEL: Du mister lederskabet af landet!</red>'

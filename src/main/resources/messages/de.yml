@@ -234,8 +234,14 @@ geopol-attributes:
   CLAIM_DISCOUNT: "Reduzierung der Beanspruchungskosten"
   UPKEEP_DISCOUNT: "Reduzierung der Unterhaltskosten"
   REGION_CLAIM_TIME: "Dauer einer Regionsbeanspruchung (Sekunden)"
-  MAX_PARELLEL_CLAIMS: "Maximale gleichzeitige Regionsbeanspruchungen"
+  MAX_PARALLEL_CLAIMS: "Maximale gleichzeitige Regionsbeanspruchungen"
   CLAIM_RANGE: "Maximale Reichweite für Regionsbeanspruchungen (Chunks)"
+geopol-modifiers:
+  value: "{1} {2}"
+  daily-change: "{1} {2} pro Tag"
+  daily-change-multiply: "{1} tägliche Änderung von {2}"
+  daily-change-ceiling: "{1} tägliche Wachstumsgrenze von {2}"
+  daily-change-floor: "{1} tägliche Abnahmegrenze von {2}"
 info-screens:
   citizen:
     balance: <label><bold>Kontostand:</bold> {1}</label>
@@ -481,6 +487,13 @@ player:
       unequipped: <success>Der aktuelle Landestitel wurde erfolgreich abgelegt.</success>
       not-owned: <error>Dein Land besitzt diesen Titel nicht.</error>
       no-title-equipped: <error>Dein Land hat keinen Titel angelegt.</error>
+      requirements-lost: "<error>Dein Land erfüllt die Voraussetzungen für den Titel {1} nicht mehr. Mit /country title check {2} siehst du, was fehlt. Hole dir die Regionen innerhalb von {3} zurück, sonst wird der Titel entzogen.</error>"
+      requirements-reminder: "<error>Dein Land erfüllt die Voraussetzungen für den Titel {1} weiterhin nicht. Mit /country title check {2} siehst du, was fehlt. Der Titel wird in {3} entzogen.</error>"
+      requirements-restored: "<success>Dein Land erfüllt die Voraussetzungen für den Titel {1} wieder. Der Titel ist nicht mehr gefährdet.</success>"
+      revoked-broadcast: "<error>{1} hat den einzigartigen Titel {2} verloren.</error>"
+      grace-remaining: "<error>Dein Land erfüllt die Voraussetzungen für diesen Titel nicht mehr. Er wird in {1} entzogen, wenn die Voraussetzungen bis dahin nicht wieder erfüllt sind.</error>"
+      effects-header: "<label><b>Effekte, wenn angelegt:</b></label> {1}"
+      effects-entry: "<body> • {1}</body>"
     unclaim:
       confirm: <error>Du verlierst die Kontrolle über diese Region. Fortfahren?</error>
       confirm-warn-leader: '<red>WARNUNG: Du verlierst die Führung des Landes!</red>'

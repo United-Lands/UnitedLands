@@ -1,7 +1,10 @@
 package org.unitedlands.unitedlands.classes;
 
 import java.awt.Color;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ExecutionException;
@@ -15,7 +18,9 @@ import org.unitedlands.unitedlands.managers.TitleManager;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.unitedlands.utils.ColorUtils;
 import org.unitedlands.unitedlands.utils.CostUtils;
+import org.unitedlands.unitedlands.utils.JsonUtils;
 import org.unitedlands.unitedlands.utils.SerializationUtils;
+import com.google.gson.reflect.TypeToken;
 import org.unitedlands.libs.ormlite.field.DataType;
 import org.unitedlands.libs.ormlite.field.DatabaseField;
 
@@ -48,6 +53,8 @@ public class Country extends GeopolObject {
     private String claimedTitlesSerialized;
     @DatabaseField(columnName = "equipped_title")
     private String equippedTitle;
+    @DatabaseField(dataType = DataType.LONG_STRING, columnName = "title_grace_starts_serialized")
+    private String titleGraceStartsSerialized;
 
     @DatabaseField(canBeNull = true, columnName = "board")
     private String board;
@@ -63,6 +70,7 @@ public class Country extends GeopolObject {
     private transient Settlement capital;
     private transient Country overlord;
     private transient Set<String> claimedTitles;
+    private transient Map<String, Long> titleGraceStarts;
     private transient Set<Region> regions = new HashSet<>();
     private transient Set<Settlement> settlements = new HashSet<>();
     private transient Set<Settlement> settlementClaimWhitelist = new HashSet<>();
@@ -158,6 +166,34 @@ public class Country extends GeopolObject {
 
     public void setEquippedTitle(String equippedTitle) {
         this.equippedTitle = equippedTitle;
+    }
+
+    public Map<String, Long> getTitleGraceStarts() {
+        if (titleGraceStarts == null) {
+            Map<String, Long> deserialized = titleGraceStartsSerialized == null ? null
+                    : JsonUtils.deserialize(titleGraceStartsSerialized, new TypeToken<HashMap<String, Long>>() {
+                    });
+            titleGraceStarts = deserialized != null ? deserialized : new HashMap<>();
+        }
+        return Collections.unmodifiableMap(titleGraceStarts);
+    }
+
+    public void setTitleGraceStarts(Map<String, Long> graceStarts) {
+        titleGraceStarts = new HashMap<>(graceStarts);
+        titleGraceStartsSerialized = titleGraceStarts.isEmpty() ? null : JsonUtils.serialize(titleGraceStarts);
+    }
+
+    public Long getTitleGraceStart(String title) {
+        return getTitleGraceStarts().get(title);
+    }
+
+    public void setTitleGraceStart(String title, Long timestamp) {
+        var graceStarts = new HashMap<>(getTitleGraceStarts());
+        if (timestamp == null)
+            graceStarts.remove(title);
+        else
+            graceStarts.put(title, timestamp);
+        setTitleGraceStarts(graceStarts);
     }
 
     @Override

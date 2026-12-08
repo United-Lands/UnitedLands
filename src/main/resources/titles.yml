@@ -25,54 +25,58 @@ generic-titles:
       - Federation
       - Commonwealth
 
+requirement-grace-period: 604800
 
 unique-titles:
-  Kingdom_of_France:
-    display-name: "<b><gradient:#FF0000:#E0E0E0:#1F3DE5>Empire Français</gradient></b>"
-    description: "Lorem ipsum dolor sit amet."
-    effects-description: "<gray><aqua><i>Imperial Ambitions</i></aqua>: Gives <green>+5%</green> daily mobilization and <green>+1</green> parallel region claims."
+  Empire_Francais:
+    display-name: "<b><gradient:#FF0000:#E0E0E0:#1F3DE5>⚜ Empire Français ⚜</gradient></b>"
+    description: "A unified France under one <i>Empereur des Français</i>."
+    effects-name: "<gray><aqua><i>L'administration Préfectorale</i></aqua>"
     primary-regions:
+    - Ile-de-France
     - Orleans
     - Gascogne
+    - Provence
     secondary-regions:
+    - Champagne
+    - Bourgogne
+    - Hauts-de-France
+    - Normandie
+    - Bretagne
     - Poitiers
     - Anjou
     - Limousin
     - Occitanie
     required-secondary-regions: 2
     effects:
-      country-title-unlocks:
-      - Kingdom
       cosmetic-unlocks: []
       modifiers:
         mod1:
-          attribute-key: MAX_PARELLEL_CLAIMS
-          mod-key: 
+          attribute-key: UPKEEP_DISCOUNT
+          mode: ADD
+          value-modifier: 0.1
+        mod2:
+          attribute-key: REGION_CLAIM_TIME
+          mode: MULTIPLY
+          value-modifier: 0.85
+  Kingdom_of_Spain:
+    display-name: "<b><gradient:#FCD05C:#FF0000:#FCD05C:#FF0000:#FCD05C>|||||</gradient></b> <b><gradient:#FCD05C:#FF1500>Kingdom of Spain</gradient></b> <b><gradient:#FCD05C:#FF0000:#FCD05C:#FF0000:#FCD05C>|||||</gradient></b>"
+    description: "Lorem ipsum dolor sit amet."
+    effects-name: "<gray><aqua><i>Un perro cazador, no un perro guardián!</i></aqua>"
+    primary-regions:
+    - Toledo
+    secondary-regions:
+    - Extremadura
+    - Castile
+    required-secondary-regions: 1
+    effects:
+      cosmetic-unlocks: []
+      modifiers:
+        mod1:
+          attribute-key: MAX_PARALLEL_CLAIMS
           mode: ADD
           value-modifier: 1
-          daily-change-modifier: 0
-          daily-change-floor-modifier: 0
-          daily-change-ceiling-modifier: 0
         mod2:
           attribute-key: MOBILIZATION
           mode: MULTIPLY
-          value-modifier: 1
           daily-change-modifier: 1.2
-          daily-change-floor-modifier: 1
-          daily-change-ceiling-modifier: 1
-  Crown_of_Aragon:
-    display-name: "Crown of Aragon"
-    description: "Lorem ipsum dolor sit amet."
-    primary-regions:
-    - Aragon
-    - Catalonia
-    - Napoli
-    secondary-regions:
-    - Valencia
-    - Bari
-    - Lecce
-    - Calabria
-    - Molise
-    - Messina
-    - Palermo
-    required-secondary-regions: 2

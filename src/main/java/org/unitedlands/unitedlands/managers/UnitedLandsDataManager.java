@@ -2,6 +2,7 @@ package org.unitedlands.unitedlands.managers;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -804,6 +805,10 @@ public class UnitedLandsDataManager {
         var titles = new HashSet<>(prevailing.getClaimedTitles());
         titles.addAll(merging.getClaimedTitles());
         prevailing.setClaimedTitles(titles);
+
+        var titleGraceStarts = new HashMap<>(prevailing.getTitleGraceStarts());
+        merging.getTitleGraceStarts().forEach((title, start) -> titleGraceStarts.merge(title, start, Math::min));
+        prevailing.setTitleGraceStarts(titleGraceStarts);
 
         var mergingBalance = UnitedLandsEconomyManager.instance().getBalance(merging.getUuid());
         if (mergingBalance.signum() > 0)

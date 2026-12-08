@@ -9,6 +9,7 @@ import org.unitedlands.unitedlands.classes.Region;
 import org.unitedlands.unitedlands.classes.Settlement;
 import org.unitedlands.unitedlands.classes.commandhandlers.CountryCommandHandler;
 
+import org.unitedlands.unitedlands.managers.TitleManager;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.unitedlands.utils.CoordinateUtils;
 import org.unitedlands.utils.United;
@@ -91,6 +92,8 @@ public class CmdCountryUnclaim extends CountryCommandHandler {
 
                         context.country().removeRegion(region);
                         context.country().saveAndRender();
+
+                        TitleManager.instance().checkTitleRequirements(context.country(), false);
 
                         United.messenger().send(context.player(), "player.country.unclaim.success", region.getCleanName());
                     })

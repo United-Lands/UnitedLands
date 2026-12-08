@@ -23,6 +23,9 @@ public interface UnitedLandsTitlesConfig extends UnitedConfigHandler {
     @UnitedSection(key = "generic-titles")
     UnitedDynamicSection<GenericTitleDefinition> genericTitles();
 
+    @UnitedSetting(key = "requirement-grace-period", def = "604800")
+    long requirementGracePeriod();
+
     @UnitedSection(key = "unique-titles")
     UnitedDynamicSection<UniqueTitleDefinition> uniqueTitles();
 
@@ -35,7 +38,7 @@ public interface UnitedLandsTitlesConfig extends UnitedConfigHandler {
     public record UniqueTitleDefinition(
             @UnitedSetting(key = "display-name", def = "Unnamed Title") String displayName,
             @UnitedSetting(key = "description", def = "") String description,
-            @UnitedSetting(key = "effects-description", def = "") String effectsDescription,
+            @UnitedSetting(key = "effects-name", def = "") String effectsName,
             @UnitedSetting(key = "primary-regions") List<String> primaryRegions,
             @UnitedSetting(key = "secondary-regions") List<String> secondaryRegions,
             @UnitedSetting(key = "required-secondary-regions", def = "1") int requiredSecondaryRegions,
@@ -43,7 +46,6 @@ public interface UnitedLandsTitlesConfig extends UnitedConfigHandler {
     }
 
     record UniqueTitleEffects(
-            @UnitedSetting(key = "country-title-unlocks") List<String> countryTitleUnlocks,
             @UnitedSetting(key = "cosmetic-unlocks") List<String> cosmeticUnlocks,
             @UnitedSection(key = "modifiers") UnitedDynamicSection<UniqueTitleEffectsModifier> modifiers) {
     }
