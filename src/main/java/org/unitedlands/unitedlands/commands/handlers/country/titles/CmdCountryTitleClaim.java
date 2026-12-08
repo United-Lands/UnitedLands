@@ -21,10 +21,12 @@ public class CmdCountryTitleClaim extends CountryCommandHandler {
 
     @Override
     public List<String> handleTab(CommandSender sender, String[] args) {
-        if (args.length == 1)
+        if (args.length == 1) {
+            var holders = TitleManager.instance().getUniqueTitleHolders();
             return TitleManager.instance().getTitleArguments(UnitedLandsTitlesConfig.get().uniqueTitles().keys().stream()
-                    .filter(t -> !TitleManager.instance().isUniqueTitleClaimed(t))
+                    .filter(t -> !holders.containsKey(t))
                     .toList());
+        }
         return null;
     }
 
@@ -66,9 +68,6 @@ public class CmdCountryTitleClaim extends CountryCommandHandler {
                     String.join(", ", validation.missingSecondaryRegions()));
             return;
         }
-
-        if (!validation.claimable())
-            return;
 
         context.country().addClaimedTitle(title);
         context.country().save();

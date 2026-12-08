@@ -25,8 +25,9 @@ public class CmdAdminCountryTitleGrant extends AdminCommandHandler {
             case 1:
                 return UnitedLandsDataManager.instance().getCountryNames();
             case 2:
+                var holders = TitleManager.instance().getUniqueTitleHolders();
                 return TitleManager.instance().getTitleArguments(UnitedLandsTitlesConfig.get().uniqueTitles().keys().stream()
-                        .filter(t -> !TitleManager.instance().isUniqueTitleClaimed(t))
+                        .filter(t -> !holders.containsKey(t))
                         .toList());
         }
         return null;

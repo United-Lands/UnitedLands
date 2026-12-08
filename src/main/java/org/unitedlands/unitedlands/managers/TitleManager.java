@@ -115,6 +115,14 @@ public class TitleManager {
                 .findFirst().orElse(null);
     }
 
+    public Map<String, Country> getUniqueTitleHolders() {
+        var holders = new HashMap<String, Country>();
+        for (var country : UnitedLandsDataManager.instance().getCountries())
+            for (var title : country.getClaimedTitles())
+                holders.putIfAbsent(title, country);
+        return holders;
+    }
+
     public boolean isUniqueTitleClaimed(String title) {
         return getUniqueTitleHolder(title) != null;
     }
