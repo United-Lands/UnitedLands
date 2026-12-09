@@ -17,6 +17,7 @@ public class PlayerCache {
     private int regionMembership;
 
     private boolean autoclaimActive = false;
+    private boolean keptInventoryOnDeath = false;
     private Settlement autoclaimSettlement;
 
     public PlayerCache(Player player) {
@@ -78,6 +79,14 @@ public class PlayerCache {
 
     public int getRegionMembership() {
         return regionMembership;
+    }
+
+    public boolean hasKeptInventoryOnDeath() {
+        return keptInventoryOnDeath;
+    }
+
+    public void setKeptInventoryOnDeath(boolean keptInventoryOnDeath) {
+        this.keptInventoryOnDeath = keptInventoryOnDeath;
     }
 
     public boolean isAutoclaimActive() {
