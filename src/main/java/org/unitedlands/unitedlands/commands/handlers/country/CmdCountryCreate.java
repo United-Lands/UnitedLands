@@ -60,7 +60,9 @@ public class CmdCountryCreate implements UnitedCommandExecutor {
         });
         confirmation.setRunnable(() -> {
 
-            var country = UnitedLandsDataManager.instance().createCountry(args[0], region, settlement, citizen);
+            var country = UnitedLandsDataManager.instance().createCountry(args[0], region, settlement, citizen, player);
+            if (country == null)
+                return;
             
             United.messenger().send(player, "player.country.create.player-message", country.getCleanName());
             United.messenger().broadcast("player.country.create.broadcast-message", player.getName(), country.getCleanName(),

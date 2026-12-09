@@ -16,7 +16,7 @@ import com.artillexstudios.axgraves.api.events.GravePreSpawnEvent;
 )
 public class AxGravesListener implements Listener {
 
-    @EventHandler(priority = EventPriority.NORMAL)
+    @EventHandler(priority = EventPriority.LOW)
     public void onGraveCreate(GravePreSpawnEvent event) {
         
         var location = event.getLocation();

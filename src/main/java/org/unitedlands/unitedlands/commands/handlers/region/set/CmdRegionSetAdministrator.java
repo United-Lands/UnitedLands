@@ -11,6 +11,8 @@ import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.unitedlands.managers.PlayerCacheManager;
 import org.unitedlands.unitedlands.utils.ColorUtils;
 import org.unitedlands.utils.United;
+import org.unitedlands.unitedlands.classes.events.region.RegionPreAdministratorChangeEvent;
+import org.unitedlands.unitedlands.utils.PreActionUtils;
 
 @UnitedSubCommand(
         parent = CmdRegionSet.class,
@@ -54,6 +56,10 @@ public class CmdRegionSetAdministrator extends RegionCommandHandler {
             United.messenger().send(context.player(), "player.region.setadministrator.not-in-country", targetCitizen.getName());
             return;
         }
+
+        if (!PreActionUtils.call(new RegionPreAdministratorChangeEvent(context.region(), context.region().getAdministrator(),
+                targetCitizen, context.player())))
+            return;
 
         context.region().setAdministrator(targetCitizen);
         context.region().saveAndRender();

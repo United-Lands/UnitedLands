@@ -18,6 +18,8 @@ import org.unitedlands.unitedlands.utils.CoordinateUtils;
 import org.unitedlands.unitedlands.utils.CostUtils;
 import org.unitedlands.unitedlands.utils.PolygonUtils;
 import org.unitedlands.utils.United;
+import org.unitedlands.unitedlands.classes.events.region.RegionPreClaimEvent;
+import org.unitedlands.unitedlands.utils.PreActionUtils;
 
 @UnitedSubCommand(
         parent = CmdCountry.class,
@@ -97,6 +99,9 @@ public class CmdCountryClaim extends CountryCommandHandler {
             return true;
         });
         confirmation.setRunnable(() -> {
+
+            if (!PreActionUtils.call(new RegionPreClaimEvent(region, context.country(), finalDoubleClaim, context.player())))
+                return;
 
             // Allow other plugins (like UnitedWars) cancel the event and execute other code
             // instead.

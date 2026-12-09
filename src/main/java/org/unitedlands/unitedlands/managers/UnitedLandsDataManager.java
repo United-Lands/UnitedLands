@@ -35,6 +35,7 @@ import org.unitedlands.unitedlands.classes.events.DataLoadedEvent;
 import org.unitedlands.unitedlands.classes.events.citizen.CitizenUpdatedEvent;
 import org.unitedlands.unitedlands.classes.events.country.CountryCreatedEvent;
 import org.unitedlands.unitedlands.classes.events.country.CountryPreCapitalChangeEvent;
+import org.unitedlands.unitedlands.classes.events.country.CountryPreCreateEvent;
 import org.unitedlands.unitedlands.classes.events.country.CountryPreRemoveEvent;
 import org.unitedlands.unitedlands.classes.events.country.CountryRemovalCause;
 import org.unitedlands.unitedlands.classes.events.country.CountryRemovedEvent;
@@ -810,7 +811,10 @@ public class UnitedLandsDataManager {
     // Countries
     // **************************************************
 
-    public Country createCountry(String name, Region region, Settlement capital, Citizen leader) {
+    public Country createCountry(String name, Region region, Settlement capital, Citizen leader, CommandSender initiator) {
+
+        if (!PreActionUtils.call(new CountryPreCreateEvent(name, region, capital, leader, initiator)))
+            return null;
 
         Country country = new Country();
         country.setUuid(UUID.randomUUID());

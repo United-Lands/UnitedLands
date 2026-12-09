@@ -50,7 +50,9 @@ public class CmdAdminCountryCreate extends AdminCommandHandler {
             return;
         }
 
-        var country = UnitedLandsDataManager.instance().createCountry(args[0], region, settlement, null);
+        var country = UnitedLandsDataManager.instance().createCountry(args[0], region, settlement, null, sender);
+        if (country == null)
+            return;
 
         United.messenger().send(sender, "admin.country.create.success", country.getCleanName(), settlement.getName(), region.getName());
 

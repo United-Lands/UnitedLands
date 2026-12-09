@@ -8,6 +8,8 @@ import org.unitedlands.unitedlands.classes.commandhandlers.AdminCommandHandler;
 
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.utils.United;
+import org.unitedlands.unitedlands.classes.events.region.RegionPreClaimEvent;
+import org.unitedlands.unitedlands.utils.PreActionUtils;
 
 @UnitedSubCommand(
         parent = CmdAdminCountry.class,
@@ -52,6 +54,9 @@ public class CmdAdminCountryClaim extends AdminCommandHandler {
                 United.messenger().send(player, "general-errors.wrong-number-format", args[2]);
             }
         }
+
+        if (!PreActionUtils.call(new RegionPreClaimEvent(region, country, region.getClaimantCountry() != null, sender)))
+            return;
 
         region.setClaimantCountry(country);
         region.setClaimStartTime(System.currentTimeMillis());
