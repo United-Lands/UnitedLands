@@ -34,15 +34,28 @@ import org.unitedlands.unitedlands.classes.configs.UnitedLandsConfig;
 import org.unitedlands.unitedlands.classes.events.DataLoadedEvent;
 import org.unitedlands.unitedlands.classes.events.citizen.CitizenUpdatedEvent;
 import org.unitedlands.unitedlands.classes.events.country.CountryCreatedEvent;
+import org.unitedlands.unitedlands.classes.events.country.CountryPreCapitalChangeEvent;
 import org.unitedlands.unitedlands.classes.events.country.CountryPreRemoveEvent;
 import org.unitedlands.unitedlands.classes.events.country.CountryRemovalCause;
 import org.unitedlands.unitedlands.classes.events.country.CountryRemovedEvent;
 import org.unitedlands.unitedlands.classes.events.country.CountryUpdatedEvent;
 import org.unitedlands.unitedlands.classes.events.region.RegionCreatedEvent;
+import org.unitedlands.unitedlands.classes.events.region.RegionPreUnclaimEvent;
 import org.unitedlands.unitedlands.classes.events.region.RegionRemovedEvent;
 import org.unitedlands.unitedlands.classes.events.region.RegionUpdatedEvent;
+import org.unitedlands.unitedlands.classes.events.settlement.SettlementCitizenAddCause;
+import org.unitedlands.unitedlands.classes.events.settlement.SettlementCitizenRemovalCause;
+import org.unitedlands.unitedlands.classes.events.settlement.SettlementCountryLeaveCause;
 import org.unitedlands.unitedlands.classes.events.settlement.SettlementCreatedEvent;
+import org.unitedlands.unitedlands.classes.events.settlement.SettlementPlayerLeaveEvent;
+import org.unitedlands.unitedlands.classes.events.settlement.SettlementPreCitizenAddEvent;
+import org.unitedlands.unitedlands.classes.events.settlement.SettlementPreCitizenRemoveEvent;
+import org.unitedlands.unitedlands.classes.events.settlement.SettlementPreLeaveCountryEvent;
+import org.unitedlands.unitedlands.classes.events.settlement.SettlementPreRemoveEvent;
+import org.unitedlands.unitedlands.classes.events.settlement.SettlementPreUnclaimEvent;
+import org.unitedlands.unitedlands.classes.events.settlement.SettlementRemovalCause;
 import org.unitedlands.unitedlands.classes.events.settlement.SettlementRemovedEvent;
+import org.unitedlands.unitedlands.classes.events.settlement.SettlementUnclaimEvent;
 import org.unitedlands.unitedlands.classes.events.settlement.SettlementUpdatedEvent;
 import org.unitedlands.unitedlands.classes.events.settlementchunk.SettlementChunkCreatedEvent;
 import org.unitedlands.unitedlands.classes.events.settlementchunk.SettlementChunkRemovedEvent;
@@ -375,10 +388,13 @@ public class UnitedLandsDataManager {
         return settlement;
     }
 
-    public void mergeSettlements(Settlement prevailing, Settlement merging) {
+    public boolean mergeSettlements(Settlement prevailing, Settlement merging, CommandSender initiator) {
 
         if (prevailing.equals(merging))
-            return;
+            return false;
+
+        if (!PreActionUtils.call(new SettlementPreRemoveEvent(merging, SettlementRemovalCause.MERGE, initiator)))
+            return false;
 
         PlayerCacheManager.instance().clearPlayerCachesForSettlement(merging);
 
@@ -407,10 +423,64 @@ public class UnitedLandsDataManager {
                 BankRecordTransactionType.SYSTEM,
                 "Merging of settlement bank of " + merging.getName());
 
-        removeSettlement(merging);
+        deleteSettlement(merging);
 
         prevailing.saveAndRender();
         PlayerCacheManager.instance().rebuildOnlinePlayerCaches();
+        return true;
+    }
+
+    public boolean unclaimSettlementChunk(SettlementChunk chunk, CommandSender initiator) {
+        var settlement = chunk.getSettlement();
+        var chunkCoords = chunk.getCoordinates();
+
+        if (!PreActionUtils.call(new SettlementPreUnclaimEvent(settlement, chunk, initiator)))
+            return false;
+
+        settlement.removeChunk(chunk);
+        new SettlementUnclaimEvent(settlement, chunkCoords).callEvent();
+        removeSettlementChunkDbData(chunk);
+        settlement.saveAndRender();
+        return true;
+    }
+
+    public boolean addCitizenToSettlement(Settlement settlement, Citizen citizen, SettlementCitizenAddCause cause, CommandSender initiator) {
+
+        if (!PreActionUtils.call(new SettlementPreCitizenAddEvent(settlement, citizen, cause, initiator)))
+            return false;
+
+        settlement.addCitizen(citizen);
+        settlement.saveAndRender();
+
+        citizen.setSettlement(settlement);
+        citizen.save();
+        return true;
+    }
+
+    public boolean removeCitizenFromSettlement(Settlement settlement, Citizen citizen, SettlementCitizenRemovalCause cause, CommandSender initiator) {
+
+        if (!PreActionUtils.call(new SettlementPreCitizenRemoveEvent(settlement, citizen, cause, initiator)))
+            return false;
+
+        settlement.removeCitizen(citizen);
+        settlement.releaseChunksOwnedBy(citizen);
+        settlement.saveAndRender();
+
+        citizen.removeSettlementRanks();
+        citizen.removeCountryRanks();
+        citizen.removeSettlement();
+        citizen.save();
+
+        removeRegionAdministrations(citizen);
+        PlayerCacheManager.instance().refreshMembershipsForSettlement(settlement);
+
+        var player = citizen.getPlayer();
+        if (player != null && player.isOnline()) {
+            new SettlementPlayerLeaveEvent(settlement, player).callEvent();
+            if (ChatChannelManager.instance().isInChannel(player, "SETTLEMENT"))
+                ChatChannelManager.instance().switchChannel(player, "GLOBAL", null);
+        }
+        return true;
     }
 
     public void removeRegionAdministrations(Citizen citizen) {
@@ -423,7 +493,73 @@ public class UnitedLandsDataManager {
         }
     }
 
-    public void removeSettlement(Settlement settlement) {
+    public boolean removeSettlement(Settlement settlement, SettlementRemovalCause cause, CommandSender initiator) {
+        if (!PreActionUtils.call(new SettlementPreRemoveEvent(settlement, cause, initiator)))
+            return false;
+        deleteSettlement(settlement);
+        return true;
+    }
+
+    public boolean releaseSettlementFromCountry(Settlement settlement, SettlementCountryLeaveCause cause, CommandSender initiator) {
+        var country = settlement.getCountry();
+        if (country == null)
+            return false;
+
+        if (!PreActionUtils.call(new SettlementPreLeaveCountryEvent(settlement, country, cause, initiator)))
+            return false;
+
+        detachSettlementFromCountry(settlement, country);
+        country.saveAndRender();
+        return true;
+    }
+
+    public boolean changeCountryCapital(Country country, Settlement newCapital, CommandSender initiator) {
+        if (!PreActionUtils.call(new CountryPreCapitalChangeEvent(country, country.getCapital(), newCapital, initiator)))
+            return false;
+
+        country.setCapital(newCapital);
+        country.saveAndRender();
+        return true;
+    }
+
+    public boolean unclaimRegion(Region region, CommandSender initiator) {
+        var country = region.getCountry();
+        if (country == null)
+            return false;
+
+        if (!PreActionUtils.call(new RegionPreUnclaimEvent(region, country, initiator)))
+            return false;
+
+        for (var settlement : region.getSettlements(country))
+            detachSettlementFromCountry(settlement, country);
+
+        region.removeCountry();
+        region.saveAndRender();
+
+        country.removeRegion(region);
+        country.saveAndRender();
+
+        TitleManager.instance().checkTitleRequirements(country, false);
+        return true;
+    }
+
+    private void detachSettlementFromCountry(Settlement settlement, Country country) {
+        for (var citizen : settlement.getCitizens()) {
+            citizen.removeCountryRanks();
+            citizen.save();
+            removeRegionAdministrations(citizen);
+
+            var player = citizen.getPlayer();
+            if (player != null && player.isOnline() && ChatChannelManager.instance().isInChannel(player, "COUNTRY"))
+                ChatChannelManager.instance().switchChannel(player, "GLOBAL", null);
+        }
+
+        settlement.removeCountry();
+        settlement.saveAndRender();
+        country.removeSettlement(settlement);
+    }
+
+    private void deleteSettlement(Settlement settlement) {
 
         if (settlement.hasRegion()) {
             var region = settlement.getRegion();

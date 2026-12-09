@@ -47,7 +47,8 @@ public class CmdAdminSettlementWithdraw extends AdminCommandHandler {
             return;
         }
 
-        UnitedLandsEconomyManager.instance().withdraw(settlement.getUuid(), amount, BankRecordTransactionType.ADMIN, sender.getName());
+        if (!UnitedLandsEconomyManager.instance().withdrawFromTreasury(settlement, amount, BankRecordTransactionType.ADMIN, sender.getName(), sender))
+            return;
         United.messenger().send(sender, 
             "admin.settlement.withdraw.success", 
             UnitedLandsEconomyManager.instance().format(amount), 

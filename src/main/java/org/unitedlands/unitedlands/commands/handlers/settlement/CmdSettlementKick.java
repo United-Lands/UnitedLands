@@ -8,12 +8,10 @@ import org.bukkit.entity.Player;
 import org.unitedlands.annotations.UnitedSubCommand;
 import org.unitedlands.unitedlands.classes.Citizen;
 import org.unitedlands.unitedlands.classes.commandhandlers.SettlementCommandHandler;
-import org.unitedlands.unitedlands.classes.events.settlement.SettlementPlayerLeaveEvent;
-import org.unitedlands.unitedlands.managers.ChatChannelManager;
-import org.unitedlands.unitedlands.managers.PlayerCacheManager;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.unitedlands.utils.ColorUtils;
 import org.unitedlands.utils.United;
+import org.unitedlands.unitedlands.classes.events.settlement.SettlementCitizenRemovalCause;
 
 @UnitedSubCommand(parent = CmdSettlement.class, name = "kick", description = "Kicks a player from the settlement", usage = "/settlement kick <player>", playerOnly = true)
 public class CmdSettlementKick extends SettlementCommandHandler {
@@ -72,24 +70,9 @@ public class CmdSettlementKick extends SettlementCommandHandler {
             return;
         }
 
-        context.settlement().removeCitizen(targetCitizen);
-        context.settlement().releaseChunksOwnedBy(targetCitizen);
-        context.settlement().save();
-
-        targetCitizen.removeSettlementRanks();
-        targetCitizen.removeCountryRanks();
-        targetCitizen.removeSettlement();
-        targetCitizen.save();
-
-        UnitedLandsDataManager.instance().removeRegionAdministrations(targetCitizen);
-        PlayerCacheManager.instance().refreshMembershipsForSettlement(context.settlement());
-
-        if (targetPlayer != null && targetPlayer.isOnline())
-            (new SettlementPlayerLeaveEvent(context.settlement(), targetPlayer)).callEvent();
-
-        if (ChatChannelManager.instance().isInChannel(targetCitizen.getPlayer(), "SETTLEMENT")) {
-            ChatChannelManager.instance().switchChannel(targetCitizen.getPlayer(), "GLOBAL", null);
-        }
+        if (!UnitedLandsDataManager.instance().removeCitizenFromSettlement(context.settlement(), targetCitizen,
+                SettlementCitizenRemovalCause.KICK, context.player()))
+            return;
 
         if (targetPlayer != null && targetPlayer.isOnline()) {
             United.messenger().send(targetPlayer, "player.settlement.kick.kicked", context.settlement().getCleanName());

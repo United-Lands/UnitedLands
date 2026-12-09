@@ -7,6 +7,7 @@ import org.unitedlands.unitedlands.classes.commandhandlers.AdminCommandHandler;
 
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.utils.United;
+import org.unitedlands.unitedlands.classes.events.settlement.SettlementRemovalCause;
 
 @UnitedSubCommand(
         parent = CmdAdminSettlement.class,
@@ -34,7 +35,8 @@ public class CmdAdminSettlementDelete extends AdminCommandHandler {
             return;
         }
 
-        UnitedLandsDataManager.instance().removeSettlement(settlement);
+        if (!UnitedLandsDataManager.instance().removeSettlement(settlement, SettlementRemovalCause.ADMIN, sender))
+            return;
      
         United.messenger().broadcast("admin.settlement.delete.success", settlement.getCleanName());
     }

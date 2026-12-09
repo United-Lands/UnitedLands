@@ -14,6 +14,9 @@ import org.unitedlands.unitedlands.managers.PermissionManager;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.unitedlands.utils.ColorUtils;
 import org.unitedlands.utils.United;
+import org.unitedlands.unitedlands.classes.events.settlement.SettlementPreRankChangeEvent;
+import org.unitedlands.unitedlands.classes.events.RankChangeType;
+import org.unitedlands.unitedlands.utils.PreActionUtils;
 
 @UnitedSubCommand(
         parent = CmdSettlementRank.class,
@@ -102,6 +105,9 @@ public class CmdSettlementRankAdd extends SettlementCommandHandler {
             });
             confirmation.setRunnable(() -> {
 
+                if (!PreActionUtils.call(new SettlementPreRankChangeEvent(context.settlement(), targetCitizen, "mayor", RankChangeType.ADD, context.player())))
+                    return;
+
                 var currentMayor = context.settlement().getMayor();
                 if (currentMayor != null) {
                     currentMayor.removeSettlementRank("mayor");
@@ -134,6 +140,8 @@ public class CmdSettlementRankAdd extends SettlementCommandHandler {
             if (!hasPermission("settlement.manage.ranks.other", context.citizen()))
                 return;
 
+            if (!PreActionUtils.call(new SettlementPreRankChangeEvent(context.settlement(), targetCitizen, args[1], RankChangeType.ADD, context.player())))
+                return;
             targetCitizen.addSettlementRank(args[1]);
             targetCitizen.save();
 

@@ -60,7 +60,9 @@ public class CmdSettlementWithdraw extends SettlementCommandHandler {
             return;
         }
 
-        UnitedLandsEconomyManager.instance().withdraw(context.settlement().getUuid(), amount, BankRecordTransactionType.WITHDRAWAL, "Withdrawn by " + context.player().getName());
+        if (!UnitedLandsEconomyManager.instance().withdrawFromTreasury(context.settlement(), amount,
+                BankRecordTransactionType.WITHDRAWAL, "Withdrawn by " + context.player().getName(), context.player()))
+            return;
         UnitedLandsEconomyManager.instance().deposit(context.player().getUniqueId(), amount, BankRecordTransactionType.WITHDRAWAL, "Withdrawn from " + context.settlement().getCleanName());
 
         United.messenger().send(context.player(), "player.settlement.withdraw.success", UnitedLandsEconomyManager.instance().format(amount));

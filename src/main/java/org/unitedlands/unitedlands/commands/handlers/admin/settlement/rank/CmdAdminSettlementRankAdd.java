@@ -11,6 +11,9 @@ import org.unitedlands.unitedlands.classes.commandhandlers.AdminCommandHandler;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.unitedlands.managers.PermissionManager;
 import org.unitedlands.utils.United;
+import org.unitedlands.unitedlands.classes.events.settlement.SettlementPreRankChangeEvent;
+import org.unitedlands.unitedlands.classes.events.RankChangeType;
+import org.unitedlands.unitedlands.utils.PreActionUtils;
 
 @UnitedSubCommand(
         parent = CmdAdminSettlementRank.class,
@@ -65,6 +68,8 @@ public class CmdAdminSettlementRankAdd extends AdminCommandHandler {
             return;
         }
 
+        if (!PreActionUtils.call(new SettlementPreRankChangeEvent(settlement, citizen, args[2], RankChangeType.ADD, sender)))
+            return;
         citizen.addSettlementRank(args[2]);
         citizen.save();
 

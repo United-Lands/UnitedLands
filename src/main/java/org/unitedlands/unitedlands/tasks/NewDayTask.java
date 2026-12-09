@@ -33,6 +33,7 @@ import org.unitedlands.unitedlands.utils.ActivityScoreCalculator;
 import org.unitedlands.unitedlands.utils.CostUtils;
 import org.unitedlands.utils.United;
 import org.unitedlands.unitedlands.utils.PreActionUtils;
+import org.unitedlands.unitedlands.classes.events.settlement.SettlementRemovalCause;
 
 public class NewDayTask implements Runnable {
 
@@ -473,7 +474,10 @@ public class NewDayTask implements Runnable {
             }
         }
 
-        UnitedLandsDataManager.instance().removeSettlement(settlement);
+        if (!UnitedLandsDataManager.instance().removeSettlement(settlement, SettlementRemovalCause.BANKRUPTCY, null)) {
+            United.logger().info("Removal of bankrupt settlement " + settlement.getName() + " was postponed.", "UnitedLands");
+            return;
+        }
 
         United.logger().info("Removed settlement " + settlement.getName()
                 + " after exceeding the bankruptcy grace period.", "UnitedLands");

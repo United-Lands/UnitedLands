@@ -5,7 +5,6 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.unitedlands.annotations.UnitedSubCommand;
 import org.unitedlands.unitedlands.classes.commandhandlers.AdminCommandHandler;
-import org.unitedlands.unitedlands.classes.events.settlement.SettlementUnclaimEvent;
 
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.unitedlands.utils.CoordinateUtils;
@@ -62,12 +61,8 @@ public class CmdAdminSettlementUnclaim extends AdminCommandHandler {
             return;
         }
 
-        settlement.removeChunk(existingChunk);
-        settlement.saveAndRender();
-
-        (new SettlementUnclaimEvent(settlement, chunkCoords)).callEvent();
-
-        UnitedLandsDataManager.instance().removeSettlementChunkDbData(existingChunk);
+        if (!UnitedLandsDataManager.instance().unclaimSettlementChunk(existingChunk, player))
+            return;
 
         United.messenger().send(player, "admin.settlement.unclaim.success", chunkCoords.toString(), settlement.getCleanName());
     }

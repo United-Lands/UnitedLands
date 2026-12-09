@@ -10,6 +10,7 @@ import org.unitedlands.unitedlands.classes.commandhandlers.AdminCommandHandler;
 
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.utils.United;
+import org.unitedlands.unitedlands.classes.events.settlement.SettlementCountryLeaveCause;
 
 @UnitedSubCommand(
         parent = CmdAdminCountrySettlement.class,
@@ -44,10 +45,8 @@ public class CmdAdminCountrySettlementRemove extends AdminCommandHandler {
             return;
         }
 
-        settlement.removeCountry();
-        settlement.saveAndRender();
-
-        country.removeSettlement(settlement);
+        if (!UnitedLandsDataManager.instance().releaseSettlementFromCountry(settlement, SettlementCountryLeaveCause.ADMIN, sender))
+            return;
 
         United.messenger().send(sender, "admin.country.removesettlement.success",  settlement.getCleanName(), country.getCleanName());
     }

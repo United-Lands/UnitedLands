@@ -44,7 +44,8 @@ public class CmdAdminSettlementMerge implements UnitedCommandExecutor {
         }
 
         var targetName = targetSettlement.getCleanName();
-        UnitedLandsDataManager.instance().mergeSettlements(sourceSettlement, targetSettlement);
+        if (!UnitedLandsDataManager.instance().mergeSettlements(sourceSettlement, targetSettlement, sender))
+            return;
 
         United.messenger().send(sender, "admin.settlement.merge.success", targetName, sourceSettlement.getCleanName());
     }

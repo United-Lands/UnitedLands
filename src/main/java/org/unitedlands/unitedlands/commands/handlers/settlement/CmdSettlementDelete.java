@@ -9,6 +9,7 @@ import org.unitedlands.unitedlands.classes.commandhandlers.SettlementCommandHand
 
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.utils.United;
+import org.unitedlands.unitedlands.classes.events.settlement.SettlementRemovalCause;
 
 @UnitedSubCommand(
     parent          = CmdSettlement.class,
@@ -37,7 +38,8 @@ public class CmdSettlementDelete extends SettlementCommandHandler {
         Confirmation delete = new Confirmation("settlement-delete");
         delete.setValidator(() -> revalidate(context, "settlement.delete") && checkDelete(context));
         delete.setRunnable(() -> {
-            UnitedLandsDataManager.instance().removeSettlement(context.settlement());
+            if (!UnitedLandsDataManager.instance().removeSettlement(context.settlement(), SettlementRemovalCause.PLAYER, context.player()))
+                return;
             United.messenger().broadcast("player.settlement.delete.broadcast-message", context.settlement().getCleanName());
         })
                 .setTitle(United.messenger().get("player.settlement.delete.confirm", context.settlement().getCleanName()))

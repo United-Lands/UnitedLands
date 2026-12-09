@@ -7,13 +7,20 @@ import java.util.concurrent.CompletableFuture;
 
 import org.apache.logging.log4j.util.InternalException;
 import org.bukkit.Bukkit;
+import org.bukkit.command.CommandSender;
+import org.unitedlands.classes.events.UnitedLandsPreActionEvent;
 import org.unitedlands.unitedlands.UnitedLands;
 import org.unitedlands.unitedlands.classes.BankRecord;
 import org.unitedlands.unitedlands.classes.BankRecordTransactionType;
 import org.unitedlands.unitedlands.classes.Citizen;
+import org.unitedlands.unitedlands.classes.Country;
+import org.unitedlands.unitedlands.classes.GeopolObject;
 import org.unitedlands.unitedlands.classes.Settlement;
 import org.unitedlands.unitedlands.classes.events.country.CountryBalanceChangedEvent;
+import org.unitedlands.unitedlands.classes.events.country.CountryPreWithdrawEvent;
 import org.unitedlands.unitedlands.classes.events.settlement.SettlementBalanceChangedEvent;
+import org.unitedlands.unitedlands.classes.events.settlement.SettlementPreWithdrawEvent;
+import org.unitedlands.unitedlands.utils.PreActionUtils;
 import org.unitedlands.unitedlands.integrations.economy.IEconomyProvider;
 import org.unitedlands.unitedlands.integrations.economy.VaultEconomyProvider;
 import org.unitedlands.utils.United;
@@ -136,6 +143,19 @@ public class UnitedLandsEconomyManager {
             return true;
         }
         return false;
+    }
+
+    public boolean withdrawFromTreasury(GeopolObject holder, BigDecimal amount, BankRecordTransactionType type, String reason, CommandSender initiator) {
+        UnitedLandsPreActionEvent preEvent = null;
+        if (holder instanceof Settlement settlement)
+            preEvent = new SettlementPreWithdrawEvent(settlement, amount, type, initiator);
+        else if (holder instanceof Country country)
+            preEvent = new CountryPreWithdrawEvent(country, amount, type, initiator);
+
+        if (preEvent != null && !PreActionUtils.call(preEvent))
+            return false;
+
+        return withdraw(holder.getUuid(), amount, type, reason);
     }
 
     private void fireBalanceUpdate(UUID uuid) {

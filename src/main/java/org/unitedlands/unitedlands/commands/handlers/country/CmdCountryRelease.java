@@ -9,9 +9,9 @@ import org.unitedlands.annotations.UnitedSubCommand;
 import org.unitedlands.unitedlands.classes.Confirmation;
 import org.unitedlands.unitedlands.classes.Settlement;
 import org.unitedlands.unitedlands.classes.commandhandlers.CountryCommandHandler;
-import org.unitedlands.unitedlands.managers.ChatChannelManager;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.utils.United;
+import org.unitedlands.unitedlands.classes.events.settlement.SettlementCountryLeaveCause;
 
 @UnitedSubCommand(
         parent = CmdCountry.class,
@@ -63,25 +63,12 @@ public class CmdCountryRelease extends CountryCommandHandler {
         release.setValidator(() -> revalidate(context, "country.releasesettlement") && checkRelease(context, settlement));
         release.setRunnable(() -> {
 
-            for (var citizen : settlement.getCitizens()) {
-                citizen.removeCountryRanks();
-                citizen.save();
-                UnitedLandsDataManager.instance().removeRegionAdministrations(citizen);
+            if (!UnitedLandsDataManager.instance().releaseSettlementFromCountry(settlement,
+                    SettlementCountryLeaveCause.RELEASE, context.player()))
+                return;
 
-                var player = citizen.getPlayer();
-                if (player != null && player.isOnline()) {
-                    if (ChatChannelManager.instance().isInChannel(player, "COUNTRY"))
-                        ChatChannelManager.instance().switchChannel(player, "GLOBAL", null);
-                    United.messenger().send(player,"player.country.release.released",
-                            country.getCleanName());
-                }
-            }
-
-            settlement.removeCountry();
-            settlement.saveAndRender();
-
-            country.removeSettlement(settlement);
-            country.saveAndRender();
+            for (var player : settlement.getOnlinePlayers())
+                United.messenger().send(player, "player.country.release.released", country.getCleanName());
 
             United.messenger().broadcast("player.country.release.broadcast-message",
                     settlement.getCleanName(), country.getCleanName());

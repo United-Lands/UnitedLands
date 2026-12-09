@@ -11,6 +11,7 @@ import org.unitedlands.unitedlands.classes.commandhandlers.AdminCommandHandler;
 
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.utils.United;
+import org.unitedlands.unitedlands.classes.events.settlement.SettlementCitizenAddCause;
 
 @UnitedSubCommand(
         parent = CmdAdminSettlementCitizen.class,
@@ -44,11 +45,8 @@ public class CmdAdminSettlementCitizenAdd extends AdminCommandHandler {
             return;
         }
 
-        settlement.addCitizen(citizen);
-        settlement.saveAndRender();
-
-        citizen.setSettlement(settlement);
-        citizen.save();
+        if (!UnitedLandsDataManager.instance().addCitizenToSettlement(settlement, citizen, SettlementCitizenAddCause.ADMIN, sender))
+            return;
         
         United.messenger().send(sender, "admin.settlement.addcitizen.success", citizen.getName(), settlement.getCleanName());
     }

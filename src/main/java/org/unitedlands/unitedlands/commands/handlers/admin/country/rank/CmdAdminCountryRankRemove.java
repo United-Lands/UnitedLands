@@ -11,6 +11,9 @@ import org.unitedlands.unitedlands.classes.commandhandlers.AdminCommandHandler;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.unitedlands.managers.PermissionManager;
 import org.unitedlands.utils.United;
+import org.unitedlands.unitedlands.classes.events.country.CountryPreRankChangeEvent;
+import org.unitedlands.unitedlands.classes.events.RankChangeType;
+import org.unitedlands.unitedlands.utils.PreActionUtils;
 
 @UnitedSubCommand(
         parent = CmdAdminCountryRank.class,
@@ -65,6 +68,8 @@ public class CmdAdminCountryRankRemove extends AdminCommandHandler {
             return;
         }
 
+        if (!PreActionUtils.call(new CountryPreRankChangeEvent(country, citizen, args[2], RankChangeType.REMOVE, sender)))
+            return;
         citizen.removeCountryRank(args[2]);
         citizen.save();
 

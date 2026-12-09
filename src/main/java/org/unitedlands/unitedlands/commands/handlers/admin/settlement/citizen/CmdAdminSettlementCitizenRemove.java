@@ -7,10 +7,10 @@ import org.bukkit.command.CommandSender;
 import org.unitedlands.annotations.UnitedSubCommand;
 import org.unitedlands.unitedlands.classes.Citizen;
 import org.unitedlands.unitedlands.classes.commandhandlers.AdminCommandHandler;
-import org.unitedlands.unitedlands.classes.events.settlement.SettlementPlayerLeaveEvent;
 
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.utils.United;
+import org.unitedlands.unitedlands.classes.events.settlement.SettlementCitizenRemovalCause;
 
 @UnitedSubCommand(
         parent = CmdAdminSettlementCitizen.class,
@@ -44,17 +44,9 @@ public class CmdAdminSettlementCitizenRemove extends AdminCommandHandler {
             return;
         }
 
-        settlement.removeCitizen(citizen);
-        settlement.releaseChunksOwnedBy(citizen);
-        settlement.saveAndRender();
-
-        citizen.removeCountryRanks();
-        citizen.removeSettlementRanks();
-        citizen.removeSettlement();
-        citizen.save();
-        UnitedLandsDataManager.instance().removeRegionAdministrations(citizen);
-
-        (new SettlementPlayerLeaveEvent(settlement, citizen.getPlayer().getPlayer())).callEvent();
+        if (!UnitedLandsDataManager.instance().removeCitizenFromSettlement(settlement, citizen,
+                SettlementCitizenRemovalCause.ADMIN, sender))
+            return;
 
         United.messenger().send(sender, "admin.settlement.removecitizen.success", citizen.getName(), settlement.getCleanName());
     }

@@ -57,8 +57,8 @@ public class CmdAdminCountrySetCapital extends AdminCommandHandler {
             return;
         }
 
-        country.setCapital(settlement);
-        country.saveAndRender();
+        if (!UnitedLandsDataManager.instance().changeCountryCapital(country, settlement, sender))
+            return;
 
         United.messenger().send(sender, "admin.country.setcapital.success", country.getName(),  settlement.getName());
     }

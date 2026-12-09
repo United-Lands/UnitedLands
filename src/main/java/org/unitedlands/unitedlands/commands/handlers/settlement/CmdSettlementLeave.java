@@ -5,11 +5,9 @@ import org.bukkit.command.CommandSender;
 import org.unitedlands.annotations.UnitedSubCommand;
 import org.unitedlands.unitedlands.classes.Confirmation;
 import org.unitedlands.unitedlands.classes.commandhandlers.SettlementCommandHandler;
-import org.unitedlands.unitedlands.classes.events.settlement.SettlementPlayerLeaveEvent;
-import org.unitedlands.unitedlands.managers.ChatChannelManager;
-import org.unitedlands.unitedlands.managers.PlayerCacheManager;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.utils.United;
+import org.unitedlands.unitedlands.classes.events.settlement.SettlementCitizenRemovalCause;
 
 @UnitedSubCommand(
         parent = CmdSettlement.class,
@@ -39,23 +37,9 @@ public class CmdSettlementLeave extends SettlementCommandHandler {
         leave.setValidator(() -> revalidate(context, null, true) && checkLeave(context));
         leave.setRunnable(() -> {
 
-            context.settlement().removeCitizen(context.citizen());
-            context.settlement().releaseChunksOwnedBy(context.citizen());
-            context.settlement().save();
-            
-            context.citizen().removeSettlementRanks();
-            context.citizen().removeCountryRanks();
-            context.citizen().removeSettlement();
-            context.citizen().save();
-
-            UnitedLandsDataManager.instance().removeRegionAdministrations(context.citizen());
-            PlayerCacheManager.instance().refreshMembershipsForSettlement(context.settlement());
-
-            (new SettlementPlayerLeaveEvent(context.settlement(), context.player())).callEvent();
-
-            if (ChatChannelManager.instance().isInChannel(context.citizen().getPlayer(), "SETTLEMENT")) {
-                ChatChannelManager.instance().switchChannel(context.citizen().getPlayer(), "GLOBAL", null);
-            }
+            if (!UnitedLandsDataManager.instance().removeCitizenFromSettlement(context.settlement(), context.citizen(),
+                    SettlementCitizenRemovalCause.LEAVE, context.player()))
+                return;
 
             United.messenger().send(context.settlement().getOnlinePlayers(), "player.settlement.player-left", context.player().getName());
             United.messenger().send(context.player(), "player.settlement.leave.settlement-left", context.settlement().getCleanName());

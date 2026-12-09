@@ -75,7 +75,8 @@ public class CmdSettlementMergeInto extends SettlementCommandHandler {
             });
             targetMergeConfirm.setRunnable(() -> {
 
-                UnitedLandsDataManager.instance().mergeSettlements(targetSettlement, context.settlement());
+                if (!UnitedLandsDataManager.instance().mergeSettlements(targetSettlement, context.settlement(), context.player()))
+                    return;
 
                 United.messenger().broadcast("player.settlement.merge.broadcast",
                     targetSettlement.getCleanName(),

@@ -12,6 +12,8 @@ import org.unitedlands.unitedlands.classes.Confirmation;
 import org.unitedlands.unitedlands.classes.commandhandlers.SettlementCommandHandler;
 
 import org.unitedlands.utils.United;
+import org.unitedlands.unitedlands.classes.events.settlement.SettlementCitizenAddCause;
+import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 
 @UnitedSubCommand(
         parent = CmdSettlement.class,
@@ -64,11 +66,9 @@ public class CmdSettlementInvite extends SettlementCommandHandler {
         });
         invite.setRunnable(() -> {
 
-            context.settlement().addCitizen(targetCitizen);
-            context.settlement().saveAndRender();
-
-            targetCitizen.setSettlement(context.settlement());
-            targetCitizen.save();
+            if (!UnitedLandsDataManager.instance().addCitizenToSettlement(context.settlement(), targetCitizen,
+                    SettlementCitizenAddCause.INVITE, targetPlayer))
+                return;
 
             United.messenger().send(context.settlement().getOnlinePlayers(), "player.settlement.invite.player-joined", targetPlayer.getName());
             United.messenger().send(targetPlayer, "player.settlement.invite.player-message", context.settlement().getCleanName());

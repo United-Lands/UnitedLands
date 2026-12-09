@@ -49,7 +49,8 @@ public class CmdAdminCountryWithdraw extends AdminCommandHandler {
             return;
         }
 
-        UnitedLandsEconomyManager.instance().withdraw(country.getUuid(), amount, BankRecordTransactionType.ADMIN, sender.getName());
+        if (!UnitedLandsEconomyManager.instance().withdrawFromTreasury(country, amount, BankRecordTransactionType.ADMIN, sender.getName(), sender))
+            return;
         United.messenger().send(sender, 
             "admin.country.withdraw.success", 
             UnitedLandsEconomyManager.instance().format(amount), 
