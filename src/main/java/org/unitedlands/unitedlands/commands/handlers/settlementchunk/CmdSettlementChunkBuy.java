@@ -13,6 +13,7 @@ import org.unitedlands.unitedlands.classes.events.settlementchunk.SettlementChun
 import org.unitedlands.unitedlands.classes.events.settlementchunk.SettlementChunkPurchaseEvent;
 import org.unitedlands.unitedlands.managers.UnitedLandsEconomyManager;
 import org.unitedlands.utils.United;
+import org.unitedlands.unitedlands.utils.PreActionUtils;
 
 @UnitedSubCommand(
         parent = CmdSettlementChunk.class,
@@ -58,9 +59,8 @@ public class CmdSettlementChunkBuy extends SettlementChunkCommandHandler {
             return;
         }
 
-        var preEvent = new SettlementChunkPrePurchaseEvent(context.settlementChunk().getSettlement(), context.settlementChunk(), context.citizen());
-        preEvent.callEvent();
-        if (preEvent.isCancelled())
+        if (!PreActionUtils.call(new SettlementChunkPrePurchaseEvent(context.settlementChunk().getSettlement(),
+                context.settlementChunk(), context.citizen(), context.player())))
             return;
 
         UnitedLandsEconomyManager.instance().withdraw(context.citizen().getUuid(),

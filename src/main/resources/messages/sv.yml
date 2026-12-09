@@ -199,6 +199,7 @@ confirmation:
 
 general-errors:
   action-blocked: <error>{1}</error>
+  action-blocked-unspecified: <error>Den här åtgärden är inte möjlig just nu.</error>
   amount-negative: <error>Beloppet kan inte vara negativt.</error>
   amount-not-positive: <error>Beloppet måste vara större än 0.</error>
   citizen-not-found: <error>Medborgaren {1} hittades inte.</error>

@@ -15,6 +15,7 @@ import org.unitedlands.unitedlands.managers.PermissionManager;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.unitedlands.utils.PolygonUtils;
 import org.unitedlands.utils.United;
+import org.unitedlands.unitedlands.utils.PreActionUtils;
 
 public class CountryCommandHandler implements UnitedCommandExecutor {
 
@@ -152,15 +153,7 @@ public class CountryCommandHandler implements UnitedCommandExecutor {
             return false;
         }
 
-        var preMergeEvent = new CountryPreMergeEvent(prevailing, merging);
-        preMergeEvent.callEvent();
-        if (preMergeEvent.isCancelled()) {
-            if (preMergeEvent.getCancelMessage() != null)
-                United.messenger().send(player, "general-errors.action-blocked", preMergeEvent.getCancelMessage());
-            return false;
-        }
-
-        return true;
+        return PreActionUtils.call(new CountryPreMergeEvent(prevailing, merging, player));
     }
 
     protected Player getOnlineLeader(Player player, Country country) {

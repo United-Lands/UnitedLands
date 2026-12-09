@@ -1,28 +1,38 @@
 package org.unitedlands.unitedlands.classes.events.country;
 
+import org.bukkit.command.CommandSender;
+import org.bukkit.event.HandlerList;
+import org.unitedlands.classes.events.UnitedLandsPreActionEvent;
 import org.unitedlands.unitedlands.classes.Country;
-import org.unitedlands.unitedlands.classes.events.base.CountryEvent;
 
-public class CountryPreMergeEvent extends CountryEvent {
+public class CountryPreMergeEvent extends UnitedLandsPreActionEvent {
+
+    private static final HandlerList handlers = new HandlerList();
 
     private final Country prevailing;
-    private String cancelMessage;
+    private final Country country;
 
-    public CountryPreMergeEvent(Country prevailing, Country merging) {
-        super(merging);
+    public CountryPreMergeEvent(Country prevailing, Country merging, CommandSender initiator) {
+        super(initiator);
         this.prevailing = prevailing;
+        this.country = merging;
+    }
+
+    public Country getCountry() {
+        return country;
     }
 
     public Country getPrevailing() {
         return prevailing;
     }
 
-    public String getCancelMessage() {
-        return cancelMessage;
+    @Override
+    public HandlerList getHandlers() {
+        return handlers;
     }
 
-    public void setCancelMessage(String cancelMessage) {
-        this.cancelMessage = cancelMessage;
+    public static HandlerList getHandlerList() {
+        return handlers;
     }
 
 }

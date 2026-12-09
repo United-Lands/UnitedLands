@@ -1,32 +1,39 @@
 package org.unitedlands.unitedlands.classes.events.settlement;
 
+import org.bukkit.command.CommandSender;
+import org.bukkit.event.HandlerList;
+import org.unitedlands.classes.events.UnitedLandsPreActionEvent;
 import org.unitedlands.unitedlands.classes.Coordinates;
 import org.unitedlands.unitedlands.classes.Settlement;
-import org.unitedlands.unitedlands.classes.events.base.SettlementEvent;
 
+public class SettlementPreClaimEvent extends UnitedLandsPreActionEvent {
 
-public class SettlementPreClaimEvent extends SettlementEvent {
+    private static final HandlerList handlers = new HandlerList();
 
+    private final Settlement settlement;
     private final Coordinates chunkCoordinates;
-    private String cancelMessage;
 
-    public SettlementPreClaimEvent(Settlement settlement, Coordinates chunkCoordinates) {
-        super(settlement);
+    public SettlementPreClaimEvent(Settlement settlement, Coordinates chunkCoordinates, CommandSender initiator) {
+        super(initiator);
+        this.settlement = settlement;
         this.chunkCoordinates = chunkCoordinates;
+    }
+
+    public Settlement getSettlement() {
+        return settlement;
     }
 
     public Coordinates getChunkCoordinates() {
         return chunkCoordinates;
     }
 
-    public String getCancelMessage() {
-        return cancelMessage;
+    @Override
+    public HandlerList getHandlers() {
+        return handlers;
     }
 
-    public void setCancelMessage(String cancelMessage) {
-        this.cancelMessage = cancelMessage;
+    public static HandlerList getHandlerList() {
+        return handlers;
     }
-
-
 
 }

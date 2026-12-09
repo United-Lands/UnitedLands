@@ -16,6 +16,7 @@ import java.util.stream.Collectors;
 
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.unitedlands.unitedlands.classes.BankRecord;
 import org.unitedlands.unitedlands.classes.BankRecordTransactionType;
@@ -34,6 +35,7 @@ import org.unitedlands.unitedlands.classes.events.DataLoadedEvent;
 import org.unitedlands.unitedlands.classes.events.citizen.CitizenUpdatedEvent;
 import org.unitedlands.unitedlands.classes.events.country.CountryCreatedEvent;
 import org.unitedlands.unitedlands.classes.events.country.CountryPreRemoveEvent;
+import org.unitedlands.unitedlands.classes.events.country.CountryRemovalCause;
 import org.unitedlands.unitedlands.classes.events.country.CountryRemovedEvent;
 import org.unitedlands.unitedlands.classes.events.country.CountryUpdatedEvent;
 import org.unitedlands.unitedlands.classes.events.region.RegionCreatedEvent;
@@ -46,6 +48,7 @@ import org.unitedlands.unitedlands.classes.events.settlementchunk.SettlementChun
 import org.unitedlands.unitedlands.classes.events.settlementchunk.SettlementChunkRemovedEvent;
 import org.unitedlands.unitedlands.classes.events.settlementchunk.SettlementChunkUpdatedEvent;
 import org.unitedlands.unitedlands.utils.CoordinateUtils;
+import org.unitedlands.unitedlands.utils.PreActionUtils;
 import org.unitedlands.utils.United;
 
 public class UnitedLandsDataManager {
@@ -715,9 +718,10 @@ public class UnitedLandsDataManager {
         return country;
     }
 
-    public void removeCountry(Country country) {
+    public boolean removeCountry(Country country, CountryRemovalCause cause, CommandSender initiator) {
 
-        (new CountryPreRemoveEvent(country)).callEvent();
+        if (!PreActionUtils.call(new CountryPreRemoveEvent(country, cause, initiator)))
+            return false;
 
         for (var claimedRegion : getRegionClaimsOngoing(country))
             cancelRegionClaim(claimedRegion);
@@ -743,14 +747,16 @@ public class UnitedLandsDataManager {
         UnitedLandsDataManager.instance().removeCountryDbData(country);
 
         United.messenger().broadcast("general-broadcasts.country-removed", country.getCleanName());
+        return true;
     }
 
-    public void mergeCountries(Country prevailing, Country merging) {
+    public boolean mergeCountries(Country prevailing, Country merging, CommandSender initiator) {
 
         if (prevailing.equals(merging))
-            return;
+            return false;
 
-        (new CountryPreRemoveEvent(merging)).callEvent();
+        if (!PreActionUtils.call(new CountryPreRemoveEvent(merging, CountryRemovalCause.MERGE, initiator)))
+            return false;
 
         var leader = prevailing.getLeader();
 
@@ -822,6 +828,7 @@ public class UnitedLandsDataManager {
 
         prevailing.saveAndRender();
         PlayerCacheManager.instance().rebuildOnlinePlayerCaches();
+        return true;
     }
 
     private void cancelRegionClaim(Region region) {

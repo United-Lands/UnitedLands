@@ -1,28 +1,38 @@
 package org.unitedlands.unitedlands.classes.events.settlement;
 
+import org.bukkit.command.CommandSender;
+import org.bukkit.event.HandlerList;
+import org.unitedlands.classes.events.UnitedLandsPreActionEvent;
 import org.unitedlands.unitedlands.classes.Settlement;
-import org.unitedlands.unitedlands.classes.events.base.SettlementEvent;
 
-public class SettlementPreMergeEvent extends SettlementEvent {
+public class SettlementPreMergeEvent extends UnitedLandsPreActionEvent {
+
+    private static final HandlerList handlers = new HandlerList();
 
     private final Settlement prevailing;
-    private String cancelMessage;
+    private final Settlement settlement;
 
-    public SettlementPreMergeEvent(Settlement prevailing, Settlement merging) {
-        super(merging);
+    public SettlementPreMergeEvent(Settlement prevailing, Settlement merging, CommandSender initiator) {
+        super(initiator);
         this.prevailing = prevailing;
+        this.settlement = merging;
+    }
+
+    public Settlement getSettlement() {
+        return settlement;
     }
 
     public Settlement getPrevailing() {
         return prevailing;
     }
 
-    public String getCancelMessage() {
-        return cancelMessage;
+    @Override
+    public HandlerList getHandlers() {
+        return handlers;
     }
 
-    public void setCancelMessage(String cancelMessage) {
-        this.cancelMessage = cancelMessage;
+    public static HandlerList getHandlerList() {
+        return handlers;
     }
 
 }

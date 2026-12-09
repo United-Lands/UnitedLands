@@ -14,6 +14,7 @@ import org.unitedlands.unitedlands.managers.PermissionManager;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.unitedlands.utils.PolygonUtils;
 import org.unitedlands.utils.United;
+import org.unitedlands.unitedlands.utils.PreActionUtils;
 
 public class SettlementCommandHandler implements UnitedCommandExecutor {
 
@@ -157,15 +158,7 @@ public class SettlementCommandHandler implements UnitedCommandExecutor {
             return false;
         }
 
-        var preMergeEvent = new SettlementPreMergeEvent(prevailing, merging);
-        preMergeEvent.callEvent();
-        if (preMergeEvent.isCancelled()) {
-            if (preMergeEvent.getCancelMessage() != null)
-                United.messenger().send(player, "general-errors.action-blocked", preMergeEvent.getCancelMessage());
-            return false;
-        }
-
-        return true;
+        return PreActionUtils.call(new SettlementPreMergeEvent(prevailing, merging, player));
     }
 
     protected boolean hasPermission(String permission, Citizen citizen) {

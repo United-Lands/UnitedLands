@@ -5,6 +5,7 @@ import org.bukkit.command.CommandSender;
 import org.unitedlands.annotations.UnitedSubCommand;
 import org.unitedlands.unitedlands.classes.Confirmation;
 import org.unitedlands.unitedlands.classes.commandhandlers.CountryCommandHandler;
+import org.unitedlands.unitedlands.classes.events.country.CountryRemovalCause;
 
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.utils.United;
@@ -34,7 +35,8 @@ public class CmdCountryDelete extends CountryCommandHandler {
         leave.setValidator(() -> revalidate(context, "country.delete"));
         leave.setRunnable(() -> {
 
-            UnitedLandsDataManager.instance().removeCountry(context.country());
+            if (!UnitedLandsDataManager.instance().removeCountry(context.country(), CountryRemovalCause.PLAYER, context.player()))
+                return;
 
             United.messenger().broadcast("player.country.delete.broadcast-message", context.country().getCleanName());
 

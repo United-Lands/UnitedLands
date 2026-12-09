@@ -199,6 +199,7 @@ confirmation:
 
 general-errors:
   action-blocked: <error>{1}</error>
+  action-blocked-unspecified: <error>This action is currently not possible.</error>
   amount-negative: <error>The amount can't be negative.</error>
   amount-not-positive: <error>The amount must be greater than 0.</error>
   citizen-not-found: <error>Citizen {1} not found.</error>

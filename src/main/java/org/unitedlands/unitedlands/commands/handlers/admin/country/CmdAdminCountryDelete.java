@@ -4,6 +4,7 @@ import java.util.List;
 import org.bukkit.command.CommandSender;
 import org.unitedlands.annotations.UnitedSubCommand;
 import org.unitedlands.unitedlands.classes.commandhandlers.AdminCommandHandler;
+import org.unitedlands.unitedlands.classes.events.country.CountryRemovalCause;
 
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.utils.United;
@@ -29,7 +30,8 @@ public class CmdAdminCountryDelete extends AdminCommandHandler {
             return;
         }
 
-        UnitedLandsDataManager.instance().removeCountry(country);
+        if (!UnitedLandsDataManager.instance().removeCountry(country, CountryRemovalCause.ADMIN, sender))
+            return;
 
         United.messenger().send(sender, "admin.country.delete.success", country.getName());
     }

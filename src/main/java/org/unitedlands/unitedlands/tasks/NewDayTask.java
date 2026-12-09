@@ -22,6 +22,7 @@ import org.unitedlands.unitedlands.classes.ULCINCRecord;
 import org.unitedlands.unitedlands.classes.configs.UnitedLandsConfig;
 import org.unitedlands.unitedlands.classes.events.NewDayEvent;
 import org.unitedlands.unitedlands.classes.events.country.CountryPreBankruptcyRemovalEvent;
+import org.unitedlands.unitedlands.classes.events.country.CountryRemovalCause;
 import org.unitedlands.unitedlands.classes.events.country.CountryULCINCCalculationEvent;
 import org.unitedlands.unitedlands.classes.events.settlement.SettlementPreBankruptcyRemovalEvent;
 import org.unitedlands.unitedlands.managers.TitleManager;
@@ -31,6 +32,7 @@ import org.unitedlands.unitedlands.schedulers.NewDayScheduler;
 import org.unitedlands.unitedlands.utils.ActivityScoreCalculator;
 import org.unitedlands.unitedlands.utils.CostUtils;
 import org.unitedlands.utils.United;
+import org.unitedlands.unitedlands.utils.PreActionUtils;
 
 public class NewDayTask implements Runnable {
 
@@ -184,9 +186,7 @@ public class NewDayTask implements Runnable {
             var elapsedTime = System.currentTimeMillis() - getBankruptcyTimestamp(settlement);
 
             if (elapsedTime > gracePeriod) {
-                var preRemovalEvent = new SettlementPreBankruptcyRemovalEvent(settlement);
-                preRemovalEvent.callEvent();
-                if (preRemovalEvent.isCancelled()) {
+                if (!PreActionUtils.call(new SettlementPreBankruptcyRemovalEvent(settlement))) {
                     United.logger().info("Removal of bankrupt settlement " + settlement.getName() + " was postponed.",
                             "UnitedLands");
                     return;
@@ -405,9 +405,7 @@ public class NewDayTask implements Runnable {
             var elapsedTime = System.currentTimeMillis() - getBankruptcyTimestamp(country);
 
             if (elapsedTime > gracePeriod) {
-                var preRemovalEvent = new CountryPreBankruptcyRemovalEvent(country);
-                preRemovalEvent.callEvent();
-                if (preRemovalEvent.isCancelled()) {
+                if (!PreActionUtils.call(new CountryPreBankruptcyRemovalEvent(country))) {
                     United.logger().info("Removal of bankrupt country " + country.getName() + " was postponed.",
                             "UnitedLands");
                     return;
@@ -466,7 +464,11 @@ public class NewDayTask implements Runnable {
             if (newCapital == null) {
                 United.logger().info("Bankrupt settlement " + settlement.getName() + " is the only settlement of "
                         + country.getName() + ", removing the country first.", "UnitedLands");
-                UnitedLandsDataManager.instance().removeCountry(country);
+                if (!UnitedLandsDataManager.instance().removeCountry(country, CountryRemovalCause.BANKRUPTCY, null)) {
+                    United.logger().info("Removal of bankrupt settlement " + settlement.getName()
+                            + " was postponed because the removal of " + country.getName() + " was cancelled.", "UnitedLands");
+                    return;
+                }
                 country = null;
             }
         }
@@ -507,7 +509,10 @@ public class NewDayTask implements Runnable {
     }
 
     private void removeBankruptCountry(Country country) {
-        UnitedLandsDataManager.instance().removeCountry(country);
+        if (!UnitedLandsDataManager.instance().removeCountry(country, CountryRemovalCause.BANKRUPTCY, null)) {
+            United.logger().info("Removal of bankrupt country " + country.getName() + " was postponed.", "UnitedLands");
+            return;
+        }
 
         United.logger().info("Removed country " + country.getName()
                 + " after exceeding the bankruptcy grace period.", "UnitedLands");

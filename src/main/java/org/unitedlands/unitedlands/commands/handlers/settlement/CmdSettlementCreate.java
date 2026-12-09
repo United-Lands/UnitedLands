@@ -19,6 +19,7 @@ import org.unitedlands.unitedlands.managers.UnitedLandsEconomyManager;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.unitedlands.utils.CoordinateUtils;
 import org.unitedlands.utils.United;
+import org.unitedlands.unitedlands.utils.PreActionUtils;
 
 @UnitedSubCommand(
     parent          = CmdSettlement.class,
@@ -119,15 +120,7 @@ public class CmdSettlementCreate extends SettlementCommandHandler {
             return false;
         }
 
-        var preEvent = new SettlementPreCreateEvent(player, name, chunkCoords, spawn);
-        preEvent.callEvent();
-        if (preEvent.isCancelled()) {
-            if (preEvent.getCancelMessage() != null)
-                United.messenger().send(player, "general-errors.action-blocked", preEvent.getCancelMessage());
-            return false;
-        }
-
-        return true;
+        return PreActionUtils.call(new SettlementPreCreateEvent(player, name, chunkCoords, spawn));
     }
 
 }

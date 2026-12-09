@@ -10,6 +10,7 @@ import org.unitedlands.unitedlands.classes.events.settlement.SettlementPreJoinCo
 import org.unitedlands.unitedlands.classes.commandhandlers.SettlementCommandHandler;
 
 import org.unitedlands.utils.United;
+import org.unitedlands.unitedlands.utils.PreActionUtils;
 
 @UnitedSubCommand(
         parent = CmdSettlement.class,
@@ -90,13 +91,8 @@ public class CmdSettlementJoinCountry extends SettlementCommandHandler {
             return null;
         }
 
-        var preJoinEvent = new SettlementPreJoinCountryEvent(context.settlement(), country);
-        preJoinEvent.callEvent();
-        if (preJoinEvent.isCancelled()) {
-            if (preJoinEvent.getCancelMessage() != null)
-                United.messenger().send(context.player(), "general-errors.action-blocked", preJoinEvent.getCancelMessage());
+        if (!PreActionUtils.call(new SettlementPreJoinCountryEvent(context.settlement(), country, context.player())))
             return null;
-        }
 
         return country;
     }

@@ -1,5 +1,6 @@
 package org.unitedlands.unitedlands.managers;
 
+import org.bukkit.entity.Player;
 import java.time.Duration;
 import java.util.Map;
 import java.util.UUID;
@@ -113,14 +114,19 @@ public class ConfirmationManager {
     }
 
     private void notifyBlocked(Confirmation confirmation, String message) {
-        if (message == null)
-            return;
         var receiver = confirmation.getReceiver();
         if (receiver != null)
-            United.messenger().send(receiver, "general-errors.action-blocked", message);
+            sendBlocked(receiver, message);
         var sender = confirmation.getSender();
         if (sender != null && !confirmation.isSelfConfirmation())
-            United.messenger().send(sender, "general-errors.action-blocked", message);
+            sendBlocked(sender, message);
+    }
+
+    private void sendBlocked(Player player, String message) {
+        if (message != null)
+            United.messenger().send(player, "general-errors.action-blocked", message);
+        else
+            United.messenger().send(player, "general-errors.action-blocked-unspecified");
     }
 
     public void rejectConfirmation(Confirmation confirmation) {

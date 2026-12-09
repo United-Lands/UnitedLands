@@ -61,7 +61,8 @@ public class CmdCountryMerge extends CountryCommandHandler {
         });
         confirmation.setRunnable(() -> {
             var targetCountryName = targetCountry.getCleanName();
-            UnitedLandsDataManager.instance().mergeCountries(context.country(), targetCountry);
+            if (!UnitedLandsDataManager.instance().mergeCountries(context.country(), targetCountry, context.player()))
+                return;
 
             United.messenger().broadcast("player.country.merge.broadcast", context.country().getCleanName(), targetCountryName);
         })

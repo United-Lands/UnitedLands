@@ -38,7 +38,8 @@ public class CmdAdminCountryMerge extends AdminCommandHandler {
         }
 
         var mergingName = merging.getCleanName();
-        UnitedLandsDataManager.instance().mergeCountries(prevailing, merging);
+        if (!UnitedLandsDataManager.instance().mergeCountries(prevailing, merging, sender))
+            return;
 
         United.messenger().broadcast("player.country.merge.broadcast", prevailing.getCleanName(), mergingName);
         United.messenger().send(sender, "admin.country.merge.success", mergingName, prevailing.getCleanName());
