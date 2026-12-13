@@ -146,16 +146,19 @@ public class UnitedLandsEconomyManager {
     }
 
     public boolean withdrawFromTreasury(GeopolObject holder, BigDecimal amount, BankRecordTransactionType type, String reason, CommandSender initiator) {
+        if (!checkTreasuryWithdrawal(holder, amount, type, initiator))
+            return false;
+        return withdraw(holder.getUuid(), amount, type, reason);
+    }
+
+    public boolean checkTreasuryWithdrawal(GeopolObject holder, BigDecimal amount, BankRecordTransactionType type, CommandSender initiator) {
         UnitedLandsPreActionEvent preEvent = null;
         if (holder instanceof Settlement settlement)
             preEvent = new SettlementPreWithdrawEvent(settlement, amount, type, initiator);
         else if (holder instanceof Country country)
             preEvent = new CountryPreWithdrawEvent(country, amount, type, initiator);
 
-        if (preEvent != null && !PreActionUtils.call(preEvent))
-            return false;
-
-        return withdraw(holder.getUuid(), amount, type, reason);
+        return preEvent == null || PreActionUtils.call(preEvent);
     }
 
     private void fireBalanceUpdate(UUID uuid) {

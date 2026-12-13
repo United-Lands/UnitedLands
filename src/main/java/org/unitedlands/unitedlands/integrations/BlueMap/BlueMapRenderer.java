@@ -35,6 +35,7 @@ import org.unitedlands.unitedlands.classes.Coordinates;
 import org.unitedlands.unitedlands.classes.Country;
 import org.unitedlands.unitedlands.classes.Region;
 import org.unitedlands.unitedlands.classes.Settlement;
+import org.unitedlands.unitedlands.classes.events.settlement.SettlementMapRenderEvent;
 import org.unitedlands.unitedlands.classes.configs.UnitedLandsConfig;
 import org.unitedlands.unitedlands.integrations.map.MapGeometry;
 import org.unitedlands.unitedlands.integrations.map.MapRenderer;
@@ -631,9 +632,13 @@ public class BlueMapRenderer implements MapRenderer {
                 .map(c -> new MapGeometry.MapChunk(c.getCoordinates().clone()))
                 .collect(Collectors.toSet());
 
-        return new SettlementSnapshot(settlement.getUuid(), settlement.getWorldName(), settlement.getCleanName(),
-                settlement.getFillColor(), settlement.getStrokeColor(), strokeWidth,
-                getSettlementInfoBox(settlement), chunks);
+        var renderEvent = new SettlementMapRenderEvent(settlement, settlement.getCleanName(),
+                getSettlementInfoBox(settlement), settlement.getFillColor(), settlement.getStrokeColor());
+        renderEvent.callEvent();
+
+        return new SettlementSnapshot(settlement.getUuid(), settlement.getWorldName(), renderEvent.getName(),
+                renderEvent.getFillColor(), renderEvent.getStrokeColor(), strokeWidth,
+                renderEvent.getInfoBox(), chunks);
     }
 
     private Runnable buildSettlement(SettlementSnapshot settlement) {

@@ -39,6 +39,7 @@ settlement:
     - settlement.addbanish
     - settlement.removebanish
     - settlement.merge
+    - settlement.manage.military-ranks
   co-mayor:
     - settlement.claim
     - settlement.manage.perms
