@@ -123,7 +123,7 @@ public class CmdCountryClaim extends CountryCommandHandler {
             }
 
             region.setClaimantCountry(context.country());
-            region.setClaimCost(claimCost);
+            region.setClaimPayment(context.country(), claimCost);
             region.setClaimStartTime(System.currentTimeMillis());
             region.setClaimEndTime(System.currentTimeMillis() + (regionClaimTime * 1000));
             region.startClaimTask();

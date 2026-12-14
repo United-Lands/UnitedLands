@@ -62,7 +62,7 @@ public class CmdAdminCountryClaim extends AdminCommandHandler {
             region.clearClaim(true);
 
         region.setClaimantCountry(country);
-        region.setClaimCost(0);
+        region.clearClaimPayment();
         region.setClaimStartTime(System.currentTimeMillis());
         region.setClaimEndTime(System.currentTimeMillis() + (claimDuration * 1000));
         region.startClaimTask();

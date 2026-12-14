@@ -12,7 +12,8 @@ import org.bukkit.scheduler.BukkitTask;
 import org.unitedlands.unitedlands.UnitedLands;
 import org.unitedlands.unitedlands.classes.configs.UnitedLandsConfig;
 import org.unitedlands.unitedlands.classes.events.region.RegionClaimedEvent;
-import org.unitedlands.unitedlands.classes.metadata.MetaDataField;
+import org.unitedlands.unitedlands.classes.metadata.DoubleMetaDataField;
+import org.unitedlands.unitedlands.classes.metadata.StringMetaDataField;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.unitedlands.managers.UnitedLandsEconomyManager;
 import org.unitedlands.unitedlands.utils.PolygonUtils;
@@ -24,6 +25,7 @@ import org.unitedlands.libs.ormlite.field.DatabaseField;
 public class Region extends GeopolObject implements PermissionHolder {
 
     private static final String CLAIM_COST_KEY = "claim-cost";
+    private static final String CLAIM_PAYER_KEY = "claim-payer";
 
     @DatabaseField(columnName = "default_name")
     private String defaultName;
@@ -578,11 +580,18 @@ public class Region extends GeopolObject implements PermissionHolder {
         }
     }
 
-    public void setClaimCost(double cost) {
-        if (cost > 0)
-            addMetadata(new MetaDataField<>(CLAIM_COST_KEY, cost));
-        else
-            removeMetadata(CLAIM_COST_KEY);
+    public void setClaimPayment(Country payer, double cost) {
+        if (payer == null || cost <= 0) {
+            clearClaimPayment();
+            return;
+        }
+        addMetadata(new DoubleMetaDataField(CLAIM_COST_KEY, cost));
+        addMetadata(new StringMetaDataField(CLAIM_PAYER_KEY, payer.getUuid().toString()));
+    }
+
+    public void clearClaimPayment() {
+        removeMetadata(CLAIM_COST_KEY);
+        removeMetadata(CLAIM_PAYER_KEY);
     }
 
     public double getClaimCost() {
@@ -590,6 +599,17 @@ public class Region extends GeopolObject implements PermissionHolder {
         if (field != null && field.getValue() instanceof Number cost)
             return cost.doubleValue();
         return 0d;
+    }
+
+    public Country getClaimPayer() {
+        var field = getMetadata(CLAIM_PAYER_KEY);
+        if (field == null || !(field.getValue() instanceof String payerId))
+            return null;
+        try {
+            return UnitedLandsDataManager.instance().getCountry(UUID.fromString(payerId));
+        } catch (IllegalArgumentException ex) {
+            return null;
+        }
     }
 
     public void clearClaim(boolean refund) {
@@ -600,20 +620,33 @@ public class Region extends GeopolObject implements PermissionHolder {
         removeClaimantCountry();
         setClaimStartTime(null);
         setClaimEndTime(null);
-        setClaimCost(0);
+        clearClaimPayment();
 
-        if (!refund || claimant == null || cost <= 0
-                || UnitedLandsDataManager.instance().getCountry(claimant.getUuid()) != claimant)
-            return;
+        if (refund)
+            refundClaim(claimant, cost);
+    }
 
-        if (!UnitedLandsEconomyManager.instance().deposit(claimant.getUuid(), cost, BankRecordTransactionType.CLAIM,
+    public boolean refundClaimPayment() {
+        var payer = getClaimPayer();
+        var cost = getClaimCost();
+        clearClaimPayment();
+        return refundClaim(payer, cost);
+    }
+
+    private boolean refundClaim(Country country, double cost) {
+        if (country == null || cost <= 0
+                || UnitedLandsDataManager.instance().getCountry(country.getUuid()) != country)
+            return false;
+
+        if (!UnitedLandsEconomyManager.instance().deposit(country.getUuid(), cost, BankRecordTransactionType.CLAIM,
                 "Refund: claim of region " + getCleanName())) {
-            United.logger().error("Could not refund " + cost + " to " + claimant.getName() + " for the claim of region "
+            United.logger().error("Could not refund " + cost + " to " + country.getName() + " for the claim of region "
                     + getName() + ".", "UnitedLands");
-            return;
+            return false;
         }
-        United.messenger().send(claimant.getOnlinePlayers(), "player.country.claim.refunded",
+        United.messenger().send(country.getOnlinePlayers(), "player.country.claim.refunded",
                 UnitedLandsEconomyManager.instance().format(cost), getCleanName());
+        return true;
     }
 
 }
