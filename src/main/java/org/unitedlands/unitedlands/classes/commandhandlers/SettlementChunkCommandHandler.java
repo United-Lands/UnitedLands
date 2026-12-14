@@ -90,9 +90,9 @@ public class SettlementChunkCommandHandler implements UnitedCommandExecutor {
 
     protected boolean hasChunkPermission(SettlementChunk chunk, Player player) {
         var playerCache = PlayerCacheManager.instance().getPlayerCache(player);
-        if (!chunk.getCoordinates().equals(playerCache.getCachedChunkCoordinates()))
-            playerCache.calculateMemberships();
-        var membership = playerCache.getChunkMembership();
+        var membership = chunk.equals(playerCache.getCachedSettlementChunk())
+                ? playerCache.getChunkMembership()
+                : PermissionManager.instance().calculateChunkMembership(chunk, player);
         if ((membership & (LocationMembership.OWNER | LocationMembership.TRUSTED)) != 0) {
             return true;
         } else {

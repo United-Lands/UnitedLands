@@ -19,7 +19,7 @@ public class UnitedLandsRegionListener implements Listener {
 
     @EventHandler
     public void onRegionUpdated(RegionUpdatedEvent event) {
-        PlayerCacheManager.instance().refreshMembershipsForRegion(event.getRegion());
+        PlayerCacheManager.instance().refreshAllMemberships();
     }
 
 }

@@ -487,6 +487,8 @@ public class UnitedLandsDataManager {
 
         citizen.setSettlement(settlement);
         citizen.save();
+
+        PlayerCacheManager.instance().refreshAllMemberships();
         return true;
     }
 
@@ -505,7 +507,7 @@ public class UnitedLandsDataManager {
         citizen.save();
 
         removeRegionAdministrations(citizen);
-        PlayerCacheManager.instance().refreshMembershipsForSettlement(settlement);
+        PlayerCacheManager.instance().refreshAllMemberships();
 
         var player = citizen.getPlayer();
         if (player != null && player.isOnline()) {

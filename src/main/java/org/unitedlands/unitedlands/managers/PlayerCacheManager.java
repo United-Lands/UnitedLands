@@ -98,6 +98,17 @@ public class PlayerCacheManager {
         refreshMemberships(caches);
     }
 
+    public void refreshAllMemberships() {
+        if (Bukkit.getOnlinePlayers().isEmpty())
+            return;
+        if (!Bukkit.isPrimaryThread()) {
+            Bukkit.getScheduler().runTask(UnitedLands.instance(), this::refreshAllMemberships);
+            return;
+        }
+        for (var player : Bukkit.getOnlinePlayers())
+            getPlayerCache(player).calculateMemberships();
+    }
+
     public void refreshMemberships(Set<PlayerCache> caches) {
         for (var cache : caches) {
             cache.calculateMemberships();
