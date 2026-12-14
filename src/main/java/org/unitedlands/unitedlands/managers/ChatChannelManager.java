@@ -570,6 +570,7 @@ public class ChatChannelManager {
 
         event.viewers().clear();
         event.viewers().addAll(prepared.receivers());
+        event.viewers().add(Bukkit.getConsoleSender());
         event.renderer((source, sourceDisplayName, message, viewer) -> prepared.message());
     }
 
