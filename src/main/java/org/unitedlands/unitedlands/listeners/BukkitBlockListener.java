@@ -17,11 +17,14 @@ import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.entity.EntityPlaceEvent;
 import org.bukkit.event.hanging.HangingBreakByEntityEvent;
 import org.bukkit.event.hanging.HangingPlaceEvent;
+import org.bukkit.event.player.PlayerArmorStandManipulateEvent;
 import org.bukkit.event.player.PlayerBucketEmptyEvent;
 import org.bukkit.event.player.PlayerBucketFillEvent;
 import org.bukkit.event.player.PlayerFishEvent;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.vehicle.VehicleDamageEvent;
+import org.bukkit.event.vehicle.VehicleDestroyEvent;
 import org.unitedlands.annotations.UnitedListener;
 import org.unitedlands.unitedlands.classes.PermissionType;
 import org.unitedlands.unitedlands.classes.PlotTypeBehavior;
@@ -58,15 +61,23 @@ public class BukkitBlockListener implements Listener {
 
     @EventHandler(priority = EventPriority.NORMAL, ignoreCancelled = true)
     public void onHangingBreak(HangingBreakByEntityEvent event) {
-        if (event.getRemover() instanceof Player player) {
+        var player = playerOf(event.getRemover());
+        if (player != null)
             handleBreak(player, event.getEntity().getLocation(), materialOf(event.getEntity()), event);
-        } else {
-            if (event.getRemover() instanceof Projectile) {
-                if (((Projectile) event.getRemover()).getShooter() instanceof Player player) {
-                    handleBreak(player, event.getEntity().getLocation(), materialOf(event.getEntity()), event);
-                }
-            }
-        }
+    }
+
+    @EventHandler(priority = EventPriority.NORMAL, ignoreCancelled = true)
+    public void onVehicleDamage(VehicleDamageEvent event) {
+        var player = playerOf(event.getAttacker());
+        if (player != null)
+            handleBreak(player, event.getVehicle().getLocation(), materialOf(event.getVehicle()), event);
+    }
+
+    @EventHandler(priority = EventPriority.NORMAL, ignoreCancelled = true)
+    public void onVehicleDestroy(VehicleDestroyEvent event) {
+        var player = playerOf(event.getAttacker());
+        if (player != null)
+            handleBreak(player, event.getVehicle().getLocation(), materialOf(event.getVehicle()), event);
     }
 
     private void handleBreak(Player player, Location location, Material material, Cancellable event) {
@@ -188,6 +199,13 @@ public class BukkitBlockListener implements Listener {
     }
 
     @EventHandler(priority = EventPriority.NORMAL, ignoreCancelled = true)
+    public void onArmorStandManipulate(PlayerArmorStandManipulateEvent event) {
+        var armorStand = event.getRightClicked();
+        if (UnitedLandsConfig.get().protection().interact().contains(armorStand.getType().toString()))
+            handleInteract(event.getPlayer(), armorStand.getLocation(), armorStand.getType(), event);
+    }
+
+    @EventHandler(priority = EventPriority.NORMAL, ignoreCancelled = true)
     public void onGrappleEntity(PlayerFishEvent event) {
         if (event.getState() == PlayerFishEvent.State.CAUGHT_ENTITY) {
             Player player = event.getPlayer();
@@ -223,6 +241,14 @@ public class BukkitBlockListener implements Listener {
     }
 
     // Helpers
+
+    private Player playerOf(Entity entity) {
+        if (entity instanceof Player player)
+            return player;
+        if (entity instanceof Projectile projectile && projectile.getShooter() instanceof Player shooter)
+            return shooter;
+        return null;
+    }
 
     private Material materialOf(Entity entity) {
         return Material.matchMaterial(entity.getType().name());
