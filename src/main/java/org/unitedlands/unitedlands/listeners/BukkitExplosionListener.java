@@ -21,6 +21,7 @@ import org.bukkit.event.block.BlockSpreadEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.EntityExplodeEvent;
 import org.bukkit.event.entity.EntityDamageEvent.DamageCause;
+import org.bukkit.event.hanging.HangingBreakEvent;
 import org.bukkit.event.vehicle.VehicleDamageEvent;
 import org.unitedlands.annotations.UnitedListener;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
@@ -60,6 +61,14 @@ public class BukkitExplosionListener implements Listener {
         blocks.removeIf(block -> !allowedByChunk.computeIfAbsent(
                 Chunk.getChunkKey(block.getX() >> 4, block.getZ() >> 4),
                 k -> isExplosionAllowed(block.getLocation())));
+    }
+
+    @EventHandler
+    public void onHangingBreakByExplosion(HangingBreakEvent event) {
+        if (event.getCause() != HangingBreakEvent.RemoveCause.EXPLOSION)
+            return;
+        if (!isExplosionAllowed(event.getEntity().getLocation()))
+            event.setCancelled(true);
     }
 
     @EventHandler

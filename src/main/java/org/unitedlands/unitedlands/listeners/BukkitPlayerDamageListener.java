@@ -73,19 +73,20 @@ public class BukkitPlayerDamageListener implements Listener {
         if (victim instanceof Monster)
             return;
 
-        var coords = CoordinateUtils.locationToChunkCoordinates(event.getEntity().getLocation());
-        var settlementChunk = UnitedLandsDataManager.instance().getSettlementChunk(coords);
+        var location = victim.getLocation();
+        var settlementChunk = UnitedLandsDataManager.instance()
+                .getSettlementChunk(CoordinateUtils.locationToChunkCoordinates(location));
         if (settlementChunk != null) {
-            if (!PermissionManager.instance().checkLocationPermissions(attacker, victim.getLocation(),
-                    PermissionType.INTERACT, victim.getType())) {
+            if (!PermissionManager.instance().checkLocationPermissions(attacker, location,
+                    PermissionType.INTERACT, victim.getType()))
                 cancelAttack(event, attacker, DamageType.PVE);
-                return;
-            }
+            return;
         }
 
-        var region = UnitedLandsDataManager.instance().getRegion(coords);
+        var region = UnitedLandsDataManager.instance()
+                .getRegion(CoordinateUtils.locationToChunkCenterCoordinates(location));
         if (region != null && !region.allowPvp()) {
-            if (!PermissionManager.instance().checkLocationPermissions(attacker, victim.getLocation(),
+            if (!PermissionManager.instance().checkLocationPermissions(attacker, location,
                     PermissionType.INTERACT)) {
                 cancelAttack(event, attacker, DamageType.PVE);
                 return;

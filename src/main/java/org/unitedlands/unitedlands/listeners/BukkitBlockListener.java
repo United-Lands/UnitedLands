@@ -113,6 +113,8 @@ public class BukkitBlockListener implements Listener {
 
     @EventHandler(priority = EventPriority.NORMAL, ignoreCancelled = true)
     public void onEntityPlace(EntityPlaceEvent event) {
+        if (event.getPlayer() == null)
+            return;
         handlePlace(event.getPlayer(), event.getBlock().getLocation(), materialOf(event.getEntity()), event);
     }
 
@@ -220,9 +222,8 @@ public class BukkitBlockListener implements Listener {
     @EventHandler(priority = EventPriority.NORMAL, ignoreCancelled = true)
     public void onBonemeal(BlockFertilizeEvent event) {
         var player = event.getPlayer();
-        if (PermissionManager.instance().hasGlobalOverrides(player))
+        if (player == null)
             return;
-
         handleInteract(player, event.getBlock().getLocation(), null, event);
     }
 

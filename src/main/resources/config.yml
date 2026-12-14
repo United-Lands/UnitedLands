@@ -372,12 +372,12 @@ protection:
     - CHICKEN
     - COD
     - COW
-    - DOG
+    - WOLF
     - DONKEY
     - END_CRYSTAL
     - FOX
     - FROG
-    - GLOW SQUID
+    - GLOW_SQUID
     - GLOW_ITEM_FRAME
     - HAPPY_GHAST
     - HOPPER_MINECART
@@ -393,12 +393,11 @@ protection:
     - PIG
     - PUFFERFISH
     - RABBIT
-    - REDSTONE
     - SALMON
     - SHEEP
     - SKELETON_HORSE
     - SNIFFER
-    - SNOW GOLEM
+    - SNOW_GOLEM
     - SQUID
     - STRIDER
     - SULFUR_CUBE
@@ -454,7 +453,7 @@ protection:
     - CAT
     - CHICKEN
     - COW
-    - DOG
+    - WOLF
     - DONKEY
     - FOX
     - FROG
