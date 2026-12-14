@@ -167,11 +167,14 @@ public class DatabaseManager {
     private <T, ID> void createIndexes(Dao<T, ID> dao) throws SQLException {
         for (var index : INDEXES.getOrDefault(dao.getDataClass(), List.of())) {
             var columns = Arrays.stream(index.columns()).map(c -> "`" + c + "`").collect(Collectors.joining(", "));
-            dao.executeRaw("CREATE INDEX `" + index.name() + "` ON `" + dao.getTableName() + "` (" + columns + ")");
+            dao.executeRaw((index.unique() ? "CREATE UNIQUE INDEX `" : "CREATE INDEX `") + index.name() + "` ON `" + dao.getTableName() + "` (" + columns + ")");
         }
     }
 
-    private record IndexDefinition(String name, String... columns) {
+    private record IndexDefinition(String name, boolean unique, String... columns) {
+        IndexDefinition(String name, String... columns) {
+            this(name, false, columns);
+        }
     }
 
     private static final Map<Class<?>, List<IndexDefinition>> INDEXES = Map.of(
@@ -183,7 +186,9 @@ public class DatabaseManager {
                     new IndexDefinition("idx_ulcinc_ts", "timestamp")),
             PlaytimeRecord.class, List.of(
                     new IndexDefinition("idx_playtime_player_logon", "player_uuid", "logon"),
-                    new IndexDefinition("idx_playtime_logon", "logon")));
+                    new IndexDefinition("idx_playtime_logon", "logon")),
+            SettlementChunk.class, List.of(
+                    new IndexDefinition("idx_settlementchunk_coords", true, "world_name", "x", "z")));
 
     public void close() {
         if (connectionSource != null)
