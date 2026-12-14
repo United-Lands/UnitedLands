@@ -265,6 +265,7 @@ general-errors:
   action-blocked-unspecified: <error>Cette action n'est pas possible pour le moment.</error>
   amount-negative: <error>Le montant ne peut pas être négatif.</error>
   amount-not-positive: <error>Le montant doit être supérieur à 0.</error>
+  invalid-amount: "<error>Montant invalide: {1}. Utilise au maximum 2 décimales et pas plus de {2}.</error>"
   citizen-not-found: <error>Citoyen {1} introuvable.</error>
   country-bankrupt: <red>Vous ne pouvez pas utiliser cette commande tant que le pays est en faillite.</red>
   country-not-found: <error>Pays {1} introuvable.</error>

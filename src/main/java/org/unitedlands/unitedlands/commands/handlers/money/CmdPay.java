@@ -1,6 +1,5 @@
 package org.unitedlands.unitedlands.commands.handlers.money;
 
-import java.math.BigDecimal;
 import java.util.List;
 
 import org.bukkit.Bukkit;
@@ -13,6 +12,7 @@ import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.unitedlands.managers.UnitedLandsEconomyManager;
 import org.unitedlands.unitedlands.utils.ColorUtils;
 import org.unitedlands.utils.United;
+import org.unitedlands.utils.UnitedEconomy;
 
 @UnitedCommand (
     name = "paymoney",
@@ -47,11 +47,10 @@ public class CmdPay implements UnitedCommandExecutor {
             return;
         }
 
-        BigDecimal amount = new BigDecimal(0);
-        try {
-            amount = new BigDecimal(args[1]);
-        } catch (Exception ex) {
-            United.messenger().send(player, "general-errors.wrong-number-format", args[1]);
+        var amount = United.economy().parseAmount(args[1]);
+        if (amount == null) {
+            United.messenger().send(player, "general-errors.invalid-amount", args[1],
+                    UnitedLandsEconomyManager.instance().format(UnitedEconomy.MAX_AMOUNT));
             return;
         }
 

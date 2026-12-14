@@ -265,6 +265,7 @@ general-errors:
   action-blocked-unspecified: <error>Den här åtgärden är inte möjlig just nu.</error>
   amount-negative: <error>Beloppet kan inte vara negativt.</error>
   amount-not-positive: <error>Beloppet måste vara större än 0.</error>
+  invalid-amount: '<error>Ogiltigt belopp: {1}. Använd högst 2 decimaler och högst {2}.</error>'
   citizen-not-found: <error>Medborgaren {1} hittades inte.</error>
   country-bankrupt: <red>Du kan inte använda detta kommando medan landet är i konkurs.</red>
   country-not-found: <error>Landet {1} hittades inte.</error>

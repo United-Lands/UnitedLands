@@ -1,6 +1,5 @@
 package org.unitedlands.unitedlands.commands.handlers.country;
 
-import java.math.BigDecimal;
 import java.util.List;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -10,6 +9,7 @@ import org.unitedlands.unitedlands.classes.BankRecordTransactionType;
 import org.unitedlands.unitedlands.classes.commandhandlers.CountryCommandHandler;
 import org.unitedlands.unitedlands.managers.UnitedLandsEconomyManager;
 import org.unitedlands.utils.United;
+import org.unitedlands.utils.UnitedEconomy;
 
 @UnitedSubCommand(
         parent = CmdCountry.class,
@@ -50,11 +50,10 @@ public class CmdCountryDeposit extends CountryCommandHandler {
             return;
         }
 
-        BigDecimal amount = new BigDecimal(0);
-        try {
-            amount = new BigDecimal(args[0]);
-        } catch (Exception ex) {
-            United.messenger().send(player, "general-errors.wrong-number-format", args[0]);
+        var amount = United.economy().parseAmount(args[0]);
+        if (amount == null) {
+            United.messenger().send(player, "general-errors.invalid-amount", args[0],
+                    UnitedLandsEconomyManager.instance().format(UnitedEconomy.MAX_AMOUNT));
             return;
         }
 

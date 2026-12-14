@@ -265,6 +265,7 @@ general-errors:
   action-blocked-unspecified: <error>Diese Aktion ist derzeit nicht möglich.</error>
   amount-negative: <error>Der Betrag darf nicht negativ sein.</error>
   amount-not-positive: <error>Der Betrag muss größer als 0 sein.</error>
+  invalid-amount: '<error>Ungültiger Betrag: {1}. Verwende höchstens 2 Nachkommastellen und nicht mehr als {2}.</error>'
   citizen-not-found: <error>Bürger {1} nicht gefunden.</error>
   country-bankrupt: <red>Du kannst diesen Befehl nicht verwenden, solange das Land bankrott ist.</red>
   country-not-found: <error>Land {1} nicht gefunden.</error>
