@@ -1,5 +1,5 @@
 name: UnitedLands
-version: 0.0.1
+version: 1.0.0
 main: org.unitedlands.unitedlands.UnitedLands
 api-version: 1.18
 description: UnitedLands Core claiming and geopol plugin

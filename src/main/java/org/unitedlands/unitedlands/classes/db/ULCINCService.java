@@ -2,7 +2,6 @@ package org.unitedlands.unitedlands.classes.db;
 
 import java.time.LocalDate;
 import java.time.ZoneId;
-import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
