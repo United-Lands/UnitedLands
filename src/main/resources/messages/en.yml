@@ -279,6 +279,7 @@ general-errors:
   no-funds-country: <error>The country doesn't have {1} in its bank.</error>
   no-funds-player: <error>You don't have {1} in your account.</error>
   no-funds-settlement: <error>The settlement doesn't have {1} in its bank.</error>
+  transaction-failed: <error>The payment could not be completed. No money was moved.</error>
   no-permission: <error>You don't have permission to perform this action.</error>
   no-region-permission: <error>You don't have permissions in this region.</error>
   no-settlement-permission: <error>You don't have the necessary settlement rank do this ({1}).</error>

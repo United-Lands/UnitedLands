@@ -279,6 +279,7 @@ general-errors:
   no-funds-country: <error>Das Land hat keine {1} in seiner Bank.</error>
   no-funds-player: <error>Du hast keine {1} auf deinem Konto.</error>
   no-funds-settlement: <error>Die Siedlung hat keine {1} in ihrer Bank.</error>
+  transaction-failed: <error>Die Zahlung konnte nicht abgeschlossen werden. Es wurde kein Geld bewegt.</error>
   no-permission: <error>Du hast keine Berechtigung für diese Aktion.</error>
   no-region-permission: <error>Du hast in dieser Region keine Berechtigungen.</error>
   no-settlement-permission: <error>Dir fehlt der nötige Siedlungsrang dafür ({1}).</error>

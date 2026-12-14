@@ -65,8 +65,11 @@ public class CmdPay implements UnitedCommandExecutor {
             return;
         }
 
-        UnitedLandsEconomyManager.instance().withdraw(player.getUniqueId(), amount, BankRecordTransactionType.TRANSFER, "Payment to " + targetCitizen.getName());
-        UnitedLandsEconomyManager.instance().deposit(targetCitizen.getUuid(), amount, BankRecordTransactionType.TRANSFER, "Payment from " + player.getName());
+        if (!UnitedLandsEconomyManager.instance().transfer(player.getUniqueId(), targetCitizen.getUuid(), amount,
+                BankRecordTransactionType.TRANSFER, "Payment to " + targetCitizen.getName(), "Payment from " + player.getName())) {
+            United.messenger().send(player, "general-errors.transaction-failed");
+            return;
+        }
 
         United.messenger().send(player, "player.money.pay.success", UnitedLandsEconomyManager.instance().format(amount), targetCitizen.getName());
         var targetPlayer = targetCitizen.getPlayer();

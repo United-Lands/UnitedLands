@@ -279,6 +279,7 @@ general-errors:
   no-funds-country: <error>Landet har ikke {1} i sin bank.</error>
   no-funds-player: <error>Du har ikke {1} på din konto.</error>
   no-funds-settlement: <error>Bosættelsen har ikke {1} i sin bank.</error>
+  transaction-failed: <error>Betalingen kunne ikke gennemføres. Der blev ikke flyttet nogen penge.</error>
   no-permission: <error>Du har ikke tilladelse til at gøre dette.</error>
   no-region-permission: <error>Du har ingen tilladelser i denne region.</error>
   no-settlement-permission: <error>Du har ikke den nødvendige rang i bosættelsen til at gøre dette ({1}).</error>

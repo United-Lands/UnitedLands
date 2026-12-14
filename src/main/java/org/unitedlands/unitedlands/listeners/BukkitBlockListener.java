@@ -82,6 +82,9 @@ public class BukkitBlockListener implements Listener {
 
     private void handleBreak(Player player, Location location, Material material, Cancellable event) {
 
+        if (player == null)
+            return;
+
         if (PermissionManager.instance().hasGlobalOverrides(player))
             return;
 
@@ -124,6 +127,9 @@ public class BukkitBlockListener implements Listener {
     }
 
     private void handlePlace(Player player, Location location, Material material, Cancellable event) {
+
+        if (player == null)
+            return;
 
         if (PermissionManager.instance().hasGlobalOverrides(player))
             return;
@@ -228,6 +234,9 @@ public class BukkitBlockListener implements Listener {
     }
 
     private void handleInteract(Player player, Location location, EntityType entityType, Cancellable event) {
+
+        if (player == null)
+            return;
 
         if (PermissionManager.instance().hasGlobalOverrides(player))
             return;

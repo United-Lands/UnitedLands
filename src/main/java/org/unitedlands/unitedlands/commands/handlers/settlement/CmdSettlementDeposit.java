@@ -63,9 +63,12 @@ public class CmdSettlementDeposit extends SettlementCommandHandler {
             return;
         }
 
-        UnitedLandsEconomyManager.instance().withdraw(player.getUniqueId(), amount, BankRecordTransactionType.DEPOSIT, "Deposit to " + settlement.getCleanName());
-        UnitedLandsEconomyManager.instance().deposit(settlement.getUuid(), amount, BankRecordTransactionType.DEPOSIT, "Deposited by " + player.getName());
-        
+        if (!UnitedLandsEconomyManager.instance().transfer(player.getUniqueId(), settlement.getUuid(), amount,
+                BankRecordTransactionType.DEPOSIT, "Deposit to " + settlement.getCleanName(), "Deposited by " + player.getName())) {
+            United.messenger().send(player, "general-errors.transaction-failed");
+            return;
+        }
+
         United.messenger().send(player, "player.settlement.deposit.success",
                 UnitedLandsEconomyManager.instance().format(amount));
     }

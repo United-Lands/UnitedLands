@@ -279,6 +279,7 @@ general-errors:
   no-funds-country: <error>El país no tiene {1} en su banco.</error>
   no-funds-player: <error>No tienes {1} en tu cuenta.</error>
   no-funds-settlement: <error>El asentamiento no tiene {1} en su banco.</error>
+  transaction-failed: <error>No se pudo completar el pago. No se ha movido dinero.</error>
   no-permission: <error>No tienes permiso para realizar esta acción.</error>
   no-region-permission: <error>No tienes permisos en esta región.</error>
   no-settlement-permission: <error>No tienes el rango de asentamiento necesario para hacer esto ({1}).</error>

@@ -63,14 +63,15 @@ public class CmdSettlementChunkBuy extends SettlementChunkCommandHandler {
                 context.settlementChunk(), context.citizen(), context.player())))
             return;
 
-        UnitedLandsEconomyManager.instance().withdraw(context.citizen().getUuid(),
-                context.settlementChunk().getSalePrice(),
+        if (!UnitedLandsEconomyManager.instance().transfer(context.citizen().getUuid(),
+                context.settlementChunk().getSettlement().getUuid(),
+                BigDecimal.valueOf(context.settlementChunk().getSalePrice()),
                 BankRecordTransactionType.PURCHASE,
-                "Purchased plot in " + context.settlementChunk().getSettlement().getName());
-        UnitedLandsEconomyManager.instance().deposit(context.settlementChunk().getSettlement().getUuid(),
-                context.settlementChunk().getSalePrice(),
-                BankRecordTransactionType.PURCHASE,
-                "Plot bought by " + context.player().getName());
+                "Purchased plot in " + context.settlementChunk().getSettlement().getName(),
+                "Plot bought by " + context.player().getName())) {
+            United.messenger().send(context.player(), "general-errors.transaction-failed");
+            return;
+        }
 
         United.messenger().send(context.player(), "player.settlementchunk.buy.success", UnitedLandsEconomyManager.instance().format(context.settlementChunk().getSalePrice()));
 

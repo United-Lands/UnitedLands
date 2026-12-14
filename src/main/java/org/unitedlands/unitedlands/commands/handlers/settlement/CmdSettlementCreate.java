@@ -87,6 +87,10 @@ public class CmdSettlementCreate extends SettlementCommandHandler {
         confirmation.setRunnable(() -> {
 
             var settlement = UnitedLandsDataManager.instance().createSettlement(args[0], chunkCoords, spawn, region, citizen);
+            if (settlement == null) {
+                United.messenger().send(player, "general-errors.transaction-failed");
+                return;
+            }
 
             United.messenger().send(player, "player.settlement.create.player-message", settlement.getCleanName());
             United.messenger().broadcast("player.settlement.create.broadcast-message", 

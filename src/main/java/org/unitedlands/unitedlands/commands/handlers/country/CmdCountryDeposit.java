@@ -68,9 +68,12 @@ public class CmdCountryDeposit extends CountryCommandHandler {
             return;
         }
 
-        UnitedLandsEconomyManager.instance().withdraw(player.getUniqueId(), amount, BankRecordTransactionType.DEPOSIT, "Deposit to " + country.getName());
-        UnitedLandsEconomyManager.instance().deposit(country.getUuid(), amount, BankRecordTransactionType.DEPOSIT, "Deposit by " + player.getName());
-        
+        if (!UnitedLandsEconomyManager.instance().transfer(player.getUniqueId(), country.getUuid(), amount,
+                BankRecordTransactionType.DEPOSIT, "Deposit to " + country.getName(), "Deposit by " + player.getName())) {
+            United.messenger().send(player, "general-errors.transaction-failed");
+            return;
+        }
+
         United.messenger().send(player, "player.country.deposit.success", UnitedLandsEconomyManager.instance().format(amount));
     }
 

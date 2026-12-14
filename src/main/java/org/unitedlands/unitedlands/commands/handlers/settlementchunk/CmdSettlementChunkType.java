@@ -89,9 +89,12 @@ public class CmdSettlementChunkType extends SettlementChunkCommandHandler {
                         UnitedLandsEconomyManager.instance().format(cost));
                 return;
             }
-            UnitedLandsEconomyManager.instance().withdraw(settlement.getUuid(), cost,
+            if (!UnitedLandsEconomyManager.instance().withdraw(settlement.getUuid(), cost,
                     BankRecordTransactionType.CLAIM,
-                    "Plot type " + type + " set by " + context.player().getName());
+                    "Plot type " + type + " set by " + context.player().getName())) {
+                United.messenger().send(context.player(), "general-errors.transaction-failed");
+                return;
+            }
         }
 
         context.settlementChunk().resetOverrides();

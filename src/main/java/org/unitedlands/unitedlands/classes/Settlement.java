@@ -656,6 +656,11 @@ public class Settlement extends GeopolObject implements PermissionHolder {
         if (!PreActionUtils.call(new SettlementPreClaimEvent(this, chunkCoords, player)))
             return;
 
+        if (!UnitedLandsEconomyManager.instance().withdraw(this.getUuid(), claimCosts, BankRecordTransactionType.CLAIM, "Chunk claiming")) {
+            United.messenger().send(player, "general-errors.transaction-failed");
+            return;
+        }
+
         var chunk = new SettlementChunk();
 
         chunk.setUuid(UUID.randomUUID());
@@ -667,8 +672,6 @@ public class Settlement extends GeopolObject implements PermissionHolder {
         this.addChunk(chunk);
 
         UnitedLandsDataManager.instance().createSettlementChunkDbData(chunk);
-
-        UnitedLandsEconomyManager.instance().withdraw(this.getUuid(), claimCosts, BankRecordTransactionType.CLAIM, "Chunk claiming");
 
         var coordNorth = new Coordinates(chunkCoords.getX(), chunkCoords.getZ() - 1, chunkCoords.getWorldName());
         var coordEast = new Coordinates(chunkCoords.getX() + 1, chunkCoords.getZ(), chunkCoords.getWorldName());

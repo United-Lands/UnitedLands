@@ -126,6 +126,17 @@ public class UnitedLandsEconomyManager {
         return false;
     }
 
+    public boolean transfer(UUID from, UUID to, BigDecimal amount, BankRecordTransactionType type, String withdrawReason, String depositReason) {
+        if (!withdraw(from, amount, type, withdrawReason))
+            return false;
+        if (deposit(to, amount, type, depositReason))
+            return true;
+        if (!deposit(from, amount, type, "Refund: " + withdrawReason))
+            United.logger().error("Transfer of " + format(amount) + " from " + from + " to " + to
+                    + " failed and could not be refunded.", "UnitedLands");
+        return false;
+    }
+
     public boolean withdrawFromTreasury(GeopolObject holder, BigDecimal amount, BankRecordTransactionType type, String reason, CommandSender initiator) {
         if (!checkTreasuryWithdrawal(holder, amount, type, initiator))
             return false;

@@ -364,6 +364,12 @@ public class UnitedLandsDataManager {
 
     public Settlement createSettlement(String name, Coordinates coords, Location spawn, Region region, Citizen mayor) {
 
+        if (mayor != null && !UnitedLandsEconomyManager.instance().withdraw(mayor.getUuid(),
+                UnitedLandsConfig.get().economy().costs().settlement().createCosts(),
+                BankRecordTransactionType.CREATION,
+                "Settlement creation payment"))
+            return null;
+
         Settlement settlement = new Settlement();
         settlement.setUuid(UUID.randomUUID());
         settlement.setName(name);
@@ -404,11 +410,6 @@ public class UnitedLandsDataManager {
             mayor.setSettlement(settlement);
             mayor.addSettlementRank("mayor");
             mayor.save();
-
-            UnitedLandsEconomyManager.instance().withdraw(mayor.getUuid(),
-                    UnitedLandsConfig.get().economy().costs().settlement().createCosts(),
-                    BankRecordTransactionType.CREATION,
-                    "Settlement creation payment");
         }
 
         UnitedLandsEconomyManager.instance().createAccount(settlement.getUuid(), settlement.getName());
@@ -845,6 +846,15 @@ public class UnitedLandsDataManager {
         if (!PreActionUtils.call(new CountryPreCreateEvent(name, region, capital, leader, initiator)))
             return null;
 
+        if (leader != null && !UnitedLandsEconomyManager.instance().withdraw(leader.getUuid(),
+                UnitedLandsConfig.get().economy().costs().country().createCosts(),
+                BankRecordTransactionType.CREATION,
+                "Country creation costs")) {
+            if (initiator != null)
+                United.messenger().send(initiator, "general-errors.transaction-failed");
+            return null;
+        }
+
         Country country = new Country();
         country.setUuid(UUID.randomUUID());
         country.setName(name);
@@ -863,12 +873,6 @@ public class UnitedLandsDataManager {
 
             leader.addCountryRank("leader");
             leader.save();
-
-            UnitedLandsEconomyManager.instance().withdraw(leader.getUuid(),
-                    UnitedLandsConfig.get().economy().costs().country().createCosts(),
-                    BankRecordTransactionType.CREATION,
-                    "Country creation costs");
-
         }
 
         country.addSettlement(capital);
