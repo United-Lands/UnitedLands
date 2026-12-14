@@ -23,11 +23,11 @@ public class PlaytimeRecordService extends BaseDbService<PlaytimeRecord> {
                                            .toInstant()
                                            .toEpochMilli();
 
-        return readAsync("Query of playtime records", () -> dao.query(
+        return readOrFailAsync("Query of playtime records", () -> dao.query(
                 dao.queryBuilder().where()
                     .ge("logon", cutoff)
                     .prepare()
-            ), Collections.emptyList());
+            ));
 
     }
 

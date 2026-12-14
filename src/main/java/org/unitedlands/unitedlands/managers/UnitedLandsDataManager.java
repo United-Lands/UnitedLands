@@ -1103,12 +1103,8 @@ public class UnitedLandsDataManager {
     }
 
     public List<BankRecord> getBankRecords(BankRecordTransactionType type, long from, long to) {
-        try {
-            return databaseManager.getBankRecordService().getRecordsByTypeAsync(type, from, to).get();
-        } catch (Exception ex) {
-            United.logger().error("Could not retrieve bank records for type " + type, "UnitedLands");
-            return new ArrayList<>();
-        }
+        return awaitRead(databaseManager.getBankRecordService().getRecordsByTypeAsync(type, from, to),
+                "bank records of type " + type);
     }
 
     // **************************************************
@@ -1120,12 +1116,7 @@ public class UnitedLandsDataManager {
     }
 
     public List<PlaytimeRecord> getRecentPlaytimeRecords(int days) {
-        try {
-            return databaseManager.getPlaytimeRecordService().getForLastDaysAsync(days).get();
-        } catch (Exception ex) {
-            United.logger().error("Could not retrieve playtime records", "UnitedLands");
-            return new ArrayList<>();
-        }
+        return awaitRead(databaseManager.getPlaytimeRecordService().getForLastDaysAsync(days), "playtime records");
     }
 
 
@@ -1151,20 +1142,25 @@ public class UnitedLandsDataManager {
     }
 
     public List<ULCINCRecord> getRecentUlcincRecords(int days) {
-        try {
-            return databaseManager.getUlcincService().getForLastDaysAsync(days).get();
-        } catch (Exception ex) {
-            United.logger().error("Could not retrieve ULCINC records", "UnitedLands");
-            return new ArrayList<>();
-        }
+        return awaitRead(databaseManager.getUlcincService().getForLastDaysAsync(days), "ULCINC records");
     }
 
     public Long getLatestUlcincTimestamp() {
+        return awaitRead(databaseManager.getUlcincService().getLatestTimestampAsync(), "latest ULCINC timestamp")
+                .orElse(null);
+    }
+
+    private <R> R awaitRead(CompletableFuture<R> read, String description) {
         try {
-            return databaseManager.getUlcincService().getLatestTimestampAsync().get().orElse(null);
-        } catch (Exception ex) {
-            United.logger().error("Could not retrieve latest ULCINC timestamp", "UnitedLands");
-            return null;
+            return read.get();
+        } catch (InterruptedException ex) {
+            Thread.currentThread().interrupt();
+            throw new IllegalStateException("Reading " + description + " was interrupted.", ex);
+        } catch (ExecutionException ex) {
+            var cause = ex.getCause() instanceof CompletionException && ex.getCause().getCause() != null
+                    ? ex.getCause().getCause()
+                    : ex.getCause();
+            throw new IllegalStateException("Could not read " + description + ": " + cause.getMessage(), cause);
         }
     }
 

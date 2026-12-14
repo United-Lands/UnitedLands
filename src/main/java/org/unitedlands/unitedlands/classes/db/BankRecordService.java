@@ -31,7 +31,7 @@ public class BankRecordService extends BaseDbService<BankRecord> {
 
     public CompletableFuture<List<BankRecord>> getRecordsByTypeAsync(BankRecordTransactionType type, long from, long to) {
 
-        return readAsync("Query of bank records of type " + type, () -> {
+        return readOrFailAsync("Query of bank records of type " + type, () -> {
             QueryBuilder<BankRecord, UUID> queryBuilder = dao.queryBuilder();
             queryBuilder.where()
             .eq("transaction_type", type)
@@ -40,7 +40,7 @@ public class BankRecordService extends BaseDbService<BankRecord> {
             .and()
             .lt("timestamp", to);
             return dao.query(queryBuilder.prepare());
-        }, List.of());
+        });
     }
 
 

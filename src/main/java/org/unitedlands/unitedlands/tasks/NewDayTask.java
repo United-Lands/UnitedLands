@@ -6,6 +6,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.logging.Level;
 import java.util.stream.Collectors;
 
@@ -39,6 +40,7 @@ public class NewDayTask implements Runnable {
 
     private long dayStart;
     private volatile List<ULCINCRecord> previousUlcincRecords;
+    private final List<String> ulcincSkipReasons = new CopyOnWriteArrayList<>();
 
     @Override
     public void run() {
@@ -57,6 +59,7 @@ public class NewDayTask implements Runnable {
             handleCitizens();
         } catch (Exception ex) {
             logError("starting the new day", ex);
+            skipUlcinc("citizen data could not be processed");
             handleSettlementsAndCountries();
         }
     }
@@ -69,77 +72,112 @@ public class NewDayTask implements Runnable {
         // bank records
         Bukkit.getScheduler().runTaskAsynchronously(UnitedLands.instance(), () -> {
 
-            Map<UUID, Double> calculatedScores = new HashMap<>(citizenIds.size());
-            Map<UUID, Double> calculatedIncome = new HashMap<>(citizenIds.size());
-
             try {
                 previousUlcincRecords = UnitedLandsDataManager.instance()
                         .getRecentUlcincRecords(UnitedLandsConfig.get().general().newDay().ulcinc().smoothingDays());
             } catch (Exception ex) {
                 logError("loading previous ULCINC records", ex);
+                skipUlcinc("previous ULCINC records could not be loaded");
             }
 
+            Map<UUID, Double> calculatedScores = null;
             try {
-                var playtimeRecords = UnitedLandsDataManager.instance().getRecentPlaytimeRecords(60);
-
-                // We need both NPC and player trade income
-                var incomeWindowStart = getIncomeWindowStart();
-                var incomeRecords = new ArrayList<>(UnitedLandsDataManager.instance()
-                        .getBankRecords(BankRecordTransactionType.TRADE_NPC, incomeWindowStart, dayStart));
-                incomeRecords.addAll(UnitedLandsDataManager.instance()
-                        .getBankRecords(BankRecordTransactionType.TRADE_PLAYER, incomeWindowStart, dayStart));
-
-                Map<UUID, List<PlaytimeRecord>> playtimeByPlayer = playtimeRecords.stream()
-                        .filter(r -> r.getPlayerUuid() != null)
-                        .collect(Collectors.groupingBy(PlaytimeRecord::getPlayerUuid));
-                Map<UUID, Double> incomeBySubject = incomeRecords.stream()
-                        .filter(r -> r.getSubject() != null)
-                        .collect(Collectors.groupingBy(BankRecord::getSubject,
-                                Collectors.summingDouble(BankRecord::getAmount)));
-
-                for (UUID citizenId : citizenIds) {
-
-                    // Update activity score
-                    List<PlaytimeRecord> playerRecords = playtimeByPlayer.getOrDefault(citizenId, List.of());
-                    double score = ActivityScoreCalculator.calculateActivityScore(playerRecords);
-                    calculatedScores.put(citizenId, score);
-
-                    // Update last day's income
-                    calculatedIncome.put(citizenId, incomeBySubject.getOrDefault(citizenId, 0d));
-                }
+                calculatedScores = calculateActivityScores(citizenIds);
             } catch (Exception ex) {
-                logError("calculating citizen activity scores and income", ex);
+                logError("calculating citizen activity scores", ex);
+                skipUlcinc("citizen activity scores could not be calculated");
             }
+
+            Map<UUID, Double> calculatedIncome = null;
+            try {
+                calculatedIncome = calculateIncome(citizenIds);
+            } catch (Exception ex) {
+                logError("calculating citizen income", ex);
+                skipUlcinc("citizen trade income could not be calculated");
+            }
+
+            var scores = calculatedScores;
+            var income = calculatedIncome;
 
             // Continue on main thread
             Bukkit.getScheduler().runTask(UnitedLands.instance(), () -> {
 
                 try {
-                    List<Citizen> changedCitizens = new ArrayList<>();
-                    for (UUID citizenId : calculatedScores.keySet()) {
-                        Citizen citizen = UnitedLandsDataManager.instance().getCitizen(citizenId);
-                        if (citizen != null) {
-                            double score = calculatedScores.get(citizenId);
-                            if (citizen.getActivityScore() != score) {
-                                citizen.setActivityScore(score);
-                                changedCitizens.add(citizen);
-                            }
-                            citizen.setLastDayIncome(calculatedIncome.getOrDefault(citizenId, 0d));
-                        }
-                    }
-
-                    United.logger().info("Updated activity scores and income, saving " + changedCitizens.size()
-                            + " of " + calculatedScores.size() + " citizen records");
-                    if (!changedCitizens.isEmpty())
-                        UnitedLandsDataManager.instance().updateCitizenDbData(changedCitizens);
+                    applyCitizenResults(scores, income);
                 } catch (Exception ex) {
                     logError("updating citizen records", ex);
+                    skipUlcinc("citizen records could not be updated");
                 }
 
                 // Proceed to settlements and countries
                 handleSettlementsAndCountries();
             });
         });
+    }
+
+    private Map<UUID, Double> calculateActivityScores(List<UUID> citizenIds) {
+        var playtimeRecords = UnitedLandsDataManager.instance().getRecentPlaytimeRecords(60);
+        Map<UUID, List<PlaytimeRecord>> playtimeByPlayer = playtimeRecords.stream()
+                .filter(r -> r.getPlayerUuid() != null)
+                .collect(Collectors.groupingBy(PlaytimeRecord::getPlayerUuid));
+
+        Map<UUID, Double> scores = new HashMap<>(citizenIds.size());
+        for (UUID citizenId : citizenIds) {
+            List<PlaytimeRecord> playerRecords = playtimeByPlayer.getOrDefault(citizenId, List.of());
+            scores.put(citizenId, ActivityScoreCalculator.calculateActivityScore(playerRecords));
+        }
+        return scores;
+    }
+
+    private Map<UUID, Double> calculateIncome(List<UUID> citizenIds) {
+        // We need both NPC and player trade income
+        var incomeWindowStart = getIncomeWindowStart();
+        var incomeRecords = new ArrayList<>(UnitedLandsDataManager.instance()
+                .getBankRecords(BankRecordTransactionType.TRADE_NPC, incomeWindowStart, dayStart));
+        incomeRecords.addAll(UnitedLandsDataManager.instance()
+                .getBankRecords(BankRecordTransactionType.TRADE_PLAYER, incomeWindowStart, dayStart));
+
+        Map<UUID, Double> incomeBySubject = incomeRecords.stream()
+                .filter(r -> r.getSubject() != null)
+                .collect(Collectors.groupingBy(BankRecord::getSubject,
+                        Collectors.summingDouble(BankRecord::getAmount)));
+
+        Map<UUID, Double> income = new HashMap<>(citizenIds.size());
+        for (UUID citizenId : citizenIds)
+            income.put(citizenId, incomeBySubject.getOrDefault(citizenId, 0d));
+        return income;
+    }
+
+    private void applyCitizenResults(Map<UUID, Double> scores, Map<UUID, Double> income) {
+
+        if (income != null) {
+            for (var entry : income.entrySet()) {
+                Citizen citizen = UnitedLandsDataManager.instance().getCitizen(entry.getKey());
+                if (citizen != null)
+                    citizen.setLastDayIncome(entry.getValue());
+            }
+        }
+
+        if (scores == null)
+            return;
+
+        List<Citizen> changedCitizens = new ArrayList<>();
+        for (var entry : scores.entrySet()) {
+            Citizen citizen = UnitedLandsDataManager.instance().getCitizen(entry.getKey());
+            if (citizen != null && citizen.getActivityScore() != entry.getValue()) {
+                citizen.setActivityScore(entry.getValue());
+                changedCitizens.add(citizen);
+            }
+        }
+
+        United.logger().info("Updated activity scores, saving " + changedCitizens.size()
+                + " of " + scores.size() + " citizen records");
+        if (!changedCitizens.isEmpty())
+            UnitedLandsDataManager.instance().updateCitizenDbData(changedCitizens);
+    }
+
+    private void skipUlcinc(String reason) {
+        ulcincSkipReasons.add(reason);
     }
 
     private void handleSettlementsAndCountries() {
@@ -235,6 +273,41 @@ public class NewDayTask implements Runnable {
 
     private void handleCountries() {
 
+        if (ulcincSkipReasons.isEmpty()) {
+            try {
+                calculateUlcinc();
+            } catch (Exception ex) {
+                logError("calculating ULCINC", ex);
+            }
+        } else {
+            United.logger().warning("ULCINC was not calculated for this new day: "
+                    + String.join("; ", ulcincSkipReasons) + ".", "UnitedLands");
+        }
+
+        for (Country country : new ArrayList<>(UnitedLandsDataManager.instance().getCountries())) {
+
+            try {
+                applyDailyAttributeChanges(country);
+            } catch (Exception ex) {
+                logError("applying daily attribute changes to country " + country.getName(), ex);
+            }
+
+            try {
+                TitleManager.instance().checkTitleRequirements(country, true);
+            } catch (Exception ex) {
+                logError("checking title requirements of country " + country.getName(), ex);
+            }
+
+            try {
+                handleCountryUpkeep(country);
+            } catch (Exception ex) {
+                logError("processing country " + country.getName(), ex);
+            }
+        }
+    }
+
+    private void calculateUlcinc() {
+
         // ULCINC totals
 
         // Get all citizens that are in a country
@@ -273,27 +346,13 @@ public class NewDayTask implements Runnable {
         var regionWeight = UnitedLandsConfig.get().general().newDay().ulcinc().geographyWeights().region();
         var settlementWeight = UnitedLandsConfig.get().general().newDay().ulcinc().geographyWeights().settlement();
 
-        var ulcincRecords = previousUlcincRecords != null ? previousUlcincRecords
-                : UnitedLandsDataManager.instance().getRecentUlcincRecords(smoothingDays);
-        Map<UUID, List<ULCINCRecord>> ulcincRecordsByCountry = ulcincRecords.stream()
+        Map<UUID, List<ULCINCRecord>> ulcincRecordsByCountry = previousUlcincRecords.stream()
                 .filter(r -> r.getCountryId() != null)
                 .collect(Collectors.groupingBy(ULCINCRecord::getCountryId));
 
         List<ULCINCRecord> newUlcincRecords = new ArrayList<>();
 
         for (Country country : new ArrayList<>(UnitedLandsDataManager.instance().getCountries())) {
-
-            try {
-                applyDailyAttributeChanges(country);
-            } catch (Exception ex) {
-                logError("applying daily attribute changes to country " + country.getName(), ex);
-            }
-
-            try {
-                TitleManager.instance().checkTitleRequirements(country, true);
-            } catch (Exception ex) {
-                logError("checking title requirements of country " + country.getName(), ex);
-            }
 
             try {
 
@@ -372,12 +431,8 @@ public class NewDayTask implements Runnable {
                 country.setUlcinc(smoothedTotalIndex);
                 country.save();
 
-                // Upkeep and bankruptcy
-
-                handleCountryUpkeep(country);
-
             } catch (Exception ex) {
-                logError("processing country " + country.getName(), ex);
+                logError("calculating ULCINC of country " + country.getName(), ex);
             }
 
         }

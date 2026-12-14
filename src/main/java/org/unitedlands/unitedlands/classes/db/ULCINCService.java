@@ -25,19 +25,19 @@ public class ULCINCService extends BaseDbService<ULCINCRecord> {
                                            .toInstant()
                                            .toEpochMilli();
 
-        return readAsync("Query of ULCINC records", () -> dao.query(
+        return readOrFailAsync("Query of ULCINC records", () -> dao.query(
                 dao.queryBuilder().where()
                     .ge("timestamp", cutoff)
                     .prepare()
-            ), Collections.emptyList());
+            ));
 
     }
 
     public CompletableFuture<Optional<Long>> getLatestTimestampAsync() {
-        return readAsync("Query of latest ULCINC timestamp", () -> {
+        return readOrFailAsync("Query of latest ULCINC timestamp", () -> {
             var latest = dao.queryBuilder().orderBy("timestamp", false).limit(1L).queryForFirst();
             return Optional.ofNullable(latest).map(ULCINCRecord::getTimestamp);
-        }, Optional.empty());
+        });
     }
 
     public CompletableFuture<Optional<ULCINCRecord>> getLastRecord(Country country) {
