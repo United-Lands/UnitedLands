@@ -204,12 +204,19 @@ public class PermissionManager {
 
             if (region != null) {
                 var playerCache = PlayerCacheManager.instance().getPlayerCache(player);
+                int membership;
                 if (region.equals(playerCache.getCachedRegion())) {
-                    return hasLocationPermissions(region, playerCache.getRegionMembership(), type);
+                    membership = playerCache.getRegionMembership();
                 } else {
-                    var eventLocationMembership = calculateRegionMembership(region, player);
-                    return hasLocationPermissions(region, eventLocationMembership, type);
+                    membership = calculateRegionMembership(region, player);
                 }
+
+                PermissablePlayerActionEvent event = new PermissablePlayerActionEvent(player, eventLocation, type,
+                        material, entityType);
+                event.setCancelled(!hasLocationPermissions(region, membership, type));
+                event.callEvent();
+
+                return !event.isCancelled();
             }
         }
         return UnitedLandsConfig.get().general().protectUnclaimedLand();
