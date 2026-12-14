@@ -937,6 +937,13 @@ public class UnitedLandsDataManager {
 
         var leader = prevailing.getLeader();
 
+        for (var region : getRegions()) {
+            if (merging.equals(region.getClaimPayer())) {
+                region.setClaimPayment(prevailing, region.getClaimCost());
+                region.save();
+            }
+        }
+
         for (var claimedRegion : getRegionClaimsOngoing(merging)) {
             if (prevailing.equals(claimedRegion.getCountry())) {
                 cancelRegionClaim(claimedRegion, true);

@@ -15,11 +15,14 @@ public class NewDayScheduler {
 
     private static NewDayScheduler instance;
 
+    private static final long MIN_FIXED_TIME_GAP_MILLIS = 12L * 60 * 60 * 1000;
+
     public static NewDayScheduler instance() {
         return instance;
     }
 
     private long lastExecutionTime = System.currentTimeMillis();
+    private Long lastNewDayFinished = null;
 
     private BukkitTask scheduleTask;
     private BukkitTask newDayTask;
@@ -40,6 +43,14 @@ public class NewDayScheduler {
 
         if (!useInterval) {
             secondsToNewDay = getSecondsUntilTime(newDayTime);
+            if (lastNewDayFinished != null) {
+                var targetTime = System.currentTimeMillis() + secondsToNewDay * 1000;
+                if (targetTime - lastNewDayFinished < MIN_FIXED_TIME_GAP_MILLIS) {
+                    secondsToNewDay += 24L * 60 * 60;
+                    United.logger().info("Skipping the next new day time because a new day ran less than "
+                            + United.formatter().formatDuration(MIN_FIXED_TIME_GAP_MILLIS) + " before it.", "UnitedLands");
+                }
+            }
         } else {
             var elapsedSecondsSinceLastNewDay = (System.currentTimeMillis() - lastExecutionTime) / 1000;
             secondsToNewDay = interval - elapsedSecondsSinceLastNewDay;
@@ -78,6 +89,11 @@ public class NewDayScheduler {
     public void finishNewDay() {
         newDayRunning = false;
         lastExecutionTime = System.currentTimeMillis();
+        lastNewDayFinished = lastExecutionTime;
+        if (newDayTask != null) {
+            newDayTask.cancel();
+            newDayTask = null;
+        }
         if (scheduleTask != null)
             scheduleTask.cancel();
         scheduleTask = Bukkit.getScheduler().runTaskLater(UnitedLands.instance(), () -> {
