@@ -3,6 +3,7 @@ admin:
     addmodifier:
       success: <success>Attributmodifierare tillagd till {1}.</success>
     addrank:
+      rank-already-owned: <error>{1} har redan rangen {2}.</error>
       success: <success>Rangen {1} gavs till {2} i landet {3}.</success>
     addsettlement:
       not-country-region: <error>{1} ligger inte i en region som tillhör detta land.</error>
@@ -35,6 +36,7 @@ admin:
     removemodifier:
       success: <success>Alla modifierare för attributet {1} med nyckeln {2} togs bort från {3}.</success>
     removerank:
+      cannot-remove-leader: <error>Ledarrangen kan inte tas bort. Ge den i stället till en annan medborgare med /ula country rank add.</error>
       success: <success>Rangen {1} togs bort från {2} i landet {3}.</success>
     removesettlement:
       not-in-country: <error>{1} är inte en del av landet.</error>
@@ -77,8 +79,25 @@ admin:
     withdraw:
       success: <success>{1} togs ut från landets bank för {2}.</success>
   region:
-    set:
+    permission:
+      success: <success>Behörigheten {2} för {3} i regionen {1} är satt till {4}.</success>
+      unknown-membership: '<error>Okänd grupp: {1}.</error>'
+      unknown-permission: '<error>Okänd behörighet: {1}.</error>'
+    setadministrator:
+      no-administrator: <error>{1} har ingen administratör.</error>
+      no-country: <error>{1} tillhör inget land.</error>
+      not-in-country: <error>{1} är inte medborgare i {2}.</error>
+      removed: <success>Administratören för {1} har tagits bort.</success>
+      success: <success>{1} är nu administratör för {2}.</success>
+    setadministratortitle:
+      success: <success>Administratörstiteln för {1} är satt till {2}.</success>
+    setcountry:
       success: <success>Ägaren av regionen {1} är nu {2}.</success>
+    setname:
+      success: <success>Regionen {1} har bytt namn till {2}.</success>
+    toggle:
+      success: <success>{2} satt till {3} för regionen {1}.</success>
+      unknown-toggle: '<error>Okänd inställning: {1}</error>'
   settlement:
     addbanish:
       success: <success>{1} förvisades från {2}.</success>
@@ -88,6 +107,7 @@ admin:
     addmodifier:
       success: <success>Attributmodifierare tillagd till {1}.</success>
     addrank:
+      rank-already-owned: <error>{1} har redan rangen {2}.</error>
       success: <success>Rangen {1} gavs till {2} i bosättningen {3}.</success>
     citizen-not-in-settlement: <error>{1} är inte medlem i {2}.</error>
     addtrust:
@@ -121,6 +141,7 @@ admin:
     removemodifier:
       success: <success>Alla modifierare för attributet {1} med nyckeln {2} togs bort från {3}.</success>
     removerank:
+      cannot-remove-mayor: <error>Borgmästarrangen kan inte tas bort. Ge den i stället till en annan medborgare med /ula settlement rank add.</error>
       success: <success>Rangen {1} togs bort från {2} i bosättningen {3}.</success>
     sethonorific:
       cleared: <success>Bosättningens hederstitel för {1} togs bort.</success>

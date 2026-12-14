@@ -68,10 +68,31 @@ public class CmdAdminCountryRankAdd extends AdminCommandHandler {
             return;
         }
 
+        if (citizen.hasCountryRank(args[2])) {
+            United.messenger().send(sender, "admin.country.addrank.rank-already-owned", citizen.getName(), args[2]);
+            return;
+        }
+
         if (!PreActionUtils.call(new CountryPreRankChangeEvent(country, citizen, args[2], RankChangeType.ADD, sender)))
             return;
+
+        if (args[2].equals("leader")) {
+            var currentLeader = country.getLeader();
+            if (currentLeader != null) {
+                currentLeader.removeCountryRank("leader");
+                currentLeader.save();
+                var currentLeaderPlayer = currentLeader.getPlayer();
+                if (currentLeaderPlayer != null && currentLeaderPlayer.isOnline())
+                    United.messenger().send(currentLeaderPlayer, "player.country.removerank.rank-lost", "leader");
+            }
+        }
+
         citizen.addCountryRank(args[2]);
         citizen.save();
+
+        var targetPlayer = citizen.getPlayer();
+        if (targetPlayer != null && targetPlayer.isOnline())
+            United.messenger().send(targetPlayer, "player.country.addrank.rank-received", args[2]);
 
         United.messenger().send(sender, "admin.country.addrank.success",
                 args[2], citizen.getName(), country.getName());

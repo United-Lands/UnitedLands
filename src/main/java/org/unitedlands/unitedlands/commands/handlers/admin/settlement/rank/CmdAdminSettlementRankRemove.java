@@ -68,6 +68,11 @@ public class CmdAdminSettlementRankRemove extends AdminCommandHandler {
             return;
         }
 
+        if (args[2].equals("mayor")) {
+            United.messenger().send(sender, "admin.settlement.removerank.cannot-remove-mayor");
+            return;
+        }
+
         if (!PreActionUtils.call(new SettlementPreRankChangeEvent(settlement, citizen, args[2], RankChangeType.REMOVE, sender)))
             return;
         citizen.removeSettlementRank(args[2]);

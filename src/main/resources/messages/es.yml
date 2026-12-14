@@ -3,6 +3,7 @@ admin:
     addmodifier:
       success: <success>Modificador de atributo añadido a {1}.</success>
     addrank:
+      rank-already-owned: <error>{1} ya tiene el rango {2}.</error>
       success: <success>Rango {1} añadido correctamente a {2} en el país {3}.</success>
     addsettlement:
       not-country-region: <error>{1} no se encuentra en ninguna región de este país.</error>
@@ -35,6 +36,7 @@ admin:
     removemodifier:
       success: <success>Se han eliminado todos los modificadores del atributo {1} con la clave {2} de {3}.</success>
     removerank:
+      cannot-remove-leader: <error>El rango de líder no se puede quitar. Cédelo a otro ciudadano con /ula country rank add.</error>
       success: <success>Rango {1} retirado correctamente a {2} en el país {3}.</success>
     removesettlement:
       not-in-country: <error>{1} no forma parte del país.</error>
@@ -77,8 +79,25 @@ admin:
     withdraw:
       success: <success>Se han retirado {1} del banco del país {2}.</success>
   region:
-    set:
+    permission:
+      success: <success>Permiso {2} para {3} en la región {1} establecido en {4}.</success>
+      unknown-membership: '<error>Grupo desconocido: {1}.</error>'
+      unknown-permission: '<error>Permiso desconocido: {1}.</error>'
+    setadministrator:
+      no-administrator: <error>{1} no tiene administrador.</error>
+      no-country: <error>{1} no pertenece a ningún país.</error>
+      not-in-country: <error>{1} no es ciudadano de {2}.</error>
+      removed: <success>Se ha retirado al administrador de {1}.</success>
+      success: <success>{1} ha sido nombrado administrador de {2}.</success>
+    setadministratortitle:
+      success: <success>Título de administrador de {1} establecido en {2}.</success>
+    setcountry:
       success: <success>Propietario de la región {1} establecido en {2}.</success>
+    setname:
+      success: <success>La región {1} se ha renombrado correctamente a {2}.</success>
+    toggle:
+      success: <success>{2} establecido en {3} para la región {1}.</success>
+      unknown-toggle: '<error>Opción desconocida: {1}</error>'
   settlement:
     addbanish:
       success: <success>{1} ha sido desterrado de {2}.</success>
@@ -88,6 +107,7 @@ admin:
     addmodifier:
       success: <success>Modificador de atributo añadido a {1}.</success>
     addrank:
+      rank-already-owned: <error>{1} ya tiene el rango {2}.</error>
       success: <success>Rango {1} añadido correctamente a {2} en el asentamiento {3}.</success>
     citizen-not-in-settlement: <error>{1} no es miembro de {2}.</error>
     addtrust:
@@ -121,6 +141,7 @@ admin:
     removemodifier:
       success: <success>Se han eliminado todos los modificadores del atributo {1} con la clave {2} de {3}.</success>
     removerank:
+      cannot-remove-mayor: <error>El rango de alcalde no se puede quitar. Cédelo a otro ciudadano con /ula settlement rank add.</error>
       success: <success>Rango {1} retirado correctamente a {2} en el asentamiento {3}.</success>
     sethonorific:
       cleared: <success>Se eliminó el título honorífico de asentamiento de {1}.</success>

@@ -1,4 +1,4 @@
-package org.unitedlands.unitedlands.commands.handlers.admin.region;
+package org.unitedlands.unitedlands.commands.handlers.admin.region.set;
 
 import java.util.List;
 
@@ -9,13 +9,13 @@ import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.utils.United;
 
 @UnitedSubCommand(
-        parent = CmdAdminRegion.class,
-        name = "set",
+        parent = CmdAdminRegionSet.class,
+        name = "country",
         description = "Sets a region to a country",
-        usage = "/ula region set <region> <country>"
+        usage = "/ula region set country <region> <country>"
 )
 
-public class CmdAdminRegionSet extends AdminCommandHandler {
+public class CmdAdminRegionSetCountry extends AdminCommandHandler {
 
     
     @Override
@@ -47,6 +47,8 @@ public class CmdAdminRegionSet extends AdminCommandHandler {
 
         if (region.hasCountry()) {
             var previousCountry = region.getCountry();
+            if (!previousCountry.equals(country))
+                region.removeAdministrator();
             previousCountry.removeRegion(region);
             previousCountry.saveAndRender();
         }
@@ -56,7 +58,7 @@ public class CmdAdminRegionSet extends AdminCommandHandler {
         country.addRegion(region);
         country.saveAndRender();
 
-        United.messenger().send(sender, "admin.region.set.success", region.getCleanName(), country.getCleanName());
+        United.messenger().send(sender, "admin.region.setcountry.success", region.getCleanName(), country.getCleanName());
 
     }
 

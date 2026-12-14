@@ -68,6 +68,11 @@ public class CmdAdminCountryRankRemove extends AdminCommandHandler {
             return;
         }
 
+        if (args[2].equals("leader")) {
+            United.messenger().send(sender, "admin.country.removerank.cannot-remove-leader");
+            return;
+        }
+
         if (!PreActionUtils.call(new CountryPreRankChangeEvent(country, citizen, args[2], RankChangeType.REMOVE, sender)))
             return;
         citizen.removeCountryRank(args[2]);

@@ -3,6 +3,7 @@ admin:
     addmodifier:
       success: <success>Attribute modifier added to {1}.</success>
     addrank:
+      rank-already-owned: <error>{1} already has the rank {2}.</error>
       success: <success>Successfully added rank {1} to {2} in country {3}.</success>
     addsettlement:
       not-country-region: <error>{1} is not located in a region of this country.</error>
@@ -35,6 +36,7 @@ admin:
     removemodifier:
       success: <success>Removed all modifiers for attribute {1} with key {2} from {3}.</success>
     removerank:
+      cannot-remove-leader: <error>The leader rank can't be removed. Give it to another citizen with /ula country rank add instead.</error>
       success: <success>Successfully removed rank {1} from {2} in country {3}.</success>
     removesettlement:
       not-in-country: <error>{1} is not part of the country.</error>
@@ -77,8 +79,25 @@ admin:
     withdraw:
       success: <success>Withdrew {1} from the country bank of {2}.</success>
   region:
-    set:
+    permission:
+      success: <success>Permission {2} for {3} in region {1} set to {4}.</success>
+      unknown-membership: '<error>Unknown group: {1}.</error>'
+      unknown-permission: '<error>Unknown permission: {1}.</error>'
+    setadministrator:
+      no-administrator: <error>{1} has no administrator.</error>
+      no-country: <error>{1} is not claimed by a country.</error>
+      not-in-country: <error>{1} is not a citizen of {2}.</error>
+      removed: <success>Removed the administrator of {1}.</success>
+      success: <success>Assigned {1} as the administrator of {2}.</success>
+    setadministratortitle:
+      success: <success>Set the administrator title of {1} to {2}.</success>
+    setcountry:
       success: <success>Set owner of region {1} to {2}.</success>
+    setname:
+      success: <success>Successfully renamed region {1} to {2}.</success>
+    toggle:
+      success: <success>Toggled {2} to {3} for region {1}.</success>
+      unknown-toggle: '<error>Unknown toggle: {1}</error>'
   settlement:
     addbanish:
       success: <success>Banished {1} from {2}.</success>
@@ -88,6 +107,7 @@ admin:
     addmodifier:
       success: <success>Attribute modifier added to {1}.</success>
     addrank:
+      rank-already-owned: <error>{1} already has the rank {2}.</error>
       success: <success>Successfully added rank {1} to {2} in settlement {3}.</success>
     citizen-not-in-settlement: <error>{1} is not a member of {2}.</error>
     addtrust:
@@ -121,6 +141,7 @@ admin:
     removemodifier:
       success: <success>Removed all modifiers for attribute {1} with key {2} from {3}.</success>
     removerank:
+      cannot-remove-mayor: <error>The mayor rank can't be removed. Give it to another citizen with /ula settlement rank add instead.</error>
       success: <success>Successfully removed rank {1} from {2} in settlement {3}.</success>
     sethonorific:
       cleared: <success>Successfully removed the settlement honorific of {1}.</success>

@@ -68,10 +68,31 @@ public class CmdAdminSettlementRankAdd extends AdminCommandHandler {
             return;
         }
 
+        if (citizen.hasSettlementRank(args[2])) {
+            United.messenger().send(sender, "admin.settlement.addrank.rank-already-owned", citizen.getName(), args[2]);
+            return;
+        }
+
         if (!PreActionUtils.call(new SettlementPreRankChangeEvent(settlement, citizen, args[2], RankChangeType.ADD, sender)))
             return;
+
+        if (args[2].equals("mayor")) {
+            var currentMayor = settlement.getMayor();
+            if (currentMayor != null) {
+                currentMayor.removeSettlementRank("mayor");
+                currentMayor.save();
+                var currentMayorPlayer = currentMayor.getPlayer();
+                if (currentMayorPlayer != null && currentMayorPlayer.isOnline())
+                    United.messenger().send(currentMayorPlayer, "player.settlement.removerank.lost", "mayor");
+            }
+        }
+
         citizen.addSettlementRank(args[2]);
         citizen.save();
+
+        var targetPlayer = citizen.getPlayer();
+        if (targetPlayer != null && targetPlayer.isOnline())
+            United.messenger().send(targetPlayer, "player.settlement.addrank.rank-received", args[2]);
 
         United.messenger().send(sender, "admin.settlement.addrank.success", args[2], citizen.getName(), settlement.getCleanName());
 
