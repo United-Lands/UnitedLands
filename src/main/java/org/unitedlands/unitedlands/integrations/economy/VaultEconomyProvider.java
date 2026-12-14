@@ -12,6 +12,9 @@ import net.milkbowl.vault2.economy.EconomyResponse.ResponseType;
 
 public class VaultEconomyProvider implements IEconomyProvider {
 
+    private static final String PLUGIN_NAME = "UnitedLands";
+    private static final String DEBT_PLUGIN_NAME = "UnitedLands-Debt";
+
     private Economy economy;
 
     protected final UnitedLands plugin;
@@ -38,7 +41,7 @@ public class VaultEconomyProvider implements IEconomyProvider {
 
     @Override
     public String format(BigDecimal amount) {
-        return economy.format("UnitedLands", amount);
+        return economy.format(PLUGIN_NAME, amount);
     }
 
     @Override
@@ -48,22 +51,22 @@ public class VaultEconomyProvider implements IEconomyProvider {
 
     @Override
     public void deleteEconomyAccount(UUID uuid) {
-        economy.deleteAccount("UnitedLands", uuid);
+        economy.deleteAccount(PLUGIN_NAME, uuid);
     }
 
     @Override
     public BigDecimal getBalance(UUID uuid) {
-        return economy.balance("UnitedLands", uuid);
+        return economy.balance(PLUGIN_NAME, uuid);
     }
 
     @Override
     public boolean has(UUID uuid, BigDecimal amount) {
-        return economy.has("UnitedLands", uuid, amount);
+        return economy.has(PLUGIN_NAME, uuid, amount);
     }
 
     @Override
     public boolean deposit(UUID uuid, BigDecimal amount) {
-        var response = economy.deposit("UnitedLands", uuid, amount);
+        var response = economy.deposit(PLUGIN_NAME, uuid, amount);
         if (response.type != ResponseType.SUCCESS) {
             United.logger().warning("Error depositing to " + uuid.toString() + ": " + response.errorMessage, "UnitedLands");
         }
@@ -72,7 +75,16 @@ public class VaultEconomyProvider implements IEconomyProvider {
 
     @Override
     public boolean withdraw(UUID uuid, BigDecimal amount) {
-        var response = economy.withdraw("UnitedLands", uuid, amount);
+        return withdraw(PLUGIN_NAME, uuid, amount);
+    }
+
+    @Override
+    public boolean withdrawAllowingDebt(UUID uuid, BigDecimal amount) {
+        return withdraw(DEBT_PLUGIN_NAME, uuid, amount);
+    }
+
+    private boolean withdraw(String pluginName, UUID uuid, BigDecimal amount) {
+        var response = economy.withdraw(pluginName, uuid, amount);
         if (response.type != ResponseType.SUCCESS) {
             United.logger().warning("Error withdrawing from " + uuid.toString() + ": " + response.errorMessage,
                     "UnitedLands");

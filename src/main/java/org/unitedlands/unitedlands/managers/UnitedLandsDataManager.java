@@ -449,10 +449,12 @@ public class UnitedLandsDataManager {
         }
         merging.setCitizens(new HashSet<>());
 
-        UnitedLandsEconomyManager.instance().deposit(prevailing.getUuid(),
-                UnitedLandsEconomyManager.instance().getBalance(merging.getUuid()),
-                BankRecordTransactionType.SYSTEM,
-                "Merging of settlement bank of " + merging.getName());
+        var mergingBalance = UnitedLandsEconomyManager.instance().getBalance(merging.getUuid());
+        if (mergingBalance.signum() > 0)
+            UnitedLandsEconomyManager.instance().deposit(prevailing.getUuid(),
+                    mergingBalance,
+                    BankRecordTransactionType.SYSTEM,
+                    "Merging of settlement bank of " + merging.getName());
 
         deleteSettlement(merging);
 

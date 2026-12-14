@@ -198,7 +198,7 @@ public class NewDayTask implements Runnable {
         } else {
             var upkeep = CostUtils.getSettlementUpkeep(settlement);
 
-            if (!UnitedLandsEconomyManager.instance().withdraw(settlement.getUuid(), upkeep,
+            if (!UnitedLandsEconomyManager.instance().withdrawAllowingDebt(settlement.getUuid(), upkeep,
                     BankRecordTransactionType.UPKEEP, "Daily upkeep")) {
                 United.logger().error("Settlement " + settlement.getName() + " could not pay "
                         + UnitedLandsEconomyManager.instance().format(upkeep) + " upkeep.", "UnitedLands");
@@ -418,7 +418,7 @@ public class NewDayTask implements Runnable {
 
             var upkeep = CostUtils.getCountryUpkeep(country);
 
-            if (!UnitedLandsEconomyManager.instance().withdraw(country.getUuid(), upkeep,
+            if (!UnitedLandsEconomyManager.instance().withdrawAllowingDebt(country.getUuid(), upkeep,
                     BankRecordTransactionType.UPKEEP, "Daily upkeep")) {
                 United.logger().error("Country " + country.getName() + " could not pay "
                         + UnitedLandsEconomyManager.instance().format(upkeep) + " upkeep.", "UnitedLands");

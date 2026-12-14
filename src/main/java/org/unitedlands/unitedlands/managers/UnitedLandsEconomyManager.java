@@ -118,12 +118,23 @@ public class UnitedLandsEconomyManager {
     }
 
     public boolean withdraw(UUID uuid, BigDecimal amount, BankRecordTransactionType type, String reason) {
-        if (provider().withdraw(uuid, amount)) {
-            saveBankRecord(uuid, amount.multiply(BigDecimal.valueOf(-1)), type, reason);
-            fireBalanceUpdate(uuid);
-            return true;
-        }
-        return false;
+        return recordWithdrawal(provider().withdraw(uuid, amount), uuid, amount, type, reason);
+    }
+
+    public boolean withdrawAllowingDebt(UUID uuid, double amount, BankRecordTransactionType type, String reason) {
+        return withdrawAllowingDebt(uuid, BigDecimal.valueOf(amount), type, reason);
+    }
+
+    public boolean withdrawAllowingDebt(UUID uuid, BigDecimal amount, BankRecordTransactionType type, String reason) {
+        return recordWithdrawal(provider().withdrawAllowingDebt(uuid, amount), uuid, amount, type, reason);
+    }
+
+    private boolean recordWithdrawal(boolean success, UUID uuid, BigDecimal amount, BankRecordTransactionType type, String reason) {
+        if (!success)
+            return false;
+        saveBankRecord(uuid, amount.negate(), type, reason);
+        fireBalanceUpdate(uuid);
+        return true;
     }
 
     public boolean transfer(UUID from, UUID to, BigDecimal amount, BankRecordTransactionType type, String withdrawReason, String depositReason) {

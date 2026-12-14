@@ -21,4 +21,6 @@ public interface IEconomyProvider {
 
     boolean withdraw(UUID uuid, BigDecimal amount);
 
+    boolean withdrawAllowingDebt(UUID uuid, BigDecimal amount);
+
 }

@@ -16,9 +16,8 @@ public class BukkitServerEventListener implements Listener {
     @EventHandler
     public void onServerLoad(ServerLoadEvent event) {
 
-        IntegrationManager.instance().getMapRenderer().initialize();
-
         try {
+            IntegrationManager.instance().getMapRenderer().initialize();
             UnitedLandsEconomyManager.instance().loadEconomy();
             UnitedLandsDataManager.instance().loadDataFromDatabase();
         } catch (Exception ex) {
