@@ -33,6 +33,9 @@ public interface UnitedLandsConfig extends UnitedConfigHandler {
     @UnitedSection (key = "import")
     ImportSettings importSetting();
 
+    @UnitedSection (key = "world-bounds")
+    WorldBoundsSettings worldBounds();
+
     @UnitedSection (key = "map-rendering")
     UnitedDynamicSection<MapRenderSettings> mapRendering();
 
@@ -105,7 +108,8 @@ public interface UnitedLandsConfig extends UnitedConfigHandler {
     record EconomySettings(
         @UnitedSection (key = "taxes") UnitedDynamicSection<TaxSettings> taxes,
         @UnitedSection (key = "costs") CostSettings                      costs,
-        @UnitedSetting (key = "require-bank-plot", def = "false") boolean requireBankPlot
+        @UnitedSetting (key = "require-bank-plot", def = "false") boolean requireBankPlot,
+        @UnitedSetting (key = "new-player-balance", def = "5000") int     newPlayerBalance
     ) { }
 
     record TaxSettings(
@@ -125,6 +129,13 @@ public interface UnitedLandsConfig extends UnitedConfigHandler {
         @UnitedSetting(key = "scale",   def = "1")      double  scale, 
         @UnitedSetting(key = "offset-x",   def = "0")   int     offsetX, 
         @UnitedSetting(key = "offset-y",   def = "0")   int     offsetY
+    ) {}
+
+    record WorldBoundsSettings(
+        @UnitedSetting(key = "min-x",   def = "0")   int     minX,
+        @UnitedSetting(key = "min-z",   def = "0")   int     minZ,
+        @UnitedSetting(key = "max-x",   def = "0")   int     maxX,
+        @UnitedSetting(key = "max-z",   def = "0")   int     maxZ
     ) {}
 
     record CostSettings(

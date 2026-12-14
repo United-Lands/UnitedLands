@@ -8,6 +8,7 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.unitedlands.annotations.UnitedSubCommand;
 import org.unitedlands.unitedlands.classes.commandhandlers.AdminCommandHandler;
+import org.unitedlands.unitedlands.managers.PlayerCacheManager;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.utils.United;
 
@@ -50,8 +51,11 @@ public class CmdAdminSettlementTrustAdd extends AdminCommandHandler {
         settlement.addTrusted(citizen);
         settlement.save();
 
-        if (citizen.getPlayer().isOnline()) {
-            United.messenger().send(citizen.getPlayer(), "player.settlement.addtrust.trusted", settlement.getCleanName());
+        PlayerCacheManager.instance().refreshMembershipsForSettlement(settlement);
+
+        var targetPlayer = citizen.getPlayer();
+        if (targetPlayer != null && targetPlayer.isOnline()) {
+            United.messenger().send(targetPlayer, "player.settlement.addtrust.trusted", settlement.getCleanName());
         }
 
         United.messenger().send(sender, "admin.settlement.addtrust.success", citizen.getName(), settlement.getCleanName());

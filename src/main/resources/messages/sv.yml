@@ -86,10 +86,16 @@ admin:
     withdraw:
       success: <success>{1} togs ut från landets bank för {2}.</success>
   region:
+    addtrust:
+      already-trusted: <error>{1} är redan betrodd i {2}.</error>
+      success: <success>{1} är nu betrodd i {2}.</success>
     permission:
       success: <success>Behörigheten {2} för {3} i regionen {1} är satt till {4}.</success>
       unknown-membership: '<error>Okänd grupp: {1}.</error>'
       unknown-permission: '<error>Okänd behörighet: {1}.</error>'
+    removetrust:
+      not-trusted: <error>{1} finns inte på listan över betrodda.</error>
+      success: <success>{1} är inte längre betrodd i {2}</success>
     setadministrator:
       no-administrator: <error>{1} har ingen administratör.</error>
       no-country: <error>{1} tillhör inget land.</error>
@@ -617,12 +623,21 @@ player:
       received: "<success>Du har tagit emot {1} från {2}.</success>"
       success: "<success>Du har betalat {1} till {2}.</success>"
   region:
+    addtrust:
+      already-trusted: <error>{1} är redan betrodd i denna region.</error>
+      cannot-trust-yourself: <error>Du kan inte lägga till dig själv.</error>
+      success: <success>{1} har lagts till på listan över betrodda.</success>
+      trusted: <success>Du är nu betrodd i {1}.</success>
     info:
       not-in-region: <error>Du är inte i en region.</error>
     permission:
       success: <success>Regionbehörigheten {1} för {2} är satt till {3}.</success>
       unknown-membership: '<error>Okänd grupp: {1}.</error>'
       unknown-permission: '<error>Okänd behörighet: {1}.</error>'
+    removetrust:
+      not-trusted: <error>{1} finns inte på listan över betrodda.</error>
+      success: <success>{1} har tagits bort från listan över betrodda.</success>
+      untrusted: <success>Du är inte längre betrodd i {1}.</success>
     setadministrator:
       not-in-country: <error>{1} är inte en del av ditt land.</error>
       success: <success>{1} är nu administratör för {2}.</success>
@@ -633,6 +648,7 @@ player:
     toggle:
       success: <success>{1} satt till {2} för regionen {3}.</success>
       unknown-toggle: '<error>Okänd inställning: {1}</error>'
+    trustlist: '<success>Betrodda spelare i {1}: <body>{2}</body></success>'
   settlement:
     addrank:
       confirm-new-mayor: <label>Är du säker på att du vill ge borgmästarposten till <blue>{1}</blue> permanent?</label>

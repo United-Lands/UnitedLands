@@ -86,10 +86,16 @@ admin:
     withdraw:
       success: <success>{1} retiré de la banque du pays {2}.</success>
   region:
+    addtrust:
+      already-trusted: <error>{1} est déjà de confiance dans {2}.</error>
+      success: <success>{1} est désormais de confiance dans {2}.</success>
     permission:
       success: <success>Permission {2} pour {3} dans la région {1} définie sur {4}.</success>
       unknown-membership: "<error>Groupe inconnu: {1}.</error>"
       unknown-permission: "<error>Permission inconnue: {1}.</error>"
+    removetrust:
+      not-trusted: <error>{1} n'est pas sur la liste de confiance.</error>
+      success: <success>{1} n'est plus de confiance dans {2}.</success>
     setadministrator:
       no-administrator: <error>{1} n'a pas d'administrateur.</error>
       no-country: <error>{1} n'appartient à aucun pays.</error>
@@ -617,12 +623,21 @@ player:
       received: "<success>Vous avez reçu {1} de {2}.</success>"
       success: "<success>Vous avez payé {1} à {2}.</success>"
   region:
+    addtrust:
+      already-trusted: <error>{1} est déjà de confiance dans cette région.</error>
+      cannot-trust-yourself: <error>Vous ne pouvez pas vous ajouter vous-même.</error>
+      success: <success>{1} a été ajouté à la liste de confiance.</success>
+      trusted: <success>Vous êtes désormais de confiance dans {1}.</success>
     info:
       not-in-region: <error>Vous n'êtes dans aucune région.</error>
     permission:
       success: <success>Permission de région {1} pour {2} définie sur {3}.</success>
       unknown-membership: "<error>Groupe inconnu: {1}.</error>"
       unknown-permission: "<error>Permission inconnue: {1}.</error>"
+    removetrust:
+      not-trusted: <error>{1} n'est pas sur la liste de confiance.</error>
+      success: <success>{1} a été retiré de la liste de confiance.</success>
+      untrusted: <success>Vous n'êtes plus de confiance dans {1}.</success>
     setadministrator:
       not-in-country: <error>{1} ne fait pas partie de votre pays.</error>
       success: <success>{1} a été nommé administrateur de {2}.</success>
@@ -633,6 +648,7 @@ player:
     toggle:
       success: <success>{1} défini sur {2} pour la région {3}.</success>
       unknown-toggle: "<error>Option inconnue: {1}</error>"
+    trustlist: "<success>Joueurs de confiance dans {1}: <body>{2}</body></success>"
   settlement:
     addrank:
       confirm-new-mayor: <label>Êtes-vous sûr de vouloir céder définitivement la fonction de maire à <blue>{1}</blue> ?</label>

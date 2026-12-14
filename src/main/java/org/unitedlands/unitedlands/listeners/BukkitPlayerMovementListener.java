@@ -208,8 +208,7 @@ public class BukkitPlayerMovementListener implements Listener {
             UnitedLandsDataManager.instance().createCitizenDbData(citizen);
             UnitedLandsEconomyManager.instance().createAccount(player.getUniqueId(), player.getName());
 
-            // TODO: move initial funds to config
-            UnitedLandsEconomyManager.instance().deposit(player.getUniqueId(), 5000, BankRecordTransactionType.SYSTEM, "New player funds");
+            UnitedLandsEconomyManager.instance().deposit(player.getUniqueId(), UnitedLandsConfig.get().economy().newPlayerBalance(), BankRecordTransactionType.SYSTEM, "New player funds");
         } else {
             citizen.setName(player.getName());
             citizen.setPlayer(player);

@@ -114,6 +114,12 @@ import:
   offset-x: 0
   offset-y: 0
 
+world-bounds:
+  min-x: 0
+  min-z: 0
+  max-x: 0
+  max-z: 0
+
 
   # Default map colors
   # Colours as int values (e.g. https://argb-int-calculator.netlify.app/)
@@ -159,6 +165,8 @@ economy:
 
   # Only allow settlement and country deposits/withdrawals while standing in a bank plot
   require-bank-plot: false
+
+  new-player-balance: 5000
 
   costs:
     settlement:

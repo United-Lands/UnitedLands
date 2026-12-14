@@ -86,10 +86,16 @@ admin:
     withdraw:
       success: <success>{1} blev hævet fra landets bank for {2}.</success>
   region:
+    addtrust:
+      already-trusted: <error>{1} er allerede betroet i {2}.</error>
+      success: <success>{1} er nu betroet i {2}.</success>
     permission:
       success: <success>Tilladelsen {2} for {3} i regionen {1} er sat til {4}.</success>
       unknown-membership: '<error>Ukendt gruppe: {1}.</error>'
       unknown-permission: '<error>Ukendt tilladelse: {1}.</error>'
+    removetrust:
+      not-trusted: <error>{1} er ikke på listen over betroede.</error>
+      success: <success>{1} er ikke længere betroet i {2}</success>
     setadministrator:
       no-administrator: <error>{1} har ingen administrator.</error>
       no-country: <error>{1} tilhører ikke noget land.</error>
@@ -617,12 +623,21 @@ player:
       received: "<success>Du har modtaget {1} fra {2}.</success>"
       success: "<success>Du har betalt {1} til {2}.</success>"
   region:
+    addtrust:
+      already-trusted: <error>{1} er allerede betroet i denne region.</error>
+      cannot-trust-yourself: <error>Du kan ikke tilføje dig selv.</error>
+      success: <success>{1} er tilføjet til listen over betroede.</success>
+      trusted: <success>Du er nu betroet i {1}.</success>
     info:
       not-in-region: <error>Du er ikke i en region.</error>
     permission:
       success: <success>Regionstilladelsen {1} for {2} er sat til {3}.</success>
       unknown-membership: '<error>Ukendt gruppe: {1}.</error>'
       unknown-permission: '<error>Ukendt tilladelse: {1}.</error>'
+    removetrust:
+      not-trusted: <error>{1} er ikke på listen over betroede.</error>
+      success: <success>{1} er fjernet fra listen over betroede.</success>
+      untrusted: <success>Du er ikke længere betroet i {1}.</success>
     setadministrator:
       not-in-country: <error>{1} er ikke en del af dit land.</error>
       success: <success>{1} er nu administrator for {2}.</success>
@@ -633,6 +648,7 @@ player:
     toggle:
       success: <success>{1} sat til {2} for regionen {3}.</success>
       unknown-toggle: '<error>Ukendt indstilling: {1}</error>'
+    trustlist: '<success>Betroede spillere i {1}: <body>{2}</body></success>'
   settlement:
     addrank:
       confirm-new-mayor: <label>Er du sikker på, at du vil give borgmesterposten til <blue>{1}</blue> permanent?</label>

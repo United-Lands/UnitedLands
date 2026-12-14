@@ -179,12 +179,20 @@ public class UnitedLandsDataManager {
 
     public void buildRegionIndex() {
         regionIndex = new RegionIndex();
-        // TODO: Add to world bounds to settings
 
-        var worldXMin = UnitedLandsConfig.get().importSetting().offsetX() * -1d;
-        var worldXMax = UnitedLandsConfig.get().importSetting().offsetX();
-        var worldZMin = UnitedLandsConfig.get().importSetting().offsetY() * -1d;
-        var worldZMax = UnitedLandsConfig.get().importSetting().offsetY();
+        var bounds = UnitedLandsConfig.get().worldBounds();
+        double worldXMin, worldXMax, worldZMin, worldZMax;
+        if (bounds.minX() < bounds.maxX() && bounds.minZ() < bounds.maxZ()) {
+            worldXMin = bounds.minX();
+            worldXMax = bounds.maxX();
+            worldZMin = bounds.minZ();
+            worldZMax = bounds.maxZ();
+        } else {
+            worldXMin = UnitedLandsConfig.get().importSetting().offsetX() * -1d;
+            worldXMax = UnitedLandsConfig.get().importSetting().offsetX();
+            worldZMin = UnitedLandsConfig.get().importSetting().offsetY() * -1d;
+            worldZMax = UnitedLandsConfig.get().importSetting().offsetY();
+        }
 
         United.logger().info(
                 "Using world bounds " + worldXMin + " | " + worldZMin + " - " + worldXMax + " | " + worldZMax,

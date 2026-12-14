@@ -315,23 +315,21 @@ public class PermissionManager {
             return LocationMembership.OWNER;
         }
 
-        // TODO: Trusted
+        int trusted = region.hasTrusted(citizen) ? LocationMembership.TRUSTED : LocationMembership.UNSET;
 
         if (citizen.hasSettlement() && citizen.getSettlement().hasRegion()) {
             if (region.equals(citizen.getSettlement().getRegion())) {
-                return LocationMembership.REGION_RESIDENT;
+                return LocationMembership.REGION_RESIDENT | trusted;
             }
         }
 
         if (region.hasCountry() && citizen.hasSettlement() && citizen.getSettlement().hasCountry()) {
             if (region.getCountry().equals(citizen.getSettlement().getCountry())) {
-                return LocationMembership.COUNTRY_RESIDENT;
+                return LocationMembership.COUNTRY_RESIDENT | trusted;
             }
         }
 
-        // TODO: Outlaw
-
-        return LocationMembership.FOREIGNER;
+        return LocationMembership.FOREIGNER | trusted;
     }
 
     // *************************************************************

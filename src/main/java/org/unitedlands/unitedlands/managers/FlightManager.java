@@ -184,6 +184,9 @@ public class FlightManager {
         fallProtectionTasks.put(uuid, task);
     }
 
+    // Not marked for removal since 1.16.1 and doesn't give any advantage even if
+    // the player were to spoof their isOnGround() status, so safe to suppress
+    @SuppressWarnings("deprecation")
     private boolean hasLanded(Player player) {
         return (player.isOnGround() || player.isInWater()) && player.getFallDistance() == 0;
     }
@@ -207,18 +210,19 @@ public class FlightManager {
         cancelTask(fallProtectionTasks, uuid);
     }
 
-    // Optional auto-triggering, but might be unreliable and interfere with PVP, so deactivate for now
+    // Optional auto-triggering, but might be unreliable and interfere with PVP, so
+    // deactivate for now
 
     // @EventHandler
     // private void onFlightToggle(PlayerToggleFlightEvent event) {
-        // if (!event.isFlying()) {
-            // var player = event.getPlayer();
-            // if (!FlightManager.instance().isAllowedToFly(player,
-                // PlayerCacheManager.instance().getPlayerCache(player))) {
-                // United.messenger().send(player, "player.flight.no-permission");
-                // event.setCancelled(true);
-            // }
-        // }
+    // if (!event.isFlying()) {
+    // var player = event.getPlayer();
+    // if (!FlightManager.instance().isAllowedToFly(player,
+    // PlayerCacheManager.instance().getPlayerCache(player))) {
+    // United.messenger().send(player, "player.flight.no-permission");
+    // event.setCancelled(true);
+    // }
+    // }
     // }
 
 }

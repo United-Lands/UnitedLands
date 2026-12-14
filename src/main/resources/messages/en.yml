@@ -86,10 +86,16 @@ admin:
     withdraw:
       success: <success>Withdrew {1} from the country bank of {2}.</success>
   region:
+    addtrust:
+      already-trusted: <error>{1} is already trusted in {2}.</error>
+      success: <success>Gave trust to {1} in {2}.</success>
     permission:
       success: <success>Permission {2} for {3} in region {1} set to {4}.</success>
       unknown-membership: '<error>Unknown group: {1}.</error>'
       unknown-permission: '<error>Unknown permission: {1}.</error>'
+    removetrust:
+      not-trusted: <error>{1} is not on the trust list.</error>
+      success: <success>Removed trust from {1} in {2}</success>
     setadministrator:
       no-administrator: <error>{1} has no administrator.</error>
       no-country: <error>{1} is not claimed by a country.</error>
@@ -617,12 +623,21 @@ player:
       received: "<success>You received {1} from {2}.</success>"
       success: "<success>You paid {1} to {2}.</success>"
   region:
+    addtrust:
+      already-trusted: <error>{1} is already trusted in this region.</error>
+      cannot-trust-yourself: <error>You can't add yourself.</error>
+      success: <success>Added {1} to trust list.</success>
+      trusted: <success>You have been trusted in {1}.</success>
     info:
       not-in-region: <error>You're not in a region.</error>
     permission:
       success: <success>Region permission {1} for {2} set to {3}.</success>
       unknown-membership: '<error>Unknown group: {1}.</error>'
       unknown-permission: '<error>Unknown permission: {1}.</error>'
+    removetrust:
+      not-trusted: <error>{1} is not on the trust list.</error>
+      success: <success>Removed {1} from trust list.</success>
+      untrusted: <success>You have lost trust in {1}.</success>
     setadministrator:
       not-in-country: <error>{1} is not part of your country.</error>
       success: <success>Assigned {1} as the administrator of {2}.</success>
@@ -633,6 +648,7 @@ player:
     toggle:
       success: <success>Toggled {1} to {2} for region {3}.</success>
       unknown-toggle: '<error>Unknown toggle: {1}</error>'
+    trustlist: '<success>Trusted players in {1}: <body>{2}</body></success>'
   settlement:
     addrank:
       confirm-new-mayor: <label>Are you sure you want to give the mayorship to <blue>{1}</blue> permanently?</label>

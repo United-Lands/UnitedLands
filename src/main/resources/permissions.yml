@@ -94,6 +94,7 @@ country:
     - region.setadministrator
     - region.manage.toggle
     - region.manage.perms
+    - region.manage.trust
     - politics.pay.tribute
     - politics.pay.propaganda
     - politics.embargo

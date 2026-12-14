@@ -55,6 +55,10 @@ public class Region extends GeopolObject implements PermissionHolder {
     @DatabaseField(width = 128, columnName = "administrator_title")
     private String administratorTitle;
 
+    @DatabaseField(canBeNull = true, dataType = DataType.LONG_STRING, columnName = "trust_list_serialized")
+    private String trustListSerialized;
+    private transient Set<Citizen> trustList;
+
     @DatabaseField(canBeNull = false, columnName = "break_permissions")
     private int breakPermissions = LocationMembership.OWNER | LocationMembership.TRUSTED;
     @DatabaseField(canBeNull = false, columnName = "place_permissions")
@@ -260,6 +264,8 @@ public class Region extends GeopolObject implements PermissionHolder {
     }
 
     public void setCountry(Country country) {
+        if (this.countryUuid != null && !this.countryUuid.equals(country.getUuid()))
+            setTrustList(new HashSet<>());
         this.country = country;
         this.countryUuid = country.getUuid();
         this.claimedTime = System.currentTimeMillis();
@@ -277,6 +283,7 @@ public class Region extends GeopolObject implements PermissionHolder {
         this.claimedTime = null;
         this.name = this.defaultName;
         removeAdministrator();
+        setTrustList(new HashSet<>());
     }
 
     public void setAdministrator(Citizen citizen) {
@@ -295,6 +302,35 @@ public class Region extends GeopolObject implements PermissionHolder {
     public void removeAdministrator() {
         this.administrator = null;
         this.administratorUuid = null;
+    }
+
+    public void addTrusted(Citizen citizen) {
+        var t = new HashSet<>(getTrustList());
+        t.add(citizen);
+        setTrustList(t);
+    }
+
+    public void removeTrusted(Citizen citizen) {
+        var t = new HashSet<>(getTrustList());
+        t.remove(citizen);
+        setTrustList(t);
+    }
+
+    public Set<Citizen> getTrustList() {
+        if (trustList == null) {
+            trustList = SerializationUtils.deserializeUuidListToSet(trustListSerialized,
+                    UnitedLandsDataManager.instance()::getCitizen);
+        }
+        return trustList;
+    }
+
+    public void setTrustList(Set<Citizen> trustList) {
+        this.trustList = trustList;
+        this.trustListSerialized = SerializationUtils.serializeIdentifiableList(trustList);
+    }
+
+    public boolean hasTrusted(Citizen citizen) {
+        return getTrustList().contains(citizen);
     }
 
     public String getAdministratorTitle() {

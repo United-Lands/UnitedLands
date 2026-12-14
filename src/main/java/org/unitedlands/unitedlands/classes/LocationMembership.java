@@ -15,7 +15,6 @@ public class LocationMembership {
     public static final int TRUSTED = 1 << 5;               // 32
     public static final int ALLY = 1 << 6;                  // 64
     public static final int ENEMY = 1 << 7;                 // 128
-    public static final int OUTLAW = 1 << 8;                // 256
 
     public static int fromNames(List<String> names, String source) {
         int result = UNSET;
@@ -32,7 +31,6 @@ public class LocationMembership {
                 case "TRUSTED" -> result |= TRUSTED;
                 case "ALLY" -> result |= ALLY;
                 case "ENEMY" -> result |= ENEMY;
-                case "OUTLAW" -> result |= OUTLAW;
                 default -> United.logger().warning("Unknown membership '" + name + "' in " + source, "UnitedLands");
             }
         }
@@ -60,8 +58,6 @@ public class LocationMembership {
             flags.add("ALLY");
         if ((membership & ENEMY) != 0)
             flags.add("ENEMY");
-        if ((membership & OUTLAW) != 0)
-            flags.add("OUTLAW");
 
         return String.join(" | ", flags);
     }

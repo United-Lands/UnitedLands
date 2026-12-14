@@ -5,6 +5,7 @@ import org.bukkit.command.CommandSender;
 import org.unitedlands.annotations.UnitedSubCommand;
 import org.unitedlands.unitedlands.classes.Citizen;
 import org.unitedlands.unitedlands.classes.commandhandlers.AdminCommandHandler;
+import org.unitedlands.unitedlands.managers.PlayerCacheManager;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.utils.United;
 
@@ -54,8 +55,11 @@ public class CmdAdminSettlementTrustRemove extends AdminCommandHandler {
         settlement.removeTrusted(citizen);
         settlement.save();
 
-        if (citizen.getPlayer().isOnline()) {
-            United.messenger().send(citizen.getPlayer(), "player.settlement.removetrust.untrusted", settlement.getCleanName());
+        PlayerCacheManager.instance().refreshMembershipsForSettlement(settlement);
+
+        var targetPlayer = citizen.getPlayer();
+        if (targetPlayer != null && targetPlayer.isOnline()) {
+            United.messenger().send(targetPlayer, "player.settlement.removetrust.untrusted", settlement.getCleanName());
         }
 
         United.messenger().send(sender, "admin.settlement.removetrust.success", citizen.getName(), settlement.getCleanName());
