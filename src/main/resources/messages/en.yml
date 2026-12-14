@@ -41,6 +41,9 @@ admin:
     removesettlement:
       not-in-country: <error>{1} is not part of the country.</error>
       success: <success>Successfully removed {1} from {2}.</success>
+    setboard:
+      cleared: <success>Cleared the board of {1}.</success>
+      success: <success>Updated the board of {1}.</success>
     setcapital:
       settlement-not-in-country: <error>{1} is not in {2}.</error>
       success: <success>Successfully changed the capital of {1} to {2}.</success>
@@ -64,6 +67,10 @@ admin:
     settag:
       cleared: <success>Successfully removed the tag of {1}.</success>
       success: <success>Successfully changed the tag of {1} to {2}.</success>
+    settax:
+      above-max: <error>Taxes can't be higher than {1}.</error>
+      below-min: <error>Taxes can't be lower than {1}.</error>
+      success: <success>Taxes for {1} set to {2}.</success>
     unclaim:
       not-claimed: <error>The region is not claimed.</error>
       success: <success>Successfully unclaimed region {1} from {2}.</success>
@@ -143,6 +150,11 @@ admin:
     removerank:
       cannot-remove-mayor: <error>The mayor rank can't be removed. Give it to another citizen with /ula settlement rank add instead.</error>
       success: <success>Successfully removed rank {1} from {2} in settlement {3}.</success>
+    setboard:
+      cleared: <success>Cleared the board of {1}.</success>
+      success: <success>Updated the board of {1}.</success>
+    setcolor:
+      success: <success>Successfully changed color of {1} to {2}.</success>
     sethonorific:
       cleared: <success>Successfully removed the settlement honorific of {1}.</success>
       not-in-settlement: <error>{1} is not a member of a settlement.</error>
@@ -155,6 +167,10 @@ admin:
     settag:
       cleared: <success>Successfully removed the tag of {1}.</success>
       success: <success>Successfully changed the tag of {1} to {2}.</success>
+    settax:
+      above-max: <error>Taxes can't be higher than {1}.</error>
+      below-min: <error>Taxes can't be lower than {1}.</error>
+      success: <success>Taxes for {1} set to {2}.</success>
     toggle:
       success: <success>Toggled {2} to {3} for settlement {1}.</success>
       unknown-toggle: '<error>Unknown toggle: {1}.</error>'

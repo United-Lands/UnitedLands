@@ -41,6 +41,9 @@ admin:
     removesettlement:
       not-in-country: <error>{1} gehört nicht zum Land.</error>
       success: <success>{1} wurde erfolgreich aus {2} entfernt.</success>
+    setboard:
+      cleared: <success>Die Anschlagtafel von {1} wurde geleert.</success>
+      success: <success>Die Anschlagtafel von {1} wurde aktualisiert.</success>
     setcapital:
       settlement-not-in-country: <error>{1} gehört nicht zu {2}.</error>
       success: <success>Die Hauptstadt von {1} ist jetzt {2}.</success>
@@ -64,6 +67,10 @@ admin:
     settag:
       cleared: <success>Das Kürzel von {1} wurde erfolgreich entfernt.</success>
       success: <success>Das Kürzel von {1} wurde erfolgreich zu {2} geändert.</success>
+    settax:
+      above-max: <error>Die Steuern dürfen nicht höher als {1} sein.</error>
+      below-min: <error>Die Steuern dürfen nicht niedriger als {1} sein.</error>
+      success: <success>Steuern für {1} auf {2} gesetzt.</success>
     unclaim:
       not-claimed: <error>Die Region ist nicht beansprucht.</error>
       success: <success>Region {1} wurde {2} erfolgreich entzogen.</success>
@@ -143,6 +150,11 @@ admin:
     removerank:
       cannot-remove-mayor: <error>Der Bürgermeisterrang kann nicht entfernt werden. Vergib ihn stattdessen mit /ula settlement rank add an einen anderen Bürger.</error>
       success: <success>Rang {1} wurde {2} in der Siedlung {3} erfolgreich entzogen.</success>
+    setboard:
+      cleared: <success>Die Anschlagtafel von {1} wurde geleert.</success>
+      success: <success>Die Anschlagtafel von {1} wurde aktualisiert.</success>
+    setcolor:
+      success: <success>Farbe von {1} erfolgreich auf {2} geändert.</success>
     sethonorific:
       cleared: <success>Der Siedlungsehrentitel von {1} wurde entfernt.</success>
       not-in-settlement: <error>{1} ist kein Mitglied einer Siedlung.</error>
@@ -155,6 +167,10 @@ admin:
     settag:
       cleared: <success>Das Kürzel von {1} wurde erfolgreich entfernt.</success>
       success: <success>Das Kürzel von {1} wurde erfolgreich zu {2} geändert.</success>
+    settax:
+      above-max: <error>Die Steuern dürfen nicht höher als {1} sein.</error>
+      below-min: <error>Die Steuern dürfen nicht niedriger als {1} sein.</error>
+      success: <success>Steuern für {1} auf {2} gesetzt.</success>
     toggle:
       success: <success>{2} für die Siedlung {1} auf {3} gesetzt.</success>
       unknown-toggle: '<error>Unbekannte Einstellung: {1}.</error>'

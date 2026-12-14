@@ -41,6 +41,9 @@ admin:
     removesettlement:
       not-in-country: <error>{1} ne fait pas partie du pays.</error>
       success: <success>{1} a été retiré avec succès de {2}.</success>
+    setboard:
+      cleared: <success>Le tableau de {1} a été vidé.</success>
+      success: <success>Le tableau de {1} a été mis à jour.</success>
     setcapital:
       settlement-not-in-country: <error>{1} ne fait pas partie de {2}.</error>
       success: <success>La capitale de {1} est désormais {2}.</success>
@@ -64,6 +67,10 @@ admin:
     settag:
       cleared: <success>Le tag de {1} a été retiré avec succès.</success>
       success: <success>Le tag de {1} a été changé avec succès en {2}.</success>
+    settax:
+      above-max: <error>Les taxes ne peuvent pas dépasser {1}.</error>
+      below-min: <error>Les taxes ne peuvent pas être inférieures à {1}.</error>
+      success: <success>Taxes de {1} définies sur {2}.</success>
     unclaim:
       not-claimed: <error>La région n'est pas revendiquée.</error>
       success: <success>La région {1} a été retirée avec succès à {2}.</success>
@@ -143,6 +150,11 @@ admin:
     removerank:
       cannot-remove-mayor: <error>Le rang de maire ne peut pas être retiré. Transmettez-le plutôt à un autre citoyen avec /ula settlement rank add.</error>
       success: <success>Rang {1} retiré avec succès à {2} dans la cité {3}.</success>
+    setboard:
+      cleared: <success>Le tableau de {1} a été vidé.</success>
+      success: <success>Le tableau de {1} a été mis à jour.</success>
+    setcolor:
+      success: <success>Couleur de {1} changée avec succès en {2}.</success>
     sethonorific:
       cleared: <success>Le titre honorifique de colonie de {1} a été supprimé.</success>
       not-in-settlement: <error>{1} n'est membre d'aucune colonie.</error>
@@ -155,6 +167,10 @@ admin:
     settag:
       cleared: <success>Le tag de {1} a été retiré avec succès.</success>
       success: <success>Le tag de {1} a été changé avec succès en {2}.</success>
+    settax:
+      above-max: <error>Les taxes ne peuvent pas dépasser {1}.</error>
+      below-min: <error>Les taxes ne peuvent pas être inférieures à {1}.</error>
+      success: <success>Taxes de {1} définies sur {2}.</success>
     toggle:
       success: <success>{2} défini sur {3} pour la cité {1}.</success>
       unknown-toggle: "<error>Option inconnue: {1}.</error>"

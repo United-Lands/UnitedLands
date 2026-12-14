@@ -41,6 +41,9 @@ admin:
     removesettlement:
       not-in-country: <error>{1} no forma parte del país.</error>
       success: <success>{1} se ha retirado correctamente de {2}.</success>
+    setboard:
+      cleared: <success>Se ha vaciado el tablón de {1}.</success>
+      success: <success>Se ha actualizado el tablón de {1}.</success>
     setcapital:
       settlement-not-in-country: <error>{1} no pertenece a {2}.</error>
       success: <success>La capital de {1} es ahora {2}.</success>
@@ -64,6 +67,10 @@ admin:
     settag:
       cleared: <success>La etiqueta de {1} se ha eliminado correctamente.</success>
       success: <success>La etiqueta de {1} se ha cambiado correctamente a {2}.</success>
+    settax:
+      above-max: <error>Los impuestos no pueden ser superiores a {1}.</error>
+      below-min: <error>Los impuestos no pueden ser inferiores a {1}.</error>
+      success: <success>Impuestos de {1} establecidos en {2}.</success>
     unclaim:
       not-claimed: <error>La región no está reclamada.</error>
       success: <success>La región {1} se ha retirado correctamente a {2}.</success>
@@ -143,6 +150,11 @@ admin:
     removerank:
       cannot-remove-mayor: <error>El rango de alcalde no se puede quitar. Cédelo a otro ciudadano con /ula settlement rank add.</error>
       success: <success>Rango {1} retirado correctamente a {2} en el asentamiento {3}.</success>
+    setboard:
+      cleared: <success>Se ha vaciado el tablón de {1}.</success>
+      success: <success>Se ha actualizado el tablón de {1}.</success>
+    setcolor:
+      success: <success>Color de {1} cambiado correctamente a {2}.</success>
     sethonorific:
       cleared: <success>Se eliminó el título honorífico de asentamiento de {1}.</success>
       not-in-settlement: <error>{1} no es miembro de ningún asentamiento.</error>
@@ -155,6 +167,10 @@ admin:
     settag:
       cleared: <success>La etiqueta de {1} se ha eliminado correctamente.</success>
       success: <success>La etiqueta de {1} se ha cambiado correctamente a {2}.</success>
+    settax:
+      above-max: <error>Los impuestos no pueden ser superiores a {1}.</error>
+      below-min: <error>Los impuestos no pueden ser inferiores a {1}.</error>
+      success: <success>Impuestos de {1} establecidos en {2}.</success>
     toggle:
       success: <success>{2} establecido en {3} para el asentamiento {1}.</success>
       unknown-toggle: '<error>Opción desconocida: {1}.</error>'

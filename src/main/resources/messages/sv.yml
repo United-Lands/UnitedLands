@@ -41,6 +41,9 @@ admin:
     removesettlement:
       not-in-country: <error>{1} är inte en del av landet.</error>
       success: <success>{1} togs bort från {2}.</success>
+    setboard:
+      cleared: <success>Anslagstavlan för {1} har rensats.</success>
+      success: <success>Anslagstavlan för {1} har uppdaterats.</success>
     setcapital:
       settlement-not-in-country: <error>{1} är inte med i {2}.</error>
       success: <success>Huvudstaden för {1} är nu {2}.</success>
@@ -64,6 +67,10 @@ admin:
     settag:
       cleared: <success>Taggen för {1} togs bort.</success>
       success: <success>Taggen för {1} är nu {2}.</success>
+    settax:
+      above-max: <error>Skatten kan inte vara högre än {1}.</error>
+      below-min: <error>Skatten kan inte vara lägre än {1}.</error>
+      success: <success>Skatten för {1} är satt till {2}.</success>
     unclaim:
       not-claimed: <error>Regionen är inte gjord anspråk på.</error>
       success: <success>Regionen {1} frigjordes från {2}.</success>
@@ -143,6 +150,11 @@ admin:
     removerank:
       cannot-remove-mayor: <error>Borgmästarrangen kan inte tas bort. Ge den i stället till en annan medborgare med /ula settlement rank add.</error>
       success: <success>Rangen {1} togs bort från {2} i bosättningen {3}.</success>
+    setboard:
+      cleared: <success>Anslagstavlan för {1} har rensats.</success>
+      success: <success>Anslagstavlan för {1} har uppdaterats.</success>
+    setcolor:
+      success: <success>Färgen för {1} har ändrats till {2}.</success>
     sethonorific:
       cleared: <success>Bosättningens hederstitel för {1} togs bort.</success>
       not-in-settlement: <error>{1} är inte medlem i en bosättning.</error>
@@ -155,6 +167,10 @@ admin:
     settag:
       cleared: <success>Taggen för {1} togs bort.</success>
       success: <success>Taggen för {1} är nu {2}.</success>
+    settax:
+      above-max: <error>Skatten kan inte vara högre än {1}.</error>
+      below-min: <error>Skatten kan inte vara lägre än {1}.</error>
+      success: <success>Skatten för {1} är satt till {2}.</success>
     toggle:
       success: <success>{2} satt till {3} för bosättningen {1}.</success>
       unknown-toggle: '<error>Okänd inställning: {1}.</error>'

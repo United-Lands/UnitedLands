@@ -41,6 +41,9 @@ admin:
     removesettlement:
       not-in-country: <error>{1} er ikke en del af landet.</error>
       success: <success>{1} blev fjernet fra {2}.</success>
+    setboard:
+      cleared: <success>Opslagstavlen for {1} er ryddet.</success>
+      success: <success>Opslagstavlen for {1} er opdateret.</success>
     setcapital:
       settlement-not-in-country: <error>{1} er ikke i {2}.</error>
       success: <success>Hovedstaden for {1} er nu {2}.</success>
@@ -64,6 +67,10 @@ admin:
     settag:
       cleared: <success>Tagget for {1} blev fjernet.</success>
       success: <success>Tagget for {1} er nu {2}.</success>
+    settax:
+      above-max: <error>Skatten kan ikke være højere end {1}.</error>
+      below-min: <error>Skatten kan ikke være lavere end {1}.</error>
+      success: <success>Skatten for {1} er sat til {2}.</success>
     unclaim:
       not-claimed: <error>Regionen er ikke gjort krav på.</error>
       success: <success>Regionen {1} blev frigivet fra {2}.</success>
@@ -143,6 +150,11 @@ admin:
     removerank:
       cannot-remove-mayor: <error>Borgmesterrangen kan ikke fjernes. Giv den i stedet til en anden borger med /ula settlement rank add.</error>
       success: <success>Rangen {1} blev fjernet fra {2} i bosættelsen {3}.</success>
+    setboard:
+      cleared: <success>Opslagstavlen for {1} er ryddet.</success>
+      success: <success>Opslagstavlen for {1} er opdateret.</success>
+    setcolor:
+      success: <success>Farven for {1} er ændret til {2}.</success>
     sethonorific:
       cleared: <success>Bosættelsens ærestitel for {1} blev fjernet.</success>
       not-in-settlement: <error>{1} er ikke medlem af en bosættelse.</error>
@@ -155,6 +167,10 @@ admin:
     settag:
       cleared: <success>Tagget for {1} blev fjernet.</success>
       success: <success>Tagget for {1} er nu {2}.</success>
+    settax:
+      above-max: <error>Skatten kan ikke være højere end {1}.</error>
+      below-min: <error>Skatten kan ikke være lavere end {1}.</error>
+      success: <success>Skatten for {1} er sat til {2}.</success>
     toggle:
       success: <success>{2} sat til {3} for bosættelsen {1}.</success>
       unknown-toggle: '<error>Ukendt indstilling: {1}.</error>'
