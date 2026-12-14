@@ -1,4 +1,9 @@
 admin:
+  citizen:
+    give:
+      success: "<success>Se han dado {1} a {2}. Nuevo saldo: {3}.</success>"
+    take:
+      success: "<success>Se han quitado {1} a {2}. Nuevo saldo: {3}.</success>"
   country:
     addmodifier:
       success: <success>Modificador de atributo añadido a {1}.</success>
@@ -85,6 +90,7 @@ admin:
     unknown-rank: '<error>Rango desconocido: {1}</error>'
     withdraw:
       success: <success>Se han retirado {1} del banco del país {2}.</success>
+  insufficient-funds: <error>{1} solo tiene {2}.</error>
   region:
     addtrust:
       already-trusted: <error>{1} ya es de confianza en {2}.</error>
@@ -214,6 +220,7 @@ admin:
       finished: <success>Importación finalizada.</success>
       success-settlement: <success>Asentamiento {1} importado correctamente ({2} parcelas).</success>
       success-country: <success>País {1} importado correctamente.</success>
+  transaction-failed: <error>La transacción para {1} ha fallado. No se ha movido dinero.</error>
 
 chat:
   create:
@@ -617,6 +624,9 @@ player:
     target-not-adjacent: <error>Los asentamientos solo pueden fusionarse con asentamientos de la misma región o de una región vecina.</error>
     target-not-in-region: <error>Los asentamientos dentro de una región solo pueden fusionarse con otros asentamientos dentro de una región.</error>
   money:
+    admin:
+      given: <success>Un admin ha añadido {1} a tu cuenta.</success>
+      taken: <success>Un admin ha retirado {1} de tu cuenta.</success>
     paid-taxes: "<body>Has pagado {1} de impuestos a tu asentamiento.</body>"
     balance: "<body>Saldo de <b>{1}</b>: {2}</body>"
     pay:

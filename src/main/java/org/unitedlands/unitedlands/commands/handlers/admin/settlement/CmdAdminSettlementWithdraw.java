@@ -1,6 +1,5 @@
 package org.unitedlands.unitedlands.commands.handlers.admin.settlement;
 
-import java.math.BigDecimal;
 import java.util.List;
 import org.bukkit.command.CommandSender;
 import org.unitedlands.annotations.UnitedSubCommand;
@@ -15,7 +14,8 @@ import org.unitedlands.utils.United;
         parent = CmdAdminSettlement.class,
         name = "withdraw",
         description = "Withdraws money from the settlement bank",
-        usage = "/ula settlement withdraw <settlement_name> <amount>"
+        usage = "/ula settlement withdraw <settlement_name> <amount> [reason]",
+        catchAll = true
 )
 public class CmdAdminSettlementWithdraw extends AdminCommandHandler {
 
@@ -29,7 +29,7 @@ public class CmdAdminSettlementWithdraw extends AdminCommandHandler {
     @Override
     public void handleCommand(CommandSender sender, String[] args) {
 
-        if (args.length != 2) {
+        if (args.length < 2) {
             sendUsage(sender);
             return;
         }
@@ -39,22 +39,25 @@ public class CmdAdminSettlementWithdraw extends AdminCommandHandler {
             return;
         }
 
-        BigDecimal amount = new BigDecimal(0);
-        try {
-            amount = new BigDecimal(args[1]);
-        } catch (Exception ex) {
-            United.messenger().send(sender, "general-errors.wrong-number-format", args[1]);
+        var amount = parseAmount(sender, args[1]);
+        if (amount == null)
+            return;
+
+        var reason = buildTransactionReason(sender, args, 2);
+        if (reason == null)
+            return;
+
+        var economy = UnitedLandsEconomyManager.instance();
+        if (!economy.has(settlement.getUuid(), amount)) {
+            United.messenger().send(sender, "admin.insufficient-funds", settlement.getCleanName(),
+                    economy.format(economy.getBalance(settlement.getUuid())));
             return;
         }
 
-        if (!UnitedLandsEconomyManager.instance().withdrawFromTreasury(settlement, amount, BankRecordTransactionType.ADMIN, sender.getName(), sender))
+        if (!economy.withdrawFromTreasury(settlement, amount, BankRecordTransactionType.ADMIN, reason, sender))
             return;
-        United.messenger().send(sender, 
-            "admin.settlement.withdraw.success", 
-            UnitedLandsEconomyManager.instance().format(amount), 
-            settlement.getCleanName()
-        );
-        
+
+        United.messenger().send(sender, "admin.settlement.withdraw.success", economy.format(amount), settlement.getCleanName());
     }
 
 

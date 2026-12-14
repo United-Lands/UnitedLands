@@ -1,6 +1,5 @@
 package org.unitedlands.unitedlands.commands.handlers.admin.country;
 
-import java.math.BigDecimal;
 import java.util.List;
 
 import org.bukkit.command.CommandSender;
@@ -15,7 +14,7 @@ import org.unitedlands.utils.United;
         parent = CmdAdminCountry.class,
         name = "withdraw",
         description = "Withdraws money from a country bank",
-        usage = "/ula country withdraw <country_name> <amount>",
+        usage = "/ula country withdraw <country_name> <amount> [reason]",
         catchAll = true
 )
 public class CmdAdminCountryWithdraw extends AdminCommandHandler {
@@ -41,22 +40,25 @@ public class CmdAdminCountryWithdraw extends AdminCommandHandler {
             return;
         }
 
-        BigDecimal amount = new BigDecimal(0);
-        try {
-            amount = new BigDecimal(args[1]);
-        } catch (Exception ex) {
-            United.messenger().send(sender, "general-errors.wrong-number-format", args[1]);
+        var amount = parseAmount(sender, args[1]);
+        if (amount == null)
+            return;
+
+        var reason = buildTransactionReason(sender, args, 2);
+        if (reason == null)
+            return;
+
+        var economy = UnitedLandsEconomyManager.instance();
+        if (!economy.has(country.getUuid(), amount)) {
+            United.messenger().send(sender, "admin.insufficient-funds", country.getCleanName(),
+                    economy.format(economy.getBalance(country.getUuid())));
             return;
         }
 
-        if (!UnitedLandsEconomyManager.instance().withdrawFromTreasury(country, amount, BankRecordTransactionType.ADMIN, sender.getName(), sender))
+        if (!economy.withdrawFromTreasury(country, amount, BankRecordTransactionType.ADMIN, reason, sender))
             return;
-        United.messenger().send(sender, 
-            "admin.country.withdraw.success", 
-            UnitedLandsEconomyManager.instance().format(amount), 
-            country.getCleanName()
-        );
 
+        United.messenger().send(sender, "admin.country.withdraw.success", economy.format(amount), country.getCleanName());
     }
 
 }

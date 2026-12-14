@@ -1,5 +1,7 @@
 package org.unitedlands.unitedlands.classes.commandhandlers;
 
+import java.math.BigDecimal;
+import java.util.Arrays;
 import java.util.List;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -15,10 +17,13 @@ import org.unitedlands.unitedlands.classes.SettlementChunk;
 import org.unitedlands.unitedlands.managers.GeopolAttributeManager;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.unitedlands.managers.PermissionManager;
+import org.unitedlands.unitedlands.utils.ColorUtils;
 import org.unitedlands.unitedlands.utils.CoordinateUtils;
 import org.unitedlands.utils.United;
 
 public class AdminCommandHandler implements UnitedCommandExecutor {
+
+    private static final int MAX_BANK_RECORD_MESSAGE_LENGTH = 255;
 
     @Override
     public void handleCommand(CommandSender arg0, String[] arg1) {
@@ -74,6 +79,40 @@ public class AdminCommandHandler implements UnitedCommandExecutor {
             return null;
         }
         return citizen;
+    }
+
+    protected BigDecimal parseAmount(CommandSender sender, String input) {
+        BigDecimal amount;
+        try {
+            amount = new BigDecimal(input);
+        } catch (NumberFormatException ex) {
+            United.messenger().send(sender, "general-errors.wrong-number-format", input);
+            return null;
+        }
+        if (amount.signum() <= 0) {
+            United.messenger().send(sender, "general-errors.amount-not-positive");
+            return null;
+        }
+        return amount;
+    }
+
+    protected String buildTransactionReason(CommandSender sender, String[] args, int reasonStart) {
+        var prefix = sender.getName();
+        if (args.length <= reasonStart)
+            return prefix;
+
+        var reason = String.join(" ", Arrays.copyOfRange(args, reasonStart, args.length));
+        if (ColorUtils.containsFormattingCharacters(reason)) {
+            United.messenger().send(sender, "general-errors.illegal-characters", ColorUtils.escapeMiniMessage(reason));
+            return null;
+        }
+
+        var maxReasonLength = MAX_BANK_RECORD_MESSAGE_LENGTH - prefix.length() - 2;
+        if (reason.length() > maxReasonLength) {
+            United.messenger().send(sender, "general-errors.text-too-long", String.valueOf(maxReasonLength));
+            return null;
+        }
+        return prefix + ": " + reason;
     }
 
     protected boolean hasPermission(Player player) {

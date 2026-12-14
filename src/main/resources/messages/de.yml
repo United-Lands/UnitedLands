@@ -1,4 +1,9 @@
 admin:
+  citizen:
+    give:
+      success: "<success>{1} an {2} gegeben. Neuer Kontostand: {3}.</success>"
+    take:
+      success: "<success>{1} von {2} genommen. Neuer Kontostand: {3}.</success>"
   country:
     addmodifier:
       success: <success>Attributmodifikator zu {1} hinzugefügt.</success>
@@ -85,6 +90,7 @@ admin:
     unknown-rank: '<error>Unbekannter Rang: {1}</error>'
     withdraw:
       success: <success>{1} aus der Landesbank von {2} abgehoben.</success>
+  insufficient-funds: <error>{1} hat nur {2}.</error>
   region:
     addtrust:
       already-trusted: <error>{1} wird in {2} bereits vertraut.</error>
@@ -214,6 +220,7 @@ admin:
       finished: <success>Import abgeschlossen.</success>
       success-settlement: <success>Siedlung {1} erfolgreich importiert ({2} Grundstücke).</success>
       success-country: <success>Land {1} erfolgreich importiert.</success>
+  transaction-failed: <error>Die Transaktion für {1} ist fehlgeschlagen. Es wurde kein Geld bewegt.</error>
 
 chat:
   create:
@@ -617,6 +624,9 @@ player:
     target-not-adjacent: <error>Siedlungen können nur mit Siedlungen in derselben oder einer benachbarten Region zusammengelegt werden.</error>
     target-not-in-region: <error>Siedlungen innerhalb einer Region können nur mit anderen Siedlungen innerhalb einer Region zusammengelegt werden.</error>
   money:
+    admin:
+      given: <success>Ein Admin hat deinem Konto {1} gutgeschrieben.</success>
+      taken: <success>Ein Admin hat {1} von deinem Konto abgebucht.</success>
     paid-taxes: "<body>Du hast {1} Steuern an deine Siedlung gezahlt.</body>"
     balance: "<body>Kontostand von <b>{1}</b>: {2}</body>"
     pay:

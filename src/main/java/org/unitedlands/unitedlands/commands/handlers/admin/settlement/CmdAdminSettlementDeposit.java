@@ -1,6 +1,5 @@
 package org.unitedlands.unitedlands.commands.handlers.admin.settlement;
 
-import java.math.BigDecimal;
 import java.util.List;
 import org.bukkit.command.CommandSender;
 import org.unitedlands.annotations.UnitedSubCommand;
@@ -15,7 +14,8 @@ import org.unitedlands.utils.United;
         parent = CmdAdminSettlement.class,
         name = "deposit",
         description = "Deposits money into the settlement bank",
-        usage = "/ula settlement deposit <settlement_name> <amount>"
+        usage = "/ula settlement deposit <settlement_name> <amount> [reason]",
+        catchAll = true
 )
 public class CmdAdminSettlementDeposit extends AdminCommandHandler {
 
@@ -29,7 +29,7 @@ public class CmdAdminSettlementDeposit extends AdminCommandHandler {
     @Override
     public void handleCommand(CommandSender sender, String[] args) {
 
-        if (args.length != 2) {
+        if (args.length < 2) {
             sendUsage(sender);
             return;
         }
@@ -39,21 +39,21 @@ public class CmdAdminSettlementDeposit extends AdminCommandHandler {
             return;
         }
 
-        BigDecimal amount = new BigDecimal(0);
-        try {
-            amount = new BigDecimal(args[1]);
-        } catch (Exception ex) {
-            United.messenger().send(sender, "general-errors.wrong-number-format", args[1]);
+        var amount = parseAmount(sender, args[1]);
+        if (amount == null)
+            return;
+
+        var reason = buildTransactionReason(sender, args, 2);
+        if (reason == null)
+            return;
+
+        var economy = UnitedLandsEconomyManager.instance();
+        if (!economy.deposit(settlement.getUuid(), amount, BankRecordTransactionType.ADMIN, reason)) {
+            United.messenger().send(sender, "admin.transaction-failed", settlement.getCleanName());
             return;
         }
 
-        UnitedLandsEconomyManager.instance().deposit(settlement.getUuid(), amount, BankRecordTransactionType.ADMIN, sender.getName());
-        United.messenger().send(sender, 
-            "admin.settlement.deposit.success", 
-            UnitedLandsEconomyManager.instance().format(amount), 
-            settlement.getCleanName()
-        );
-        
+        United.messenger().send(sender, "admin.settlement.deposit.success", economy.format(amount), settlement.getCleanName());
     }
 
 

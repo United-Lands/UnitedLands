@@ -1,6 +1,5 @@
 package org.unitedlands.unitedlands.commands.handlers.admin.country;
 
-import java.math.BigDecimal;
 import java.util.List;
 
 import org.bukkit.command.CommandSender;
@@ -15,7 +14,7 @@ import org.unitedlands.utils.United;
         parent = CmdAdminCountry.class,
         name = "deposit",
         description = "Deposits money into a country bank",
-        usage = "/ula country deposit <country_name> <amount>",
+        usage = "/ula country deposit <country_name> <amount> [reason]",
         catchAll = true
 )
 public class CmdAdminCountryDeposit extends AdminCommandHandler {
@@ -41,21 +40,21 @@ public class CmdAdminCountryDeposit extends AdminCommandHandler {
             return;
         }
 
-        BigDecimal amount = new BigDecimal(0);
-        try {
-            amount = new BigDecimal(args[1]);
-        } catch (Exception ex) {
-            United.messenger().send(sender, "general-errors.wrong-number-format", args[1]);
+        var amount = parseAmount(sender, args[1]);
+        if (amount == null)
+            return;
+
+        var reason = buildTransactionReason(sender, args, 2);
+        if (reason == null)
+            return;
+
+        var economy = UnitedLandsEconomyManager.instance();
+        if (!economy.deposit(country.getUuid(), amount, BankRecordTransactionType.ADMIN, reason)) {
+            United.messenger().send(sender, "admin.transaction-failed", country.getCleanName());
             return;
         }
 
-        UnitedLandsEconomyManager.instance().deposit(country.getUuid(), amount, BankRecordTransactionType.ADMIN, sender.getName());
-        United.messenger().send(sender, 
-            "admin.country.deposit.success", 
-            UnitedLandsEconomyManager.instance().format(amount), 
-            country.getCleanName()
-        );
-
+        United.messenger().send(sender, "admin.country.deposit.success", economy.format(amount), country.getCleanName());
     }
 
 }

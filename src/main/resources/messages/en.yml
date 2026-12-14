@@ -1,4 +1,9 @@
 admin:
+  citizen:
+    give:
+      success: "<success>Gave {1} to {2}. New balance: {3}.</success>"
+    take:
+      success: "<success>Took {1} from {2}. New balance: {3}.</success>"
   country:
     addmodifier:
       success: <success>Attribute modifier added to {1}.</success>
@@ -85,6 +90,7 @@ admin:
     unknown-rank: '<error>Unknown rank: {1}</error>'
     withdraw:
       success: <success>Withdrew {1} from the country bank of {2}.</success>
+  insufficient-funds: <error>{1} only has {2}.</error>
   region:
     addtrust:
       already-trusted: <error>{1} is already trusted in {2}.</error>
@@ -214,6 +220,7 @@ admin:
       finished: <success>Import finished.</success>
       success-settlement: <success>Successfully imported settlement {1} ({2} plots).</success>
       success-country: <success>Successfully imported country {1}.</success>
+  transaction-failed: <error>The transaction for {1} failed. No money was moved.</error>
 
 chat:
   create:
@@ -617,6 +624,9 @@ player:
     target-not-adjacent: <error>Settlements can only merge with settlements in the same or a neighbouring region.</error>
     target-not-in-region: <error>Settlements inside a region can only merge with other settlements inside a region.</error>
   money:
+    admin:
+      given: <success>An admin added {1} to your account.</success>
+      taken: <success>An admin removed {1} from your account.</success>
     paid-taxes: "<body>You paid {1} taxes to your settlement.</body>"
     balance: "<body><b>{1}</b>'s Balance: {2}</body>"
     pay:

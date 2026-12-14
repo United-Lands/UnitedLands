@@ -1,4 +1,9 @@
 admin:
+  citizen:
+    give:
+      success: "<success>Gav {1} till {2}. Nytt saldo: {3}.</success>"
+    take:
+      success: "<success>Tog {1} från {2}. Nytt saldo: {3}.</success>"
   country:
     addmodifier:
       success: <success>Attributmodifierare tillagd till {1}.</success>
@@ -85,6 +90,7 @@ admin:
     unknown-rank: '<error>Okänd rang: {1}</error>'
     withdraw:
       success: <success>{1} togs ut från landets bank för {2}.</success>
+  insufficient-funds: <error>{1} har bara {2}.</error>
   region:
     addtrust:
       already-trusted: <error>{1} är redan betrodd i {2}.</error>
@@ -214,6 +220,7 @@ admin:
       finished: <success>Importen är klar.</success>
       success-settlement: <success>Bosättningen {1} importerades ({2} tomter).</success>
       success-country: <success>Landet {1} importerades.</success>
+  transaction-failed: <error>Transaktionen för {1} misslyckades. Inga pengar flyttades.</error>
 
 chat:
   create:
@@ -617,6 +624,9 @@ player:
     target-not-adjacent: <error>Bosättningar kan bara slås samman med bosättningar i samma eller en angränsande region.</error>
     target-not-in-region: <error>Bosättningar i en region kan bara slås samman med andra bosättningar i en region.</error>
   money:
+    admin:
+      given: <success>En admin har satt in {1} på ditt konto.</success>
+      taken: <success>En admin har dragit {1} från ditt konto.</success>
     paid-taxes: "<body>Du har betalat {1} i skatt till din bosättning.</body>"
     balance: "<body>Saldo för <b>{1}</b>: {2}</body>"
     pay:
