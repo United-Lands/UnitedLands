@@ -12,6 +12,7 @@ import org.unitedlands.unitedlands.classes.configs.UnitedLandsConfig;
 import org.unitedlands.unitedlands.classes.events.settlement.SettlementPreMergeEvent;
 import org.unitedlands.unitedlands.managers.PermissionManager;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
+import org.unitedlands.unitedlands.managers.UnitedLandsEconomyManager;
 import org.unitedlands.unitedlands.utils.PolygonUtils;
 import org.unitedlands.utils.United;
 import org.unitedlands.unitedlands.utils.PreActionUtils;
@@ -129,6 +130,15 @@ public class SettlementCommandHandler implements UnitedCommandExecutor {
 
         if (prevailing.getMayor() == null || merging.getMayor() == null) {
             United.messenger().send(player, "player.merge.target-is-npc");
+            return false;
+        }
+
+        if (UnitedLandsEconomyManager.instance().hasNegativeBalance(prevailing.getUuid())) {
+            United.messenger().send(player, "general-errors.merge-negative-balance", prevailing.getCleanName());
+            return false;
+        }
+        if (UnitedLandsEconomyManager.instance().hasNegativeBalance(merging.getUuid())) {
+            United.messenger().send(player, "general-errors.merge-negative-balance", merging.getCleanName());
             return false;
         }
 

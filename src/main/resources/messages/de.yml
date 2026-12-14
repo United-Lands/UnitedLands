@@ -273,6 +273,7 @@ general-errors:
   honorific-too-long: <error>Der Ehrentitel darf nicht länger als {1} Zeichen sein (Formatierungscodes zählen nicht).</error>
   illegal-characters: <error>Deine Eingabe {1} enthält unzulässige Zeichen.</error>
   map-not-available: <error>Die Karte ist auf diesem Server nicht verfügbar.</error>
+  merge-negative-balance: <error><blue>{1}</blue> hat einen negativen Kontostand und kann nicht an einer Fusion teilnehmen.</error>
   no-citizen-data: <error>Keine Bürgerdaten für Spieler {1} vorhanden.</error>
   no-claim-permission: <error>Du hast in diesem Gebiet keine Berechtigungen.</error>
   no-country-permission: <error>Dir fehlt der nötige Landesrang dafür ({1}).</error>

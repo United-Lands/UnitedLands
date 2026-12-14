@@ -6,6 +6,7 @@ import org.unitedlands.annotations.UnitedSubCommand;
 import org.unitedlands.registrars.command.UnitedCommandExecutor;
 
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
+import org.unitedlands.unitedlands.managers.UnitedLandsEconomyManager;
 import org.unitedlands.utils.United;
 
 @UnitedSubCommand(
@@ -41,6 +42,13 @@ public class CmdAdminSettlementMerge implements UnitedCommandExecutor {
             United.messenger().send(sender, "admin.settlement.merge.is-capital", targetSettlement.getCleanName(),
                     targetSettlement.getCountry().getCleanName());
             return;
+        }
+
+        for (var settlement : List.of(sourceSettlement, targetSettlement)) {
+            if (UnitedLandsEconomyManager.instance().hasNegativeBalance(settlement.getUuid())) {
+                United.messenger().send(sender, "general-errors.merge-negative-balance", settlement.getCleanName());
+                return;
+            }
         }
 
         var targetName = targetSettlement.getCleanName();

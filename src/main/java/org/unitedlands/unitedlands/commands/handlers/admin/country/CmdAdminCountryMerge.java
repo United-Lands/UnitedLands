@@ -6,6 +6,7 @@ import org.bukkit.command.CommandSender;
 import org.unitedlands.annotations.UnitedSubCommand;
 import org.unitedlands.unitedlands.classes.commandhandlers.AdminCommandHandler;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
+import org.unitedlands.unitedlands.managers.UnitedLandsEconomyManager;
 import org.unitedlands.utils.United;
 
 @UnitedSubCommand(
@@ -35,6 +36,13 @@ public class CmdAdminCountryMerge extends AdminCommandHandler {
         if (prevailing.equals(merging)) {
             United.messenger().send(sender, "player.country.merge.cannot-merge-self");
             return;
+        }
+
+        for (var country : List.of(prevailing, merging)) {
+            if (UnitedLandsEconomyManager.instance().hasNegativeBalance(country.getUuid())) {
+                United.messenger().send(sender, "general-errors.merge-negative-balance", country.getCleanName());
+                return;
+            }
         }
 
         var mergingName = merging.getCleanName();

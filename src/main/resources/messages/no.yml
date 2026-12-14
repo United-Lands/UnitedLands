@@ -273,6 +273,7 @@ general-errors:
   honorific-too-long: <error>Ærestittelen kan ikke være lengre enn {1} tegn (formateringskoder teller ikke).</error>
   illegal-characters: <error>Inndataene dine {1} inneholder forbudte tegn.</error>
   map-not-available: <error>Kartet er ikke tilgjengelig på denne serveren.</error>
+  merge-negative-balance: <error><blue>{1}</blue> har en negativ banksaldo og kan ikke delta i en sammenslåing.</error>
   no-citizen-data: <error>Borgerdata mangler for spilleren {1}.</error>
   no-claim-permission: <error>Du har ingen tillatelser i dette området.</error>
   no-country-permission: <error>Du har ikke den nødvendige rangen i landet for å gjøre dette ({1}).</error>

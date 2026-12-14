@@ -13,6 +13,7 @@ import org.unitedlands.unitedlands.classes.events.country.CountryPreMergeEvent;
 import org.unitedlands.unitedlands.classes.configs.UnitedLandsConfig;
 import org.unitedlands.unitedlands.managers.PermissionManager;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
+import org.unitedlands.unitedlands.managers.UnitedLandsEconomyManager;
 import org.unitedlands.unitedlands.utils.PolygonUtils;
 import org.unitedlands.utils.United;
 import org.unitedlands.unitedlands.utils.PreActionUtils;
@@ -130,6 +131,15 @@ public class CountryCommandHandler implements UnitedCommandExecutor {
         }
         if (merging.isBankrupt()) {
             United.messenger().send(player, "player.country.merge.bankrupt", merging.getCleanName());
+            return false;
+        }
+
+        if (UnitedLandsEconomyManager.instance().hasNegativeBalance(prevailing.getUuid())) {
+            United.messenger().send(player, "general-errors.merge-negative-balance", prevailing.getCleanName());
+            return false;
+        }
+        if (UnitedLandsEconomyManager.instance().hasNegativeBalance(merging.getUuid())) {
+            United.messenger().send(player, "general-errors.merge-negative-balance", merging.getCleanName());
             return false;
         }
 

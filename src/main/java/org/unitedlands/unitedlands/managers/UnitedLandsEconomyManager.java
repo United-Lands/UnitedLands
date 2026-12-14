@@ -84,6 +84,10 @@ public class UnitedLandsEconomyManager {
         return provider().getBalance(uuid);
     }
 
+    public boolean hasNegativeBalance(UUID uuid) {
+        return getBalance(uuid).signum() < 0;
+    }
+
     public boolean has(UUID uuid, double amount) {
         return has(uuid, BigDecimal.valueOf(amount));
     }
@@ -231,8 +235,10 @@ public class UnitedLandsEconomyManager {
             var settlementShare = amount * percent;
 
             // Do two separate transactions so that the bankhistory properly shows taxes
-            deposit(citizen.getUuid(), amount, type, reason);
-            withdraw(citizen.getUuid(), settlementShare, BankRecordTransactionType.TAX, "Tax");
+            if (!deposit(citizen.getUuid(), amount, type, reason))
+                return false;
+            if (!withdrawAllowingDebt(citizen.getUuid(), settlementShare, BankRecordTransactionType.TAX, "Tax"))
+                return true;
 
             // Run a tick later to show message after other payment messages in this tick
             Bukkit.getScheduler().runTaskLater(UnitedLands.instance(), () -> {
@@ -255,10 +261,13 @@ public class UnitedLandsEconomyManager {
 
             var countryShare = amount * percent;
 
-            deposit(settlement.getUuid(), amount, type, reason);
-            withdraw(settlement.getUuid(), countryShare, BankRecordTransactionType.TAX, "Tax");
+            if (!deposit(settlement.getUuid(), amount, type, reason))
+                return false;
+            if (!withdrawAllowingDebt(settlement.getUuid(), countryShare, BankRecordTransactionType.TAX, "Tax"))
+                return true;
 
-            deposit(settlement.getCountry().getUuid(), countryShare, BankRecordTransactionType.TAX, "Tax");
+            if (!deposit(settlement.getCountry().getUuid(), countryShare, BankRecordTransactionType.TAX, "Tax"))
+                deposit(settlement.getUuid(), countryShare, BankRecordTransactionType.TAX, "Refund: Tax");
             return true;
         }
     }

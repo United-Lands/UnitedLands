@@ -273,6 +273,7 @@ general-errors:
   honorific-too-long: <error>El título honorífico no puede tener más de {1} caracteres (los códigos de formato no cuentan).</error>
   illegal-characters: <error>Tu entrada {1} contiene caracteres no permitidos.</error>
   map-not-available: <error>El mapa no está disponible en este servidor.</error>
+  merge-negative-balance: <error><blue>{1}</blue> tiene un saldo bancario negativo y no puede participar en una fusión.</error>
   no-citizen-data: <error>Faltan los datos de ciudadano del jugador {1}.</error>
   no-claim-permission: <error>No tienes permisos en este territorio.</error>
   no-country-permission: <error>No tienes el rango de país necesario para hacer esto ({1}).</error>
