@@ -1,11 +1,13 @@
 package org.unitedlands.unitedlands.commands.handlers.country;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Objects;
 
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.unitedlands.annotations.UnitedSubCommand;
+import org.unitedlands.unitedlands.classes.BankRecordTransactionType;
 import org.unitedlands.unitedlands.classes.Confirmation;
 import org.unitedlands.unitedlands.classes.Region;
 import org.unitedlands.unitedlands.classes.commandhandlers.CountryCommandHandler;
@@ -110,7 +112,18 @@ public class CmdCountryClaim extends CountryCommandHandler {
             if (startClaimEvent.isCancelled())
                 return;
 
+            var economy = UnitedLandsEconomyManager.instance();
+            var cost = BigDecimal.valueOf(claimCost);
+            if (!economy.checkTreasuryWithdrawal(context.country(), cost, BankRecordTransactionType.CLAIM, context.player()))
+                return;
+            if (!economy.withdraw(context.country().getUuid(), cost, BankRecordTransactionType.CLAIM,
+                    "Claim of region " + region.getCleanName())) {
+                United.messenger().send(context.player(), "general-errors.no-funds-country", economy.format(cost));
+                return;
+            }
+
             region.setClaimantCountry(context.country());
+            region.setClaimCost(claimCost);
             region.setClaimStartTime(System.currentTimeMillis());
             region.setClaimEndTime(System.currentTimeMillis() + (regionClaimTime * 1000));
             region.startClaimTask();

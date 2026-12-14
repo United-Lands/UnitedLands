@@ -95,10 +95,7 @@ public class CmdCountryUnclaim extends CountryCommandHandler {
                         return;
                     } else {
                         // Being claimed by country
-                        region.cancelClaimTask();
-                        region.removeClaimantCountry();
-                        region.setClaimStartTime(null);
-                        region.setClaimEndTime(null);
+                        region.clearClaim(true);
                         region.saveAndRender();
 
                         United.messenger().send(context.player(), "player.country.unclaim.success", region.getCleanName());

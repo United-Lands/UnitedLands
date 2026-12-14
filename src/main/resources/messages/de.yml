@@ -455,8 +455,10 @@ player:
     claim:
       already-being-claimed: <error>Diese Region wird bereits von {1} beansprucht.</error>
       already-claimed: <error>Diese Region wird bereits von {1} beansprucht.</error>
+      cancelled-broadcast: <error>Der Anspruch von <blue>{1}</blue> auf die Region <red>{2}</red> ist beendet, da die Region nun zu <blue>{3}</blue> gehört.</error>
       claimed-broadcast: <success><success>{1}</success> hat die Region <red>{2}</red> beansprucht.</success>
       no-region: <error>An diesem Ort gibt es keine Region.</error>
+      refunded: <success>Deinem Land wurden {1} für den Anspruch auf die Region <red>{2}</red> erstattet.</success>
       start-broadcast: <success><success>{1}</success> hat begonnen, die Region <red>{2}</red> zu beanspruchen. Die Übernahme erfolgt in {3}.</success>
       too-many-claiming: <error>Du kannst nicht mehr als {1} Region(en) gleichzeitig beanspruchen.</error>
       disconnected: "<error>Du kannst diese Region nicht beanspruchen, weil sie weder über eine Grenze noch über eine Küste verbunden ist.</error>"

@@ -58,7 +58,11 @@ public class CmdAdminCountryClaim extends AdminCommandHandler {
         if (!PreActionUtils.call(new RegionPreClaimEvent(region, country, region.getClaimantCountry() != null, sender)))
             return;
 
+        if (region.getClaimantCountry() != null)
+            region.clearClaim(true);
+
         region.setClaimantCountry(country);
+        region.setClaimCost(0);
         region.setClaimStartTime(System.currentTimeMillis());
         region.setClaimEndTime(System.currentTimeMillis() + (claimDuration * 1000));
         region.startClaimTask();

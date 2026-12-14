@@ -455,8 +455,10 @@ player:
     claim:
       already-being-claimed: <error>Cette région est déjà en cours de revendication par {1}.</error>
       already-claimed: <error>Cette région est déjà revendiquée par {1}.</error>
+      cancelled-broadcast: <error>La revendication de <blue>{1}</blue> sur la région <red>{2}</red> a pris fin, car la région appartient désormais à <blue>{3}</blue>.</error>
       claimed-broadcast: <success><success>{1}</success> a revendiqué la région <red>{2}</red>.</success>
       no-region: <error>Il n'y a aucune région à cet endroit.</error>
+      refunded: <success>Votre pays a été remboursé de {1} pour sa revendication de la région <red>{2}</red>.</success>
       start-broadcast: <success><success>{1}</success> a commencé à revendiquer la région <red>{2}</red>. Il en prendra le contrôle dans {3}.</success>
       too-many-claiming: <error>Vous ne pouvez pas revendiquer plus de {1} région(s) en même temps.</error>
       disconnected: "<error>Vous ne pouvez pas revendiquer cette région car elle n'est reliée ni par une frontière ni par une côte.</error>"

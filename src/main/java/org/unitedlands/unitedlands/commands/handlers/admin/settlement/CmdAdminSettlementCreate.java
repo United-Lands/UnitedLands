@@ -5,9 +5,11 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.unitedlands.annotations.UnitedSubCommand;
 import org.unitedlands.unitedlands.classes.commandhandlers.AdminCommandHandler;
+import org.unitedlands.unitedlands.classes.configs.UnitedLandsConfig;
 
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.unitedlands.utils.CoordinateUtils;
+import org.unitedlands.unitedlands.utils.NameUtils;
 import org.unitedlands.utils.United;
 
 @UnitedSubCommand(
@@ -34,6 +36,14 @@ public class CmdAdminSettlementCreate extends AdminCommandHandler {
             return;
         }
 
+        if (!UnitedLandsConfig.get().general().worlds().contains(player.getWorld().getName())) {
+            United.messenger().send(player, "general-errors.wrong-world");
+            return;
+        }
+
+        if (!NameUtils.checkSettlementName(player, args[0], null))
+            return;
+
         var chunkCoords = CoordinateUtils.locationToChunkCoordinates(player.getLocation());
         var existingChunk = UnitedLandsDataManager.instance().getSettlementChunk(chunkCoords);
         if (existingChunk != null) {
@@ -46,6 +56,10 @@ public class CmdAdminSettlementCreate extends AdminCommandHandler {
         
 
         var settlement = UnitedLandsDataManager.instance().createSettlement(args[0], chunkCoords, player.getLocation(), region, null);
+        if (settlement == null) {
+            United.messenger().send(player, "general-errors.transaction-failed");
+            return;
+        }
 
         United.messenger().send(player, "admin.settlement.create.success", settlement.getCleanName());
     }

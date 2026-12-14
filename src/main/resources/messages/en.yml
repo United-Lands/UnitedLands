@@ -455,8 +455,10 @@ player:
     claim:
       already-being-claimed: <error>This region is already being claimed by {1}</error>
       already-claimed: <error>This region is already claimed by {1}.</error>
+      cancelled-broadcast: <error>The claim of <blue>{1}</blue> on the region of <red>{2}</red> has ended because the region now belongs to <blue>{3}</blue>.</error>
       claimed-broadcast: <success><success>{1}</success> has claimed the region of <red>{2}</red></success>
       no-region: <error>There is no region in this location.</error>
+      refunded: <success>Your country was refunded {1} for its claim on the region of <red>{2}</red>.</success>
       start-broadcast: <success><success>{1}</success> has started claiming the region of <red>{2}</red>. They will take control of it in {3}.</success>
       too-many-claiming: <error>You cannot claim more than {1} region(s) at the same time.</error>
       disconnected: "<error>You cannot claim this region because it is not connected by a border or by a coast.</error>"

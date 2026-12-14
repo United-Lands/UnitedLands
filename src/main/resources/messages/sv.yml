@@ -455,8 +455,10 @@ player:
     claim:
       already-being-claimed: <error>Denna region görs redan anspråk på av {1}</error>
       already-claimed: <error>Denna region är redan gjord anspråk på av {1}.</error>
+      cancelled-broadcast: <error><blue>{1}</blue>s anspråk på regionen <red>{2}</red> har upphört eftersom regionen nu tillhör <blue>{3}</blue>.</error>
       claimed-broadcast: <success><success>{1}</success> har gjort anspråk på regionen <red>{2}</red></success>
       no-region: <error>Det finns ingen region på denna plats.</error>
+      refunded: <success>Ditt land har fått {1} återbetalt för sitt anspråk på regionen <red>{2}</red>.</success>
       start-broadcast: <success><success>{1}</success> har börjat göra anspråk på regionen <red>{2}</red>. De tar kontroll över den om {3}.</success>
       too-many-claiming: <error>Du kan inte göra anspråk på mer än {1} region(er) samtidigt.</error>
       disconnected: "<error>Du kan inte göra anspråk på denna region eftersom den inte är förbunden via en gräns eller en kust.</error>"

@@ -901,7 +901,7 @@ public class UnitedLandsDataManager {
             return false;
 
         for (var claimedRegion : getRegionClaimsOngoing(country))
-            cancelRegionClaim(claimedRegion);
+            cancelRegionClaim(claimedRegion, false);
 
         for (var settlement : country.getSettlements()) {
             for (var settlementCitizen : settlement.getCitizens()) {
@@ -939,7 +939,7 @@ public class UnitedLandsDataManager {
 
         for (var claimedRegion : getRegionClaimsOngoing(merging)) {
             if (prevailing.equals(claimedRegion.getCountry())) {
-                cancelRegionClaim(claimedRegion);
+                cancelRegionClaim(claimedRegion, true);
             } else {
                 claimedRegion.setClaimantCountry(prevailing);
                 claimedRegion.saveAndRender();
@@ -948,7 +948,7 @@ public class UnitedLandsDataManager {
 
         for (var region : new HashSet<>(merging.getRegions())) {
             if (prevailing.equals(region.getClaimantCountry()))
-                cancelRegionClaim(region);
+                cancelRegionClaim(region, true);
 
             var claimedTime = region.getClaimedTime();
             merging.removeRegion(region);
@@ -1008,11 +1008,8 @@ public class UnitedLandsDataManager {
         return true;
     }
 
-    private void cancelRegionClaim(Region region) {
-        region.cancelClaimTask();
-        region.removeClaimantCountry();
-        region.setClaimStartTime(null);
-        region.setClaimEndTime(null);
+    private void cancelRegionClaim(Region region, boolean refund) {
+        region.clearClaim(refund);
         region.saveAndRender();
     }
 

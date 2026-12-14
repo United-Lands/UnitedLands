@@ -12,13 +12,18 @@ import org.bukkit.scheduler.BukkitTask;
 import org.unitedlands.unitedlands.UnitedLands;
 import org.unitedlands.unitedlands.classes.configs.UnitedLandsConfig;
 import org.unitedlands.unitedlands.classes.events.region.RegionClaimedEvent;
+import org.unitedlands.unitedlands.classes.metadata.MetaDataField;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
+import org.unitedlands.unitedlands.managers.UnitedLandsEconomyManager;
 import org.unitedlands.unitedlands.utils.PolygonUtils;
 import org.unitedlands.unitedlands.utils.SerializationUtils;
+import org.unitedlands.utils.United;
 import org.unitedlands.libs.ormlite.field.DataType;
 import org.unitedlands.libs.ormlite.field.DatabaseField;
 
 public class Region extends GeopolObject implements PermissionHolder {
+
+    private static final String CLAIM_COST_KEY = "claim-cost";
 
     @DatabaseField(columnName = "default_name")
     private String defaultName;
@@ -529,26 +534,36 @@ public class Region extends GeopolObject implements PermissionHolder {
 
         claimTask = Bukkit.getScheduler().runTaskLater(UnitedLands.instance(), () -> {
 
+            claimTask = null;
+
             var claimant = getClaimantCountry();
             if (claimant == null || UnitedLandsDataManager.instance().getCountry(claimant.getUuid()) != claimant) {
-                claimTask = null;
-                removeClaimantCountry();
-                setClaimStartTime(null);
-                setClaimEndTime(null);
+                clearClaim(false);
                 this.saveAndRender();
                 return;
             }
 
-            setCountry(getClaimantCountry());
-            setAdministrator(getClaimantCountry().getLeader());
-            getClaimantCountry().addRegion(this);
+            if (hasCountry()) {
+                var owner = getCountry();
+                clearClaim(true);
+                this.saveAndRender();
+                United.logger().warning("Claim of " + claimant.getName() + " on region " + getName()
+                        + " ended without a transfer because the region already belongs to " + owner.getName() + ".",
+                        "UnitedLands");
+                if (!owner.equals(claimant))
+                    United.messenger().broadcast("player.country.claim.cancelled-broadcast", claimant.getCleanName(),
+                            getCleanName(), owner.getCleanName());
+                return;
+            }
 
-            removeClaimantCountry();
-            setClaimStartTime(null);
-            setClaimEndTime(null);
+            setCountry(claimant);
+            setAdministrator(claimant.getLeader());
+            claimant.addRegion(this);
+
+            clearClaim(false);
 
             this.saveAndRender();
-            
+
             getCountry().saveAndRender();
 
             RegionClaimedEvent claimedEvent = new RegionClaimedEvent(this, country);
@@ -561,6 +576,44 @@ public class Region extends GeopolObject implements PermissionHolder {
             claimTask.cancel();
             claimTask = null;
         }
+    }
+
+    public void setClaimCost(double cost) {
+        if (cost > 0)
+            addMetadata(new MetaDataField<>(CLAIM_COST_KEY, cost));
+        else
+            removeMetadata(CLAIM_COST_KEY);
+    }
+
+    public double getClaimCost() {
+        var field = getMetadata(CLAIM_COST_KEY);
+        if (field != null && field.getValue() instanceof Number cost)
+            return cost.doubleValue();
+        return 0d;
+    }
+
+    public void clearClaim(boolean refund) {
+        var claimant = getClaimantCountry();
+        var cost = getClaimCost();
+
+        cancelClaimTask();
+        removeClaimantCountry();
+        setClaimStartTime(null);
+        setClaimEndTime(null);
+        setClaimCost(0);
+
+        if (!refund || claimant == null || cost <= 0
+                || UnitedLandsDataManager.instance().getCountry(claimant.getUuid()) != claimant)
+            return;
+
+        if (!UnitedLandsEconomyManager.instance().deposit(claimant.getUuid(), cost, BankRecordTransactionType.CLAIM,
+                "Refund: claim of region " + getCleanName())) {
+            United.logger().error("Could not refund " + cost + " to " + claimant.getName() + " for the claim of region "
+                    + getName() + ".", "UnitedLands");
+            return;
+        }
+        United.messenger().send(claimant.getOnlinePlayers(), "player.country.claim.refunded",
+                UnitedLandsEconomyManager.instance().format(cost), getCleanName());
     }
 
 }
