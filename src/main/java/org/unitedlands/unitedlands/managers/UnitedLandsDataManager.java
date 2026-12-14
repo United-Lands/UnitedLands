@@ -11,7 +11,11 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CompletionException;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 import java.util.stream.Collectors;
 
 import org.bukkit.Bukkit;
@@ -96,40 +100,44 @@ public class UnitedLandsDataManager {
         databaseManager.initialize();
     }
 
+    private static final long LOAD_TIMEOUT_SECONDS = 120;
+
     public void loadDataFromDatabase() {
 
-        CompletableFuture<List<Country>> countryFuture = databaseManager.getCountryService().getAllAsync();
-        CompletableFuture<List<Region>> regionFuture = databaseManager.getRegionService().getAllAsync();
-        CompletableFuture<List<Settlement>> settlementFuture = databaseManager.getSettlementService().getAllAsync();
+        CompletableFuture<List<Country>> countryFuture = databaseManager.getCountryService().loadAllAsync();
+        CompletableFuture<List<Region>> regionFuture = databaseManager.getRegionService().loadAllAsync();
+        CompletableFuture<List<Settlement>> settlementFuture = databaseManager.getSettlementService().loadAllAsync();
         CompletableFuture<List<SettlementChunk>> settlementChunkFuture = databaseManager.getSettlementChunkService()
-                .getAllAsync();
-        CompletableFuture<List<Citizen>> citizenFuture = databaseManager.getCitizenService().getAllAsync();
+                .loadAllAsync();
+        CompletableFuture<List<Citizen>> citizenFuture = databaseManager.getCitizenService().loadAllAsync();
 
         try {
             CompletableFuture.allOf(countryFuture, settlementFuture, settlementChunkFuture, regionFuture, citizenFuture)
-                    .thenRun(() -> {
-
-                        try {
-                            buildCountries(countryFuture.get());
-                            buildRegions(regionFuture.get());
-                            buildSettlements(settlementFuture.get(), settlementChunkFuture.get());
-                            buildCitizens(citizenFuture.get());
-                        } catch (Exception ex) {
-                            United.logger().error("GeopolObject building failed: " + ex.getMessage(), "UnitedLands");
-                            throw new RuntimeException("App init failed", ex);
-                        }
-
-                    }).get();
-
-            validateGeopolProperties();
-
-            new DataLoadedEvent().callEvent();
-
-        } catch (Exception ex) {
-            United.logger().error("Initialization failed: " + ex.getMessage(), "UnitedLands");
-            throw new RuntimeException("App init failed", ex);
+                    .get(LOAD_TIMEOUT_SECONDS, TimeUnit.SECONDS);
+        } catch (TimeoutException ex) {
+            throw new IllegalStateException(
+                    "Loading data from the database timed out after " + LOAD_TIMEOUT_SECONDS + " seconds.", ex);
+        } catch (InterruptedException ex) {
+            Thread.currentThread().interrupt();
+            throw new IllegalStateException("Loading data from the database was interrupted.", ex);
+        } catch (ExecutionException ex) {
+            var cause = ex.getCause() instanceof CompletionException && ex.getCause().getCause() != null
+                    ? ex.getCause().getCause()
+                    : ex.getCause();
+            throw new IllegalStateException("Loading data from the database failed: " + cause.getMessage(), cause);
         }
 
+        try {
+            buildCountries(countryFuture.join());
+            buildRegions(regionFuture.join());
+            buildSettlements(settlementFuture.join(), settlementChunkFuture.join());
+            buildCitizens(citizenFuture.join());
+            validateGeopolProperties();
+        } catch (Exception ex) {
+            throw new IllegalStateException("Building the loaded data failed: " + ex.getMessage(), ex);
+        }
+
+        new DataLoadedEvent().callEvent();
     }
 
     public void buildCitizens(List<Citizen> loadedCitizens) {
@@ -152,12 +160,25 @@ public class UnitedLandsDataManager {
         }
         United.logger().info("Loaded " + loadedSettlements.size() + " settlements to memory.", "UnitedLands");
 
+        int skippedChunks = 0;
         for (var settlementChunk : loadedSettlementChunks) {
+            var settlement = settlements.get(settlementChunk.getSettlementUuid());
+            if (settlement == null) {
+                skippedChunks++;
+                United.logger().error("Skipping settlement chunk " + settlementChunk.getUuid() + " at "
+                        + settlementChunk.getWorldName() + " " + settlementChunk.getCoordinates().getX() + "/" + settlementChunk.getCoordinates().getZ()
+                        + ": its settlement " + settlementChunk.getSettlementUuid() + " does not exist.",
+                        "UnitedLands");
+                continue;
+            }
             settlementChunks.put(settlementChunk.getCoordinates(), settlementChunk);
-            settlements.get(settlementChunk.getSettlementUuid()).addChunk(settlementChunk);
+            settlement.addChunk(settlementChunk);
         }
-        United.logger().info("Loaded " + loadedSettlementChunks.size() + " settlement chunks to memory.",
-                "UnitedLands");
+        United.logger().info("Loaded " + (loadedSettlementChunks.size() - skippedChunks)
+                + " settlement chunks to memory.", "UnitedLands");
+        if (skippedChunks > 0)
+            United.logger().warning(skippedChunks + " orphaned settlement chunk(s) were skipped and are unclaimed.",
+                    "UnitedLands");
     }
 
     public void buildRegions(List<Region> loadedRegions) {

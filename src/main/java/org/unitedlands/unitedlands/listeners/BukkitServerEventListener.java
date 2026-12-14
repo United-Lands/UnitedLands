@@ -4,6 +4,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.server.ServerLoadEvent;
 import org.unitedlands.annotations.UnitedListener;
+import org.unitedlands.unitedlands.UnitedLands;
 import org.unitedlands.unitedlands.managers.IntegrationManager;
 import org.unitedlands.unitedlands.managers.UnitedLandsEconomyManager;
 import org.unitedlands.unitedlands.schedulers.NewDayScheduler;
@@ -17,7 +18,14 @@ public class BukkitServerEventListener implements Listener {
     public void onServerLoad(ServerLoadEvent event) {
 
         IntegrationManager.instance().getMapRenderer().initialize();
-        UnitedLandsDataManager.instance().loadDataFromDatabase();
+
+        try {
+            UnitedLandsDataManager.instance().loadDataFromDatabase();
+        } catch (Exception ex) {
+            UnitedLands.instance().haltServer(ex.getMessage(), ex);
+            return;
+        }
+
         NewDayScheduler.instance().scheduleNewDay();
 
         UnitedLandsEconomyManager.instance().loadEconomy();

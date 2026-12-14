@@ -1,6 +1,7 @@
 package org.unitedlands.unitedlands;
 
 import java.util.concurrent.Executor;
+import java.util.logging.Level;
 
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.ServicePriority;
@@ -45,8 +46,7 @@ public class UnitedLands extends JavaPlugin {
         try {
             createManagers();
         } catch (Exception ex) {
-            getLogger().severe("UnitedLands failed to start and will be disabled: " + ex.getMessage());
-            getServer().getPluginManager().disablePlugin(this);
+            haltServer("Startup failed: " + ex.getMessage(), ex);
             return;
         }
 
@@ -74,6 +74,19 @@ public class UnitedLands extends JavaPlugin {
             if (dataManager != null && dataManager.getDatabaseManager() != null)
                 dataManager.getDatabaseManager().close();
         });
+    }
+
+    public void haltServer(String reason, Throwable cause) {
+        getLogger().severe("**************************************************************");
+        getLogger().severe("UnitedLands could not load its data: " + reason);
+        getLogger().severe("The server is shutting down so that claimed land is never left unprotected.");
+        getLogger().severe("Fix the problem above and start the server again.");
+        getLogger().severe("**************************************************************");
+        if (cause != null)
+            getLogger().log(Level.SEVERE, "Cause:", cause);
+
+        getServer().getPluginManager().disablePlugin(this);
+        Bukkit.shutdown();
     }
 
     private void runShutdownStep(String name, Runnable step) {
