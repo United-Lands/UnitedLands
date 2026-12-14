@@ -183,6 +183,19 @@ admin:
     unknown-rank: '<error>Unbekannter Rang: {1}</error>'
     withdraw:
       success: <success>{1} aus der Siedlungsbank von {2} abgehoben.</success>
+  settlementchunk:
+    forsale:
+      has-owner: <error>Dieses Grundstück gehört {1}. Entferne den Besitzer zuerst mit /ula settlementchunk owner none.</error>
+      success: <success>Grundstück {1} von {2} steht jetzt für {3} zum Verkauf.</success>
+    owner:
+      already-owner: <error>{1} besitzt dieses Grundstück bereits.</error>
+      removed: <success>Der Besitzer von Grundstück {1} von {2} wurde entfernt.</success>
+      success: <success>{1} ist jetzt Besitzer von Grundstück {2} von {3}.</success>
+    settype:
+      success: <success>Grundstück {1} von {2} auf Typ {3} gesetzt.</success>
+    trust:
+      add-success: <success>{1} wurde zur Vertrauensliste von Grundstück {2} von {3} hinzugefügt.</success>
+      remove-success: <success>{1} wurde von der Vertrauensliste von Grundstück {2} von {3} entfernt.</success>
   towny:
     accounts:
       error: '<error>Der Kontobericht konnte nicht geschrieben werden: {1}</error>'
@@ -786,6 +799,9 @@ player:
       cleared: <success>Dieses Grundstück steht nicht mehr zum Verkauf.</success>
       has-owner: <error>Dieses Grundstück gehört bereits {1}. Räume den aktuellen Besitzer, bevor du das Grundstück zum Verkauf anbietest.</error>
       success: <success>Dieses Grundstück steht jetzt für {1} zum Verkauf. Verwende [<error>/plot forsale clear</error>], um den Verkauf abzubrechen.</success>
+    owner:
+      lost: <success>Du bist nicht mehr Besitzer von Grundstück {1} von {2}.</success>
+      received: <success>Du bist jetzt Besitzer von Grundstück {1} von {2}.</success>
     permission:
       success: <success>Grundstücksberechtigung {1} für {2} auf {3} gesetzt.</success>
     settype:

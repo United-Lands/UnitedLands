@@ -10,10 +10,12 @@ import org.unitedlands.unitedlands.classes.GeopolAttributeModifier;
 import org.unitedlands.unitedlands.classes.GeopolObject;
 import org.unitedlands.unitedlands.classes.Region;
 import org.unitedlands.unitedlands.classes.Settlement;
+import org.unitedlands.unitedlands.classes.SettlementChunk;
 
 import org.unitedlands.unitedlands.managers.GeopolAttributeManager;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.unitedlands.managers.PermissionManager;
+import org.unitedlands.unitedlands.utils.CoordinateUtils;
 import org.unitedlands.utils.United;
 
 public class AdminCommandHandler implements UnitedCommandExecutor {
@@ -53,6 +55,16 @@ public class AdminCommandHandler implements UnitedCommandExecutor {
             return null;
         }
         return settlement;
+    }
+
+    protected SettlementChunk getSettlementChunk(Player player) {
+        var coordinates = CoordinateUtils.locationToChunkCoordinates(player.getLocation());
+        var settlementChunk = UnitedLandsDataManager.instance().getSettlementChunk(coordinates);
+        if (settlementChunk == null) {
+            United.messenger().send(player, "general-errors.not-in-claim");
+            return null;
+        }
+        return settlementChunk;
     }
 
     protected Citizen getCitizen(CommandSender player, String name) {

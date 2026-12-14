@@ -183,6 +183,19 @@ admin:
     unknown-rank: '<error>Ukendt rang: {1}</error>'
     withdraw:
       success: <success>{1} blev hævet fra bosættelsens bank for {2}.</success>
+  settlementchunk:
+    forsale:
+      has-owner: <error>Denne grund ejes af {1}. Fjern først ejeren med /ula settlementchunk owner none.</error>
+      success: <success>Grund {1} i {2} er nu til salg for {3}.</success>
+    owner:
+      already-owner: <error>{1} ejer allerede denne grund.</error>
+      removed: <success>Ejeren af grund {1} i {2} er fjernet.</success>
+      success: <success>{1} ejer nu grund {2} i {3}.</success>
+    settype:
+      success: <success>Grund {1} i {2} er sat til typen {3}.</success>
+    trust:
+      add-success: <success>{1} er tilføjet til listen over betroede for grund {2} i {3}.</success>
+      remove-success: <success>{1} er fjernet fra listen over betroede for grund {2} i {3}.</success>
   towny:
     accounts:
       error: '<error>Kontorapporten kunne ikke skrives: {1}</error>'
@@ -786,6 +799,9 @@ player:
       cleared: <success>Denne grund er ikke længere til salg.</success>
       has-owner: <error>Denne grund ejes allerede af {1}. Smid den nuværende ejer ud, før du sætter grunden til salg.</error>
       success: <success>Denne grund er nu til salg for {1}. Brug [<error>/plot forsale clear</error>] for at annullere salget.</success>
+    owner:
+      lost: <success>Du ejer ikke længere grund {1} i {2}.</success>
+      received: <success>Du ejer nu grund {1} i {2}.</success>
     permission:
       success: <success>Grundtilladelsen {1} for {2} er sat til {3}</success>
     settype:

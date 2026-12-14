@@ -183,6 +183,19 @@ admin:
     unknown-rank: '<error>Unknown rank: {1}</error>'
     withdraw:
       success: <success>Withdrew {1} from the settlement bank of {2}.</success>
+  settlementchunk:
+    forsale:
+      has-owner: <error>This plot is owned by {1}. Remove the owner with /ula settlementchunk owner none first.</error>
+      success: <success>Plot {1} in {2} is now for sale for {3}.</success>
+    owner:
+      already-owner: <error>{1} already owns this plot.</error>
+      removed: <success>Removed the owner of plot {1} in {2}.</success>
+      success: <success>{1} is now the owner of plot {2} in {3}.</success>
+    settype:
+      success: <success>Set plot {1} in {2} to type {3}.</success>
+    trust:
+      add-success: <success>Added {1} to the trust list of plot {2} in {3}.</success>
+      remove-success: <success>Removed {1} from the trust list of plot {2} in {3}.</success>
   towny:
     accounts:
       error: '<error>Could not write the account report: {1}</error>'
@@ -786,6 +799,9 @@ player:
       cleared: <success>This plot is no longer for sale.</success>
       has-owner: <error>This plot is already owned by {1}. Evict the current owner before putting this plot up for sale.</error>
       success: <success>This plot is now for sale for {1}. Use [<error>/plot forsale clear</error>] to cancel the sale.</success>
+    owner:
+      lost: <success>You are no longer the owner of plot {1} in {2}.</success>
+      received: <success>You are now the owner of plot {1} in {2}.</success>
     permission:
       success: <success>Plot permission {1} for {2} set to {3}</success>
     settype:

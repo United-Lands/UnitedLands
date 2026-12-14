@@ -183,6 +183,19 @@ admin:
     unknown-rank: '<error>Ukjent rang: {1}</error>'
     withdraw:
       success: <success>{1} ble tatt ut av bosetningens bank for {2}.</success>
+  settlementchunk:
+    forsale:
+      has-owner: <error>Denne tomten eies av {1}. Fjern eieren først med /ula settlementchunk owner none.</error>
+      success: <success>Tomt {1} i {2} er nå til salgs for {3}.</success>
+    owner:
+      already-owner: <error>{1} eier allerede denne tomten.</error>
+      removed: <success>Eieren av tomt {1} i {2} er fjernet.</success>
+      success: <success>{1} eier nå tomt {2} i {3}.</success>
+    settype:
+      success: <success>Tomt {1} i {2} er satt til typen {3}.</success>
+    trust:
+      add-success: <success>{1} er lagt til på listen over klarerte for tomt {2} i {3}.</success>
+      remove-success: <success>{1} er fjernet fra listen over klarerte for tomt {2} i {3}.</success>
   towny:
     accounts:
       error: '<error>Kontorapporten kunne ikke skrives: {1}</error>'
@@ -786,6 +799,9 @@ player:
       cleared: <success>Denne tomten er ikke lenger til salgs.</success>
       has-owner: <error>Denne tomten eies allerede av {1}. Kast ut den nåværende eieren før du legger tomten ut for salg.</error>
       success: <success>Denne tomten er nå til salgs for {1}. Bruk [<error>/plot forsale clear</error>] for å avbryte salget.</success>
+    owner:
+      lost: <success>Du eier ikke lenger tomt {1} i {2}.</success>
+      received: <success>Du eier nå tomt {1} i {2}.</success>
     permission:
       success: <success>Tomtetillatelsen {1} for {2} er satt til {3}</success>
     settype:

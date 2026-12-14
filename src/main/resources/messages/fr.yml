@@ -183,6 +183,19 @@ admin:
     unknown-rank: "<error>Rang inconnu: {1}</error>"
     withdraw:
       success: <success>{1} retiré de la banque de la cité {2}.</success>
+  settlementchunk:
+    forsale:
+      has-owner: <error>Cette parcelle appartient à {1}. Retirez d'abord le propriétaire avec /ula settlementchunk owner none.</error>
+      success: <success>La parcelle {1} de {2} est maintenant en vente pour {3}.</success>
+    owner:
+      already-owner: <error>{1} possède déjà cette parcelle.</error>
+      removed: <success>Le propriétaire de la parcelle {1} de {2} a été retiré.</success>
+      success: <success>{1} est maintenant propriétaire de la parcelle {2} de {3}.</success>
+    settype:
+      success: <success>La parcelle {1} de {2} est maintenant de type {3}.</success>
+    trust:
+      add-success: <success>{1} a été ajouté à la liste de confiance de la parcelle {2} de {3}.</success>
+      remove-success: <success>{1} a été retiré de la liste de confiance de la parcelle {2} de {3}.</success>
   towny:
     accounts:
       error: "<error>Impossible d'écrire le rapport des comptes: {1}</error>"
@@ -786,6 +799,9 @@ player:
       cleared: <success>Cette parcelle n'est plus à vendre.</success>
       has-owner: <error>Cette parcelle appartient déjà à {1}. Expulsez le propriétaire actuel avant de mettre la parcelle en vente.</error>
       success: <success>Cette parcelle est désormais en vente pour {1}. Utilisez [<error>/plot forsale clear</error>] pour annuler la vente.</success>
+    owner:
+      lost: <success>Vous n'êtes plus propriétaire de la parcelle {1} de {2}.</success>
+      received: <success>Vous êtes maintenant propriétaire de la parcelle {1} de {2}.</success>
     permission:
       success: <success>Permission de parcelle {1} pour {2} définie sur {3}.</success>
     settype:

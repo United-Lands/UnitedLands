@@ -183,6 +183,19 @@ admin:
     unknown-rank: '<error>Okänd rang: {1}</error>'
     withdraw:
       success: <success>{1} togs ut från bosättningens bank för {2}.</success>
+  settlementchunk:
+    forsale:
+      has-owner: <error>Denna tomt ägs av {1}. Ta först bort ägaren med /ula settlementchunk owner none.</error>
+      success: <success>Tomt {1} i {2} är nu till salu för {3}.</success>
+    owner:
+      already-owner: <error>{1} äger redan denna tomt.</error>
+      removed: <success>Ägaren av tomt {1} i {2} har tagits bort.</success>
+      success: <success>{1} äger nu tomt {2} i {3}.</success>
+    settype:
+      success: <success>Tomt {1} i {2} är satt till typen {3}.</success>
+    trust:
+      add-success: <success>{1} har lagts till på listan över betrodda för tomt {2} i {3}.</success>
+      remove-success: <success>{1} har tagits bort från listan över betrodda för tomt {2} i {3}.</success>
   towny:
     accounts:
       error: '<error>Kontorapporten kunde inte skrivas: {1}</error>'
@@ -786,6 +799,9 @@ player:
       cleared: <success>Denna tomt är inte längre till salu.</success>
       has-owner: <error>Denna tomt ägs redan av {1}. Vräk den nuvarande ägaren innan du sätter tomten till salu.</error>
       success: <success>Denna tomt är nu till salu för {1}. Använd [<error>/plot forsale clear</error>] för att avbryta försäljningen.</success>
+    owner:
+      lost: <success>Du äger inte längre tomt {1} i {2}.</success>
+      received: <success>Du äger nu tomt {1} i {2}.</success>
     permission:
       success: <success>Tomtbehörigheten {1} för {2} är satt till {3}</success>
     settype:

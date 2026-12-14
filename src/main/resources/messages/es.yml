@@ -183,6 +183,19 @@ admin:
     unknown-rank: '<error>Rango desconocido: {1}</error>'
     withdraw:
       success: <success>Se han retirado {1} del banco del asentamiento {2}.</success>
+  settlementchunk:
+    forsale:
+      has-owner: <error>Esta parcela pertenece a {1}. Quita primero al propietario con /ula settlementchunk owner none.</error>
+      success: <success>La parcela {1} de {2} está ahora en venta por {3}.</success>
+    owner:
+      already-owner: <error>{1} ya es propietario de esta parcela.</error>
+      removed: <success>Se ha quitado al propietario de la parcela {1} de {2}.</success>
+      success: <success>{1} es ahora propietario de la parcela {2} de {3}.</success>
+    settype:
+      success: <success>La parcela {1} de {2} es ahora de tipo {3}.</success>
+    trust:
+      add-success: <success>{1} se ha añadido a la lista de confianza de la parcela {2} de {3}.</success>
+      remove-success: <success>{1} se ha eliminado de la lista de confianza de la parcela {2} de {3}.</success>
   towny:
     accounts:
       error: '<error>No se pudo escribir el informe de cuentas: {1}</error>'
@@ -786,6 +799,9 @@ player:
       cleared: <success>Esta parcela ya no está en venta.</success>
       has-owner: <error>Esta parcela ya pertenece a {1}. Desaloja al propietario actual antes de poner la parcela en venta.</error>
       success: <success>Esta parcela está ahora en venta por {1}. Usa [<error>/plot forsale clear</error>] para cancelar la venta.</success>
+    owner:
+      lost: <success>Ya no eres propietario de la parcela {1} de {2}.</success>
+      received: <success>Ahora eres propietario de la parcela {1} de {2}.</success>
     permission:
       success: <success>Permiso de parcela {1} para {2} establecido en {3}.</success>
     settype:
