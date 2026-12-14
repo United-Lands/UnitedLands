@@ -46,7 +46,7 @@ public class UnitedLands extends JavaPlugin {
         try {
             createManagers();
         } catch (Exception ex) {
-            haltServer("Startup failed: " + ex.getMessage(), ex);
+            haltServer(ex.getMessage(), ex);
             return;
         }
 
@@ -78,8 +78,8 @@ public class UnitedLands extends JavaPlugin {
 
     public void haltServer(String reason, Throwable cause) {
         getLogger().severe("**************************************************************");
-        getLogger().severe("UnitedLands could not load its data: " + reason);
-        getLogger().severe("The server is shutting down so that claimed land is never left unprotected.");
+        getLogger().severe("UnitedLands could not start: " + reason);
+        getLogger().severe("The server is shutting down so that it never runs with unprotected land or a broken economy.");
         getLogger().severe("Fix the problem above and start the server again.");
         getLogger().severe("**************************************************************");
         if (cause != null)

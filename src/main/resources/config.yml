@@ -4,8 +4,6 @@
 # +---------------------------------------------+ #
 ###################################################
 
-developer-mode: false
-
 # Database connection settings.
 mysql:
   host: localhost

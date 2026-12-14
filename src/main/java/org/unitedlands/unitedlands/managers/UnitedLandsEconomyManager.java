@@ -5,7 +5,6 @@ import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
-import org.apache.logging.log4j.util.InternalException;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.unitedlands.classes.events.UnitedLandsPreActionEvent;
@@ -39,62 +38,47 @@ public class UnitedLandsEconomyManager {
         instance = this;
     }
 
-    public boolean hasEconomy() {
-        return economyProvider != null;
+    public void loadEconomy() {
+        economyProvider = null;
+        if (UnitedLands.instance().getServer().getPluginManager().getPlugin("Vault") == null)
+            throw new IllegalStateException("Vault is not installed, so no economy is available.");
+
+        economyProvider = new VaultEconomyProvider(UnitedLands.instance());
+        United.logger().info("Found Vault, enabling economy...", "UnitedLands");
     }
 
-    public void loadEconomy() {
-        if (UnitedLands.instance().getServer().getPluginManager().getPlugin("Vault") != null) {
-            try {
-                economyProvider = new VaultEconomyProvider(UnitedLands.instance());
-                United.logger().info("Found Vault, enabling economy...", "UnitedLands");
-            } catch (InternalException ex) {
-                economyProvider = null;
-                United.logger().error("Error creating Vault economy provider.", "UnitedLands");
-            }
-        }
+    private IEconomyProvider provider() {
+        if (economyProvider == null)
+            throw new IllegalStateException("No economy is loaded.");
+        return economyProvider;
     }
 
     public boolean hasAccount(UUID uuid) {
-        if (economyProvider == null)
-            return false;
-        return economyProvider.hasEconomyAccount(uuid);
+        return provider().hasEconomyAccount(uuid);
     }
 
     public String format(int amount) {
-        if (economyProvider == null)
-            return String.valueOf(amount);
-        return economyProvider.format(BigDecimal.valueOf(amount));
+        return provider().format(BigDecimal.valueOf(amount));
     }
 
     public String format(double amount) {
-        if (economyProvider == null)
-            return String.valueOf(amount);
-        return economyProvider.format(BigDecimal.valueOf(amount));
+        return provider().format(BigDecimal.valueOf(amount));
     }
 
     public String format(BigDecimal amount) {
-        if (economyProvider == null)
-            return String.valueOf(amount);
-        return economyProvider.format(amount);
+        return provider().format(amount);
     }
 
     public void createAccount(UUID uuid, String name) {
-        if (economyProvider == null)
-            return;
-        economyProvider.createEconomyAccount(uuid, name);
+        provider().createEconomyAccount(uuid, name);
     }
 
     public void deleteAccount(UUID uuid) {
-        if (economyProvider == null)
-            return;
-        economyProvider.deleteEconomyAccount(uuid);
+        provider().deleteEconomyAccount(uuid);
     }
 
     public BigDecimal getBalance(UUID uuid) {
-        if (economyProvider == null)
-            return new BigDecimal(Double.MAX_VALUE);
-        return economyProvider.getBalance(uuid);
+        return provider().getBalance(uuid);
     }
 
     public boolean has(UUID uuid, double amount) {
@@ -102,9 +86,7 @@ public class UnitedLandsEconomyManager {
     }
 
     public boolean has(UUID uuid, BigDecimal amount) {
-        if (economyProvider == null)
-            return true;
-        return economyProvider.has(uuid, amount);
+        return provider().has(uuid, amount);
     }
 
     public boolean deposit(UUID uuid, int amount, BankRecordTransactionType type, String reason) {
@@ -116,9 +98,7 @@ public class UnitedLandsEconomyManager {
     }
 
     public boolean deposit(UUID uuid, BigDecimal amount, BankRecordTransactionType type, String reason) {
-        if (economyProvider == null)
-            return true;
-        if (economyProvider.deposit(uuid, amount)) {
+        if (provider().deposit(uuid, amount)) {
             saveBankRecord(uuid, amount, type, reason);
             fireBalanceUpdate(uuid);
             return true;
@@ -135,9 +115,7 @@ public class UnitedLandsEconomyManager {
     }
 
     public boolean withdraw(UUID uuid, BigDecimal amount, BankRecordTransactionType type, String reason) {
-        if (economyProvider == null)
-            return true;
-        if (economyProvider.withdraw(uuid, amount)) {
+        if (provider().withdraw(uuid, amount)) {
             saveBankRecord(uuid, amount.multiply(BigDecimal.valueOf(-1)), type, reason);
             fireBalanceUpdate(uuid);
             return true;

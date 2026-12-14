@@ -18,9 +18,6 @@ import org.unitedlands.unitedlands.classes.PlotTypeFlag;
 public interface UnitedLandsConfig extends UnitedConfigHandler {
     static UnitedLandsConfig get() { return UnitedConfigs.get(UnitedLandsConfig.class); } // Pflicht
 
-    @UnitedSetting(key = "developer-mode", def = "false") 
-    boolean developerMode();
-
     @UnitedSection(key = "mysql")
     MysqlSettings mysql();
 

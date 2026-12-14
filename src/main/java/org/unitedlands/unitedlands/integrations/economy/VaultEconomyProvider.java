@@ -3,7 +3,6 @@ package org.unitedlands.unitedlands.integrations.economy;
 import java.math.BigDecimal;
 import java.util.UUID;
 
-import org.apache.logging.log4j.util.InternalException;
 import org.bukkit.plugin.RegisteredServiceProvider;
 import org.unitedlands.unitedlands.UnitedLands;
 import org.unitedlands.utils.United;
@@ -25,7 +24,7 @@ public class VaultEconomyProvider implements IEconomyProvider {
     private void loadEconomy() {
         RegisteredServiceProvider<Economy> rsp = plugin.getServer().getServicesManager().getRegistration(Economy.class);
         if (rsp == null) {
-            throw new InternalException("Error loading Vault Economy class.");
+            throw new IllegalStateException("Vault is installed, but no economy plugin is registered with it.");
         }
         economy = rsp.getProvider();
     }

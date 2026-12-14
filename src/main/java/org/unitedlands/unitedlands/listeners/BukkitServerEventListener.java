@@ -9,7 +9,6 @@ import org.unitedlands.unitedlands.managers.IntegrationManager;
 import org.unitedlands.unitedlands.managers.UnitedLandsEconomyManager;
 import org.unitedlands.unitedlands.schedulers.NewDayScheduler;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
-import org.unitedlands.utils.United;
 
 @UnitedListener 
 public class BukkitServerEventListener implements Listener {
@@ -20,6 +19,7 @@ public class BukkitServerEventListener implements Listener {
         IntegrationManager.instance().getMapRenderer().initialize();
 
         try {
+            UnitedLandsEconomyManager.instance().loadEconomy();
             UnitedLandsDataManager.instance().loadDataFromDatabase();
         } catch (Exception ex) {
             UnitedLands.instance().haltServer(ex.getMessage(), ex);
@@ -27,12 +27,6 @@ public class BukkitServerEventListener implements Listener {
         }
 
         NewDayScheduler.instance().scheduleNewDay();
-
-        UnitedLandsEconomyManager.instance().loadEconomy();
-        if (!UnitedLandsEconomyManager.instance().hasEconomy()) {
-            United.logger().warning(
-                    "No valid economy provider detected, falling back to mockup economy. All economic transactions will be executed as if all economic actors had unlimited funds.", "UnitedLands");
-        }
     }
 
 }
