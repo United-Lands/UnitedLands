@@ -15,8 +15,8 @@ public class CoordinateUtils {
     }
 
     public static Coordinates locationToChunkCenterCoordinates(Location location) {
-        var chunk = location.getChunk();
-        return new Coordinates((chunk.getX() << 4) + 8, (chunk.getZ() << 4) + 8, location.getWorld().getName());
+        return new Coordinates((location.getBlockX() >> 4 << 4) + 8, (location.getBlockZ() >> 4 << 4) + 8,
+                location.getWorld().getName());
     }
 
 }
