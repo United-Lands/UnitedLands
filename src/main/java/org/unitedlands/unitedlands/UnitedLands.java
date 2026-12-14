@@ -20,6 +20,7 @@ import org.unitedlands.unitedlands.schedulers.NewDayScheduler;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.unitedlands.managers.PermissionManager;
 import org.unitedlands.unitedlands.managers.PlayerCacheManager;
+import org.unitedlands.unitedlands.managers.PlaytimeManager;
 import org.unitedlands.unitedlands.managers.TitleManager;
 import org.unitedlands.libs.ormlite.logger.LoggerFactory;
 import org.unitedlands.libs.ormlite.logger.NullLogBackend;
@@ -69,6 +70,10 @@ public class UnitedLands extends JavaPlugin {
             if (IntegrationManager.instance() != null)
                 IntegrationManager.instance().getMapRenderer().shutdown();
         });
+        runShutdownStep("playtime", () -> {
+            if (PlaytimeManager.instance() != null && UnitedLandsDataManager.instance() != null)
+                PlaytimeManager.instance().endAllSessions();
+        });
         runShutdownStep("database", () -> {
             var dataManager = UnitedLandsDataManager.instance();
             if (dataManager != null && dataManager.getDatabaseManager() != null)
@@ -105,6 +110,7 @@ public class UnitedLands extends JavaPlugin {
         new DisplayManager();
         new ConfirmationManager();
         new PlayerCacheManager();
+        new PlaytimeManager();
         new UnitedLandsEconomyManager();
         new ChatChannelManager();
         new IntegrationManager();

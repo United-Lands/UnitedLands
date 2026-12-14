@@ -21,7 +21,6 @@ import org.bukkit.event.vehicle.VehicleMoveEvent;
 import org.unitedlands.annotations.UnitedListener;
 import org.unitedlands.unitedlands.classes.BankRecordTransactionType;
 import org.unitedlands.unitedlands.classes.Citizen;
-import org.unitedlands.unitedlands.classes.PlaytimeRecord;
 import org.unitedlands.unitedlands.classes.Region;
 import org.unitedlands.unitedlands.classes.Settlement;
 import org.unitedlands.unitedlands.classes.SettlementChunk;
@@ -39,13 +38,13 @@ import org.unitedlands.unitedlands.managers.ConfirmationManager;
 import org.unitedlands.unitedlands.managers.FlightManager;
 import org.unitedlands.unitedlands.managers.PermissionManager;
 import org.unitedlands.unitedlands.managers.PlayerCacheManager;
+import org.unitedlands.unitedlands.managers.PlaytimeManager;
 import org.unitedlands.unitedlands.utils.CoordinateUtils;
 import org.unitedlands.utils.United;
 
 @UnitedListener 
 public class BukkitPlayerMovementListener implements Listener {
 
-    private Map<UUID, Long> logons = new HashMap<>();
     private Map<UUID, Location> processedTeleports = new HashMap<>();
     private Map<UUID, Location> processedMoves = new HashMap<>();
 
@@ -55,7 +54,7 @@ public class BukkitPlayerMovementListener implements Listener {
         updateCitizenRecord(player);
         updatePlayerLocation(player, null, player.getLocation());
         ChatChannelManager.instance().registerPlayer(player);
-        logons.put(player.getUniqueId(), System.currentTimeMillis());
+        PlaytimeManager.instance().startSession(player);
     }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
@@ -64,7 +63,7 @@ public class BukkitPlayerMovementListener implements Listener {
         stopAutoclaim(player, false);
         updatePlayerLocation(player, player.getLocation(), null);
         ChatChannelManager.instance().unregisterPlayer(player);
-        updatePlaytime(player);
+        PlaytimeManager.instance().endSession(player);
         PlayerCacheManager.instance().removePlayerCache(player);
         ConfirmationManager.instance().clearConfirmations(player.getUniqueId());
     }
@@ -164,35 +163,6 @@ public class BukkitPlayerMovementListener implements Listener {
         return players;
     }
 
-    private void updatePlaytime(Player player) {
-        var logon = logons.remove(player.getUniqueId());
-        if (logon == null) {
-            United.logger().error("Could not retrieve logon time of player " + player.getUniqueId());
-            return;
-        }
-
-        var playtime = System.currentTimeMillis() - logon;
-        if (playtime < UnitedLandsConfig.get().general().playtimeRecordThreshold() * 1000) {
-            United.logger().info("Playtime of player " + player.getUniqueId() + " below threshold, skiping.");
-            return;
-        }
-
-        PlaytimeRecord record = new PlaytimeRecord();
-        record.setUuid(UUID.randomUUID());
-        record.setPlayerUuid(player.getUniqueId());
-        record.setLogon(logon);
-        record.setLogoff(System.currentTimeMillis());
-        record.setPlaytime(playtime);
-        UnitedLandsDataManager.instance().createPlaytimeRecordDbData(record);
-
-        Citizen citizen = UnitedLandsDataManager.instance().getCitizen(player);
-        if (citizen == null) {
-            United.logger().error("Could not retrieve citizen data of player " + player.getUniqueId());
-            return;
-        }
-        citizen.setTotalPlaytime(citizen.getTotalPlaytime() + playtime);
-        citizen.save();
-    }
 
     private void updateCitizenRecord(Player player) {
         Citizen citizen = UnitedLandsDataManager.instance().getCitizen(player);
