@@ -8,7 +8,6 @@ import org.unitedlands.annotations.UnitedSubCommand;
 import org.unitedlands.unitedlands.managers.PermissionManager;
 import org.unitedlands.unitedlands.classes.BankRecordTransactionType;
 import org.unitedlands.unitedlands.classes.commandhandlers.CountryCommandHandler;
-import org.unitedlands.unitedlands.classes.configs.UnitedLandsConfig;
 import org.unitedlands.unitedlands.managers.UnitedLandsEconomyManager;
 import org.unitedlands.utils.United;
 
@@ -73,19 +72,6 @@ public class CmdCountryDeposit extends CountryCommandHandler {
         UnitedLandsEconomyManager.instance().deposit(country.getUuid(), amount, BankRecordTransactionType.DEPOSIT, "Deposit by " + player.getName());
         
         United.messenger().send(player, "player.country.deposit.success", UnitedLandsEconomyManager.instance().format(amount));
-
-        if (country.isBankrupt()) {
-            var threshold = BigDecimal.valueOf(UnitedLandsConfig.get().economy().costs().country().bankruptcyStopThreshold());
-            if (UnitedLandsEconomyManager.instance().getBalance(country.getUuid()).compareTo(threshold) >= 0) {
-                country.setBankrupt(false);
-                country.setBankruptcyTimestamp(null);
-                country.save();
-                United.messenger().send(player, "player.country.deposit.bankruptcy-stopped",
-                        UnitedLandsEconomyManager.instance().format(amount));
-            }
-        }
-
-
     }
 
 }

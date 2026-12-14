@@ -8,7 +8,6 @@ import org.unitedlands.annotations.UnitedSubCommand;
 import org.unitedlands.unitedlands.managers.PermissionManager;
 import org.unitedlands.unitedlands.classes.BankRecordTransactionType;
 import org.unitedlands.unitedlands.classes.commandhandlers.SettlementCommandHandler;
-import org.unitedlands.unitedlands.classes.configs.UnitedLandsConfig;
 import org.unitedlands.unitedlands.managers.UnitedLandsEconomyManager;
 import org.unitedlands.utils.United;
 
@@ -69,19 +68,6 @@ public class CmdSettlementDeposit extends SettlementCommandHandler {
         
         United.messenger().send(player, "player.settlement.deposit.success",
                 UnitedLandsEconomyManager.instance().format(amount));
-
-        if (settlement.isBankrupt()) {
-            var threshold = BigDecimal.valueOf(UnitedLandsConfig.get().economy().costs().settlement().bankruptcyStopThreshold());
-            if (UnitedLandsEconomyManager.instance().getBalance(settlement.getUuid()).compareTo(threshold) >= 0) {
-                settlement.setBankrupt(false);
-                settlement.setBankruptcyTimestamp(null);
-                settlement.save();
-                United.messenger().send(player, "player.settlement.deposit.bankruptcy-stopped",
-                        UnitedLandsEconomyManager.instance().format(amount));
-            }
-        }
-
-
     }
 
 }

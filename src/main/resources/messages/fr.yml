@@ -391,10 +391,12 @@ new-day:
   country-tax-notice: <success>Votre pays a perçu {1} d'impôts auprès de ses cités.</success>
   country-upkeep-notice: <success>Votre pays a payé {1} d'entretien.</success>
   country-bankrupt-notice: <red><b>Votre pays a fait faillite.</b> Faites remonter le solde du pays au-dessus de {1} pour éviter sa dissolution dans {2}.</red>
+  country-bankruptcy-lifted-notice: "<success>Le solde de votre pays est de nouveau au-dessus de {1}. Il n'est plus en faillite, toutes les commandes sont de nouveau disponibles.</success>"
   country-bankrupt-broadcast: <red><b>Le pays {1} vient de faire faillite.</b></red>
   settlement-tax-notice: <success>Votre cité a perçu {1} d'impôts auprès de ses habitants.</success>
   settlement-upkeep-notice: <success>Votre cité a payé {1} d'entretien.</success>
   settlement-bankrupt-notice: <red><b>Votre cité a fait faillite.</b> Faites remonter le solde de la cité au-dessus de {1} pour éviter sa dissolution dans {2}.</red>
+  settlement-bankruptcy-lifted-notice: "<success>Le solde de votre cité est de nouveau au-dessus de {1}. Elle n'est plus en faillite, toutes les commandes sont de nouveau disponibles.</success>"
   settlement-bankrupt-broadcast: <red><b>La cité {1} vient de faire faillite.</b></red>
   settlement-removed-broadcast: <red><b>La cité {1} est tombée en ruine faute d'avoir payé ses dettes.</b></red>
   capital-removed-broadcast: <red><b>La capitale {1} est tombée en ruine faute d'avoir payé ses dettes.</b> {2} est désormais la capitale de {3}.</red>
@@ -481,7 +483,6 @@ player:
       broadcast-message: <success>{1} a cessé d'exister.</success>
       confirm: <error>Êtes-vous sûr de vouloir supprimer le pays <blue>{1}</blue> ? <bold>Cette action est irréversible !</bold></error>
     deposit:
-      bankruptcy-stopped: <success>Vous avez déposé {1}. Votre pays n'est plus en faillite, toutes les commandes sont à nouveau disponibles.</success>
       success: <success>Vous avez déposé {1} dans la banque du pays.</success>
     list:
       citizens: "<label>Citoyens de {1}: <body>{2}</body></label>"
@@ -704,7 +705,6 @@ player:
       confirm: <success>Êtes-vous sûr de vouloir supprimer <blue>{1}</blue> ? <bold>Cette action est irréversible !</bold></success>
       is-capital: <error>Vous ne pouvez pas supprimer une capitale. Déplacez d'abord la capitale ou supprimez le pays.</error>
     deposit:
-      bankruptcy-stopped: <success>Vous avez déposé {1}. Votre cité n'est plus en faillite, toutes les commandes sont à nouveau disponibles.</success>
       success: <success>Vous avez déposé {1} dans la banque de la cité.</success>
     invite:
       already-in-settlement: <error>Ce joueur fait déjà partie d'une cité.</error>

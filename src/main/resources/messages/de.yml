@@ -391,10 +391,12 @@ new-day:
   country-tax-notice: <success>Dein Land hat {1} Steuern von seinen Siedlungen eingenommen.</success>
   country-upkeep-notice: <success>Dein Land hat {1} Unterhalt gezahlt.</success>
   country-bankrupt-notice: <red><b>Dein Land ist bankrott.</b> Bring den Kontostand des Landes über {1}, um seine Auflösung in {2} zu verhindern.</red>
+  country-bankruptcy-lifted-notice: <success>Der Kontostand deines Landes liegt wieder über {1}. Es ist nicht mehr bankrott, alle Befehle sind wieder verfügbar.</success>
   country-bankrupt-broadcast: <red><b>Das Land {1} ist soeben bankrott gegangen.</b></red>
   settlement-tax-notice: <success>Deine Siedlung hat {1} Steuern von ihren Bewohnern eingenommen.</success>
   settlement-upkeep-notice: <success>Deine Siedlung hat {1} Unterhalt gezahlt.</success>
   settlement-bankrupt-notice: <red><b>Deine Siedlung ist bankrott.</b> Bring den Kontostand der Siedlung über {1}, um ihre Auflösung in {2} zu verhindern.</red>
+  settlement-bankruptcy-lifted-notice: <success>Der Kontostand deiner Siedlung liegt wieder über {1}. Sie ist nicht mehr bankrott, alle Befehle sind wieder verfügbar.</success>
   settlement-bankrupt-broadcast: <red><b>Die Siedlung {1} ist soeben bankrott gegangen.</b></red>
   settlement-removed-broadcast: <red><b>Die Siedlung {1} ist verfallen, weil sie ihre Schulden nicht bezahlen konnte.</b></red>
   capital-removed-broadcast: <red><b>Die Hauptstadt {1} ist verfallen, weil sie ihre Schulden nicht bezahlen konnte.</b> {2} ist jetzt die Hauptstadt von {3}.</red>
@@ -481,7 +483,6 @@ player:
       broadcast-message: <success>{1} existiert nicht mehr.</success>
       confirm: <error>Bist du sicher, dass du das Land <blue>{1}</blue> löschen willst? <bold>Das kann nicht rückgängig gemacht werden!</bold></error>
     deposit:
-      bankruptcy-stopped: <success>Du hast {1} eingezahlt. Dein Land ist nicht mehr bankrott, alle Befehle sind wieder verfügbar.</success>
       success: <success>Du hast {1} in die Landesbank eingezahlt.</success>
     list:
       citizens: "<label>Bürger von {1}: <body>{2}</body></label>"
@@ -704,7 +705,6 @@ player:
       confirm: <success>Bist du sicher, dass du <blue>{1}</blue> löschen willst? <bold>Das kann nicht rückgängig gemacht werden!</bold></success>
       is-capital: <error>Du kannst keine Landeshauptstadt löschen. Verlege zuerst die Hauptstadt oder lösche das Land.</error>
     deposit:
-      bankruptcy-stopped: <success>Du hast {1} eingezahlt. Deine Siedlung ist nicht mehr bankrott, alle Befehle sind wieder verfügbar.</success>
       success: <success>Du hast {1} in die Siedlungsbank eingezahlt.</success>
     invite:
       already-in-settlement: <error>Dieser Spieler ist bereits in einer Siedlung.</error>

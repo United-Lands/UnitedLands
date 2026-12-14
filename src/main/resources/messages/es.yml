@@ -391,10 +391,12 @@ new-day:
   country-tax-notice: <success>Tu país ha recaudado {1} de impuestos de sus asentamientos.</success>
   country-upkeep-notice: <success>Tu país ha pagado {1} de mantenimiento.</success>
   country-bankrupt-notice: <red><b>Tu país ha entrado en bancarrota.</b> Sube el saldo del país por encima de {1} para evitar su disolución en {2}.</red>
+  country-bankruptcy-lifted-notice: <success>El saldo de tu país vuelve a estar por encima de {1}. Ya no está en bancarrota, todos los comandos están disponibles de nuevo.</success>
   country-bankrupt-broadcast: <red><b>El país {1} acaba de entrar en bancarrota.</b></red>
   settlement-tax-notice: <success>Tu asentamiento ha recaudado {1} de impuestos de sus residentes.</success>
   settlement-upkeep-notice: <success>Tu asentamiento ha pagado {1} de mantenimiento.</success>
   settlement-bankrupt-notice: <red><b>Tu asentamiento ha entrado en bancarrota.</b> Sube el saldo del asentamiento por encima de {1} para evitar su disolución en {2}.</red>
+  settlement-bankruptcy-lifted-notice: <success>El saldo de tu asentamiento vuelve a estar por encima de {1}. Ya no está en bancarrota, todos los comandos están disponibles de nuevo.</success>
   settlement-bankrupt-broadcast: <red><b>El asentamiento {1} acaba de entrar en bancarrota.</b></red>
   settlement-removed-broadcast: <red><b>El asentamiento {1} ha caído en ruinas al no poder pagar sus deudas.</b></red>
   capital-removed-broadcast: <red><b>La capital {1} ha caído en ruinas al no poder pagar sus deudas.</b> {2} es ahora la capital de {3}.</red>
@@ -481,7 +483,6 @@ player:
       broadcast-message: <success>{1} ha dejado de existir.</success>
       confirm: <error>¿Seguro que quieres eliminar el país de <blue>{1}</blue>? <bold>¡Esto no se puede deshacer!</bold></error>
     deposit:
-      bankruptcy-stopped: <success>Has depositado {1}. Tu país ya no está en bancarrota, todos los comandos vuelven a estar disponibles.</success>
       success: <success>Has depositado {1} en el banco del país.</success>
     list:
       citizens: "<label>Ciudadanos de {1}: <body>{2}</body></label>"
@@ -704,7 +705,6 @@ player:
       confirm: <success>¿Seguro que quieres eliminar <blue>{1}</blue>? <bold>¡Esto no se puede deshacer!</bold></success>
       is-capital: <error>No puedes eliminar la capital de un país. Mueve primero la capital o elimina el país.</error>
     deposit:
-      bankruptcy-stopped: <success>Has depositado {1}. Tu asentamiento ya no está en bancarrota, todos los comandos vuelven a estar disponibles.</success>
       success: <success>Has depositado {1} en el banco del asentamiento.</success>
     invite:
       already-in-settlement: <error>Ese jugador ya está en un asentamiento.</error>

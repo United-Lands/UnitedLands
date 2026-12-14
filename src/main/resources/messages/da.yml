@@ -391,10 +391,12 @@ new-day:
   country-tax-notice: <success>Dit land har opkrævet {1} i skat fra sine bosættelser.</success>
   country-upkeep-notice: <success>Dit land har betalt {1} i vedligeholdelse.</success>
   country-bankrupt-notice: <red><b>Dit land er gået konkurs.</b> Hæv landets saldo over {1} for at undgå, at det fjernes om {2}.</red>
+  country-bankruptcy-lifted-notice: <success>Dit lands saldo er igen over {1}. Det er ikke længere konkurs, og alle kommandoer er tilgængelige igen.</success>
   country-bankrupt-broadcast: <red><b>Landet {1} er netop gået konkurs.</b></red>
   settlement-tax-notice: <success>Din bosættelse har opkrævet {1} i skat fra sine indbyggere.</success>
   settlement-upkeep-notice: <success>Din bosættelse har betalt {1} i vedligeholdelse.</success>
   settlement-bankrupt-notice: <red><b>Din bosættelse er gået konkurs.</b> Hæv bosættelsens saldo over {1} for at undgå, at den fjernes om {2}.</red>
+  settlement-bankruptcy-lifted-notice: <success>Din bosættelses saldo er igen over {1}. Den er ikke længere konkurs, og alle kommandoer er tilgængelige igen.</success>
   settlement-bankrupt-broadcast: <red><b>Bosættelsen {1} er netop gået konkurs.</b></red>
   settlement-removed-broadcast: <red><b>Bosættelsen {1} er forfaldet til ruiner, fordi den ikke kunne betale sin gæld.</b></red>
   capital-removed-broadcast: <red><b>Hovedstaden {1} er forfaldet til ruiner, fordi den ikke kunne betale sin gæld.</b> {2} er nu hovedstad i {3}.</red>
@@ -481,7 +483,6 @@ player:
       broadcast-message: <success>{1} er ophørt med at eksistere.</success>
       confirm: <error>Er du sikker på, at du vil slette landet <blue>{1}</blue>? <bold>Dette kan ikke fortrydes!</bold></error>
     deposit:
-      bankruptcy-stopped: <success>Du har indsat {1}. Dit land er ikke længere konkurs, alle kommandoer er aktiveret igen.</success>
       success: <success>Du har indsat {1} i landets bank.</success>
     list:
       citizens: "<label>Borgere i {1}: <body>{2}</body></label>"
@@ -704,7 +705,6 @@ player:
       confirm: <success>Er du sikker på, at du vil slette <blue>{1}</blue>? <bold>Dette kan ikke fortrydes!</bold></success>
       is-capital: <error>Du kan ikke slette et lands hovedstad. Flyt hovedstaden eller slet landet først.</error>
     deposit:
-      bankruptcy-stopped: <success>Du har indsat {1}. Din bosættelse er ikke længere konkurs, alle kommandoer er aktiveret igen.</success>
       success: <success>Du har indsat {1} i bosættelsens bank.</success>
     invite:
       already-in-settlement: <error>Den spiller er allerede i en bosættelse.</error>

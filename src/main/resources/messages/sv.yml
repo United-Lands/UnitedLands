@@ -391,10 +391,12 @@ new-day:
   country-tax-notice: <success>Ditt land har tagit in {1} i skatt från sina bosättningar.</success>
   country-upkeep-notice: <success>Ditt land har betalat {1} i underhåll.</success>
   country-bankrupt-notice: <red><b>Ditt land har gått i konkurs.</b> Höj landets saldo över {1} för att undvika att det tas bort om {2}.</red>
+  country-bankruptcy-lifted-notice: <success>Ditt lands saldo är åter över {1}. Det är inte längre i konkurs, och alla kommandon är tillgängliga igen.</success>
   country-bankrupt-broadcast: <red><b>Landet {1} har just gått i konkurs.</b></red>
   settlement-tax-notice: <success>Din bosättning har tagit in {1} i skatt från sina invånare.</success>
   settlement-upkeep-notice: <success>Din bosättning har betalat {1} i underhåll.</success>
   settlement-bankrupt-notice: <red><b>Din bosättning har gått i konkurs.</b> Höj bosättningens saldo över {1} för att undvika att den tas bort om {2}.</red>
+  settlement-bankruptcy-lifted-notice: <success>Din bosättnings saldo är åter över {1}. Den är inte längre i konkurs, och alla kommandon är tillgängliga igen.</success>
   settlement-bankrupt-broadcast: <red><b>Bosättningen {1} har just gått i konkurs.</b></red>
   settlement-removed-broadcast: <red><b>Bosättningen {1} har förfallit till ruiner efter att inte ha kunnat betala sina skulder.</b></red>
   capital-removed-broadcast: <red><b>Huvudstaden {1} har förfallit till ruiner efter att inte ha kunnat betala sina skulder.</b> {2} är nu huvudstad i {3}.</red>
@@ -481,7 +483,6 @@ player:
       broadcast-message: <success>{1} har upphört att existera.</success>
       confirm: <error>Är du säker på att du vill radera landet <blue>{1}</blue>? <bold>Detta kan inte ångras!</bold></error>
     deposit:
-      bankruptcy-stopped: <success>Du har satt in {1}. Ditt land är inte längre i konkurs, alla kommandon har aktiverats igen.</success>
       success: <success>Du har satt in {1} i landets bank.</success>
     list:
       citizens: "<label>Medborgare i {1}: <body>{2}</body></label>"
@@ -704,7 +705,6 @@ player:
       confirm: <success>Är du säker på att du vill radera <blue>{1}</blue>? <bold>Detta kan inte ångras!</bold></success>
       is-capital: <error>Du kan inte radera ett lands huvudstad. Flytta huvudstaden eller radera landet först.</error>
     deposit:
-      bankruptcy-stopped: <success>Du har satt in {1}. Din bosättning är inte längre i konkurs, alla kommandon har aktiverats igen.</success>
       success: <success>Du har satt in {1} i bosättningens bank.</success>
     invite:
       already-in-settlement: <error>Den spelaren är redan med i en bosättning.</error>

@@ -181,7 +181,7 @@ public class NewDayTask implements Runnable {
 
     private void handleSettlement(Settlement settlement) {
 
-        if (settlement.isBankrupt()) {
+        if (settlement.isBankrupt() && !UnitedLandsEconomyManager.instance().liftBankruptcyIfRecovered(settlement)) {
 
             var gracePeriod = UnitedLandsConfig.get().economy().costs().settlement().bankruptcyGracePeriod() * 1000;
             var elapsedTime = System.currentTimeMillis() - getBankruptcyTimestamp(settlement);
@@ -401,7 +401,7 @@ public class NewDayTask implements Runnable {
 
     private void handleCountryUpkeep(Country country) {
 
-        if (country.isBankrupt()) {
+        if (country.isBankrupt() && !UnitedLandsEconomyManager.instance().liftBankruptcyIfRecovered(country)) {
             var gracePeriod = UnitedLandsConfig.get().economy().costs().country().bankruptcyGracePeriod() * 1000;
             var elapsedTime = System.currentTimeMillis() - getBankruptcyTimestamp(country);
 

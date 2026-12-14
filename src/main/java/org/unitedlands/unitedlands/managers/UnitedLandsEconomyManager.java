@@ -2,11 +2,13 @@ package org.unitedlands.unitedlands.managers;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
 import org.unitedlands.classes.events.UnitedLandsPreActionEvent;
 import org.unitedlands.unitedlands.UnitedLands;
 import org.unitedlands.unitedlands.classes.BankRecord;
@@ -15,6 +17,7 @@ import org.unitedlands.unitedlands.classes.Citizen;
 import org.unitedlands.unitedlands.classes.Country;
 import org.unitedlands.unitedlands.classes.GeopolObject;
 import org.unitedlands.unitedlands.classes.Settlement;
+import org.unitedlands.unitedlands.classes.configs.UnitedLandsConfig;
 import org.unitedlands.unitedlands.classes.events.country.CountryBalanceChangedEvent;
 import org.unitedlands.unitedlands.classes.events.country.CountryPreWithdrawEvent;
 import org.unitedlands.unitedlands.classes.events.settlement.SettlementBalanceChangedEvent;
@@ -149,13 +152,47 @@ public class UnitedLandsEconomyManager {
 
         var settlement = dataManager.getSettlement(uuid);
         if (settlement != null) {
+            liftBankruptcyIfRecovered(settlement);
             new SettlementBalanceChangedEvent(settlement).callEvent();
             return;
         }
 
         var country = dataManager.getCountry(uuid);
-        if (country != null)
+        if (country != null) {
+            liftBankruptcyIfRecovered(country);
             new CountryBalanceChangedEvent(country).callEvent();
+        }
+    }
+
+    public boolean liftBankruptcyIfRecovered(GeopolObject holder) {
+        if (!holder.isBankrupt())
+            return true;
+
+        int threshold;
+        Set<Player> members;
+        String notice;
+        if (holder instanceof Settlement settlement) {
+            threshold = UnitedLandsConfig.get().economy().costs().settlement().bankruptcyStopThreshold();
+            members = settlement.getOnlinePlayers();
+            notice = "new-day.settlement-bankruptcy-lifted-notice";
+        } else if (holder instanceof Country country) {
+            threshold = UnitedLandsConfig.get().economy().costs().country().bankruptcyStopThreshold();
+            members = country.getOnlinePlayers();
+            notice = "new-day.country-bankruptcy-lifted-notice";
+        } else {
+            return false;
+        }
+
+        if (getBalance(holder.getUuid()).compareTo(BigDecimal.valueOf(threshold)) < 0)
+            return false;
+
+        holder.setBankrupt(false);
+        holder.setBankruptcyTimestamp(null);
+        holder.save();
+
+        United.logger().info(holder.getName() + " is no longer bankrupt.", "UnitedLands");
+        United.messenger().send(members, notice, format(threshold));
+        return true;
     }
 
     // Helper methods for tax modes

@@ -391,10 +391,12 @@ new-day:
   country-tax-notice: <success>Your country has collected {1} of taxes from its settlements.</success>
   country-upkeep-notice: <success>Your country has paid {1} of upkeep.</success>
   country-bankrupt-notice: <red><b>Your country went bankrupt.</b> Raise the country's balance above {1} to avoid its removal in {2}.</red>
+  country-bankruptcy-lifted-notice: "<success>Your country's balance is back above {1}. It is no longer bankrupt, all commands have been enabled.</success>"
   country-bankrupt-broadcast: <red><b>The country of {1} just went bankrupt.</b></red>
   settlement-tax-notice: <success>Your settlement has collected {1} of taxes from its residents.</success>
   settlement-upkeep-notice: <success>Your settlement has paid {1} of upkeep.</success>
   settlement-bankrupt-notice: <red><b>Your settlement went bankrupt.</b> Raise the settlement's balance above {1} to avoid its removal in {2}.</red>
+  settlement-bankruptcy-lifted-notice: "<success>Your settlement's balance is back above {1}. It is no longer bankrupt, all commands have been enabled.</success>"
   settlement-bankrupt-broadcast: <red><b>The settlement {1} just went bankrupt.</b></red>
   settlement-removed-broadcast: <red><b>The settlement {1} has fallen to ruin after failing to pay its debts.</b></red>
   capital-removed-broadcast: <red><b>The capital {1} has fallen to ruin after failing to pay its debts.</b> {2} is now the capital of {3}.</red>
@@ -481,7 +483,6 @@ player:
       broadcast-message: <success>{1} has ceased to exist.</success>
       confirm: <error>Are you sure you wish to delete the country of <blue>{1}</blue>? <bold>This cannot be undone!</bold></error>
     deposit:
-      bankruptcy-stopped: <success>You deposited {1}. Your country is no longer bankrupt, all commands have been enabled.</success>
       success: <success>You deposited {1} into the country bank.</success>
     list:
       citizens: "<label>Citizens of {1}: <body>{2}</body></label>"
@@ -704,7 +705,6 @@ player:
       confirm: <success>Are you sure you wish to delete <blue>{1}</blue>? <bold>This cannot be undone!</bold></success>
       is-capital: <error>You cannot delete a country capital. Move the capital or delete the country first.</error>
     deposit:
-      bankruptcy-stopped: <success>You deposited {1}. Your settlement is no longer bankrupt, all commands have been enabled.</success>
       success: <success>You deposited {1} into the settlement bank.</success>
     invite:
       already-in-settlement: <error>That player is already in a settlement.</error>
