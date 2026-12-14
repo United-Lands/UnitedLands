@@ -18,7 +18,9 @@ import org.bukkit.event.block.BlockFromToEvent;
 import org.bukkit.event.block.BlockIgniteEvent;
 import org.bukkit.event.block.BlockPistonExtendEvent;
 import org.bukkit.event.block.BlockPistonRetractEvent;
+import org.bukkit.event.entity.EntityChangeBlockEvent;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.EntityInteractEvent;
 import org.bukkit.event.hanging.HangingBreakByEntityEvent;
 import org.bukkit.event.vehicle.VehicleDamageEvent;
 import org.bukkit.event.vehicle.VehicleDestroyEvent;
@@ -104,6 +106,18 @@ public class BukkitBorderListener implements Listener {
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
     public void onDispensedProjectileVehicleDestroy(VehicleDestroyEvent event) {
         if (firedIntoOtherSettlement(event.getAttacker(), event.getVehicle().getLocation().getBlock()))
+            event.setCancelled(true);
+    }
+
+    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
+    public void onDispensedProjectileChangeBlock(EntityChangeBlockEvent event) {
+        if (firedIntoOtherSettlement(event.getEntity(), event.getBlock()))
+            event.setCancelled(true);
+    }
+
+    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
+    public void onDispensedProjectileInteract(EntityInteractEvent event) {
+        if (firedIntoOtherSettlement(event.getEntity(), event.getBlock()))
             event.setCancelled(true);
     }
 

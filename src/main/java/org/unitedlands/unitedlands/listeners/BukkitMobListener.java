@@ -1,6 +1,8 @@
 package org.unitedlands.unitedlands.listeners;
 
 import org.bukkit.entity.Enemy;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.Projectile;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
@@ -68,7 +70,7 @@ public class BukkitMobListener implements Listener {
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onMobChangeBlock(EntityChangeBlockEvent event) {
-        if (!(event.getEntity() instanceof Enemy))
+        if (!isHostile(event.getEntity()))
             return;
 
         var location = event.getBlock().getLocation();
@@ -83,6 +85,12 @@ public class BukkitMobListener implements Listener {
         if (!PermissionManager.instance().hasLocationPermissions(holder, LocationMembership.FOREIGNER,
                 PermissionType.BREAK))
             event.setCancelled(true);
+    }
+
+    private boolean isHostile(Entity entity) {
+        if (entity instanceof Enemy)
+            return true;
+        return entity instanceof Projectile projectile && projectile.getShooter() instanceof Enemy;
     }
 
 }

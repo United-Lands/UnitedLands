@@ -14,6 +14,8 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockFertilizeEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
+import org.bukkit.event.entity.EntityChangeBlockEvent;
+import org.bukkit.event.entity.EntityInteractEvent;
 import org.bukkit.event.entity.EntityPlaceEvent;
 import org.bukkit.event.hanging.HangingBreakByEntityEvent;
 import org.bukkit.event.hanging.HangingPlaceEvent;
@@ -180,8 +182,7 @@ public class BukkitBlockListener implements Listener {
             }
         }
 
-        if (UnitedLandsConfig.get().protection().switchBlocks().contains(blockType)
-                || isSwitchMaterialTagProtected(block.getType())) {
+        if (isProtectedSwitch(block.getType())) {
             if (!PermissionManager.instance().checkLocationPermissions(player, block.getLocation(),
                     PermissionType.SWITCH)) {
                 event.setCancelled(true);
@@ -250,7 +251,47 @@ public class BukkitBlockListener implements Listener {
         }
     }
 
+    // Projectile listeners
+
+    @EventHandler(priority = EventPriority.NORMAL, ignoreCancelled = true)
+    public void onProjectileChangeBlock(EntityChangeBlockEvent event) {
+        var player = shooterOf(event.getEntity());
+        if (player == null || PermissionManager.instance().hasGlobalOverrides(player))
+            return;
+
+        var block = event.getBlock();
+        if (!PermissionManager.instance().checkLocationPermissions(player, block.getLocation(),
+                PermissionType.BREAK, block.getType()))
+            event.setCancelled(true);
+    }
+
+    @EventHandler(priority = EventPriority.NORMAL, ignoreCancelled = true)
+    public void onProjectileInteract(EntityInteractEvent event) {
+        var player = shooterOf(event.getEntity());
+        if (player == null || PermissionManager.instance().hasGlobalOverrides(player))
+            return;
+
+        var block = event.getBlock();
+        if (!isProtectedSwitch(block.getType()))
+            return;
+
+        if (!PermissionManager.instance().checkLocationPermissions(player, block.getLocation(),
+                PermissionType.SWITCH))
+            event.setCancelled(true);
+    }
+
     // Helpers
+
+    private Player shooterOf(Entity entity) {
+        if (entity instanceof Projectile projectile && projectile.getShooter() instanceof Player shooter)
+            return shooter;
+        return null;
+    }
+
+    private boolean isProtectedSwitch(Material type) {
+        return UnitedLandsConfig.get().protection().switchBlocks().contains(type.toString())
+                || isSwitchMaterialTagProtected(type);
+    }
 
     private Player playerOf(Entity entity) {
         if (entity instanceof Player player)
