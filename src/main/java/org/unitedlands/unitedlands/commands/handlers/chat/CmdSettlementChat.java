@@ -8,7 +8,7 @@ import org.unitedlands.unitedlands.managers.ChatChannelManager;
 
 @UnitedCommand(
     name = "settlementchat", 
-    aliases = { "sc" }, 
+    aliases = { "sc", "tc" }, 
     playerOnly = true)
 public class CmdSettlementChat implements UnitedCommandExecutor {
 

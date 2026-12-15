@@ -6,7 +6,7 @@ import org.unitedlands.registrars.command.UnitedCommandExecutor;
 
 @UnitedCommand(
     name            = "settlement",
-    aliases         = { "s" },
+    aliases         = { "s", "town", "t" },
     description     = "Player settlement commands",
     usage           = "/settlement",
     playerOnly      = true

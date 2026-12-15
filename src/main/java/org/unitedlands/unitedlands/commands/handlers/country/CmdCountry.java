@@ -6,7 +6,7 @@ import org.unitedlands.registrars.command.UnitedCommandExecutor;
 
 @UnitedCommand(
     name            = "country",
-    aliases         = { "c" },
+    aliases         = { "c", "nation", "n" },
     description     = "Shows information about the country",
     usage           = "/country"
 )
