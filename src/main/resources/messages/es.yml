@@ -46,6 +46,9 @@ admin:
     removesettlement:
       not-in-country: <error>{1} no forma parte del país.</error>
       success: <success>{1} se ha retirado correctamente de {2}.</success>
+    setattribute:
+      success: <success>Atributo {1} de {2} establecido en {3}.</success>
+      unknown-attribute: '<error>Atributo desconocido: {1}</error>'
     setboard:
       cleared: <success>Se ha vaciado el tablón de {1}.</success>
       success: <success>Se ha actualizado el tablón de {1}.</success>
@@ -162,6 +165,9 @@ admin:
     removerank:
       cannot-remove-mayor: <error>El rango de alcalde no se puede quitar. Cédelo a otro ciudadano con /ula settlement rank add.</error>
       success: <success>Rango {1} retirado correctamente a {2} en el asentamiento {3}.</success>
+    setattribute:
+      success: <success>Atributo {1} de {2} establecido en {3}.</success>
+      unknown-attribute: '<error>Atributo desconocido: {1}</error>'
     setboard:
       cleared: <success>Se ha vaciado el tablón de {1}.</success>
       success: <success>Se ha actualizado el tablón de {1}.</success>
@@ -322,6 +328,7 @@ info-screens:
     balance: <label><bold>Saldo:</bold> {1}</label>
     country: <dark_gray><label><bold>Asentamiento:</bold> {1}</label> | <label><bold>País:</bold> {2} </label></dark_gray>
     country-ranks: <label><bold>Rangos de país:</bold> {1}</label>
+    honorifics: <dark_gray><label><bold>Título de asentamiento:</bold> {1}</label> | <label><bold>Título de país:</bold> {2} </label></dark_gray>
     metadata: <label>{1}</label>
     registered: <dark_gray><label><bold>Registrado:</bold> {1}</label> | <label><bold>Última conexión:</bold> {2} </label></dark_gray>
     settlement-ranks: <label><bold>Rangos de asentamiento:</bold> {1}</label>

@@ -46,6 +46,9 @@ admin:
     removesettlement:
       not-in-country: <error>{1} gehört nicht zum Land.</error>
       success: <success>{1} wurde erfolgreich aus {2} entfernt.</success>
+    setattribute:
+      success: <success>Attribut {1} von {2} auf {3} gesetzt.</success>
+      unknown-attribute: '<error>Unbekanntes Attribut: {1}</error>'
     setboard:
       cleared: <success>Die Anschlagtafel von {1} wurde geleert.</success>
       success: <success>Die Anschlagtafel von {1} wurde aktualisiert.</success>
@@ -162,6 +165,9 @@ admin:
     removerank:
       cannot-remove-mayor: <error>Der Bürgermeisterrang kann nicht entfernt werden. Vergib ihn stattdessen mit /ula settlement rank add an einen anderen Bürger.</error>
       success: <success>Rang {1} wurde {2} in der Siedlung {3} erfolgreich entzogen.</success>
+    setattribute:
+      success: <success>Attribut {1} von {2} auf {3} gesetzt.</success>
+      unknown-attribute: '<error>Unbekanntes Attribut: {1}</error>'
     setboard:
       cleared: <success>Die Anschlagtafel von {1} wurde geleert.</success>
       success: <success>Die Anschlagtafel von {1} wurde aktualisiert.</success>
@@ -322,6 +328,7 @@ info-screens:
     balance: <label><bold>Kontostand:</bold> {1}</label>
     country: <dark_gray><label><bold>Siedlung:</bold> {1}</label> | <label><bold>Land:</bold> {2} </label></dark_gray>
     country-ranks: <label><bold>Landesränge:</bold> {1}</label>
+    honorifics: <dark_gray><label><bold>Siedlungstitel:</bold> {1}</label> | <label><bold>Landestitel:</bold> {2} </label></dark_gray>
     metadata: <label>{1}</label>
     registered: <dark_gray><label><bold>Registriert:</bold> {1}</label> | <label><bold>Zuletzt online:</bold> {2} </label></dark_gray>
     settlement-ranks: <label><bold>Siedlungsränge:</bold> {1}</label>

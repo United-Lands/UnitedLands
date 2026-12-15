@@ -46,6 +46,9 @@ admin:
     removesettlement:
       not-in-country: <error>{1} er ikke en del av landet.</error>
       success: <success>{1} ble fjernet fra {2}.</success>
+    setattribute:
+      success: <success>Attributt {1} for {2} satt til {3}.</success>
+      unknown-attribute: '<error>Ukjent attributt: {1}</error>'
     setboard:
       cleared: <success>Oppslagstavlen for {1} er tømt.</success>
       success: <success>Oppslagstavlen for {1} er oppdatert.</success>
@@ -162,6 +165,9 @@ admin:
     removerank:
       cannot-remove-mayor: <error>Ordførerrangen kan ikke fjernes. Gi den heller til en annen borger med /ula settlement rank add.</error>
       success: <success>Rangen {1} ble fjernet fra {2} i bosetningen {3}.</success>
+    setattribute:
+      success: <success>Attributt {1} for {2} satt til {3}.</success>
+      unknown-attribute: '<error>Ukjent attributt: {1}</error>'
     setboard:
       cleared: <success>Oppslagstavlen for {1} er tømt.</success>
       success: <success>Oppslagstavlen for {1} er oppdatert.</success>
@@ -322,6 +328,7 @@ info-screens:
     balance: <label><bold>Saldo:</bold> {1}</label>
     country: <dark_gray><label><bold>Bosetning:</bold> {1}</label> | <label><bold>Land:</bold> {2} </label></dark_gray>
     country-ranks: <label><bold>Rang i landet:</bold> {1}</label>
+    honorifics: <dark_gray><label><bold>Tittel i bosetningen:</bold> {1}</label> | <label><bold>Tittel i landet:</bold> {2} </label></dark_gray>
     metadata: <label>{1}</label>
     registered: <dark_gray><label><bold>Registrert:</bold> {1}</label> | <label><bold>Sist pålogget:</bold> {2} </label></dark_gray>
     settlement-ranks: <label><bold>Rang i bosetningen:</bold> {1}</label>

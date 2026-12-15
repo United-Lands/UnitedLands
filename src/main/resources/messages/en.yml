@@ -46,6 +46,9 @@ admin:
     removesettlement:
       not-in-country: <error>{1} is not part of the country.</error>
       success: <success>Successfully removed {1} from {2}.</success>
+    setattribute:
+      success: <success>Set attribute {1} of {2} to {3}.</success>
+      unknown-attribute: '<error>Unknown attribute: {1}</error>'
     setboard:
       cleared: <success>Cleared the board of {1}.</success>
       success: <success>Updated the board of {1}.</success>
@@ -162,6 +165,9 @@ admin:
     removerank:
       cannot-remove-mayor: <error>The mayor rank can't be removed. Give it to another citizen with /ula settlement rank add instead.</error>
       success: <success>Successfully removed rank {1} from {2} in settlement {3}.</success>
+    setattribute:
+      success: <success>Set attribute {1} of {2} to {3}.</success>
+      unknown-attribute: '<error>Unknown attribute: {1}</error>'
     setboard:
       cleared: <success>Cleared the board of {1}.</success>
       success: <success>Updated the board of {1}.</success>
@@ -322,6 +328,7 @@ info-screens:
     balance: <label><bold>Balance:</bold> {1}</label>
     country: <dark_gray><label><bold>Settlement:</bold> {1}</label> | <label><bold>Country:</bold> {2} </label></dark_gray>
     country-ranks: <label><bold>Country ranks:</bold> {1}</label>
+    honorifics: <dark_gray><label><bold>Settlement honorific:</bold> {1}</label> | <label><bold>Country honorific:</bold> {2} </label></dark_gray>
     metadata: <label>{1}</label>
     registered: <dark_gray><label><bold>Registered:</bold> {1}</label> | <label><bold>Last log-on:</bold> {2} </label></dark_gray>
     settlement-ranks: <label><bold>Settlement ranks:</bold> {1}</label>

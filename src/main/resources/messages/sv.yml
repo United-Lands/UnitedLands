@@ -46,6 +46,9 @@ admin:
     removesettlement:
       not-in-country: <error>{1} är inte en del av landet.</error>
       success: <success>{1} togs bort från {2}.</success>
+    setattribute:
+      success: <success>Attribut {1} för {2} satt till {3}.</success>
+      unknown-attribute: '<error>Okänt attribut: {1}</error>'
     setboard:
       cleared: <success>Anslagstavlan för {1} har rensats.</success>
       success: <success>Anslagstavlan för {1} har uppdaterats.</success>
@@ -162,6 +165,9 @@ admin:
     removerank:
       cannot-remove-mayor: <error>Borgmästarrangen kan inte tas bort. Ge den i stället till en annan medborgare med /ula settlement rank add.</error>
       success: <success>Rangen {1} togs bort från {2} i bosättningen {3}.</success>
+    setattribute:
+      success: <success>Attribut {1} för {2} satt till {3}.</success>
+      unknown-attribute: '<error>Okänt attribut: {1}</error>'
     setboard:
       cleared: <success>Anslagstavlan för {1} har rensats.</success>
       success: <success>Anslagstavlan för {1} har uppdaterats.</success>
@@ -322,6 +328,7 @@ info-screens:
     balance: <label><bold>Saldo:</bold> {1}</label>
     country: <dark_gray><label><bold>Bosättning:</bold> {1}</label> | <label><bold>Land:</bold> {2} </label></dark_gray>
     country-ranks: <label><bold>Rang i landet:</bold> {1}</label>
+    honorifics: <dark_gray><label><bold>Titel i bosättningen:</bold> {1}</label> | <label><bold>Titel i landet:</bold> {2} </label></dark_gray>
     metadata: <label>{1}</label>
     registered: <dark_gray><label><bold>Registrerad:</bold> {1}</label> | <label><bold>Senast inloggad:</bold> {2} </label></dark_gray>
     settlement-ranks: <label><bold>Rang i bosättningen:</bold> {1}</label>
