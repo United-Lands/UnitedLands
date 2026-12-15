@@ -573,6 +573,7 @@ player:
       already-claimed: <error>Denne tittelen er allerede tatt av {1}</error>
       missing-regions: "<error>Landet ditt mangler nødvendige regioner for å ta denne tittelen: {1}</error>"
       missing-secondary-regions: "<error>Landet ditt eier {1} av de {2} sekundære regionene som kreves for å ta denne tittelen. Mangler: {3}</error>"
+      missing-any-regions: "<error>Landet ditt eier {1} av de {2} ekstra regionene som kreves for å ta denne tittelen.</error>"
       success-broadcast: <success>{1} har tatt den unike tittelen {2}.</success>
       equipped: <success>Landets tittel {1} er nå aktiv.</success>
       equip-offer: "<label>Utstyr tittelen {1} nå?</label> <click:run_command:'/country title equip {2}'><hover:show_text:'<label>Klikk for å utstyre</label>'><success>[Utstyr]</success></hover></click>"

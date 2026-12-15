@@ -62,6 +62,13 @@ public class CmdCountryTitleClaim extends CountryCommandHandler {
         }
 
         if (validation.ownedSecondaryRegions().size() < validation.requiredSecondaryRegionCount()) {
+            var secondaryRegions = UnitedLandsTitlesConfig.get().uniqueTitles().get(title).secondaryRegions();
+            if (secondaryRegions == null || secondaryRegions.isEmpty()) {
+                United.messenger().send(sender, "player.country.titles.missing-any-regions",
+                        String.valueOf(validation.ownedSecondaryRegions().size()),
+                        String.valueOf(validation.requiredSecondaryRegionCount()));
+                return;
+            }
             United.messenger().send(sender, "player.country.titles.missing-secondary-regions",
                     String.valueOf(validation.ownedSecondaryRegions().size()),
                     String.valueOf(validation.requiredSecondaryRegionCount()),

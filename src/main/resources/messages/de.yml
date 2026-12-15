@@ -573,6 +573,7 @@ player:
       already-claimed: <error>Dieser Titel wurde bereits von {1} beansprucht.</error>
       missing-regions: "<error>Deinem Land fehlen die nötigen Regionen, um diesen Titel zu beanspruchen: {1}</error>"
       missing-secondary-regions: "<error>Dein Land besitzt {1} der {2} sekundären Regionen, die für diesen Titel nötig sind. Es fehlen: {3}</error>"
+      missing-any-regions: "<error>Dein Land besitzt {1} der {2} zusätzlichen Regionen, die für diesen Titel nötig sind.</error>"
       success-broadcast: <success>{1} hat den einzigartigen Titel {2} beansprucht.</success>
       equipped: <success>Landestitel {1} erfolgreich angelegt.</success>
       equip-offer: "<label>Titel {1} jetzt ausrüsten?</label> <click:run_command:'/country title equip {2}'><hover:show_text:'<label>Klicken zum Ausrüsten</label>'><success>[Ausrüsten]</success></hover></click>"

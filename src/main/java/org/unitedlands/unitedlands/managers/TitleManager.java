@@ -266,11 +266,9 @@ public class TitleManager {
             var requiredSecondary = definition.requiredSecondaryRegions();
             if (requiredSecondary < 0)
                 issues.add(title + ": required-secondary-regions is negative (" + requiredSecondary + ").");
-            else if (requiredSecondary > secondaryRegions.size())
+            else if (!secondaryRegions.isEmpty() && requiredSecondary > secondaryRegions.size())
                 issues.add(title + ": required-secondary-regions (" + requiredSecondary + ") is higher than the "
                         + secondaryRegions.size() + " secondary region(s) listed, so the title can never be claimed.");
-            if (primaryRegions.isEmpty() && requiredSecondary <= 0)
-                issues.add(title + ": requires no regions at all, so any country can claim it.");
 
             var gradient = definition.gradient() != null ? definition.gradient() : List.<String>of();
             for (var color : gradient) {
@@ -408,16 +406,30 @@ public class TitleManager {
         var titleConfig = UnitedLandsTitlesConfig.get().uniqueTitles().get(titleName);
 
         var ownedRegions = country.getRegions().stream().map(Region::getDefaultName).toList();
-        var requiredPrimaryRegions = titleConfig.primaryRegions();
-        var requiredSecondaryRegions = titleConfig.secondaryRegions();
+        var requiredPrimaryRegions = titleConfig.primaryRegions() != null ? titleConfig.primaryRegions()
+                : List.<String>of();
+        var requiredSecondaryRegions = titleConfig.secondaryRegions() != null ? titleConfig.secondaryRegions()
+                : List.<String>of();
+        var requiredSecondaryCount = Math.max(0, titleConfig.requiredSecondaryRegions());
 
         var ownedPrimaryRegions = requiredPrimaryRegions.stream().filter(r -> ownedRegions.contains(r)).toList();
         var missingPrimaryRegions = requiredPrimaryRegions.stream().filter(r -> !ownedRegions.contains(r)).toList();
-        var ownedSecondaryRegions = requiredSecondaryRegions.stream().filter(r -> ownedRegions.contains(r)).toList();
-        var missingSecondaryRegions = requiredSecondaryRegions.stream().filter(r -> !ownedRegions.contains(r)).toList();
 
-        boolean claimable = missingPrimaryRegions.size() == 0
-                && ownedSecondaryRegions.size() >= titleConfig.requiredSecondaryRegions();
+        List<String> ownedSecondaryRegions;
+        List<String> missingSecondaryRegions;
+        if (requiredSecondaryRegions.isEmpty()) {
+            ownedSecondaryRegions = requiredSecondaryCount > 0
+                    ? ownedRegions.stream().filter(r -> !requiredPrimaryRegions.contains(r)).toList()
+                    : List.of();
+            missingSecondaryRegions = List.of();
+        } else {
+            ownedSecondaryRegions = requiredSecondaryRegions.stream().filter(r -> ownedRegions.contains(r)).toList();
+            missingSecondaryRegions = requiredSecondaryRegions.stream().filter(r -> !ownedRegions.contains(r))
+                    .toList();
+        }
+
+        boolean claimable = missingPrimaryRegions.isEmpty()
+                && ownedSecondaryRegions.size() >= requiredSecondaryCount;
 
         return new UniqueTitleValidation(
                 ownedPrimaryRegions,
@@ -425,7 +437,7 @@ public class TitleManager {
                 requiredPrimaryRegions.size(),
                 ownedSecondaryRegions,
                 missingSecondaryRegions,
-                titleConfig.requiredSecondaryRegions(),
+                requiredSecondaryCount,
                 claimable);
 
     }

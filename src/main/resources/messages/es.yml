@@ -573,6 +573,7 @@ player:
       already-claimed: <error>Este título ya ha sido reclamado por {1}.</error>
       missing-regions: "<error>A tu país le faltan regiones necesarias para reclamar este título: {1}</error>"
       missing-secondary-regions: "<error>Tu país posee {1} de las {2} regiones secundarias necesarias para reclamar este título. Faltan: {3}</error>"
+      missing-any-regions: "<error>Tu país posee {1} de las {2} regiones adicionales necesarias para reclamar este título.</error>"
       success-broadcast: <success>{1} ha reclamado el título único {2}.</success>
       equipped: <success>Título de país {1} equipado correctamente.</success>
       equip-offer: "<label>¿Equipar el título {1} ahora?</label> <click:run_command:'/country title equip {2}'><hover:show_text:'<label>Haz clic para equipar</label>'><success>[Equipar]</success></hover></click>"

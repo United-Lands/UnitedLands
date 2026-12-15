@@ -63,7 +63,8 @@ public class CmdCountryTitleList extends PaginatedListCommandHandler<String> {
 
     private static int getRequiredRegionCount(String title) {
         var config = UnitedLandsTitlesConfig.get().uniqueTitles().get(title);
-        return config.primaryRegions().size() + config.requiredSecondaryRegions();
+        var primaryCount = config.primaryRegions() != null ? config.primaryRegions().size() : 0;
+        return primaryCount + Math.max(0, config.requiredSecondaryRegions());
     }
 
     private static String describeHolder(String title) {
