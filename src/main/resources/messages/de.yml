@@ -582,6 +582,8 @@ player:
       missing-secondary-regions: "<error>Dein Land besitzt {1} der {2} sekundären Regionen, die für diesen Titel nötig sind. Es fehlen: {3}</error>"
       missing-any-regions: "<error>Dein Land besitzt {1} der {2} zusätzlichen Regionen, die für diesen Titel nötig sind.</error>"
       success-broadcast: <success>{1} hat den einzigartigen Titel {2} beansprucht.</success>
+      unclaim-confirm: "<error>Willst du den einzigartigen Titel <blue>{1}</blue> wirklich aufgeben? Danach kann ihn jedes Land beanspruchen, das die Voraussetzungen erfüllt.</error>"
+      unclaimed-broadcast: "<error>{1} hat den einzigartigen Titel {2} aufgegeben.</error>"
       equipped: <success>Landestitel {1} erfolgreich angelegt.</success>
       equipped-replaced: "<success>Landestitel {1} erfolgreich angelegt. Er ersetzt {2} derselben Stufe.</success>"
       already-equipped: "<error>Der Titel {1} ist bereits angelegt.</error>"

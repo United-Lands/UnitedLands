@@ -582,6 +582,8 @@ player:
       missing-secondary-regions: "<error>Tu país posee {1} de las {2} regiones secundarias necesarias para reclamar este título. Faltan: {3}</error>"
       missing-any-regions: "<error>Tu país posee {1} de las {2} regiones adicionales necesarias para reclamar este título.</error>"
       success-broadcast: <success>{1} ha reclamado el título único {2}.</success>
+      unclaim-confirm: "<error>¿Seguro que quieres renunciar al título único <blue>{1}</blue>? Después, cualquier país que cumpla sus requisitos podrá reclamarlo.</error>"
+      unclaimed-broadcast: "<error>{1} ha renunciado al título único {2}.</error>"
       equipped: <success>Título de país {1} equipado correctamente.</success>
       equipped-replaced: "<success>Título de país {1} equipado correctamente. Sustituye a {2} del mismo nivel.</success>"
       already-equipped: "<error>El título {1} ya está equipado.</error>"

@@ -582,6 +582,8 @@ player:
       missing-secondary-regions: "<error>Dit land ejer {1} af de {2} sekundære regioner, der kræves for at tage denne titel. Mangler: {3}</error>"
       missing-any-regions: "<error>Dit land ejer {1} af de {2} yderligere regioner, der kræves for at tage denne titel.</error>"
       success-broadcast: <success>{1} har taget den unikke titel {2}.</success>
+      unclaim-confirm: "<error>Er du sikker på, at du vil opgive den unikke titel <blue>{1}</blue>? Bagefter kan ethvert land, der opfylder kravene, gøre krav på den.</error>"
+      unclaimed-broadcast: "<error>{1} har opgivet den unikke titel {2}.</error>"
       equipped: <success>Landets titel {1} er nu aktiv.</success>
       equipped-replaced: "<success>Landets titel {1} er nu aktiv. Den erstatter {2} på samme niveau.</success>"
       already-equipped: "<error>Titlen {1} er allerede aktiv.</error>"
