@@ -57,7 +57,10 @@ public class TitleManager {
         var tiers = UnitedLandsTitlesConfig.get().genericTitleTiers();
 
         for (int tier = 1; tier <= tiers; tier++) {
-            for (String title : UnitedLandsTitlesConfig.get().genericTitles().get("tier-" + tier).titles()) {
+            var definition = UnitedLandsTitlesConfig.get().genericTitles().get("tier-" + tier);
+            if (definition == null || definition.titles() == null)
+                continue;
+            for (String title : definition.titles()) {
                 // Match whole words only: no letter or digit directly before or after
                 Pattern pattern = Pattern.compile(
                         "(?<![\\p{L}\\p{N}])" + Pattern.quote(normalize(title)) + "(?![\\p{L}\\p{N}])");
@@ -167,6 +170,13 @@ public class TitleManager {
                 .sorted()
                 .forEach(t -> byTier.putIfAbsent(uniqueTitles.get(t).tier(), t));
         return List.copyOf(byTier.values());
+    }
+
+    public List<String> sortByTier(Collection<String> titles) {
+        return titles.stream()
+                .sorted(Comparator.comparingInt(this::getTitleTier).reversed()
+                        .thenComparing(t -> getTitleName(t), String.CASE_INSENSITIVE_ORDER))
+                .toList();
     }
 
     public String getDisplayTitle(Country country) {
@@ -311,8 +321,14 @@ public class TitleManager {
             regionNames.add(region.getDefaultName());
 
         var uniqueTitles = UnitedLandsTitlesConfig.get().uniqueTitles();
+        var highestUniqueTier = 0;
         for (var title : uniqueTitles.keys()) {
             var definition = uniqueTitles.get(title);
+
+            if (definition.tier() < 1)
+                issues.add(title + ": tier must be 1 or higher (is " + definition.tier() + ").");
+            highestUniqueTier = Math.max(highestUniqueTier, definition.tier());
+
             var primaryRegions = definition.primaryRegions() != null ? definition.primaryRegions() : List.<String>of();
             var secondaryRegions = definition.secondaryRegions() != null ? definition.secondaryRegions()
                     : List.<String>of();
@@ -356,6 +372,19 @@ public class TitleManager {
                 if (modifier.mode() == null)
                     issues.add(title + ": modifier '" + modifierKey + "' has no valid mode (ADD or MULTIPLY).");
             }
+        }
+
+        var genericTitles = UnitedLandsTitlesConfig.get().genericTitles();
+        for (int tier = 1; tier <= UnitedLandsTitlesConfig.get().genericTitleTiers(); tier++) {
+            var definition = genericTitles.get("tier-" + tier);
+            if (definition == null) {
+                issues.add("generic-titles: section 'tier-" + tier + "' is missing, its titles are not loaded.");
+                continue;
+            }
+            if (definition.requiredTitleTier() > highestUniqueTier)
+                issues.add("generic-titles: tier-" + tier + " requires a unique title of tier "
+                        + definition.requiredTitleTier() + ", but the highest unique title tier is " + highestUniqueTier
+                        + ", so its titles can never be unlocked.");
         }
 
         for (var issue : issues)

@@ -357,6 +357,10 @@ info-screens:
     founded: <dark_gray><label><bold>Grundlagt:</bold> <body>{1}</body></label> | <label><bold>Af:</bold> <body>{2}</body> </label></dark_gray>
     leader: <label><bold>Leder:</bold> <body>{1}</body></label>
     ulcinc: '<label><bold>ULCINC-magtscore: {1}</bold></label> <dark_gray>(<body>Aktivitet: {2}</body> | <body>Økonomi: {3}</body> | <body>Militær: {4}</body> | <body>Geografi: {5}</body>)</dark_gray>'
+    titles: "<label><bold>Titler:</bold> {1}</label>"
+    title-equipped: "<click:run_command:'/country title info {2}'><hover:show_text:'<label>Niveau {3} | Aktiv | Klik for detaljer</label>'><success>{1}</success></hover></click>"
+    title-claimed: "<click:run_command:'/country title info {2}'><hover:show_text:'<label>Niveau {3} | Klik for detaljer</label>'><body>{1}</body></hover></click>"
+    title-separator: "<dark_gray>, </dark_gray>"
   header:
     filler: _
     filler-color: primary
@@ -451,6 +455,7 @@ player:
       required-regions: "{1} regioner påkrævet"
       unclaimed: "Ikke taget"
       held-by: "Tilhører {1}"
+      tier: "Niveau {1} | {2}"
   country:
     addrank:
       target-player-not-in-country: <error>{1} er ikke medlem af {2}.</error>
@@ -596,6 +601,7 @@ player:
       style-preview: "<label><b>Titelstil:</b></label> {1}"
       effects-header: "<label><b>Effekter når aktiv:</b></label> {1}"
       effects-entry: "<body> • {1}</body>"
+      info-tier: "<label><b>Niveau:</b></label> <body>{1}</body>"
       check:
         header: "<label><b>Titeltjek:</b></label> <primary><b>{1}</b></primary>"
         primary-regions: "<label><b>Primære regioner:</b></label> {1} <body>({2}/{3})</body>"
@@ -607,6 +613,7 @@ player:
         held-by-other: "<error>Denne titel tilhører {1}.</error>"
         claimable: "<success>Dit land kan tage denne titel.</success>"
         not-claimable: "<error>Dit land kan ikke tage denne titel i øjeblikket.</error>"
+        tier-limit: "<error>Dit land har allerede det maksimale antal på {1} unik(ke) titel/titler på niveau {2}.</error>"
     unclaim:
       confirm: <error>Du mister kontrollen over denne region. Fortsæt?</error>
       confirm-warn-leader: '<red>ADVARSEL: Du mister lederskabet af landet!</red>'

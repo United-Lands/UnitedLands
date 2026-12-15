@@ -46,6 +46,7 @@ public class CmdCountryTitleInfo implements UnitedCommandExecutor {
 
         United.messenger().send(sender, "player.country.titles.info-header", false,
                 TitleManager.instance().getTitleName(title));
+        United.messenger().send(sender, "player.country.titles.info-tier", false, String.valueOf(titleConfig.tier()));
         United.messenger().send(sender, "player.country.titles.info-description", false, titleConfig.description());
         United.messenger().send(sender, "player.country.titles.style-preview", false,
                 TitleManager.instance().styleCountryName(title, getPreviewName(sender, title)));

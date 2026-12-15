@@ -23,6 +23,8 @@ public class CmdCountryTitleList extends PaginatedListCommandHandler<String> {
                     (t, v) -> describeHolder(t), false),
             new ListCriterion<>("holder", CmdCountryTitleList::getHolderName,
                     (t, v) -> describeHolder(t), false),
+            new ListCriterion<>("tier", t -> TitleManager.instance().getTitleTier(t),
+                    (t, v) -> United.messenger().get("player.lists.values.tier", v, describeHolder(t)), true),
             new ListCriterion<>("regions", CmdCountryTitleList::getRequiredRegionCount,
                     (t, v) -> United.messenger().get("player.lists.values.required-regions", v), false));
 

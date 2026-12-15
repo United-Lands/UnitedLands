@@ -357,6 +357,10 @@ info-screens:
     founded: <dark_gray><label><bold>Fondé:</bold> <body>{1}</body></label> | <label><bold>Par:</bold> <body>{2}</body> </label></dark_gray>
     leader: <label><bold>Dirigeant:</bold> <body>{1}</body></label>
     ulcinc: "<label><bold>Score de puissance ULCINC: {1}</bold></label> <dark_gray>(<body>Activité: {2}</body> | <body>Économie: {3}</body> | <body>Militaire: {4}</body> | <body>Géographie: {5}</body>)</dark_gray>"
+    titles: "<label><bold>Titres :</bold> {1}</label>"
+    title-equipped: "<click:run_command:'/country title info {2}'><hover:show_text:'<label>Rang {3} | Équipé | Cliquez pour plus de détails</label>'><success>{1}</success></hover></click>"
+    title-claimed: "<click:run_command:'/country title info {2}'><hover:show_text:'<label>Rang {3} | Cliquez pour plus de détails</label>'><body>{1}</body></hover></click>"
+    title-separator: "<dark_gray>, </dark_gray>"
   header:
     filler: _
     filler-color: primary
@@ -451,6 +455,7 @@ player:
       required-regions: "{1} régions requises"
       unclaimed: "Non revendiqué"
       held-by: "Détenu par {1}"
+      tier: "Rang {1} | {2}"
   country:
     addrank:
       target-player-not-in-country: <error>{1} n'est pas membre de {2}.</error>
@@ -596,6 +601,7 @@ player:
       style-preview: "<label><b>Style du titre :</b></label> {1}"
       effects-header: "<label><b>Effets une fois équipé :</b></label> {1}"
       effects-entry: "<body> • {1}</body>"
+      info-tier: "<label><b>Rang :</b></label> <body>{1}</body>"
       check:
         header: "<label><b>Vérification du titre :</b></label> <primary><b>{1}</b></primary>"
         primary-regions: "<label><b>Régions principales :</b></label> {1} <body>({2}/{3})</body>"
@@ -607,6 +613,7 @@ player:
         held-by-other: "<error>Ce titre est détenu par {1}.</error>"
         claimable: "<success>Votre pays peut revendiquer ce titre.</success>"
         not-claimable: "<error>Votre pays ne peut pas revendiquer ce titre pour le moment.</error>"
+        tier-limit: "<error>Votre pays détient déjà le maximum de {1} titre(s) unique(s) de rang {2}.</error>"
     unclaim:
       confirm: <error>Vous allez perdre le contrôle de cette région. Continuer ?</error>
       confirm-warn-leader: "<red>ATTENTION: Vous allez perdre la direction du pays !</red>"

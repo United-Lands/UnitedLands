@@ -88,7 +88,8 @@ public class CmdCountryTitleClaim extends CountryCommandHandler {
 
         United.messenger().broadcast("player.country.titles.success-broadcast", context.country().getCleanName(), TitleManager.instance().getTitleName(title));
 
-        if (PermissionManager.instance().hasRankPermission("country.title.equip", context.citizen()))
+        if (PermissionManager.instance().hasRankPermission("country.title.equip", context.citizen())
+                && TitleManager.instance().getRemainingEquipCooldown(context.country()) <= 0L)
             United.messenger().send(sender, "player.country.titles.equip-offer", false,
                     TitleManager.instance().getTitleName(title), title);
     }

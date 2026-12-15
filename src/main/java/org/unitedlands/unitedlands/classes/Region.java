@@ -14,6 +14,7 @@ import org.unitedlands.unitedlands.classes.configs.UnitedLandsConfig;
 import org.unitedlands.unitedlands.classes.events.region.RegionClaimedEvent;
 import org.unitedlands.unitedlands.classes.metadata.DoubleMetaDataField;
 import org.unitedlands.unitedlands.classes.metadata.StringMetaDataField;
+import org.unitedlands.unitedlands.managers.TitleManager;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.unitedlands.managers.UnitedLandsEconomyManager;
 import org.unitedlands.unitedlands.utils.PolygonUtils;
@@ -567,6 +568,8 @@ public class Region extends GeopolObject implements PermissionHolder {
             this.saveAndRender();
 
             getCountry().saveAndRender();
+
+            TitleManager.instance().checkTitleRequirements(claimant, false);
 
             RegionClaimedEvent claimedEvent = new RegionClaimedEvent(this, country);
             claimedEvent.callEvent();

@@ -357,6 +357,10 @@ info-screens:
     founded: <dark_gray><label><bold>Grundat:</bold> <body>{1}</body></label> | <label><bold>Av:</bold> <body>{2}</body> </label></dark_gray>
     leader: <label><bold>Ledare:</bold> <body>{1}</body></label>
     ulcinc: '<label><bold>ULCINC-maktpoäng: {1}</bold></label> <dark_gray>(<body>Aktivitet: {2}</body> | <body>Ekonomi: {3}</body> | <body>Militär: {4}</body> | <body>Geografi: {5}</body>)</dark_gray>'
+    titles: "<label><bold>Titlar:</bold> {1}</label>"
+    title-equipped: "<click:run_command:'/country title info {2}'><hover:show_text:'<label>Nivå {3} | Aktiv | Klicka för detaljer</label>'><success>{1}</success></hover></click>"
+    title-claimed: "<click:run_command:'/country title info {2}'><hover:show_text:'<label>Nivå {3} | Klicka för detaljer</label>'><body>{1}</body></hover></click>"
+    title-separator: "<dark_gray>, </dark_gray>"
   header:
     filler: _
     filler-color: primary
@@ -451,6 +455,7 @@ player:
       required-regions: "{1} regioner krävs"
       unclaimed: "Ej tagen"
       held-by: "Innehas av {1}"
+      tier: "Nivå {1} | {2}"
   country:
     addrank:
       target-player-not-in-country: <error>{1} är inte medlem i {2}.</error>
@@ -596,6 +601,7 @@ player:
       style-preview: "<label><b>Titelstil:</b></label> {1}"
       effects-header: "<label><b>Effekter när aktiv:</b></label> {1}"
       effects-entry: "<body> • {1}</body>"
+      info-tier: "<label><b>Nivå:</b></label> <body>{1}</body>"
       check:
         header: "<label><b>Titelkontroll:</b></label> <primary><b>{1}</b></primary>"
         primary-regions: "<label><b>Primära regioner:</b></label> {1} <body>({2}/{3})</body>"
@@ -607,6 +613,7 @@ player:
         held-by-other: "<error>Denna titel innehas av {1}.</error>"
         claimable: "<success>Ditt land kan ta denna titel.</success>"
         not-claimable: "<error>Ditt land kan inte ta denna titel för tillfället.</error>"
+        tier-limit: "<error>Ditt land har redan maximalt {1} unik(a) titel/titlar på nivå {2}.</error>"
     unclaim:
       confirm: <error>Du förlorar kontrollen över denna region. Fortsätta?</error>
       confirm-warn-leader: '<red>VARNING: Du förlorar ledarskapet för landet!</red>'

@@ -357,6 +357,10 @@ info-screens:
     founded: <dark_gray><label><bold>Gegründet:</bold> <body>{1}</body></label> | <label><bold>Von:</bold> <body>{2}</body> </label></dark_gray>
     leader: <label><bold>Anführer:</bold> <body>{1}</body></label>
     ulcinc: '<label><bold>ULCINC-Machtwert: {1}</bold></label> <dark_gray>(<body>Aktivität: {2}</body> | <body>Wirtschaft: {3}</body> | <body>Militär: {4}</body> | <body>Geografie: {5}</body>)</dark_gray>'
+    titles: "<label><bold>Titel:</bold> {1}</label>"
+    title-equipped: "<click:run_command:'/country title info {2}'><hover:show_text:'<label>Stufe {3} | Angelegt | Klicken für Details</label>'><success>{1}</success></hover></click>"
+    title-claimed: "<click:run_command:'/country title info {2}'><hover:show_text:'<label>Stufe {3} | Klicken für Details</label>'><body>{1}</body></hover></click>"
+    title-separator: "<dark_gray>, </dark_gray>"
   header:
     filler: _
     filler-color: primary
@@ -451,6 +455,7 @@ player:
       required-regions: "{1} Regionen benötigt"
       unclaimed: "Nicht beansprucht"
       held-by: "Gehalten von {1}"
+      tier: "Stufe {1} | {2}"
   country:
     addrank:
       target-player-not-in-country: <error>{1} ist kein Mitglied von {2}.</error>
@@ -596,6 +601,7 @@ player:
       style-preview: "<label><b>Titelstil:</b></label> {1}"
       effects-header: "<label><b>Effekte, wenn angelegt:</b></label> {1}"
       effects-entry: "<body> • {1}</body>"
+      info-tier: "<label><b>Stufe:</b></label> <body>{1}</body>"
       check:
         header: "<label><b>Titelprüfung:</b></label> <primary><b>{1}</b></primary>"
         primary-regions: "<label><b>Primäre Regionen:</b></label> {1} <body>({2}/{3})</body>"
@@ -607,6 +613,7 @@ player:
         held-by-other: "<error>Dieser Titel wird von {1} gehalten.</error>"
         claimable: "<success>Dein Land kann diesen Titel beanspruchen.</success>"
         not-claimable: "<error>Dein Land kann diesen Titel derzeit nicht beanspruchen.</error>"
+        tier-limit: "<error>Dein Land besitzt bereits die maximale Anzahl von {1} einzigartigen Titel(n) der Stufe {2}.</error>"
     unclaim:
       confirm: <error>Du verlierst die Kontrolle über diese Region. Fortfahren?</error>
       confirm-warn-leader: '<red>WARNUNG: Du verlierst die Führung des Landes!</red>'

@@ -357,6 +357,10 @@ info-screens:
     founded: <dark_gray><label><bold>Fundado:</bold> <body>{1}</body></label> | <label><bold>Por:</bold> <body>{2}</body> </label></dark_gray>
     leader: <label><bold>Líder:</bold> <body>{1}</body></label>
     ulcinc: '<label><bold>Puntuación de poder ULCINC: {1}</bold></label> <dark_gray>(<body>Actividad: {2}</body> | <body>Economía: {3}</body> | <body>Militar: {4}</body> | <body>Geografía: {5}</body>)</dark_gray>'
+    titles: "<label><bold>Títulos:</bold> {1}</label>"
+    title-equipped: "<click:run_command:'/country title info {2}'><hover:show_text:'<label>Nivel {3} | Equipado | Haz clic para ver detalles</label>'><success>{1}</success></hover></click>"
+    title-claimed: "<click:run_command:'/country title info {2}'><hover:show_text:'<label>Nivel {3} | Haz clic para ver detalles</label>'><body>{1}</body></hover></click>"
+    title-separator: "<dark_gray>, </dark_gray>"
   header:
     filler: _
     filler-color: primary
@@ -451,6 +455,7 @@ player:
       required-regions: "{1} regiones necesarias"
       unclaimed: "Sin reclamar"
       held-by: "En manos de {1}"
+      tier: "Nivel {1} | {2}"
   country:
     addrank:
       target-player-not-in-country: <error>{1} no es miembro de {2}.</error>
@@ -596,6 +601,7 @@ player:
       style-preview: "<label><b>Estilo del título:</b></label> {1}"
       effects-header: "<label><b>Efectos al equiparlo:</b></label> {1}"
       effects-entry: "<body> • {1}</body>"
+      info-tier: "<label><b>Nivel:</b></label> <body>{1}</body>"
       check:
         header: "<label><b>Comprobación del título:</b></label> <primary><b>{1}</b></primary>"
         primary-regions: "<label><b>Regiones principales:</b></label> {1} <body>({2}/{3})</body>"
@@ -607,6 +613,7 @@ player:
         held-by-other: "<error>Este título lo posee {1}.</error>"
         claimable: "<success>Tu país puede reclamar este título.</success>"
         not-claimable: "<error>Tu país no puede reclamar este título por ahora.</error>"
+        tier-limit: "<error>Tu país ya tiene el máximo de {1} título(s) único(s) de nivel {2}.</error>"
     unclaim:
       confirm: <error>Perderás el control de esta región. ¿Continuar?</error>
       confirm-warn-leader: '<red>ADVERTENCIA: ¡Perderás el liderazgo del país!</red>'

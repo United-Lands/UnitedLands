@@ -50,6 +50,8 @@ public class CmdCountryTitleCheck extends CountryCommandHandler {
 
         United.messenger().send(sender, "player.country.titles.check.header", false,
                 TitleManager.instance().getTitleName(title));
+        United.messenger().send(sender, "player.country.titles.info-tier", false,
+                String.valueOf(TitleManager.instance().getTitleTier(title)));
         United.messenger().send(sender, "player.country.titles.check.primary-regions", false,
                 formatRegions(sender, titleValidation.ownedPrimaryRegions(), titleValidation.missingPrimaryRegions()),
                 String.valueOf(titleValidation.ownedPrimaryRegions().size()),
@@ -64,6 +66,10 @@ public class CmdCountryTitleCheck extends CountryCommandHandler {
             United.messenger().send(sender, "player.country.titles.check.held", false);
         else if (holder != null)
             United.messenger().send(sender, "player.country.titles.check.held-by-other", false, holder.getCleanName());
+        else if (TitleManager.instance().hasReachedTierClaimLimit(country, title))
+            United.messenger().send(sender, "player.country.titles.check.tier-limit", false,
+                    String.valueOf(TitleManager.instance().getMaxTitleClaimsPerTier(country)),
+                    String.valueOf(TitleManager.instance().getTitleTier(title)));
         else if (titleValidation.claimable())
             United.messenger().send(sender, "player.country.titles.check.claimable", false);
         else
