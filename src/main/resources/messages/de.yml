@@ -88,7 +88,7 @@ admin:
       grant-success: "<success>Titel {1} an {2} vergeben.</success>"
       not-held: "<error>{1} besitzt den Titel {2} nicht.</error>"
       revoke-success: "<success>Titel {1} wurde {2} entzogen.</success>"
-      none-equipped: "<error>{1} hat keinen Titel ausgerüstet.</error>"
+      not-equipped: "<error>{1} hat den Titel {2} nicht angelegt.</error>"
       unequip-success: "<success>Titel {1} von {2} abgelegt.</success>"
     unknown-rank: '<error>Unbekannter Rang: {1}</error>'
     withdraw:
@@ -317,6 +317,8 @@ geopol-attributes:
   REGION_CLAIM_TIME: "Dauer einer Regionsbeanspruchung (Sekunden)"
   MAX_PARALLEL_CLAIMS: "Maximale gleichzeitige Regionsbeanspruchungen"
   CLAIM_RANGE: "Maximale Reichweite für Regionsbeanspruchungen (Chunks)"
+  MAX_TITLE_CLAIMS_PER_TIER: "Maximale einzigartige Titel pro Stufe"
+  TITLE_EQUIP_COOLDOWN: "Abklingzeit für das Anlegen von Titeln (Sekunden)"
 geopol-modifiers:
   value: "{1} {2}"
   daily-change: "{1} {2} pro Tag"
@@ -531,7 +533,7 @@ player:
       removed: <success>Dein Landesehrentitel wurde entfernt.</success>
       success: <success>Der Landesehrentitel von {1} lautet jetzt {2}. Nutze "/c set honorific {1} none", um ihn zu entfernen.</success>
     setname:
-      title-not-unlocked: "<error>Du kannst den Titel \"{1}\" noch nicht im Namen deines Landes verwenden, dafür brauchst du mindestens {2} Regionen. Im /wiki findest du eine Liste der Titel und Voraussetzungen.</error>"
+      title-not-unlocked: "<error>Du kannst den Titel \"{1}\" noch nicht im Namen deines Landes verwenden, dafür brauchst du einen einzigartigen Titel mindestens der Stufe {2}. Im /wiki findest du eine Liste der Titel und Voraussetzungen.</error>"
       success: <success>Der Name deines Landes wurde erfolgreich zu {1} geändert.</success>
     settax:
       above-max: <error>Du kannst die Steuern nicht höher als {1} setzen, der Höchstwert wird verwendet.</error>
@@ -576,10 +578,14 @@ player:
       missing-any-regions: "<error>Dein Land besitzt {1} der {2} zusätzlichen Regionen, die für diesen Titel nötig sind.</error>"
       success-broadcast: <success>{1} hat den einzigartigen Titel {2} beansprucht.</success>
       equipped: <success>Landestitel {1} erfolgreich angelegt.</success>
+      equipped-replaced: "<success>Landestitel {1} erfolgreich angelegt. Er ersetzt {2} derselben Stufe.</success>"
+      already-equipped: "<error>Der Titel {1} ist bereits angelegt.</error>"
+      equip-cooldown: "<error>Dein Land hat seine Titel erst kürzlich geändert. Du kannst in {1} wieder einen Titel anlegen.</error>"
       equip-offer: "<label>Titel {1} jetzt ausrüsten?</label> <click:run_command:'/country title equip {2}'><hover:show_text:'<label>Klicken zum Ausrüsten</label>'><success>[Ausrüsten]</success></hover></click>"
-      unequipped: <success>Der aktuelle Landestitel wurde erfolgreich abgelegt.</success>
+      unequipped: "<success>Landestitel {1} erfolgreich abgelegt.</success>"
       not-owned: <error>Dein Land besitzt diesen Titel nicht.</error>
-      no-title-equipped: <error>Dein Land hat keinen Titel angelegt.</error>
+      tier-claim-limit: "<error>Dein Land kann nicht mehr als {1} einzigartige(n) Titel der Stufe {2} besitzen.</error>"
+      not-equipped: "<error>Dein Land hat den Titel {1} nicht angelegt.</error>"
       requirements-lost: "<error>Dein Land erfüllt die Voraussetzungen für den Titel {1} nicht mehr. Mit /country title check {2} siehst du, was fehlt. Hole dir die Regionen innerhalb von {3} zurück, sonst wird der Titel entzogen.</error>"
       requirements-reminder: "<error>Dein Land erfüllt die Voraussetzungen für den Titel {1} weiterhin nicht. Mit /country title check {2} siehst du, was fehlt. Der Titel wird in {3} entzogen.</error>"
       requirements-restored: "<success>Dein Land erfüllt die Voraussetzungen für den Titel {1} wieder. Der Titel ist nicht mehr gefährdet.</success>"

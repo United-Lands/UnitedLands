@@ -88,7 +88,7 @@ admin:
       grant-success: "<success>Titlen {1} er givet til {2}.</success>"
       not-held: "<error>{1} har ikke titlen {2}.</error>"
       revoke-success: "<success>Titlen {1} er frataget {2}.</success>"
-      none-equipped: "<error>{1} har ingen titel udstyret.</error>"
+      not-equipped: "<error>{1} har ikke titlen {2} aktiv.</error>"
       unequip-success: "<success>Titlen {1} er fjernet fra {2}.</success>"
     unknown-rank: '<error>Ukendt rang: {1}</error>'
     withdraw:
@@ -317,6 +317,8 @@ geopol-attributes:
   REGION_CLAIM_TIME: "Tid til at gøre krav på en region (sekunder)"
   MAX_PARALLEL_CLAIMS: "Maksimalt antal samtidige regionskrav"
   CLAIM_RANGE: "Maksimal rækkevidde for regionskrav (chunks)"
+  MAX_TITLE_CLAIMS_PER_TIER: "Maksimalt antal unikke titler pr. niveau"
+  TITLE_EQUIP_COOLDOWN: "Ventetid for aktivering af titler (sekunder)"
 geopol-modifiers:
   value: "{1} {2}"
   daily-change: "{1} {2} pr. dag"
@@ -531,7 +533,7 @@ player:
       removed: <success>Din ærestitel i landet er blevet fjernet.</success>
       success: <success>Landets ærestitel for {1} er nu {2}. Brug "/c set honorific {1} none" for at fjerne den.</success>
     setname:
-      title-not-unlocked: "<error>Du kan endnu ikke bruge titlen \"{1}\" i dit lands navn, du skal eje mindst {2} regioner. Se vores /wiki for en liste over titler og krav.</error>"
+      title-not-unlocked: "<error>Du kan endnu ikke bruge titlen \"{1}\" i dit lands navn, du skal have en unik titel af mindst niveau {2}. Se vores /wiki for en liste over titler og krav.</error>"
       success: <success>Dit lands navn er ændret til {1}</success>
     settax:
       above-max: <error>Du kan ikke sætte skatten højere end {1}, den højest tilladte værdi bruges.</error>
@@ -576,10 +578,14 @@ player:
       missing-any-regions: "<error>Dit land ejer {1} af de {2} yderligere regioner, der kræves for at tage denne titel.</error>"
       success-broadcast: <success>{1} har taget den unikke titel {2}.</success>
       equipped: <success>Landets titel {1} er nu aktiv.</success>
+      equipped-replaced: "<success>Landets titel {1} er nu aktiv. Den erstatter {2} på samme niveau.</success>"
+      already-equipped: "<error>Titlen {1} er allerede aktiv.</error>"
+      equip-cooldown: "<error>Dit land har ændret sine titler for nylig. Du kan aktivere en anden titel om {1}.</error>"
       equip-offer: "<label>Udstyr titlen {1} nu?</label> <click:run_command:'/country title equip {2}'><hover:show_text:'<label>Klik for at udstyre</label>'><success>[Udstyr]</success></hover></click>"
-      unequipped: <success>Landets nuværende titel er ikke længere aktiv.</success>
+      unequipped: "<success>Landets titel {1} er ikke længere aktiv.</success>"
       not-owned: <error>Dit land ejer ikke denne titel.</error>
-      no-title-equipped: <error>Dit land har ingen aktiv titel.</error>
+      tier-claim-limit: "<error>Dit land kan ikke have mere end {1} unik(ke) titel/titler på niveau {2}.</error>"
+      not-equipped: "<error>Dit land har ikke titlen {1} aktiv.</error>"
       requirements-lost: "<error>Dit land opfylder ikke længere kravene til titlen {1}. Brug /country title check {2} for at se, hvad der mangler. Generobr regionerne inden for {3}, ellers mister I titlen.</error>"
       requirements-reminder: "<error>Dit land opfylder stadig ikke kravene til titlen {1}. Brug /country title check {2} for at se, hvad der mangler. I mister titlen om {3}.</error>"
       requirements-restored: "<success>Dit land opfylder igen kravene til titlen {1}. Titlen er ikke længere i fare.</success>"

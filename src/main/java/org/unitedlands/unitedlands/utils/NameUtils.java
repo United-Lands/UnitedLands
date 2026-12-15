@@ -42,7 +42,7 @@ public class NameUtils {
         return true;
     }
 
-    public static boolean checkCountryName(Audience target, String name, Country except, int regionCount) {
+    public static boolean checkCountryName(Audience target, String name, Country except, int titleTier) {
 
         if (!checkName(target, name))
             return false;
@@ -55,10 +55,10 @@ public class NameUtils {
         }
 
         for (var title : TitleManager.instance().findTitles(name)) {
-            var requiredRegions = TitleManager.instance().getRequiredRegions(title);
-            if (requiredRegions > 1 && regionCount < requiredRegions) {
+            var requiredTier = TitleManager.instance().getRequiredTitleTier(title);
+            if (titleTier < requiredTier) {
                 United.messenger().send(target, "player.country.setname.title-not-unlocked",
-                        title, String.valueOf(requiredRegions));
+                        title, String.valueOf(requiredTier));
                 return false;
             }
         }

@@ -1,25 +1,25 @@
 generic-title-tiers: 4 
 generic-titles:
   tier-1:
-    region-count: 1
+    required-title-tier: 0
     titles:
       - Country
       - Polis
       - Estate
   tier-2:
-    region-count: 3
+    required-title-tier: 1
     titles:
       - Dukedom
       - Jarldom
       - Emirate
   tier-3:
-    region-count: 5
+    required-title-tier: 2
     titles:
       - Kingdom
       - Khanate
       - Republic     
   tier-4:
-    region-count: 10
+    required-title-tier: 3
     titles:
       - Empire
       - Federation
@@ -30,6 +30,7 @@ requirement-grace-period: 604800
 unique-titles:
   Empire_Francais:
     name: "Empire Français"
+    tier: 4
     emblem: "⚜"
     gradient:
     - "#FF0000"
@@ -67,6 +68,7 @@ unique-titles:
           value-modifier: 0.85
   Kingdom_of_Spain:
     name: "Kingdom of Spain"
+    tier: 3
     emblem: "<gradient:#FCD05C:#FF0000:#FCD05C:#FF0000:#FCD05C>|||||</gradient>"
     gradient:
     - "#FCD05C"
@@ -91,3 +93,175 @@ unique-titles:
           attribute-key: MOBILIZATION
           mode: MULTIPLY
           daily-change-modifier: 1.2
+  Duchy_of_Bavaria:
+    name: "Duchy of Bavaria"
+    tier: 1
+    emblem: "◆"
+    gradient:
+    - "#1E90FF"
+    - "#FFFFFF"
+    bold: false
+    description: "Lords of the Alpine foothills."
+    effects-name: "<gray><aqua><i>Bavarian Diet</i></aqua>"
+    primary-regions:
+    - Bavaria
+    secondary-regions: []
+    required-secondary-regions: 0
+    effects:
+      cosmetic-unlocks: []
+      modifiers:
+        mod1:
+          attribute-key: UPKEEP_DISCOUNT
+          mode: ADD
+          value-modifier: 0.05
+  Duchy_of_Swabia:
+    name: "Duchy of Swabia"
+    tier: 1
+    emblem: "✦"
+    gradient:
+    - "#FFD700"
+    - "#222222"
+    bold: false
+    description: "Keepers of the Black Forest."
+    effects-name: "<gray><aqua><i>Swabian League</i></aqua>"
+    primary-regions:
+    - Swabia
+    secondary-regions:
+    - Black_Forest
+    required-secondary-regions: 1
+    effects:
+      cosmetic-unlocks: []
+      modifiers:
+        mod1:
+          attribute-key: CLAIM_DISCOUNT
+          mode: ADD
+          value-modifier: 0.05
+        mod2:
+          attribute-key: REGION_CLAIM_TIME
+          mode: MULTIPLY
+          value-modifier: 0.9
+  Kingdom_of_Germany:
+    name: "Kingdom of Germany"
+    tier: 2
+    emblem: "✠"
+    gradient:
+    - "#000000"
+    - "#DD0000"
+    - "#FFCE00"
+    bold: true
+    description: "The German lands united under one crown."
+    effects-name: "<gray><aqua><i>Reichstag</i></aqua>"
+    primary-regions:
+    - Bavaria
+    - Franconia
+    secondary-regions:
+    - Swabia
+    - Hesse
+    - Westphalia
+    - Upper_Saxony
+    - Lower_Saxony
+    required-secondary-regions: 2
+    effects:
+      cosmetic-unlocks: []
+      modifiers:
+        mod1:
+          attribute-key: REGION_CLAIM_TIME
+          mode: MULTIPLY
+          value-modifier: 0.9
+        mod2:
+          attribute-key: CLAIM_RANGE
+          mode: ADD
+          value-modifier: 50
+  Kingdom_of_Italy:
+    name: "Kingdom of Italy"
+    tier: 2
+    emblem: "☩"
+    gradient:
+    - "#009246"
+    - "#FFFFFF"
+    - "#CE2B37"
+    bold: true
+    description: "From the Alps to the Ionian Sea."
+    effects-name: "<gray><aqua><i>Corona Ferrea</i></aqua>"
+    primary-regions:
+    - Lombardy
+    - Lazio
+    secondary-regions: []
+    required-secondary-regions: 2
+    effects:
+      cosmetic-unlocks: []
+      modifiers:
+        mod1:
+          attribute-key: MAX_TITLE_CLAIMS_PER_TIER
+          mode: ADD
+          value-modifier: 1
+  Holy_Roman_Empire:
+    name: "Holy Roman Empire"
+    tier: 3
+    emblem: "♛"
+    gradient:
+    - "#FFD700"
+    - "#B8860B"
+    bold: true
+    description: "Neither holy, nor Roman, nor an empire."
+    effects-name: "<gray><aqua><i>Golden Bull</i></aqua>"
+    primary-regions:
+    - Bavaria
+    - Bohemia
+    - Lombardy
+    secondary-regions:
+    - Franconia
+    - Swabia
+    - Rhineland
+    - Brandenburg
+    - Lower_Austria
+    - Tuscany
+    required-secondary-regions: 3
+    effects:
+      cosmetic-unlocks: []
+      modifiers:
+        mod1:
+          attribute-key: UPKEEP_DISCOUNT
+          mode: ADD
+          value-modifier: 0.1
+        mod2:
+          attribute-key: TITLE_EQUIP_COOLDOWN
+          mode: MULTIPLY
+          value-modifier: 0.5
+  Dominion_of_the_North_Sea:
+    name: "Dominion of the North Sea"
+    tier: 4
+    emblem: "⚓"
+    gradient:
+    - "#0B3D91"
+    - "#7FDBFF"
+    bold: true
+    description: "Masters of the cold waters between the isles and the continent."
+    effects-name: "<gray><aqua><i>Thalassocracy</i></aqua>"
+    primary-regions:
+    - Holland
+    - Jylland
+    - East_Anglia
+    secondary-regions:
+    - Friesland
+    - Schleswig
+    - Holstein
+    - Lowlands
+    - Yorkshire
+    - Oslo
+    required-secondary-regions: 2
+    effects:
+      cosmetic-unlocks: []
+      modifiers:
+        mod1:
+          attribute-key: MAX_PARALLEL_CLAIMS
+          mode: ADD
+          value-modifier: 1
+        mod2:
+          attribute-key: CLAIM_DISCOUNT
+          mode: ADD
+          value-modifier: 0.1
+        mod3:
+          attribute-key: REGION_CLAIM_TIME
+          mode: MULTIPLY
+          value-modifier: 0.8

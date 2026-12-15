@@ -101,12 +101,12 @@ public class TitleManager {
         return false;
     }
 
-    public int getRequiredRegions(String title) {
+    public int getRequiredTitleTier(String title) {
         var tier = tierOf(title);
         if (tier != -1) {
-            return UnitedLandsTitlesConfig.get().genericTitles().get("tier-" + tier).regionCount();
+            return UnitedLandsTitlesConfig.get().genericTitles().get("tier-" + tier).requiredTitleTier();
         } else {
-            return 1;
+            return 0;
         }
     }
 
@@ -127,29 +127,95 @@ public class TitleManager {
         return getUniqueTitleHolder(title) != null;
     }
 
-    public void equipTitle(Country country, String title) {
-        country.setEquippedTitle(title);
-        country.save();
+    public static final String MAX_TITLE_CLAIMS_PER_TIER = "MAX_TITLE_CLAIMS_PER_TIER";
+    public static final String TITLE_EQUIP_COOLDOWN = "TITLE_EQUIP_COOLDOWN";
+
+    public int getTitleTier(String title) {
+        if (title == null)
+            return -1;
+        var definition = UnitedLandsTitlesConfig.get().uniqueTitles().get(title);
+        return definition != null ? definition.tier() : -1;
     }
 
-    public void unequipTitle(Country country) {
-        if (country.getEquippedTitle() == null)
+    public String equipTitle(Country country, String title) {
+        var tier = getTitleTier(title);
+        var replaced = getActiveTitles(country).stream().filter(t -> getTitleTier(t) == tier).findFirst()
+                .orElse(null);
+
+        var equipped = new HashSet<>(country.getEquippedTitles());
+        equipped.removeIf(t -> getTitleTier(t) == tier);
+        equipped.add(title);
+        country.setEquippedTitles(equipped);
+        country.setLastTitleEquip(System.currentTimeMillis());
+        country.saveAndRender();
+        return replaced;
+    }
+
+    public void unequipTitle(Country country, String title) {
+        if (!country.hasEquippedTitle(title))
             return;
 
-        country.setEquippedTitle(null);
-        country.save();
+        country.removeEquippedTitle(title);
+        country.saveAndRender();
+    }
+
+    public List<String> getActiveTitles(Country country) {
+        var uniqueTitles = UnitedLandsTitlesConfig.get().uniqueTitles();
+        var byTier = new TreeMap<Integer, String>(Comparator.reverseOrder());
+        country.getEquippedTitles().stream()
+                .filter(t -> uniqueTitles.get(t) != null && country.hasClaimedTitle(t))
+                .sorted()
+                .forEach(t -> byTier.putIfAbsent(uniqueTitles.get(t).tier(), t));
+        return List.copyOf(byTier.values());
+    }
+
+    public String getDisplayTitle(Country country) {
+        var active = getActiveTitles(country);
+        return active.isEmpty() ? null : active.get(0);
+    }
+
+    public boolean normalizeEquippedTitles(Country country) {
+        var active = new HashSet<>(getActiveTitles(country));
+        if (active.equals(country.getEquippedTitles()))
+            return false;
+        country.setEquippedTitles(active);
+        return true;
+    }
+
+    public long getRemainingEquipCooldown(Country country) {
+        var attribute = country.getModifiedAttribute(TITLE_EQUIP_COOLDOWN);
+        if (attribute == null || country.getLastTitleEquip() <= 0L)
+            return 0L;
+        var cooldown = (long) (attribute.getCurrentValue() * 1000d);
+        return Math.max(0L, country.getLastTitleEquip() + cooldown - System.currentTimeMillis());
+    }
+
+    public Integer getMaxTitleClaimsPerTier(Country country) {
+        var attribute = country.getModifiedAttribute(MAX_TITLE_CLAIMS_PER_TIER);
+        return attribute != null ? (int) attribute.getCurrentValue() : null;
+    }
+
+    public boolean hasReachedTierClaimLimit(Country country, String title) {
+        var max = getMaxTitleClaimsPerTier(country);
+        if (max == null)
+            return false;
+        return country.countClaimedTitlesOfTier(getTitleTier(title)) >= max;
     }
 
     public void checkTitleRequirements(Country country, boolean newDay) {
 
         var claimedTitles = List.copyOf(country.getClaimedTitles());
-        if (claimedTitles.isEmpty() && country.getTitleGraceStarts().isEmpty())
+        var normalized = normalizeEquippedTitles(country);
+        if (claimedTitles.isEmpty() && country.getTitleGraceStarts().isEmpty()) {
+            if (normalized)
+                country.saveAndRender();
             return;
+        }
 
         var gracePeriod = UnitedLandsTitlesConfig.get().requirementGracePeriod() * 1000L;
         var now = System.currentTimeMillis();
         var changed = false;
-        var revoked = false;
+        var rerender = normalized;
 
         for (var staleTitle : List.copyOf(country.getTitleGraceStarts().keySet())) {
             if (!claimedTitles.contains(staleTitle)) {
@@ -190,14 +256,14 @@ public class TitleManager {
             if (remaining <= 0) {
                 revokeTitle(country, title);
                 changed = true;
-                revoked = true;
+                rerender = true;
             } else {
                 United.messenger().send(country.getOnlinePlayers(), "player.country.titles.requirements-reminder",
                         titleName, title, United.formatter().formatDuration(remaining));
             }
         }
 
-        if (revoked)
+        if (rerender)
             country.saveAndRender();
         else if (changed)
             country.save();
@@ -223,8 +289,7 @@ public class TitleManager {
     }
 
     private void clearTitle(Country country, String title) {
-        if (title.equals(country.getEquippedTitle()))
-            country.setEquippedTitle(null);
+        country.removeEquippedTitle(title);
         country.removeClaimedTitle(title);
         country.setTitleGraceStart(title, null);
     }
@@ -374,7 +439,10 @@ public class TitleManager {
     private List<GeopolAttributeModifier> getTitleModifiers(GeopolObject target) {
         if (!(target instanceof Country country))
             return List.of();
-        return getTitleModifiers(country.getEquippedTitle());
+        var modifiers = new ArrayList<GeopolAttributeModifier>();
+        for (var title : getActiveTitles(country))
+            modifiers.addAll(getTitleModifiers(title));
+        return modifiers;
     }
 
     private void loadTitleModifiers() {

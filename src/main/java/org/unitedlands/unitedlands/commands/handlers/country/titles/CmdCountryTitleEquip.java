@@ -25,8 +25,9 @@ public class CmdCountryTitleEquip extends CountryCommandHandler {
             if (citizen != null) {
                 var country = getCitizenCountry(citizen);
                 if (country != null) {
+                    var active = TitleManager.instance().getActiveTitles(country);
                     return TitleManager.instance().getTitleArguments(country.getClaimedTitles().stream()
-                            .filter(t -> !t.equals(country.getEquippedTitle()))
+                            .filter(t -> !active.contains(t))
                             .toList());
                 }
             }
@@ -58,9 +59,27 @@ public class CmdCountryTitleEquip extends CountryCommandHandler {
             return;
         }
 
-        TitleManager.instance().equipTitle(context.country(), title);
+        if (TitleManager.instance().getActiveTitles(context.country()).contains(title)) {
+            United.messenger().send(context.player(), "player.country.titles.already-equipped",
+                    TitleManager.instance().getTitleName(title));
+            return;
+        }
 
-        United.messenger().send(context.player(), "player.country.titles.equipped", TitleManager.instance().getTitleName(title));
+        var cooldown = TitleManager.instance().getRemainingEquipCooldown(context.country());
+        if (cooldown > 0L) {
+            United.messenger().send(context.player(), "player.country.titles.equip-cooldown",
+                    United.formatter().formatDuration(cooldown));
+            return;
+        }
+
+        var replaced = TitleManager.instance().equipTitle(context.country(), title);
+
+        if (replaced != null)
+            United.messenger().send(context.player(), "player.country.titles.equipped-replaced",
+                    TitleManager.instance().getTitleName(title), TitleManager.instance().getTitleName(replaced));
+        else
+            United.messenger().send(context.player(), "player.country.titles.equipped",
+                    TitleManager.instance().getTitleName(title));
     }
 
 }

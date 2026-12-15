@@ -54,6 +54,13 @@ public class CmdCountryTitleClaim extends CountryCommandHandler {
             return;
         }
 
+        if (TitleManager.instance().hasReachedTierClaimLimit(context.country(), title)) {
+            United.messenger().send(sender, "player.country.titles.tier-claim-limit",
+                    String.valueOf(TitleManager.instance().getMaxTitleClaimsPerTier(context.country())),
+                    String.valueOf(TitleManager.instance().getTitleTier(title)));
+            return;
+        }
+
         var validation = TitleManager.instance().validateUniqueTitle(context.country(), title);
 
         if (!validation.missingPrimaryRegions().isEmpty()) {

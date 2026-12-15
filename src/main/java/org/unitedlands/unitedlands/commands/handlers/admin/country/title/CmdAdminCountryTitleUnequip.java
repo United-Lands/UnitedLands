@@ -12,8 +12,8 @@ import org.unitedlands.utils.United;
 @UnitedSubCommand(
         parent = CmdAdminCountryTitle.class,
         name = "unequip",
-        description = "Unequips the current title of a country",
-        usage = "/ula country title unequip <country>",
+        description = "Unequips a title of a country",
+        usage = "/ula country title unequip <country> <title>",
         catchAll = true
 )
 public class CmdAdminCountryTitleUnequip extends AdminCommandHandler {
@@ -22,13 +22,18 @@ public class CmdAdminCountryTitleUnequip extends AdminCommandHandler {
     public List<String> handleTab(CommandSender sender, String[] args) {
         if (args.length == 1)
             return UnitedLandsDataManager.instance().getCountryNames();
+        if (args.length == 2) {
+            var country = UnitedLandsDataManager.instance().getCountry(args[0]);
+            if (country != null)
+                return TitleManager.instance().getTitleArguments(country.getEquippedTitles());
+        }
         return null;
     }
 
     @Override
     public void handleCommand(CommandSender sender, String[] args) {
 
-        if (args.length != 1) {
+        if (args.length != 2) {
             sendUsage(sender);
             return;
         }
@@ -37,16 +42,22 @@ public class CmdAdminCountryTitleUnequip extends AdminCommandHandler {
         if (country == null)
             return;
 
-        var equippedTitle = country.getEquippedTitle();
-        if (equippedTitle == null) {
-            United.messenger().send(sender, "admin.country.title.none-equipped", country.getCleanName());
+        var title = TitleManager.instance().resolveUniqueTitle(args[1]);
+        if (title == null) {
+            United.messenger().send(sender, "player.country.titles.unknown-title", args[1]);
             return;
         }
 
-        TitleManager.instance().unequipTitle(country);
+        if (!country.hasEquippedTitle(title)) {
+            United.messenger().send(sender, "admin.country.title.not-equipped", country.getCleanName(),
+                    TitleManager.instance().getTitleName(title));
+            return;
+        }
+
+        TitleManager.instance().unequipTitle(country, title);
 
         United.messenger().send(sender, "admin.country.title.unequip-success",
-                TitleManager.instance().getTitleName(equippedTitle), country.getCleanName());
+                TitleManager.instance().getTitleName(title), country.getCleanName());
     }
 
 }

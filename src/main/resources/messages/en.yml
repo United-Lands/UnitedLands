@@ -88,7 +88,7 @@ admin:
       grant-success: "<success>Granted the title {1} to {2}.</success>"
       not-held: "<error>{1} doesn't hold the title {2}.</error>"
       revoke-success: "<success>Revoked the title {1} from {2}.</success>"
-      none-equipped: "<error>{1} has no title equipped.</error>"
+      not-equipped: "<error>{1} doesn't have the title {2} equipped.</error>"
       unequip-success: "<success>Unequipped the title {1} of {2}.</success>"
     unknown-rank: '<error>Unknown rank: {1}</error>'
     withdraw:
@@ -317,6 +317,8 @@ geopol-attributes:
   REGION_CLAIM_TIME: "Time to claim a region (seconds)"
   MAX_PARALLEL_CLAIMS: "Maximum parallel region claims"
   CLAIM_RANGE: "Maximum region claim range (chunks)"
+  MAX_TITLE_CLAIMS_PER_TIER: "Maximum unique titles per tier"
+  TITLE_EQUIP_COOLDOWN: "Title equip cooldown (seconds)"
 geopol-modifiers:
   value: "{1} {2}"
   daily-change: "{1} {2} per day"
@@ -531,7 +533,7 @@ player:
       removed: <success>Your country honorific has been removed.</success>
       success: <success>The country honorific of {1} is now {2}. Use "/c set honorific {1} none" to remove it.</success>
     setname:
-      title-not-unlocked: "<error>You can't use the title \"{1}\" in your country's name yet, you need to own at least {2} regions. Visit the /wiki to see a list of titles and requirements.</error>"
+      title-not-unlocked: "<error>You can't use the title \"{1}\" in your country's name yet, you need to hold a unique title of at least tier {2}. Visit the /wiki to see a list of titles and requirements.</error>"
       success: <success>Successfully changed your country's name to {1}</success>
     settax:
       above-max: <error>You can't set taxes higher than {1}, using maximum allowed value.</error>
@@ -576,10 +578,14 @@ player:
       missing-any-regions: "<error>Your country owns {1} of the {2} additional regions required to claim this title.</error>"
       success-broadcast: <success>{1} has claimed the unique title {2}.</success>
       equipped: <success>Successfully equipped country title {1}.</success>
+      equipped-replaced: "<success>Successfully equipped country title {1}. It replaces {2} of the same tier.</success>"
+      already-equipped: "<error>The title {1} is already equipped.</error>"
+      equip-cooldown: "<error>Your country changed its titles recently. You can equip another title in {1}.</error>"
       equip-offer: "<label>Equip the title {1} now?</label> <click:run_command:'/country title equip {2}'><hover:show_text:'<label>Click to equip</label>'><success>[Equip]</success></hover></click>"
-      unequipped: <success>Successfully unequipped the current country title.</success>
+      unequipped: "<success>Successfully unequipped the country title {1}.</success>"
       not-owned: <error>Your country doesn't own this title.</error>
-      no-title-equipped: <error>Your country has no title equipped.</error>
+      tier-claim-limit: "<error>Your country can't hold more than {1} unique title(s) of tier {2}.</error>"
+      not-equipped: "<error>Your country doesn't have the title {1} equipped.</error>"
       requirements-lost: "<error>Your country no longer meets the requirements of the title {1}. Use /country title check {2} to see what is missing. Regain the regions within {3} or the title will be removed.</error>"
       requirements-reminder: "<error>Your country still does not meet the requirements of the title {1}. Use /country title check {2} to see what is missing. The title will be removed in {3}.</error>"
       requirements-restored: "<success>Your country meets the requirements of the title {1} again. The title is no longer at risk.</success>"
