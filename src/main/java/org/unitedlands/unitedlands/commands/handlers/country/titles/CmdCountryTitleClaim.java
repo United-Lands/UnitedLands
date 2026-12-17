@@ -54,6 +54,13 @@ public class CmdCountryTitleClaim extends CountryCommandHandler {
             return;
         }
 
+        if (TitleManager.instance().hasReachedTierClaimLimit(context.country(), title)) {
+            United.messenger().send(sender, "player.country.titles.tier-claim-limit",
+                    String.valueOf(TitleManager.instance().getMaxTitleClaimsPerTier(context.country())),
+                    String.valueOf(TitleManager.instance().getTitleTier(title)));
+            return;
+        }
+
         var validation = TitleManager.instance().validateUniqueTitle(context.country(), title);
 
         if (!validation.missingPrimaryRegions().isEmpty()) {
@@ -62,6 +69,13 @@ public class CmdCountryTitleClaim extends CountryCommandHandler {
         }
 
         if (validation.ownedSecondaryRegions().size() < validation.requiredSecondaryRegionCount()) {
+            var secondaryRegions = UnitedLandsTitlesConfig.get().uniqueTitles().get(title).secondaryRegions();
+            if (secondaryRegions == null || secondaryRegions.isEmpty()) {
+                United.messenger().send(sender, "player.country.titles.missing-any-regions",
+                        String.valueOf(validation.ownedSecondaryRegions().size()),
+                        String.valueOf(validation.requiredSecondaryRegionCount()));
+                return;
+            }
             United.messenger().send(sender, "player.country.titles.missing-secondary-regions",
                     String.valueOf(validation.ownedSecondaryRegions().size()),
                     String.valueOf(validation.requiredSecondaryRegionCount()),
@@ -74,7 +88,8 @@ public class CmdCountryTitleClaim extends CountryCommandHandler {
 
         United.messenger().broadcast("player.country.titles.success-broadcast", context.country().getCleanName(), TitleManager.instance().getTitleName(title));
 
-        if (PermissionManager.instance().hasRankPermission("country.title.equip", context.citizen()))
+        if (PermissionManager.instance().hasRankPermission("country.title.equip", context.citizen())
+                && TitleManager.instance().getRemainingEquipCooldown(context.country()) <= 0L)
             United.messenger().send(sender, "player.country.titles.equip-offer", false,
                     TitleManager.instance().getTitleName(title), title);
     }

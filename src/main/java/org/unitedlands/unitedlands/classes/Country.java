@@ -5,6 +5,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ExecutionException;
@@ -14,6 +15,8 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.unitedlands.unitedlands.UnitedLands;
+import org.unitedlands.unitedlands.classes.configs.UnitedLandsTitlesConfig;
+import org.unitedlands.unitedlands.classes.configs.UnitedLandsTitlesConfig.UniqueTitleDefinition;
 import org.unitedlands.unitedlands.managers.TitleManager;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.unitedlands.utils.ColorUtils;
@@ -51,8 +54,10 @@ public class Country extends GeopolObject {
 
     @DatabaseField(dataType = DataType.LONG_STRING, columnName = "claimed_titles_serialized")
     private String claimedTitlesSerialized;
-    @DatabaseField(columnName = "equipped_title")
-    private String equippedTitle;
+    @DatabaseField(dataType = DataType.LONG_STRING, columnName = "equipped_titles_serialized")
+    private String equippedTitlesSerialized;
+    @DatabaseField(columnName = "last_title_equip")
+    private long lastTitleEquip = 0L;
     @DatabaseField(dataType = DataType.LONG_STRING, columnName = "title_grace_starts_serialized")
     private String titleGraceStartsSerialized;
 
@@ -70,6 +75,7 @@ public class Country extends GeopolObject {
     private transient Settlement capital;
     private transient Country overlord;
     private transient Set<String> claimedTitles;
+    private transient Set<String> equippedTitles;
     private transient Map<String, Long> titleGraceStarts;
     private transient Set<Region> regions = new HashSet<>();
     private transient Set<Settlement> settlements = new HashSet<>();
@@ -147,6 +153,16 @@ public class Country extends GeopolObject {
         return getClaimedTitles().contains(title);
     }
 
+    public int getHighestTitleTier() {
+        var uniqueTitles = UnitedLandsTitlesConfig.get().uniqueTitles();
+        return getClaimedTitles().stream()
+                .map(uniqueTitles::get)
+                .filter(Objects::nonNull)
+                .mapToInt(UniqueTitleDefinition::tier)
+                .max()
+                .orElse(0);
+    }
+
     public Set<String> getClaimedTitles() {
         if (claimedTitles == null) {
             claimedTitles = SerializationUtils.deserializeStringSet(claimedTitlesSerialized);
@@ -160,12 +176,48 @@ public class Country extends GeopolObject {
     }
 
 
-    public String getEquippedTitle() {
-        return equippedTitle;
+    public int countClaimedTitlesOfTier(int tier) {
+        var uniqueTitles = UnitedLandsTitlesConfig.get().uniqueTitles();
+        return (int) getClaimedTitles().stream()
+                .map(uniqueTitles::get)
+                .filter(d -> d != null && d.tier() == tier)
+                .count();
     }
 
-    public void setEquippedTitle(String equippedTitle) {
-        this.equippedTitle = equippedTitle;
+    public void addEquippedTitle(String title) {
+        var titles = new HashSet<>(getEquippedTitles());
+        titles.add(title);
+        setEquippedTitles(titles);
+    }
+
+    public void removeEquippedTitle(String title) {
+        var titles = new HashSet<>(getEquippedTitles());
+        titles.remove(title);
+        setEquippedTitles(titles);
+    }
+
+    public boolean hasEquippedTitle(String title) {
+        return getEquippedTitles().contains(title);
+    }
+
+    public Set<String> getEquippedTitles() {
+        if (equippedTitles == null) {
+            equippedTitles = SerializationUtils.deserializeStringSet(equippedTitlesSerialized);
+        }
+        return equippedTitles;
+    }
+
+    public void setEquippedTitles(Set<String> equippedTitles) {
+        this.equippedTitles = equippedTitles;
+        this.equippedTitlesSerialized = SerializationUtils.serializeStringSet(equippedTitles);
+    }
+
+    public long getLastTitleEquip() {
+        return lastTitleEquip;
+    }
+
+    public void setLastTitleEquip(long lastTitleEquip) {
+        this.lastTitleEquip = lastTitleEquip;
     }
 
     public Map<String, Long> getTitleGraceStarts() {
@@ -199,7 +251,7 @@ public class Country extends GeopolObject {
     @Override
     public String getDisplayName() {
         var titleManager = TitleManager.instance();
-        var styledName = titleManager != null ? titleManager.styleCountryName(equippedTitle, getCleanName()) : null;
+        var styledName = titleManager != null ? titleManager.styleCountryName(titleManager.getDisplayTitle(this), getCleanName()) : null;
         return styledName != null ? styledName : super.getDisplayName();
     }
 

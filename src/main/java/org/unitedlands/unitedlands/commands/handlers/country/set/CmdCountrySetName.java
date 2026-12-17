@@ -37,7 +37,7 @@ public class CmdCountrySetName extends CountryCommandHandler {
 
         // Check for titles in the country name and prevent titles that have higher
         // region requirements than the country's current region count
-        if (!NameUtils.checkCountryName(sender, cleanedName, context.country(), context.country().getRegionCount()))
+        if (!NameUtils.checkCountryName(sender, cleanedName, context.country(), context.country().getHighestTitleTier()))
             return;
 
 

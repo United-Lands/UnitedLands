@@ -88,7 +88,7 @@ admin:
       grant-success: "<success>Tittelen {1} er gitt til {2}.</success>"
       not-held: "<error>{1} har ikke tittelen {2}.</error>"
       revoke-success: "<success>Tittelen {1} er fratatt {2}.</success>"
-      none-equipped: "<error>{1} har ingen tittel utstyrt.</error>"
+      not-equipped: "<error>{1} har ikke tittelen {2} aktiv.</error>"
       unequip-success: "<success>Tittelen {1} er fjernet fra {2}.</success>"
     unknown-rank: '<error>Ukjent rang: {1}</error>'
     withdraw:
@@ -317,6 +317,8 @@ geopol-attributes:
   REGION_CLAIM_TIME: "Tid for å gjøre krav på en region (sekunder)"
   MAX_PARALLEL_CLAIMS: "Maksimalt antall samtidige regionskrav"
   CLAIM_RANGE: "Maksimal rekkevidde for regionskrav (chunks)"
+  MAX_TITLE_CLAIMS_PER_TIER: "Maksimalt antall unike titler per nivå"
+  TITLE_EQUIP_COOLDOWN: "Ventetid for aktivering av titler (sekunder)"
 geopol-modifiers:
   value: "{1} {2}"
   daily-change: "{1} {2} per dag"
@@ -355,6 +357,10 @@ info-screens:
     founded: <dark_gray><label><bold>Grunnlagt:</bold> <body>{1}</body></label> | <label><bold>Av:</bold> <body>{2}</body> </label></dark_gray>
     leader: <label><bold>Leder:</bold> <body>{1}</body></label>
     ulcinc: '<label><bold>ULCINC-maktpoeng: {1}</bold></label> <dark_gray>(<body>Aktivitet: {2}</body> | <body>Økonomi: {3}</body> | <body>Militær: {4}</body> | <body>Geografi: {5}</body>)</dark_gray>'
+    titles: "<label><bold>Titler:</bold> {1}</label>"
+    title-equipped: "<click:run_command:'/country title info {2}'><hover:show_text:'<label>Nivå {3} | Aktiv | Klikk for detaljer</label>'><success>{1}</success></hover></click>"
+    title-claimed: "<click:run_command:'/country title info {2}'><hover:show_text:'<label>Nivå {3} | Klikk for detaljer</label>'><body>{1}</body></hover></click>"
+    title-separator: "<dark_gray>, </dark_gray>"
   header:
     filler: _
     filler-color: primary
@@ -449,6 +455,7 @@ player:
       required-regions: "{1} regioner kreves"
       unclaimed: "Ikke tatt"
       held-by: "Tilhører {1}"
+      tier: "Nivå {1} | {2}"
   country:
     addrank:
       target-player-not-in-country: <error>{1} er ikke medlem av {2}.</error>
@@ -531,7 +538,7 @@ player:
       removed: <success>Ærestittelen din i landet har blitt fjernet.</success>
       success: <success>Landets ærestittel for {1} er nå {2}. Bruk "/c set honorific {1} none" for å fjerne den.</success>
     setname:
-      title-not-unlocked: "<error>Du kan ikke bruke tittelen \"{1}\" i landets navn ennå, du må eie minst {2} regioner. Se vår /wiki for en liste over titler og krav.</error>"
+      title-not-unlocked: "<error>Du kan ikke bruke tittelen \"{1}\" i landets navn ennå, du må ha en unik tittel på minst nivå {2}. Se vår /wiki for en liste over titler og krav.</error>"
       success: <success>Landets navn er endret til {1}</success>
     settax:
       above-max: <error>Du kan ikke sette skatten høyere enn {1}, høyeste tillatte verdi brukes.</error>
@@ -573,12 +580,19 @@ player:
       already-claimed: <error>Denne tittelen er allerede tatt av {1}</error>
       missing-regions: "<error>Landet ditt mangler nødvendige regioner for å ta denne tittelen: {1}</error>"
       missing-secondary-regions: "<error>Landet ditt eier {1} av de {2} sekundære regionene som kreves for å ta denne tittelen. Mangler: {3}</error>"
+      missing-any-regions: "<error>Landet ditt eier {1} av de {2} ekstra regionene som kreves for å ta denne tittelen.</error>"
       success-broadcast: <success>{1} har tatt den unike tittelen {2}.</success>
+      unclaim-confirm: "<error>Er du sikker på at du vil gi opp den unike tittelen <blue>{1}</blue>? Etterpå kan ethvert land som oppfyller kravene, gjøre krav på den.</error>"
+      unclaimed-broadcast: "<error>{1} har gitt opp den unike tittelen {2}.</error>"
       equipped: <success>Landets tittel {1} er nå aktiv.</success>
+      equipped-replaced: "<success>Landets tittel {1} er nå aktiv. Den erstatter {2} på samme nivå.</success>"
+      already-equipped: "<error>Tittelen {1} er allerede aktiv.</error>"
+      equip-cooldown: "<error>Landet ditt har nylig endret titlene sine. Du kan aktivere en annen tittel om {1}.</error>"
       equip-offer: "<label>Utstyr tittelen {1} nå?</label> <click:run_command:'/country title equip {2}'><hover:show_text:'<label>Klikk for å utstyre</label>'><success>[Utstyr]</success></hover></click>"
-      unequipped: <success>Landets nåværende tittel er ikke lenger aktiv.</success>
+      unequipped: "<success>Landets tittel {1} er ikke lenger aktiv.</success>"
       not-owned: <error>Landet ditt eier ikke denne tittelen.</error>
-      no-title-equipped: <error>Landet ditt har ingen aktiv tittel.</error>
+      tier-claim-limit: "<error>Landet ditt kan ikke ha mer enn {1} unik(e) tittel/titler på nivå {2}.</error>"
+      not-equipped: "<error>Landet ditt har ikke tittelen {1} aktiv.</error>"
       requirements-lost: "<error>Landet ditt oppfyller ikke lenger kravene til tittelen {1}. Bruk /country title check {2} for å se hva som mangler. Ta tilbake regionene innen {3}, ellers mister dere tittelen.</error>"
       requirements-reminder: "<error>Landet ditt oppfyller fortsatt ikke kravene til tittelen {1}. Bruk /country title check {2} for å se hva som mangler. Dere mister tittelen om {3}.</error>"
       requirements-restored: "<success>Landet ditt oppfyller igjen kravene til tittelen {1}. Tittelen er ikke lenger i fare.</success>"
@@ -589,6 +603,7 @@ player:
       style-preview: "<label><b>Tittelstil:</b></label> {1}"
       effects-header: "<label><b>Effekter når aktiv:</b></label> {1}"
       effects-entry: "<body> • {1}</body>"
+      info-tier: "<label><b>Nivå:</b></label> <body>{1}</body>"
       check:
         header: "<label><b>Tittelsjekk:</b></label> <primary><b>{1}</b></primary>"
         primary-regions: "<label><b>Primære regioner:</b></label> {1} <body>({2}/{3})</body>"
@@ -600,6 +615,7 @@ player:
         held-by-other: "<error>Denne tittelen tilhører {1}.</error>"
         claimable: "<success>Landet ditt kan ta denne tittelen.</success>"
         not-claimable: "<error>Landet ditt kan ikke ta denne tittelen akkurat nå.</error>"
+        tier-limit: "<error>Landet ditt har allerede maksimalt {1} unik(e) tittel/titler på nivå {2}.</error>"
     unclaim:
       confirm: <error>Du mister kontrollen over denne regionen. Fortsette?</error>
       confirm-warn-leader: '<red>ADVARSEL: Du mister lederskapet av landet!</red>'

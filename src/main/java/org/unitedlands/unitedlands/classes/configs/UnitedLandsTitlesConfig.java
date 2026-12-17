@@ -31,12 +31,13 @@ public interface UnitedLandsTitlesConfig extends UnitedConfigHandler {
 
 
     record GenericTitleDefinition(
-            @UnitedSetting(key = "region-count", def = "1") int regionCount,
+            @UnitedSetting(key = "required-title-tier", def = "0") int requiredTitleTier,
             @UnitedSetting(key = "titles") List<String> titles) {
     }
 
     public record UniqueTitleDefinition(
             @UnitedSetting(key = "name", def = "") String name,
+            @UnitedSetting(key = "tier", def = "1") int tier,
             @UnitedSetting(key = "emblem", def = "") String emblem,
             @UnitedSetting(key = "gradient") List<String> gradient,
             @UnitedSetting(key = "bold") Boolean bold,

@@ -9,6 +9,7 @@ import org.unitedlands.unitedlands.classes.Country;
 import org.unitedlands.unitedlands.classes.Region;
 import org.unitedlands.unitedlands.classes.ULCINCRecord;
 
+import org.unitedlands.unitedlands.managers.TitleManager;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.unitedlands.managers.UnitedLandsEconomyManager;
 import org.unitedlands.unitedlands.utils.CostUtils;
@@ -45,6 +46,25 @@ public class CountryInfoScreen extends InfoScreen {
                                 Component.text(
                                         String.join(", ", country.getRegions().stream().map(Region::getCleanName).toList()))));
         addComponent("area", areaComponent);
+
+        if (!country.getClaimedTitles().isEmpty()) {
+            var titleManager = TitleManager.instance();
+            var activeTitles = titleManager.getActiveTitles(country);
+            List<String> titleEntries = new ArrayList<>();
+            for (var title : titleManager.sortByTier(country.getClaimedTitles())) {
+                var tier = titleManager.getTitleTier(title);
+                if (tier < 0)
+                    continue;
+                var path = activeTitles.contains(title) ? "info-screens.country.title-equipped"
+                        : "info-screens.country.title-claimed";
+                titleEntries.add(United.messenger().get(player, path, titleManager.getTitleName(title),
+                        title, String.valueOf(tier)));
+            }
+            if (!titleEntries.isEmpty())
+                addComponent(player, "titles", "info-screens.country.titles",
+                        String.join(United.messenger().get(player, "info-screens.country.title-separator"),
+                                titleEntries));
+        }
 
         addComponent(player, "balance", "info-screens.country.balance",
                 UnitedLandsEconomyManager.instance().format(UnitedLandsEconomyManager.instance().getBalance(country.getUuid())),

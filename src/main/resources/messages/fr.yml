@@ -88,7 +88,7 @@ admin:
       grant-success: "<success>Titre {1} attribué à {2}.</success>"
       not-held: "<error>{1} ne détient pas le titre {2}.</error>"
       revoke-success: "<success>Titre {1} retiré à {2}.</success>"
-      none-equipped: "<error>{1} n'a aucun titre équipé.</error>"
+      not-equipped: "<error>{1} n'a pas le titre {2} équipé.</error>"
       unequip-success: "<success>Titre {1} de {2} déséquipé.</success>"
     unknown-rank: "<error>Rang inconnu: {1}</error>"
     withdraw:
@@ -317,6 +317,8 @@ geopol-attributes:
   REGION_CLAIM_TIME: "Durée de revendication d'une région (secondes)"
   MAX_PARALLEL_CLAIMS: "Revendications de région simultanées maximales"
   CLAIM_RANGE: "Portée maximale de revendication de région (chunks)"
+  MAX_TITLE_CLAIMS_PER_TIER: "Titres uniques maximum par rang"
+  TITLE_EQUIP_COOLDOWN: "Délai entre deux équipements de titre (secondes)"
 geopol-modifiers:
   value: "{1} {2}"
   daily-change: "{1} {2} par jour"
@@ -355,6 +357,10 @@ info-screens:
     founded: <dark_gray><label><bold>Fondé:</bold> <body>{1}</body></label> | <label><bold>Par:</bold> <body>{2}</body> </label></dark_gray>
     leader: <label><bold>Dirigeant:</bold> <body>{1}</body></label>
     ulcinc: "<label><bold>Score de puissance ULCINC: {1}</bold></label> <dark_gray>(<body>Activité: {2}</body> | <body>Économie: {3}</body> | <body>Militaire: {4}</body> | <body>Géographie: {5}</body>)</dark_gray>"
+    titles: "<label><bold>Titres :</bold> {1}</label>"
+    title-equipped: "<click:run_command:'/country title info {2}'><hover:show_text:'<label>Rang {3} | Équipé | Cliquez pour plus de détails</label>'><success>{1}</success></hover></click>"
+    title-claimed: "<click:run_command:'/country title info {2}'><hover:show_text:'<label>Rang {3} | Cliquez pour plus de détails</label>'><body>{1}</body></hover></click>"
+    title-separator: "<dark_gray>, </dark_gray>"
   header:
     filler: _
     filler-color: primary
@@ -449,6 +455,7 @@ player:
       required-regions: "{1} régions requises"
       unclaimed: "Non revendiqué"
       held-by: "Détenu par {1}"
+      tier: "Rang {1} | {2}"
   country:
     addrank:
       target-player-not-in-country: <error>{1} n'est pas membre de {2}.</error>
@@ -531,7 +538,7 @@ player:
       removed: <success>Ton titre honorifique de pays a été supprimé.</success>
       success: <success>Le titre honorifique de pays de {1} est maintenant {2}. Utilise "/c set honorific {1} none" pour le supprimer.</success>
     setname:
-      title-not-unlocked: "<error>Vous ne pouvez pas encore utiliser le titre \"{1}\" dans le nom de votre pays, il vous faut au moins {2} régions. Consultez le /wiki pour la liste des titres et des conditions.</error>"
+      title-not-unlocked: "<error>Vous ne pouvez pas encore utiliser le titre \"{1}\" dans le nom de votre pays, il vous faut un titre unique de rang {2} au minimum. Consultez le /wiki pour la liste des titres et des conditions.</error>"
       success: <success>Le nom de votre pays a été changé avec succès en {1}.</success>
     settax:
       above-max: <error>Vous ne pouvez pas fixer les impôts au-dessus de {1}, la valeur maximale autorisée est utilisée.</error>
@@ -573,12 +580,19 @@ player:
       already-claimed: <error>Ce titre est déjà revendiqué par {1}.</error>
       missing-regions: "<error>Il manque à votre pays des régions nécessaires pour revendiquer ce titre: {1}</error>"
       missing-secondary-regions: "<error>Votre pays possède {1} des {2} régions secondaires requises pour revendiquer ce titre. Manquantes: {3}</error>"
+      missing-any-regions: "<error>Votre pays possède {1} des {2} régions supplémentaires requises pour revendiquer ce titre.</error>"
       success-broadcast: <success>{1} a revendiqué le titre unique {2}.</success>
+      unclaim-confirm: "<error>Voulez-vous vraiment renoncer au titre unique <blue>{1}</blue> ? Tout pays qui remplit ses conditions pourra ensuite le revendiquer.</error>"
+      unclaimed-broadcast: "<error>{1} a renoncé au titre unique {2}.</error>"
       equipped: <success>Titre de pays {1} équipé avec succès.</success>
+      equipped-replaced: "<success>Titre de pays {1} équipé avec succès. Il remplace {2} du même rang.</success>"
+      already-equipped: "<error>Le titre {1} est déjà équipé.</error>"
+      equip-cooldown: "<error>Votre pays a changé ses titres récemment. Vous pourrez équiper un autre titre dans {1}.</error>"
       equip-offer: "<label>Équiper le titre {1} maintenant ?</label> <click:run_command:'/country title equip {2}'><hover:show_text:'<label>Cliquez pour équiper</label>'><success>[Équiper]</success></hover></click>"
-      unequipped: <success>Le titre de pays actuel a été retiré avec succès.</success>
+      unequipped: "<success>Le titre de pays {1} a été retiré avec succès.</success>"
       not-owned: <error>Votre pays ne possède pas ce titre.</error>
-      no-title-equipped: <error>Votre pays n'a aucun titre équipé.</error>
+      tier-claim-limit: "<error>Votre pays ne peut pas détenir plus de {1} titre(s) unique(s) de rang {2}.</error>"
+      not-equipped: "<error>Votre pays n'a pas le titre {1} équipé.</error>"
       requirements-lost: "<error>Votre pays ne remplit plus les conditions du titre {1}. Utilisez /country title check {2} pour voir ce qui manque. Récupérez les régions dans un délai de {3}, sinon le titre vous sera retiré.</error>"
       requirements-reminder: "<error>Votre pays ne remplit toujours pas les conditions du titre {1}. Utilisez /country title check {2} pour voir ce qui manque. Le titre vous sera retiré dans {3}.</error>"
       requirements-restored: "<success>Votre pays remplit à nouveau les conditions du titre {1}. Le titre n'est plus menacé.</success>"
@@ -589,6 +603,7 @@ player:
       style-preview: "<label><b>Style du titre :</b></label> {1}"
       effects-header: "<label><b>Effets une fois équipé :</b></label> {1}"
       effects-entry: "<body> • {1}</body>"
+      info-tier: "<label><b>Rang :</b></label> <body>{1}</body>"
       check:
         header: "<label><b>Vérification du titre :</b></label> <primary><b>{1}</b></primary>"
         primary-regions: "<label><b>Régions principales :</b></label> {1} <body>({2}/{3})</body>"
@@ -600,6 +615,7 @@ player:
         held-by-other: "<error>Ce titre est détenu par {1}.</error>"
         claimable: "<success>Votre pays peut revendiquer ce titre.</success>"
         not-claimable: "<error>Votre pays ne peut pas revendiquer ce titre pour le moment.</error>"
+        tier-limit: "<error>Votre pays détient déjà le maximum de {1} titre(s) unique(s) de rang {2}.</error>"
     unclaim:
       confirm: <error>Vous allez perdre le contrôle de cette région. Continuer ?</error>
       confirm-warn-leader: "<red>ATTENTION: Vous allez perdre la direction du pays !</red>"

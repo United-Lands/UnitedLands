@@ -39,7 +39,7 @@ public class CmdCountryCreate implements UnitedCommandExecutor {
             return;
         }
 
-        if (!NameUtils.checkCountryName(player, args[0], null, 1))
+        if (!NameUtils.checkCountryName(player, args[0], null, 0))
             return;
 
         var settlement = citizen.getSettlement();
@@ -50,7 +50,7 @@ public class CmdCountryCreate implements UnitedCommandExecutor {
 
         var confirmation = new Confirmation("country");
         confirmation.setValidator(() -> {
-            if (!checkCreate(player, citizen, settlement) || !NameUtils.checkCountryName(player, args[0], null, 1))
+            if (!checkCreate(player, citizen, settlement) || !NameUtils.checkCountryName(player, args[0], null, 0))
                 return false;
             if (!region.equals(settlement.getRegion())) {
                 United.messenger().send(player, "confirmation.conditions-changed");

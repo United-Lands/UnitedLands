@@ -227,6 +227,17 @@ geopol-attribute-defaults:
       daily-change: 0
       daily-change-floor: 0
       daily-change-ceiling: 0
+    MAX_TITLE_CLAIMS_PER_TIER:
+      start-value: 1
+      daily-change: 0
+      daily-change-floor: 0
+      daily-change-ceiling: 0
+    TITLE_EQUIP_COOLDOWN:
+      start-value: 86400
+      lower-is-better: true
+      daily-change: 0
+      daily-change-floor: 0
+      daily-change-ceiling: 0
 
 # MiniMessage color placeholders for messages
 color-placeholders:

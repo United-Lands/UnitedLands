@@ -57,7 +57,10 @@ public class TitleManager {
         var tiers = UnitedLandsTitlesConfig.get().genericTitleTiers();
 
         for (int tier = 1; tier <= tiers; tier++) {
-            for (String title : UnitedLandsTitlesConfig.get().genericTitles().get("tier-" + tier).titles()) {
+            var definition = UnitedLandsTitlesConfig.get().genericTitles().get("tier-" + tier);
+            if (definition == null || definition.titles() == null)
+                continue;
+            for (String title : definition.titles()) {
                 // Match whole words only: no letter or digit directly before or after
                 Pattern pattern = Pattern.compile(
                         "(?<![\\p{L}\\p{N}])" + Pattern.quote(normalize(title)) + "(?![\\p{L}\\p{N}])");
@@ -101,12 +104,12 @@ public class TitleManager {
         return false;
     }
 
-    public int getRequiredRegions(String title) {
+    public int getRequiredTitleTier(String title) {
         var tier = tierOf(title);
         if (tier != -1) {
-            return UnitedLandsTitlesConfig.get().genericTitles().get("tier-" + tier).regionCount();
+            return UnitedLandsTitlesConfig.get().genericTitles().get("tier-" + tier).requiredTitleTier();
         } else {
-            return 1;
+            return 0;
         }
     }
 
@@ -127,29 +130,102 @@ public class TitleManager {
         return getUniqueTitleHolder(title) != null;
     }
 
-    public void equipTitle(Country country, String title) {
-        country.setEquippedTitle(title);
-        country.save();
+    public static final String MAX_TITLE_CLAIMS_PER_TIER = "MAX_TITLE_CLAIMS_PER_TIER";
+    public static final String TITLE_EQUIP_COOLDOWN = "TITLE_EQUIP_COOLDOWN";
+
+    public int getTitleTier(String title) {
+        if (title == null)
+            return -1;
+        var definition = UnitedLandsTitlesConfig.get().uniqueTitles().get(title);
+        return definition != null ? definition.tier() : -1;
     }
 
-    public void unequipTitle(Country country) {
-        if (country.getEquippedTitle() == null)
+    public String equipTitle(Country country, String title) {
+        var tier = getTitleTier(title);
+        var replaced = getActiveTitles(country).stream().filter(t -> getTitleTier(t) == tier).findFirst()
+                .orElse(null);
+
+        var equipped = new HashSet<>(country.getEquippedTitles());
+        equipped.removeIf(t -> getTitleTier(t) == tier);
+        equipped.add(title);
+        country.setEquippedTitles(equipped);
+        country.setLastTitleEquip(System.currentTimeMillis());
+        country.saveAndRender();
+        return replaced;
+    }
+
+    public void unequipTitle(Country country, String title) {
+        if (!country.hasEquippedTitle(title))
             return;
 
-        country.setEquippedTitle(null);
-        country.save();
+        country.removeEquippedTitle(title);
+        country.saveAndRender();
+    }
+
+    public List<String> getActiveTitles(Country country) {
+        var uniqueTitles = UnitedLandsTitlesConfig.get().uniqueTitles();
+        var byTier = new TreeMap<Integer, String>(Comparator.reverseOrder());
+        country.getEquippedTitles().stream()
+                .filter(t -> uniqueTitles.get(t) != null && country.hasClaimedTitle(t))
+                .sorted()
+                .forEach(t -> byTier.putIfAbsent(uniqueTitles.get(t).tier(), t));
+        return List.copyOf(byTier.values());
+    }
+
+    public List<String> sortByTier(Collection<String> titles) {
+        return titles.stream()
+                .sorted(Comparator.comparingInt(this::getTitleTier).reversed()
+                        .thenComparing(t -> getTitleName(t), String.CASE_INSENSITIVE_ORDER))
+                .toList();
+    }
+
+    public String getDisplayTitle(Country country) {
+        var active = getActiveTitles(country);
+        return active.isEmpty() ? null : active.get(0);
+    }
+
+    public boolean normalizeEquippedTitles(Country country) {
+        var active = new HashSet<>(getActiveTitles(country));
+        if (active.equals(country.getEquippedTitles()))
+            return false;
+        country.setEquippedTitles(active);
+        return true;
+    }
+
+    public long getRemainingEquipCooldown(Country country) {
+        var attribute = country.getModifiedAttribute(TITLE_EQUIP_COOLDOWN);
+        if (attribute == null || country.getLastTitleEquip() <= 0L)
+            return 0L;
+        var cooldown = (long) (attribute.getCurrentValue() * 1000d);
+        return Math.max(0L, country.getLastTitleEquip() + cooldown - System.currentTimeMillis());
+    }
+
+    public Integer getMaxTitleClaimsPerTier(Country country) {
+        var attribute = country.getModifiedAttribute(MAX_TITLE_CLAIMS_PER_TIER);
+        return attribute != null ? (int) attribute.getCurrentValue() : null;
+    }
+
+    public boolean hasReachedTierClaimLimit(Country country, String title) {
+        var max = getMaxTitleClaimsPerTier(country);
+        if (max == null)
+            return false;
+        return country.countClaimedTitlesOfTier(getTitleTier(title)) >= max;
     }
 
     public void checkTitleRequirements(Country country, boolean newDay) {
 
         var claimedTitles = List.copyOf(country.getClaimedTitles());
-        if (claimedTitles.isEmpty() && country.getTitleGraceStarts().isEmpty())
+        var normalized = normalizeEquippedTitles(country);
+        if (claimedTitles.isEmpty() && country.getTitleGraceStarts().isEmpty()) {
+            if (normalized)
+                country.saveAndRender();
             return;
+        }
 
         var gracePeriod = UnitedLandsTitlesConfig.get().requirementGracePeriod() * 1000L;
         var now = System.currentTimeMillis();
         var changed = false;
-        var revoked = false;
+        var rerender = normalized;
 
         for (var staleTitle : List.copyOf(country.getTitleGraceStarts().keySet())) {
             if (!claimedTitles.contains(staleTitle)) {
@@ -190,14 +266,14 @@ public class TitleManager {
             if (remaining <= 0) {
                 revokeTitle(country, title);
                 changed = true;
-                revoked = true;
+                rerender = true;
             } else {
                 United.messenger().send(country.getOnlinePlayers(), "player.country.titles.requirements-reminder",
                         titleName, title, United.formatter().formatDuration(remaining));
             }
         }
 
-        if (revoked)
+        if (rerender)
             country.saveAndRender();
         else if (changed)
             country.save();
@@ -223,8 +299,7 @@ public class TitleManager {
     }
 
     private void clearTitle(Country country, String title) {
-        if (title.equals(country.getEquippedTitle()))
-            country.setEquippedTitle(null);
+        country.removeEquippedTitle(title);
         country.removeClaimedTitle(title);
         country.setTitleGraceStart(title, null);
     }
@@ -246,8 +321,14 @@ public class TitleManager {
             regionNames.add(region.getDefaultName());
 
         var uniqueTitles = UnitedLandsTitlesConfig.get().uniqueTitles();
+        var highestUniqueTier = 0;
         for (var title : uniqueTitles.keys()) {
             var definition = uniqueTitles.get(title);
+
+            if (definition.tier() < 1)
+                issues.add(title + ": tier must be 1 or higher (is " + definition.tier() + ").");
+            highestUniqueTier = Math.max(highestUniqueTier, definition.tier());
+
             var primaryRegions = definition.primaryRegions() != null ? definition.primaryRegions() : List.<String>of();
             var secondaryRegions = definition.secondaryRegions() != null ? definition.secondaryRegions()
                     : List.<String>of();
@@ -266,11 +347,9 @@ public class TitleManager {
             var requiredSecondary = definition.requiredSecondaryRegions();
             if (requiredSecondary < 0)
                 issues.add(title + ": required-secondary-regions is negative (" + requiredSecondary + ").");
-            else if (requiredSecondary > secondaryRegions.size())
+            else if (!secondaryRegions.isEmpty() && requiredSecondary > secondaryRegions.size())
                 issues.add(title + ": required-secondary-regions (" + requiredSecondary + ") is higher than the "
                         + secondaryRegions.size() + " secondary region(s) listed, so the title can never be claimed.");
-            if (primaryRegions.isEmpty() && requiredSecondary <= 0)
-                issues.add(title + ": requires no regions at all, so any country can claim it.");
 
             var gradient = definition.gradient() != null ? definition.gradient() : List.<String>of();
             for (var color : gradient) {
@@ -293,6 +372,19 @@ public class TitleManager {
                 if (modifier.mode() == null)
                     issues.add(title + ": modifier '" + modifierKey + "' has no valid mode (ADD or MULTIPLY).");
             }
+        }
+
+        var genericTitles = UnitedLandsTitlesConfig.get().genericTitles();
+        for (int tier = 1; tier <= UnitedLandsTitlesConfig.get().genericTitleTiers(); tier++) {
+            var definition = genericTitles.get("tier-" + tier);
+            if (definition == null) {
+                issues.add("generic-titles: section 'tier-" + tier + "' is missing, its titles are not loaded.");
+                continue;
+            }
+            if (definition.requiredTitleTier() > highestUniqueTier)
+                issues.add("generic-titles: tier-" + tier + " requires a unique title of tier "
+                        + definition.requiredTitleTier() + ", but the highest unique title tier is " + highestUniqueTier
+                        + ", so its titles can never be unlocked.");
         }
 
         for (var issue : issues)
@@ -376,7 +468,10 @@ public class TitleManager {
     private List<GeopolAttributeModifier> getTitleModifiers(GeopolObject target) {
         if (!(target instanceof Country country))
             return List.of();
-        return getTitleModifiers(country.getEquippedTitle());
+        var modifiers = new ArrayList<GeopolAttributeModifier>();
+        for (var title : getActiveTitles(country))
+            modifiers.addAll(getTitleModifiers(title));
+        return modifiers;
     }
 
     private void loadTitleModifiers() {
@@ -408,16 +503,30 @@ public class TitleManager {
         var titleConfig = UnitedLandsTitlesConfig.get().uniqueTitles().get(titleName);
 
         var ownedRegions = country.getRegions().stream().map(Region::getDefaultName).toList();
-        var requiredPrimaryRegions = titleConfig.primaryRegions();
-        var requiredSecondaryRegions = titleConfig.secondaryRegions();
+        var requiredPrimaryRegions = titleConfig.primaryRegions() != null ? titleConfig.primaryRegions()
+                : List.<String>of();
+        var requiredSecondaryRegions = titleConfig.secondaryRegions() != null ? titleConfig.secondaryRegions()
+                : List.<String>of();
+        var requiredSecondaryCount = Math.max(0, titleConfig.requiredSecondaryRegions());
 
         var ownedPrimaryRegions = requiredPrimaryRegions.stream().filter(r -> ownedRegions.contains(r)).toList();
         var missingPrimaryRegions = requiredPrimaryRegions.stream().filter(r -> !ownedRegions.contains(r)).toList();
-        var ownedSecondaryRegions = requiredSecondaryRegions.stream().filter(r -> ownedRegions.contains(r)).toList();
-        var missingSecondaryRegions = requiredSecondaryRegions.stream().filter(r -> !ownedRegions.contains(r)).toList();
 
-        boolean claimable = missingPrimaryRegions.size() == 0
-                && ownedSecondaryRegions.size() >= titleConfig.requiredSecondaryRegions();
+        List<String> ownedSecondaryRegions;
+        List<String> missingSecondaryRegions;
+        if (requiredSecondaryRegions.isEmpty()) {
+            ownedSecondaryRegions = requiredSecondaryCount > 0
+                    ? ownedRegions.stream().filter(r -> !requiredPrimaryRegions.contains(r)).toList()
+                    : List.of();
+            missingSecondaryRegions = List.of();
+        } else {
+            ownedSecondaryRegions = requiredSecondaryRegions.stream().filter(r -> ownedRegions.contains(r)).toList();
+            missingSecondaryRegions = requiredSecondaryRegions.stream().filter(r -> !ownedRegions.contains(r))
+                    .toList();
+        }
+
+        boolean claimable = missingPrimaryRegions.isEmpty()
+                && ownedSecondaryRegions.size() >= requiredSecondaryCount;
 
         return new UniqueTitleValidation(
                 ownedPrimaryRegions,
@@ -425,7 +534,7 @@ public class TitleManager {
                 requiredPrimaryRegions.size(),
                 ownedSecondaryRegions,
                 missingSecondaryRegions,
-                titleConfig.requiredSecondaryRegions(),
+                requiredSecondaryCount,
                 claimable);
 
     }

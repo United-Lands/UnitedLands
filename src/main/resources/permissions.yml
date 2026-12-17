@@ -90,6 +90,7 @@ country:
     - country.title.claim
     - country.title.equip
     - country.title.unequip
+    - country.title.unclaim
     - region.setname
     - region.setadministrator
     - region.manage.toggle
