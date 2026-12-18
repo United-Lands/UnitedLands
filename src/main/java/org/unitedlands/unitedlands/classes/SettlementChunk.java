@@ -185,6 +185,12 @@ public class SettlementChunk implements Identifiable, PermissionHolder, Coordina
         return ownerUuid != null;
     }
 
+    public void releaseOwnership() {
+        removeOwner();
+        setTrustList(new HashSet<>());
+        resetOverrides();
+    }
+
     public long getClaimTimestamp() {
         return claimTimestamp;
     }

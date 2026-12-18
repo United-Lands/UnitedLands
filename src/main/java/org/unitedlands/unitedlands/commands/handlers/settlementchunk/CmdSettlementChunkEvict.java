@@ -1,6 +1,5 @@
 package org.unitedlands.unitedlands.commands.handlers.settlementchunk;
 
-import java.util.HashSet;
 import java.util.List;
 
 import org.bukkit.command.CommandSender;
@@ -41,8 +40,7 @@ public class CmdSettlementChunkEvict extends SettlementChunkCommandHandler {
             return;
         }
 
-        context.settlementChunk().removeOwner();
-        context.settlementChunk().setTrustList(new HashSet<>());
+        context.settlementChunk().releaseOwnership();
         context.settlementChunk().save();
 
         United.messenger().send(context.player(), "player.settlementchunk.evict.success");

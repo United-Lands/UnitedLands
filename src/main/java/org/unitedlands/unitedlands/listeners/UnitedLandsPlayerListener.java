@@ -5,10 +5,12 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.unitedlands.annotations.UnitedListener;
 import org.unitedlands.unitedlands.classes.events.base.PlayerChangeChunkEvent;
+import org.unitedlands.unitedlands.classes.events.citizen.CitizenUpdatedEvent;
 import org.unitedlands.unitedlands.classes.events.player.PlayerEnterRegionEvent;
 import org.unitedlands.unitedlands.classes.events.player.PlayerEnterSettlementEvent;
 import org.unitedlands.unitedlands.classes.events.player.PlayerExitSettlementEvent;
 import org.unitedlands.unitedlands.managers.DisplayManager;
+import org.unitedlands.unitedlands.managers.PlayerCacheManager;
 import org.unitedlands.utils.United;
 
 @UnitedListener 
@@ -35,6 +37,11 @@ public class UnitedLandsPlayerListener implements Listener {
     @EventHandler(priority = EventPriority.NORMAL, ignoreCancelled = true)
     public void onEnterRegion(PlayerEnterRegionEvent event) {
         DisplayManager.instance().showRegionName(event.getRegion(), event.getPlayer(), event.getAdditionalDisplay());
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onCitizenUpdated(CitizenUpdatedEvent event) {
+        PlayerCacheManager.instance().refreshMemberships(event.getCitizen().getUuid());
     }
 
     @EventHandler(priority = EventPriority.NORMAL, ignoreCancelled = true)

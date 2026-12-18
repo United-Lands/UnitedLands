@@ -109,6 +109,16 @@ public class PlayerCacheManager {
             getPlayerCache(player).calculateMemberships();
     }
 
+    public void refreshMemberships(UUID playerId) {
+        if (!Bukkit.isPrimaryThread()) {
+            Bukkit.getScheduler().runTask(UnitedLands.instance(), () -> refreshMemberships(playerId));
+            return;
+        }
+        var cache = playerCache.get(playerId);
+        if (cache != null)
+            cache.calculateMemberships();
+    }
+
     public void refreshMemberships(Set<PlayerCache> caches) {
         for (var cache : caches) {
             cache.calculateMemberships();

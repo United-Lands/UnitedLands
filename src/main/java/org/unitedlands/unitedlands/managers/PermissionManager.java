@@ -47,6 +47,8 @@ public class PermissionManager {
     private List<String> settlementRanks = new ArrayList<>();
     private List<String> countryRanks = new ArrayList<>();
 
+    private List<Tag<Material>> protectedContainerTags = new ArrayList<>();
+    private List<Tag<Material>> protectedUseBlockTags = new ArrayList<>();
     private List<Tag<Material>> protectedSwitchTags = new ArrayList<>();
 
     private Map<String, Set<String>> settlementRankPermissions = new HashMap<>();
@@ -95,16 +97,10 @@ public class PermissionManager {
         settlementRanks = newSettlementRanks;
         countryRanks = newCountryRanks;
 
-        protectedSwitchTags = new ArrayList<>();
-        for (var strTag : UnitedLandsConfig.get().protection().switchTags()) {
-            NamespacedKey key = NamespacedKey.minecraft(strTag);
-            Tag<Material> tag = Bukkit.getTag(Tag.REGISTRY_BLOCKS, key, Material.class);
-            if (tag != null) {
-                protectedSwitchTags.add(tag);
-            } else {
-                United.logger().warning("Unknown block tag: " + strTag, "UnitedLands");
-            }
-        }
+        var protection = UnitedLandsConfig.get().protection();
+        protectedContainerTags = loadBlockTags(protection.containerTags());
+        protectedUseBlockTags = loadBlockTags(protection.useBlockTags());
+        protectedSwitchTags = loadBlockTags(protection.switchTags());
 
         var newPlotTypes = new HashMap<String, PlotType>();
         UnitedLandsConfig.get().settlementChunks().toMap()
@@ -112,6 +108,22 @@ public class PermissionManager {
         plotTypes = newPlotTypes;
 
         United.logger().info("Permissions config loaded.", "UnitedLands");
+    }
+
+    private List<Tag<Material>> loadBlockTags(List<String> tagNames) {
+        var tags = new ArrayList<Tag<Material>>();
+        if (tagNames == null)
+            return tags;
+        for (var strTag : tagNames) {
+            NamespacedKey key = NamespacedKey.minecraft(strTag);
+            Tag<Material> tag = Bukkit.getTag(Tag.REGISTRY_BLOCKS, key, Material.class);
+            if (tag != null) {
+                tags.add(tag);
+            } else {
+                United.logger().warning("Unknown block tag: " + strTag, "UnitedLands");
+            }
+        }
+        return tags;
     }
 
     public boolean hasAnyPermission(Player player, List<String> perms) {
@@ -343,8 +355,27 @@ public class PermissionManager {
     // Getters
     // *************************************************************
 
-    public List<Tag<Material>> getProtectedSwitchTags() {
-        return protectedSwitchTags;
+    public boolean isProtectedContainer(Material type) {
+        return UnitedLandsConfig.get().protection().containers().contains(type.toString())
+                || isTagged(protectedContainerTags, type);
+    }
+
+    public boolean isProtectedUseBlock(Material type) {
+        return UnitedLandsConfig.get().protection().useBlocks().contains(type.toString())
+                || isTagged(protectedUseBlockTags, type);
+    }
+
+    public boolean isProtectedSwitch(Material type) {
+        return UnitedLandsConfig.get().protection().switchBlocks().contains(type.toString())
+                || isTagged(protectedSwitchTags, type);
+    }
+
+    private boolean isTagged(List<Tag<Material>> tags, Material type) {
+        for (var tag : tags) {
+            if (tag.isTagged(type))
+                return true;
+        }
+        return false;
     }
 
     public boolean hasPlotBehavior(Location location, PlotTypeBehavior behavior) {

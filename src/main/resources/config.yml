@@ -285,6 +285,8 @@ protection:
     - DISPENSER
     - DROPPER
     - CRAFTER
+  container-tags: # Minecraft material tags
+    - wooden_shelves
   use-blocks:
     - ANVIL
     - BEACON
@@ -299,6 +301,7 @@ protection:
     - CANDLE
     - CARTOGRAPHY_TABLE
     - CAULDRON
+    - CAVE_VINES
     - CAVE_VINES_PLANT
     - CHIPPED_ANVIL
     - CHISELED_BOOKSHELF
@@ -319,6 +322,7 @@ protection:
     - LECTERN
     - LODESTONE
     - LOOM
+    - NOTE_BLOCK
     - OBSERVER
     - PUMPKIN
     - REDSTONE_WIRE
@@ -331,6 +335,8 @@ protection:
     - STONECUTTER
     - SUSPICIOUS_GRAVEL
     - SUSPICIOUS_SAND
+    - SWEET_BERRY_BUSH
+    - TNT
     - TURTLE_EGG
     
     - RED_BED
@@ -366,10 +372,16 @@ protection:
     - LIGHT_GRAY_CANDLE
     - BLACK_CANDLE
     - WHITE_CANDLE
+  use-block-tags: # Minecraft material tags
+    - flower_pots
+    - cauldrons
+    - candle_cakes
+    - all_signs
   switch-tags: # Minecraft material tags
     - doors
     - trapdoors
     - buttons
+    - fence_gates
   switch-blocks:
     - LEVER
   interact:
@@ -378,31 +390,39 @@ protection:
     - ARMOR_STAND
     - AXOLOTL
     - BAT
+    - BEE
     - CAMEL
     - CAT
     - CHEST_MINECART
     - CHICKEN
     - COD
+    - COPPER_GOLEM
     - COW
     - WOLF
     - DONKEY
     - END_CRYSTAL
     - FOX
     - FROG
+    - FURNACE_MINECART
     - GLOW_SQUID
     - GLOW_ITEM_FRAME
+    - GOAT
     - HAPPY_GHAST
     - HOPPER_MINECART
     - HORSE
+    - IRON_GOLEM
     - ITEM_FRAME
+    - LEASH_KNOT
     - LLAMA
     - MINECART
     - MOOSHROOM
     - MULE
     - NAUTILUS
     - OCELOT
+    - PANDA
     - PARROT
     - PIG
+    - POLAR_BEAR
     - PUFFERFISH
     - RABBIT
     - SALMON
@@ -414,9 +434,36 @@ protection:
     - STRIDER
     - SULFUR_CUBE
     - TADPOLE
+    - TNT_MINECART
+    - TRADER_LLAMA
     - TROPICAL_FISH
     - TURTLE
     - VILLAGER
+    - ZOMBIE_HORSE
+
+    - ACACIA_BOAT
+    - BAMBOO_RAFT
+    - BIRCH_BOAT
+    - CHERRY_BOAT
+    - DARK_OAK_BOAT
+    - JUNGLE_BOAT
+    - MANGROVE_BOAT
+    - OAK_BOAT
+    - PALE_OAK_BOAT
+    - POPLAR_BOAT
+    - SPRUCE_BOAT
+
+    - ACACIA_CHEST_BOAT
+    - BAMBOO_CHEST_RAFT
+    - BIRCH_CHEST_BOAT
+    - CHERRY_CHEST_BOAT
+    - DARK_OAK_CHEST_BOAT
+    - JUNGLE_CHEST_BOAT
+    - MANGROVE_CHEST_BOAT
+    - OAK_CHEST_BOAT
+    - PALE_OAK_CHEST_BOAT
+    - POPLAR_CHEST_BOAT
+    - SPRUCE_CHEST_BOAT
   # Hostile mobs that won't spawn naturally or via spawn eggs in settlement claims
   monsters:
     - BLAZE
@@ -565,7 +612,7 @@ settlement-chunks:
       place:
         materials: [PUMPKIN, MELON, SUGAR_CANE, CACTUS, BAMBOO_SAPLING, COCOA, NETHER_WART, SWEET_BERRY_BUSH, KELP, HAY_BLOCK]
         tags: [crops]
-      interact-entities: [COW, PIG, SHEEP, CHICKEN, RABBIT, GOAT, MOOSHROOM]
+      interact-entities: [COW, PIG, SHEEP, CHICKEN, RABBIT, GOAT, MOOSHROOM, LEASH_KNOT]
     behaviors: []
   wilds:
     map-icon: "W"

@@ -235,7 +235,7 @@ public class Settlement extends GeopolObject implements PermissionHolder {
                 continue;
             if (chunk.hasPlotBehavior(PlotTypeBehavior.FREEHOLD))
                 continue;
-            chunk.removeOwner();
+            chunk.releaseOwnership();
             chunk.save();
         }
     }

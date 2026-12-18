@@ -178,7 +178,9 @@ public interface UnitedLandsConfig extends UnitedConfigHandler {
 
     record ProtectionSettings(
         @UnitedSetting (key = "containers")     List<String> containers,
+        @UnitedSetting (key = "container-tags") List<String> containerTags,
         @UnitedSetting (key = "use-blocks")     List<String> useBlocks,
+        @UnitedSetting (key = "use-block-tags") List<String> useBlockTags,
         @UnitedSetting (key = "switch-tags")    List<String> switchTags,
         @UnitedSetting (key = "switch-blocks")  List<String> switchBlocks,
         @UnitedSetting (key = "interact")       List<String> interact,

@@ -68,8 +68,8 @@ public class BukkitPlayerDamageListener implements Listener {
 
         boolean blocked = false;
         for (var entity : event.getAffectedEntities()) {
-            if (entity instanceof Player victim && !isPvpAllowed(attacker, victim)) {
-                event.setIntensity(victim, 0);
+            if (!isPotionTargetAllowed(attacker, entity)) {
+                event.setIntensity(entity, 0);
                 blocked = true;
             }
         }
@@ -91,7 +91,13 @@ public class BukkitPlayerDamageListener implements Listener {
         if (!hasHarmfulEffect(effects))
             return;
 
-        event.getAffectedEntities().removeIf(entity -> entity instanceof Player victim && !isPvpAllowed(attacker, victim));
+        event.getAffectedEntities().removeIf(entity -> !isPotionTargetAllowed(attacker, entity));
+    }
+
+    private boolean isPotionTargetAllowed(Player attacker, LivingEntity target) {
+        if (target instanceof Player victim)
+            return isPvpAllowed(attacker, victim);
+        return isPveAllowed(attacker, target);
     }
 
     @EventHandler(ignoreCancelled = true)
@@ -150,37 +156,36 @@ public class BukkitPlayerDamageListener implements Listener {
     }
 
     private void handlePveAttack(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker) {
+        if (!isPveAllowed(attacker, victim)) {
+            United.messenger().send(attacker, "general-errors.damage-disabled");
+            event.setCancelled(true);
+        }
+    }
+
+    private boolean isPveAllowed(Player attacker, LivingEntity victim) {
 
         // Hostile mobs are never protected
         if (victim instanceof Monster)
-            return;
+            return true;
 
         var location = victim.getLocation();
         var settlementChunk = UnitedLandsDataManager.instance()
                 .getSettlementChunk(CoordinateUtils.locationToChunkCoordinates(location));
         if (settlementChunk != null) {
-            if (!PermissionManager.instance().checkLocationPermissions(attacker, location,
+            if (PermissionManager.instance().checkLocationPermissions(attacker, location,
                     PermissionType.INTERACT, victim.getType()))
-                cancelAttack(event, attacker, DamageType.PVE);
-            return;
+                return true;
+            return isDamagePermitted(attacker, victim, DamageType.PVE);
         }
 
         var region = UnitedLandsDataManager.instance()
                 .getRegion(CoordinateUtils.locationToChunkCenterCoordinates(location));
         if (region != null && !region.allowPvp()) {
             if (!PermissionManager.instance().checkLocationPermissions(attacker, location,
-                    PermissionType.INTERACT)) {
-                cancelAttack(event, attacker, DamageType.PVE);
-                return;
-            }
+                    PermissionType.INTERACT))
+                return isDamagePermitted(attacker, victim, DamageType.PVE);
         }
-    }
-
-    private void cancelAttack(EntityDamageByEntityEvent event, Player attacker, DamageType type) {
-        if (!isDamagePermitted(attacker, event.getEntity(), type)) {
-            United.messenger().send(attacker, "general-errors.damage-disabled");
-            event.setCancelled(true);
-        }
+        return true;
     }
 
     private boolean isDamagePermitted(Player attacker, Entity target, DamageType type) {

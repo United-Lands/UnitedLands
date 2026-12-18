@@ -13,7 +13,9 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockFertilizeEvent;
+import org.bukkit.event.block.BlockIgniteEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
+import org.bukkit.event.block.SignChangeEvent;
 import org.bukkit.event.entity.EntityChangeBlockEvent;
 import org.bukkit.event.entity.EntityInteractEvent;
 import org.bukkit.event.entity.EntityPlaceEvent;
@@ -163,8 +165,8 @@ public class BukkitBlockListener implements Listener {
                 && PermissionManager.instance().hasPlotBehavior(block.getLocation(), PlotTypeBehavior.INN))
             return;
 
-        var blockType = block.getType().toString();
-        if (UnitedLandsConfig.get().protection().containers().contains(blockType)) {
+        var blockType = block.getType();
+        if (PermissionManager.instance().isProtectedContainer(blockType)) {
             if (!PermissionManager.instance().checkLocationPermissions(player, block.getLocation(),
                     PermissionType.CONTAINER)) {
                 event.setCancelled(true);
@@ -173,7 +175,7 @@ public class BukkitBlockListener implements Listener {
             }
         }
 
-        if (UnitedLandsConfig.get().protection().useBlocks().contains(blockType)) {
+        if (PermissionManager.instance().isProtectedUseBlock(blockType)) {
             if (!PermissionManager.instance().checkLocationPermissions(player, block.getLocation(),
                     PermissionType.BLOCK_USE)) {
                 event.setCancelled(true);
@@ -182,7 +184,7 @@ public class BukkitBlockListener implements Listener {
             }
         }
 
-        if (isProtectedSwitch(block.getType())) {
+        if (PermissionManager.instance().isProtectedSwitch(blockType)) {
             if (!PermissionManager.instance().checkLocationPermissions(player, block.getLocation(),
                     PermissionType.SWITCH)) {
                 event.setCancelled(true);
@@ -191,6 +193,38 @@ public class BukkitBlockListener implements Listener {
             }
         }
 
+    }
+
+    @EventHandler(priority = EventPriority.NORMAL, ignoreCancelled = true)
+    public void onSignChange(SignChangeEvent event) {
+        var player = event.getPlayer();
+        if (PermissionManager.instance().hasGlobalOverrides(player))
+            return;
+
+        var block = event.getBlock();
+        if (!PermissionManager.instance().isProtectedUseBlock(block.getType()))
+            return;
+
+        if (!PermissionManager.instance().checkLocationPermissions(player, block.getLocation(),
+                PermissionType.BLOCK_USE)) {
+            event.setCancelled(true);
+            United.messenger().send(player, "general-errors.not-allowed");
+        }
+    }
+
+    @EventHandler(priority = EventPriority.NORMAL, ignoreCancelled = true)
+    public void onBlockIgnite(BlockIgniteEvent event) {
+        var directPlayer = event.getPlayer();
+        var player = directPlayer != null ? directPlayer : shooterOf(event.getIgnitingEntity());
+        if (player == null || PermissionManager.instance().hasGlobalOverrides(player))
+            return;
+
+        if (!PermissionManager.instance().checkLocationPermissions(player, event.getBlock().getLocation(),
+                PermissionType.PLACE, Material.FIRE)) {
+            event.setCancelled(true);
+            if (directPlayer != null)
+                United.messenger().send(player, "general-errors.not-allowed");
+        }
     }
 
     @EventHandler(priority = EventPriority.NORMAL, ignoreCancelled = true)
@@ -251,10 +285,21 @@ public class BukkitBlockListener implements Listener {
         }
     }
 
-    // Projectile listeners
+    // Entity and projectile listeners
 
     @EventHandler(priority = EventPriority.NORMAL, ignoreCancelled = true)
-    public void onProjectileChangeBlock(EntityChangeBlockEvent event) {
+    public void onEntityChangeBlock(EntityChangeBlockEvent event) {
+        if (event.getEntity() instanceof Player player) {
+            if (PermissionManager.instance().hasGlobalOverrides(player))
+                return;
+            if (!PermissionManager.instance().checkLocationPermissions(player, event.getBlock().getLocation(),
+                    PermissionType.BREAK)) {
+                event.setCancelled(true);
+                United.messenger().send(player, "general-errors.not-allowed");
+            }
+            return;
+        }
+
         var player = shooterOf(event.getEntity());
         if (player == null || PermissionManager.instance().hasGlobalOverrides(player))
             return;
@@ -272,7 +317,7 @@ public class BukkitBlockListener implements Listener {
             return;
 
         var block = event.getBlock();
-        if (!isProtectedSwitch(block.getType()))
+        if (!PermissionManager.instance().isProtectedSwitch(block.getType()))
             return;
 
         if (!PermissionManager.instance().checkLocationPermissions(player, block.getLocation(),
@@ -288,11 +333,6 @@ public class BukkitBlockListener implements Listener {
         return null;
     }
 
-    private boolean isProtectedSwitch(Material type) {
-        return UnitedLandsConfig.get().protection().switchBlocks().contains(type.toString())
-                || isSwitchMaterialTagProtected(type);
-    }
-
     private Player playerOf(Entity entity) {
         if (entity instanceof Player player)
             return player;
@@ -303,15 +343,6 @@ public class BukkitBlockListener implements Listener {
 
     private Material materialOf(Entity entity) {
         return Material.matchMaterial(entity.getType().name());
-    }
-
-    private boolean isSwitchMaterialTagProtected(Material type) {
-
-        for (var tag : PermissionManager.instance().getProtectedSwitchTags()) {
-            if (tag.isTagged(type))
-                return true;
-        }
-        return false;
     }
 
 }

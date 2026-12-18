@@ -56,8 +56,7 @@ public class CmdAdminSettlementChunkOwner extends AdminCommandHandler {
                 return;
             }
 
-            chunk.removeOwner();
-            chunk.setTrustList(new HashSet<>());
+            chunk.releaseOwnership();
             chunk.save();
 
             notifyLost(previousOwner, chunk);
@@ -74,6 +73,8 @@ public class CmdAdminSettlementChunkOwner extends AdminCommandHandler {
             return;
         }
 
+        if (previousOwner != null)
+            chunk.releaseOwnership();
         chunk.setOwner(citizen);
         chunk.setSalePrice(null);
         chunk.setTrustList(new HashSet<>());
