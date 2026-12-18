@@ -27,6 +27,7 @@ import org.unitedlands.unitedlands.UnitedLands;
 import org.unitedlands.unitedlands.classes.ChatChannel;
 import org.unitedlands.unitedlands.classes.Citizen;
 import org.unitedlands.unitedlands.classes.configs.UnitedLandsChatConfig;
+import org.unitedlands.unitedlands.integrations.discordsrv.DiscordSRVIntegration;
 import org.unitedlands.unitedlands.integrations.papi.PlaceholderAPIIntegration;
 import org.unitedlands.unitedlands.utils.PasswordUtils;
 import org.unitedlands.utils.United;
@@ -516,6 +517,10 @@ public class ChatChannelManager {
         var formattedMessage = getFormattedMessage(channelKey, message, color, player);
 
         Audience.audience(receivers).sendMessage(formattedMessage);
+
+        var discordSRV = getDiscordSRVIntegration();
+        if (discordSRV != null)
+            discordSRV.forwardDirectMessage(player, channelKey, message);
     }
 
     private List<Player> filterViewers(Citizen citizen, String channelKey) {
@@ -568,6 +573,10 @@ public class ChatChannelManager {
             return;
         }
 
+        var discordSRV = getDiscordSRVIntegration();
+        if (discordSRV != null)
+            discordSRV.recordChannel(event, prepared.channelKey());
+
         event.viewers().clear();
         event.viewers().addAll(prepared.receivers());
         event.viewers().add(Bukkit.getConsoleSender());
@@ -613,7 +622,7 @@ public class ChatChannelManager {
         markActivity(channel);
 
         var message = getFormattedMessage(channel.getKey(), text, channel.getColor(), player);
-        return new PreparedMessage(receivers, message);
+        return new PreparedMessage(channel.getKey(), receivers, message);
     }
 
     private <T> T callOnMainThread(Callable<T> task) throws Exception {
@@ -622,7 +631,12 @@ public class ChatChannelManager {
         return Bukkit.getScheduler().callSyncMethod(UnitedLands.instance(), task).get(5, TimeUnit.SECONDS);
     }
 
-    private record PreparedMessage(List<Player> receivers, Component message) {
+    private DiscordSRVIntegration getDiscordSRVIntegration() {
+        var integrations = IntegrationManager.instance();
+        return integrations != null ? integrations.getDiscordSRVIntegration() : null;
+    }
+
+    private record PreparedMessage(String channelKey, List<Player> receivers, Component message) {
     }
 
     public void sendChannelNotification(String channelKey, String message) {

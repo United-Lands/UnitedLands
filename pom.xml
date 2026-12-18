@@ -40,6 +40,10 @@
             <id>Artillex-Studios</id>
             <url>https://repo.artillex-studios.com/releases/</url>
         </repository>
+        <repository>
+            <id>scarsz</id>
+            <url>https://nexus.scarsz.me/content/groups/public/</url>
+        </repository>
     </repositories>
 
     <dependencies>
@@ -102,6 +106,12 @@
             <groupId>com.artillexstudios</groupId>
             <artifactId>AxGraves</artifactId>
             <version>1.26.0</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.discordsrv</groupId>
+            <artifactId>discordsrv</artifactId>
+            <version>1.30.5</version>
             <scope>provided</scope>
         </dependency>
     </dependencies>

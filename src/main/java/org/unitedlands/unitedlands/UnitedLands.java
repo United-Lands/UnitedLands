@@ -70,6 +70,10 @@ public class UnitedLands extends JavaPlugin {
             if (IntegrationManager.instance() != null)
                 IntegrationManager.instance().getMapRenderer().shutdown();
         });
+        runShutdownStep("integrations", () -> {
+            if (IntegrationManager.instance() != null)
+                IntegrationManager.instance().shutdown();
+        });
         runShutdownStep("playtime", () -> {
             if (PlaytimeManager.instance() != null && UnitedLandsDataManager.instance() != null)
                 PlaytimeManager.instance().endAllSessions();

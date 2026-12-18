@@ -5,6 +5,7 @@ import org.bukkit.plugin.Plugin;
 import org.unitedlands.unitedlands.integrations.BlueMap.BlueMapRenderer;
 import org.unitedlands.unitedlands.integrations.Pl3xMap.Pl3xMapRenderer;
 import org.unitedlands.unitedlands.integrations.Towny.TownyProvider;
+import org.unitedlands.unitedlands.integrations.discordsrv.DiscordSRVIntegration;
 import org.unitedlands.unitedlands.integrations.map.MapRenderer;
 import org.unitedlands.unitedlands.integrations.map.NoOpMapRenderer;
 import org.unitedlands.unitedlands.integrations.papi.PlaceholderAPIIntegration;
@@ -22,6 +23,7 @@ public class IntegrationManager {
 
     private boolean useFloodgate;
     private boolean usePAPI;
+    private DiscordSRVIntegration discordSRVIntegration;
 
     public IntegrationManager() {
         instance = this;
@@ -58,7 +60,24 @@ public class IntegrationManager {
             new PlaceholderAPIIntegration();
             usePAPI = true;
         }
+        Plugin discordSRV = Bukkit.getPluginManager().getPlugin("DiscordSRV");
+        if (discordSRV != null && discordSRV.isEnabled()) {
+            United.logger().info("Enabling DiscordSRV integration.", "UnitedLands");
+            discordSRVIntegration = new DiscordSRVIntegration();
+            discordSRVIntegration.register();
+        }
 
+    }
+
+    public void shutdown() {
+        if (discordSRVIntegration != null) {
+            discordSRVIntegration.unregister();
+            discordSRVIntegration = null;
+        }
+    }
+
+    public DiscordSRVIntegration getDiscordSRVIntegration() {
+        return discordSRVIntegration;
     }
 
     public MapRenderer getMapRenderer() {
