@@ -38,6 +38,7 @@ import org.unitedlands.unitedlands.classes.configs.UnitedLandsConfig;
 import org.unitedlands.unitedlands.classes.events.DataLoadedEvent;
 import org.unitedlands.unitedlands.classes.events.citizen.CitizenUpdatedEvent;
 import org.unitedlands.unitedlands.classes.events.country.CountryCreatedEvent;
+import org.unitedlands.unitedlands.classes.events.country.CountryMergedEvent;
 import org.unitedlands.unitedlands.classes.events.country.CountryPreCapitalChangeEvent;
 import org.unitedlands.unitedlands.classes.events.country.CountryPreCreateEvent;
 import org.unitedlands.unitedlands.classes.events.country.CountryPreRemoveEvent;
@@ -52,6 +53,7 @@ import org.unitedlands.unitedlands.classes.events.settlement.SettlementCitizenAd
 import org.unitedlands.unitedlands.classes.events.settlement.SettlementCitizenRemovalCause;
 import org.unitedlands.unitedlands.classes.events.settlement.SettlementCountryLeaveCause;
 import org.unitedlands.unitedlands.classes.events.settlement.SettlementCreatedEvent;
+import org.unitedlands.unitedlands.classes.events.settlement.SettlementMergedEvent;
 import org.unitedlands.unitedlands.classes.events.settlement.SettlementPlayerLeaveEvent;
 import org.unitedlands.unitedlands.classes.events.settlement.SettlementPreCitizenAddEvent;
 import org.unitedlands.unitedlands.classes.events.settlement.SettlementPreCitizenRemoveEvent;
@@ -456,10 +458,11 @@ public class UnitedLandsDataManager {
                     BankRecordTransactionType.SYSTEM,
                     "Merging of settlement bank of " + merging.getName());
 
-        deleteSettlement(merging);
+        deleteSettlement(merging, SettlementRemovalCause.MERGE);
 
         prevailing.saveAndRender();
         PlayerCacheManager.instance().rebuildOnlinePlayerCaches();
+        new SettlementMergedEvent(prevailing, merging).callEvent();
         return true;
     }
 
@@ -531,7 +534,7 @@ public class UnitedLandsDataManager {
     public boolean removeSettlement(Settlement settlement, SettlementRemovalCause cause, CommandSender initiator) {
         if (!PreActionUtils.call(new SettlementPreRemoveEvent(settlement, cause, initiator)))
             return false;
-        deleteSettlement(settlement);
+        deleteSettlement(settlement, cause);
         return true;
     }
 
@@ -594,7 +597,7 @@ public class UnitedLandsDataManager {
         country.removeSettlement(settlement);
     }
 
-    private void deleteSettlement(Settlement settlement) {
+    private void deleteSettlement(Settlement settlement, SettlementRemovalCause cause) {
 
         if (settlement.hasRegion()) {
             var region = settlement.getRegion();
@@ -618,7 +621,7 @@ public class UnitedLandsDataManager {
         }
 
         UnitedLandsEconomyManager.instance().deleteAccount(settlement.getUuid());
-        UnitedLandsDataManager.instance().removeSettlementDbData(settlement);
+        UnitedLandsDataManager.instance().removeSettlementDbData(settlement, cause);
     }
 
     // Database operations
@@ -641,13 +644,13 @@ public class UnitedLandsDataManager {
         new SettlementUpdatedEvent(settlement, visualChange).callEvent();
     }
 
-    public void removeSettlementDbData(Settlement settlement) {
+    public void removeSettlementDbData(Settlement settlement, SettlementRemovalCause cause) {
         databaseManager.getSettlementChunkService().deleteAllAsync(settlement.getChunks());
         databaseManager.getSettlementService().deleteAsync(settlement);
 
         unregisterSettlement(settlement);
 
-        new SettlementRemovedEvent(settlement).callEvent();
+        new SettlementRemovedEvent(settlement, cause).callEvent();
     }
 
     // Cache operations
@@ -921,7 +924,7 @@ public class UnitedLandsDataManager {
         }
 
         UnitedLandsEconomyManager.instance().deleteAccount(country.getUuid());
-        UnitedLandsDataManager.instance().removeCountryDbData(country);
+        UnitedLandsDataManager.instance().removeCountryDbData(country, cause);
 
         United.messenger().broadcast("general-broadcasts.country-removed", country.getCleanName());
         return true;
@@ -1008,10 +1011,11 @@ public class UnitedLandsDataManager {
                     "Merging of country bank of " + merging.getName());
 
         UnitedLandsEconomyManager.instance().deleteAccount(merging.getUuid());
-        removeCountryDbData(merging);
+        removeCountryDbData(merging, CountryRemovalCause.MERGE);
 
         prevailing.saveAndRender();
         PlayerCacheManager.instance().rebuildOnlinePlayerCaches();
+        new CountryMergedEvent(prevailing, merging).callEvent();
         return true;
     }
 
@@ -1038,10 +1042,10 @@ public class UnitedLandsDataManager {
         new CountryUpdatedEvent(country, visualChange).callEvent();
     }
 
-    public void removeCountryDbData(Country country) {
+    public void removeCountryDbData(Country country, CountryRemovalCause cause) {
         databaseManager.getCountryService().deleteAsync(country);
         unregisterCountry(country);
-        new CountryRemovedEvent(country).callEvent();
+        new CountryRemovedEvent(country, cause).callEvent();
     }
 
     // Cache operations

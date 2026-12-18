@@ -50,7 +50,10 @@ public interface UnitedLandsConfig extends UnitedConfigHandler {
 
     @UnitedSection (key = "map-info-boxes")
     MapInfoBoxes mapInfoBoxes();
-   
+
+    @UnitedSection (key = "discord")
+    DiscordSettings discord();
+
     record MapRenderSettings(
         @UnitedSetting(key = "fill",    def = "0")  int     fill,
         @UnitedSetting(key = "stroke",  def = "0")  int     stroke,
@@ -248,7 +251,42 @@ public interface UnitedLandsConfig extends UnitedConfigHandler {
     ) {}
 
     public record MapInfoBoxes(
-        @UnitedSetting(key = "settlement", def = "<div></div>") String settlement, 
+        @UnitedSetting(key = "settlement", def = "<div></div>") String settlement,
         @UnitedSetting(key = "country",     def = "<div></div>") String country
+    ) {}
+
+    public record DiscordSettings(
+        @UnitedSetting(key = "webhook-url",  def = "")   String webhookUrl,
+        @UnitedSetting(key = "no-value",     def = "-")  String noValue,
+        @UnitedSection(key = "ping-roles")               DiscordPingRoles pingRoles,
+        @UnitedSection(key = "removal-causes")           DiscordRemovalCauses removalCauses,
+        @UnitedSection(key = "embeds")                   DiscordEmbeds embeds
+    ) {}
+
+    public record DiscordPingRoles(
+        @UnitedSetting(key = "geopol-info",      def = "") String geopolInfo,
+        @UnitedSetting(key = "geopol-financial", def = "") String geopolFinancial,
+        @UnitedSetting(key = "geopol-claims",    def = "") String geopolClaims
+    ) {}
+
+    public record DiscordRemovalCauses(
+        @UnitedSetting(key = "player",     def = "Disbanded")           String player,
+        @UnitedSetting(key = "admin",      def = "Removed by an admin") String admin,
+        @UnitedSetting(key = "bankruptcy", def = "Bankruptcy")          String bankruptcy,
+        @UnitedSetting(key = "war",        def = "War")                 String war,
+        @UnitedSetting(key = "plugin",     def = "Removed")             String plugin
+    ) {}
+
+    public record DiscordEmbeds(
+        @UnitedSetting(key = "settlement-created",   def = "") String settlementCreated,
+        @UnitedSetting(key = "settlement-bankrupt",  def = "") String settlementBankrupt,
+        @UnitedSetting(key = "settlement-removed",   def = "") String settlementRemoved,
+        @UnitedSetting(key = "settlement-merged",    def = "") String settlementMerged,
+        @UnitedSetting(key = "country-created",      def = "") String countryCreated,
+        @UnitedSetting(key = "country-bankrupt",     def = "") String countryBankrupt,
+        @UnitedSetting(key = "country-removed",      def = "") String countryRemoved,
+        @UnitedSetting(key = "country-merged",       def = "") String countryMerged,
+        @UnitedSetting(key = "region-claim-started", def = "") String regionClaimStarted,
+        @UnitedSetting(key = "region-claimed",       def = "") String regionClaimed
     ) {}
 }

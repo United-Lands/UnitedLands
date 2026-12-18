@@ -944,3 +944,57 @@ map-info-boxes:
         </span>
       </a>
     </div> 
+
+# ---------------------------------------------------------
+# Discord
+# ---------------------------------------------------------
+
+# Embeds are posted to the webhook as raw JSON. Placeholders must sit inside JSON strings.
+# {ping-role} is replaced with a mention of the embed's ping role; leave it out of an embed to post without a ping.
+# geopol-info: settlement/country created, removed, merged. geopol-financial: bankruptcies. geopol-claims: region claims.
+# Discord timestamps: <t:{end-timestamp}:R> shows a relative time, <t:{end-timestamp}:f> a full date.
+# An empty webhook-url disables all embeds, an empty embed disables that embed.
+discord:
+  webhook-url: ""
+  no-value: "-"
+  ping-roles:
+    geopol-info: ""
+    geopol-financial: ""
+    geopol-claims: ""
+  removal-causes:
+    player: "Disbanded"
+    admin: "Removed by an admin"
+    bankruptcy: "Bankruptcy"
+    war: "War"
+    plugin: "Removed"
+  embeds:
+    # {settlement}, {mayor}, {region}, {world}, {x}, {z}
+    settlement-created: |
+      {"content":"{ping-role}","embeds":[{"title":"A new settlement was founded","description":"**{settlement}** was founded by **{mayor}** in {region}.","color":5763719,"fields":[{"name":"Location","value":"{world} ({x}, {z})","inline":true}]}]}
+    # {settlement}, {balance}, {threshold}, {grace-period}, {removal-timestamp}
+    settlement-bankrupt: |
+      {"content":"{ping-role}","embeds":[{"title":"A settlement went bankrupt","description":"**{settlement}** is bankrupt with a balance of {balance}. It will be removed <t:{removal-timestamp}:R> unless its balance recovers to {threshold}.","color":15105570}]}
+    # {settlement}, {cause}
+    settlement-removed: |
+      {"content":"{ping-role}","embeds":[{"title":"A settlement was removed","description":"**{settlement}** no longer exists.","color":15548997,"fields":[{"name":"Reason","value":"{cause}","inline":true}]}]}
+    # {settlement}, {prevailing}
+    settlement-merged: |
+      {"content":"{ping-role}","embeds":[{"title":"Settlements merged","description":"**{settlement}** was merged into **{prevailing}**.","color":5793266}]}
+    # {country}, {leader}, {capital}
+    country-created: |
+      {"content":"{ping-role}","embeds":[{"title":"A new country was founded","description":"**{country}** was founded by **{leader}** with **{capital}** as its capital.","color":5763719}]}
+    # {country}, {balance}, {threshold}, {grace-period}, {removal-timestamp}
+    country-bankrupt: |
+      {"content":"{ping-role}","embeds":[{"title":"A country went bankrupt","description":"**{country}** is bankrupt with a balance of {balance}. It will be removed <t:{removal-timestamp}:R> unless its balance recovers to {threshold}.","color":15105570}]}
+    # {country}, {cause}
+    country-removed: |
+      {"content":"{ping-role}","embeds":[{"title":"A country was removed","description":"**{country}** no longer exists.","color":15548997,"fields":[{"name":"Reason","value":"{cause}","inline":true}]}]}
+    # {country}, {prevailing}
+    country-merged: |
+      {"content":"{ping-role}","embeds":[{"title":"Countries merged","description":"**{country}** was merged into **{prevailing}**.","color":5793266}]}
+    # {country}, {region}, {player}, {duration}, {cost}, {end-timestamp}
+    region-claim-started: |
+      {"content":"{ping-role}","embeds":[{"title":"A region claim has started","description":"**{country}** has started claiming **{region}**. The claim completes <t:{end-timestamp}:R>.","color":16705372,"fields":[{"name":"Duration","value":"{duration}","inline":true},{"name":"Cost","value":"{cost}","inline":true}]}]}
+    # {country}, {region}
+    region-claimed: |
+      {"content":"{ping-role}","embeds":[{"title":"A region was claimed","description":"**{region}** now belongs to **{country}**.","color":5763719}]}

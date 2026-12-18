@@ -12,6 +12,7 @@ import org.unitedlands.unitedlands.classes.Confirmation;
 import org.unitedlands.unitedlands.classes.Region;
 import org.unitedlands.unitedlands.classes.commandhandlers.CountryCommandHandler;
 import org.unitedlands.unitedlands.classes.events.region.RegionClaimStartEvent;
+import org.unitedlands.unitedlands.classes.events.region.RegionClaimStartedEvent;
 import org.unitedlands.unitedlands.classes.events.region.RegionDoubleClaimEvent;
 
 import org.unitedlands.unitedlands.managers.UnitedLandsEconomyManager;
@@ -128,6 +129,7 @@ public class CmdCountryClaim extends CountryCommandHandler {
             region.setClaimEndTime(System.currentTimeMillis() + (regionClaimTime * 1000));
             region.startClaimTask();
             region.saveAndRender();
+            new RegionClaimStartedEvent(context.player(), region, context.country()).callEvent();
 
             United.messenger().broadcast("player.country.claim.start-broadcast", context.country().getCleanName(), region.getCleanName(), United.formatter().formatDuration(region.getClaimEndTime() - region.getClaimStartTime()));
 

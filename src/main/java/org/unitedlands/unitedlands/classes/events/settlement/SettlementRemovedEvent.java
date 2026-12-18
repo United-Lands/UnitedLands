@@ -5,8 +5,15 @@ import org.unitedlands.unitedlands.classes.events.base.SettlementEvent;
 
 public class SettlementRemovedEvent extends SettlementEvent {
 
-    public SettlementRemovedEvent(Settlement settlement) {
+    private final SettlementRemovalCause cause;
+
+    public SettlementRemovedEvent(Settlement settlement, SettlementRemovalCause cause) {
         super(settlement);
+        this.cause = cause;
+    }
+
+    public SettlementRemovalCause getCause() {
+        return cause;
     }
 
 }

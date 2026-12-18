@@ -22,9 +22,11 @@ import org.unitedlands.unitedlands.classes.Settlement;
 import org.unitedlands.unitedlands.classes.ULCINCRecord;
 import org.unitedlands.unitedlands.classes.configs.UnitedLandsConfig;
 import org.unitedlands.unitedlands.classes.events.NewDayEvent;
+import org.unitedlands.unitedlands.classes.events.country.CountryBankruptEvent;
 import org.unitedlands.unitedlands.classes.events.country.CountryPreBankruptcyRemovalEvent;
 import org.unitedlands.unitedlands.classes.events.country.CountryRemovalCause;
 import org.unitedlands.unitedlands.classes.events.country.CountryULCINCCalculationEvent;
+import org.unitedlands.unitedlands.classes.events.settlement.SettlementBankruptEvent;
 import org.unitedlands.unitedlands.classes.events.settlement.SettlementPreBankruptcyRemovalEvent;
 import org.unitedlands.unitedlands.managers.TitleManager;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
@@ -256,6 +258,7 @@ public class NewDayTask implements Runnable {
                 settlement.setBankrupt(true);
                 settlement.setBankruptcyTimestamp(System.currentTimeMillis());
                 settlement.save();
+                new SettlementBankruptEvent(settlement).callEvent();
 
                 United.messenger().broadcast("new-day.settlement-bankrupt-broadcast",
                         settlement.getCleanName());
@@ -493,6 +496,7 @@ public class NewDayTask implements Runnable {
                 country.setBankrupt(true);
                 country.setBankruptcyTimestamp(System.currentTimeMillis());
                 country.save();
+                new CountryBankruptEvent(country).callEvent();
 
                 United.messenger().broadcast("new-day.country-bankrupt-broadcast",
                         country.getCleanName());
