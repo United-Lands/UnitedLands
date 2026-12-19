@@ -319,6 +319,8 @@ geopol-attributes:
   CLAIM_RANGE: "Maksimal rekkevidde for regionskrav (chunks)"
   MAX_TITLE_CLAIMS_PER_TIER: "Maksimalt antall unike titler per nivå"
   TITLE_EQUIP_COOLDOWN: "Ventetid for aktivering av titler (sekunder)"
+  MIN_TAX: "Minimumsskatt (%)"
+  MAX_TAX: "Maksimumsskatt (%)"
 geopol-modifiers:
   value: "{1} {2}"
   daily-change: "{1} {2} per dag"

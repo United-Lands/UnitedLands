@@ -23,6 +23,9 @@ import org.unitedlands.libs.ormlite.field.DatabaseField;
 
 public class GeopolObject implements Identifiable, MetadataHolder {
 
+    public static final String MIN_TAX = "MIN_TAX";
+    public static final String MAX_TAX = "MAX_TAX";
+
     @DatabaseField(id = true, width = 36, canBeNull = false)
     protected UUID uuid;
     @DatabaseField(width = 255)
@@ -314,6 +317,19 @@ public class GeopolObject implements Identifiable, MetadataHolder {
         applyModifiers(finalAttribute, modifiers, GeopolAttributeModifier.Mode.ADD);
         applyModifiers(finalAttribute, modifiers, GeopolAttributeModifier.Mode.MULTIPLY);
         return finalAttribute;
+    }
+
+    public double getMinTaxPercent() {
+        return getTaxLimit(MIN_TAX, 0d);
+    }
+
+    public double getMaxTaxPercent() {
+        return getTaxLimit(MAX_TAX, 100d);
+    }
+
+    private double getTaxLimit(String key, double fallback) {
+        var attribute = getModifiedAttribute(key);
+        return attribute != null ? Math.clamp(attribute.getCurrentValue(), 0d, 100d) : fallback;
     }
 
     private static void applyModifiers(GeopolAttribute attribute, List<GeopolAttributeModifier> modifiers,

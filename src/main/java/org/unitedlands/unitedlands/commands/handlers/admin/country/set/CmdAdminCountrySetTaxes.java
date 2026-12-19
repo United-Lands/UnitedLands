@@ -5,7 +5,6 @@ import java.util.List;
 import org.bukkit.command.CommandSender;
 import org.unitedlands.annotations.UnitedSubCommand;
 import org.unitedlands.unitedlands.classes.commandhandlers.AdminCommandHandler;
-import org.unitedlands.unitedlands.classes.configs.UnitedLandsConfig;
 import org.unitedlands.unitedlands.managers.UnitedLandsDataManager;
 import org.unitedlands.utils.United;
 
@@ -42,23 +41,21 @@ public class CmdAdminCountrySetTaxes extends AdminCommandHandler {
             return;
         }
 
-        if (value > 1.0)
-            value /= 100.0;
-
-        var taxSettings = UnitedLandsConfig.get().economy().taxes().get("country");
-        if (value < taxSettings.minPercent()) {
-            United.messenger().send(sender, "admin.country.settax.below-min", String.format("%.2f%%", taxSettings.minPercent() * 100));
+        var minTax = country.getMinTaxPercent();
+        if (value < minTax) {
+            United.messenger().send(sender, "admin.country.settax.below-min", String.format("%.2f%%", minTax));
             return;
         }
-        if (value > taxSettings.maxPercent()) {
-            United.messenger().send(sender, "admin.country.settax.above-max", String.format("%.2f%%", taxSettings.maxPercent() * 100));
+        var maxTax = country.getMaxTaxPercent();
+        if (value > maxTax) {
+            United.messenger().send(sender, "admin.country.settax.above-max", String.format("%.2f%%", maxTax));
             return;
         }
 
-        country.setTax((float) value);
+        country.setTax((float) (value / 100.0));
         country.save();
 
-        United.messenger().send(sender, "admin.country.settax.success", country.getCleanName(), String.format("%.2f%%", value * 100));
+        United.messenger().send(sender, "admin.country.settax.success", country.getCleanName(), String.format("%.2f%%", value));
     }
 
     @Override

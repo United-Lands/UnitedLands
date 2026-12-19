@@ -319,6 +319,8 @@ geopol-attributes:
   CLAIM_RANGE: "Maximale Reichweite für Regionsbeanspruchungen (Chunks)"
   MAX_TITLE_CLAIMS_PER_TIER: "Maximale einzigartige Titel pro Stufe"
   TITLE_EQUIP_COOLDOWN: "Abklingzeit für das Anlegen von Titeln (Sekunden)"
+  MIN_TAX: "Minimaler Steuersatz (%)"
+  MAX_TAX: "Maximaler Steuersatz (%)"
 geopol-modifiers:
   value: "{1} {2}"
   daily-change: "{1} {2} pro Tag"

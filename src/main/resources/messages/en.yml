@@ -319,6 +319,8 @@ geopol-attributes:
   CLAIM_RANGE: "Maximum region claim range (chunks)"
   MAX_TITLE_CLAIMS_PER_TIER: "Maximum unique titles per tier"
   TITLE_EQUIP_COOLDOWN: "Title equip cooldown (seconds)"
+  MIN_TAX: "Minimum tax (%)"
+  MAX_TAX: "Maximum tax (%)"
 geopol-modifiers:
   value: "{1} {2}"
   daily-change: "{1} {2} per day"

@@ -106,15 +106,9 @@ public interface UnitedLandsConfig extends UnitedConfigHandler {
     ) { }
 
     record EconomySettings(
-        @UnitedSection (key = "taxes") UnitedDynamicSection<TaxSettings> taxes,
         @UnitedSection (key = "costs") CostSettings                      costs,
         @UnitedSetting (key = "require-bank-plot", def = "false") boolean requireBankPlot,
         @UnitedSetting (key = "new-player-balance", def = "5000") int     newPlayerBalance
-    ) { }
-
-    record TaxSettings(
-        @UnitedSetting(key = "min-percent",   def = "0.0") double minPercent, 
-        @UnitedSetting(key = "max-percent",   def = "25.0") double maxPercent
     ) { }
 
     public record GeopolAttributeDefaults(

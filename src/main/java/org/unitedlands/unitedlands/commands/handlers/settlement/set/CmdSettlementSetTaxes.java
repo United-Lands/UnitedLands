@@ -4,7 +4,6 @@ import java.util.List;
 import org.bukkit.command.CommandSender;
 import org.unitedlands.annotations.UnitedSubCommand;
 import org.unitedlands.unitedlands.classes.commandhandlers.SettlementCommandHandler;
-import org.unitedlands.unitedlands.classes.configs.UnitedLandsConfig;
 import org.unitedlands.utils.United;
 
 @UnitedSubCommand(
@@ -41,25 +40,20 @@ public class CmdSettlementSetTaxes extends SettlementCommandHandler {
             return;
         }
 
-        // If players enter percentage as full numbers (e.g. 25), divide by 100
-        if (value > 1.0) {
-            value /= 100.0;
+        var minTax = context.settlement().getMinTaxPercent();
+        var maxTax = context.settlement().getMaxTaxPercent();
+        if (value < minTax) {
+            United.messenger().send(context.player(), "player.settlement.settax.below-min", String.format("%.2f%%", minTax));
+            value = minTax;
+        } else if (value > maxTax) {
+            United.messenger().send(context.player(), "player.settlement.settax.above-max", String.format("%.2f%%", maxTax));
+            value = maxTax;
         }
 
-        if (value < UnitedLandsConfig.get().economy().taxes().get("settlement").minPercent()) {
-            United.messenger().send(context.player(), "player.settlement.settax.below-min", 
-                String.format("%.2f%%", UnitedLandsConfig.get().economy().taxes().get("settlement").minPercent() * 100));
-            value = UnitedLandsConfig.get().economy().taxes().get("settlement").minPercent();
-        } else if (value > UnitedLandsConfig.get().economy().taxes().get("settlement").maxPercent()) {
-            United.messenger().send(context.player(), "player.settlement.settax.above-max", 
-                String.format("%.2f%%", UnitedLandsConfig.get().economy().taxes().get("settlement").maxPercent() * 100));
-            value = UnitedLandsConfig.get().economy().taxes().get("settlement").maxPercent();
-        }
-
-        context.settlement().setTax((float) value);
+        context.settlement().setTax((float) (value / 100.0));
         context.settlement().save();
-        
-        United.messenger().send(context.player(), "player.settlement.settax.success", context.settlement().getCleanName(), String.format("%.2f%%", value * 100));
+
+        United.messenger().send(context.player(), "player.settlement.settax.success", context.settlement().getCleanName(), String.format("%.2f%%", value));
     }
 
     @Override

@@ -4,7 +4,6 @@ import java.util.List;
 import org.bukkit.command.CommandSender;
 import org.unitedlands.annotations.UnitedSubCommand;
 import org.unitedlands.unitedlands.classes.commandhandlers.CountryCommandHandler;
-import org.unitedlands.unitedlands.classes.configs.UnitedLandsConfig;
 import org.unitedlands.utils.United;
 
 @UnitedSubCommand(
@@ -41,25 +40,20 @@ public class CmdCountrySetTaxes extends CountryCommandHandler {
             return;
         }
 
-        // If players enter percentage as full numbers (e.g. 25), divide by 100
-        if (value > 1.0) {
-            value /= 100.0;
+        var minTax = context.country().getMinTaxPercent();
+        var maxTax = context.country().getMaxTaxPercent();
+        if (value < minTax) {
+            United.messenger().send(context.player(), "player.country.settax.below-min", String.format("%.2f%%", minTax));
+            value = minTax;
+        } else if (value > maxTax) {
+            United.messenger().send(context.player(), "player.country.settax.above-max", String.format("%.2f%%", maxTax));
+            value = maxTax;
         }
 
-        if (value < UnitedLandsConfig.get().economy().taxes().get("country").minPercent()) {
-            United.messenger().send(context.player(), "player.country.settax.below-min", 
-                String.format("%.2f%%", UnitedLandsConfig.get().economy().taxes().get("country").minPercent() * 100));
-            value = UnitedLandsConfig.get().economy().taxes().get("country").minPercent();
-        } else if (value > UnitedLandsConfig.get().economy().taxes().get("country").maxPercent()) {
-            United.messenger().send(context.player(), "player.country.settax.above-max", 
-                String.format("%.2f%%", UnitedLandsConfig.get().economy().taxes().get("country").maxPercent() * 100));
-            value = UnitedLandsConfig.get().economy().taxes().get("country").maxPercent();
-        }
-
-        context.country().setTax((float) value);
+        context.country().setTax((float) (value / 100.0));
         context.country().save();
-        
-        United.messenger().send(context.player(), "player.country.settax.success", context.country().getCleanName(), String.format("%.2f%%", value * 100));
+
+        United.messenger().send(context.player(), "player.country.settax.success", context.country().getCleanName(), String.format("%.2f%%", value));
     }
 
     @Override

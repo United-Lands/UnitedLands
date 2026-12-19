@@ -151,16 +151,6 @@ map-rendering:
     dash: "0"
 economy:
 
-  taxes:
-    settlement:
-      # Min and max percentage for citizen taxation
-      min-percent: 0.0
-      max-percent: 1.0
-    country:
-      # Min and max percentage for settlement taxation
-      min-percent: 0.0
-      max-percent: 1.0
-
   # Only allow settlement and country deposits/withdrawals while standing in a bank plot
   require-bank-plot: false
 
@@ -200,6 +190,17 @@ geopol-attribute-defaults:
       daily-change: 0
       daily-change-floor: 0
       daily-change-ceiling: 0
+    MIN_TAX:
+      start-value: 0
+      lower-is-better: true
+      daily-change: 0
+      daily-change-floor: 0
+      daily-change-ceiling: 0
+    MAX_TAX:
+      start-value: 100
+      daily-change: 0
+      daily-change-floor: 0
+      daily-change-ceiling: 0
   country:
     CLAIM_DISCOUNT:
       start-value: 0
@@ -235,6 +236,17 @@ geopol-attribute-defaults:
     TITLE_EQUIP_COOLDOWN:
       start-value: 86400
       lower-is-better: true
+      daily-change: 0
+      daily-change-floor: 0
+      daily-change-ceiling: 0
+    MIN_TAX:
+      start-value: 0
+      lower-is-better: true
+      daily-change: 0
+      daily-change-floor: 0
+      daily-change-ceiling: 0
+    MAX_TAX:
+      start-value: 100
       daily-change: 0
       daily-change-floor: 0
       daily-change-ceiling: 0

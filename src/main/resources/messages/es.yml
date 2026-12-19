@@ -319,6 +319,8 @@ geopol-attributes:
   CLAIM_RANGE: "Alcance máximo de reclamación de región (chunks)"
   MAX_TITLE_CLAIMS_PER_TIER: "Máximo de títulos únicos por nivel"
   TITLE_EQUIP_COOLDOWN: "Tiempo de espera para equipar títulos (segundos)"
+  MIN_TAX: "Impuesto mínimo (%)"
+  MAX_TAX: "Impuesto máximo (%)"
 geopol-modifiers:
   value: "{1} {2}"
   daily-change: "{1} {2} por día"
